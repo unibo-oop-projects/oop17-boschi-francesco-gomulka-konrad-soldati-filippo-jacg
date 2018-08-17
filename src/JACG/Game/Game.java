@@ -13,7 +13,7 @@ public class Game {
     }
     
     public void newGame() {
-        this.chessboard = new chessBoard();
+        this.chessboard = new ChessBoard(true);
     }
     
     public void loadGame() {

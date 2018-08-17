@@ -2,6 +2,7 @@ package JACG;
 
 import java.io.IOException;
 
+import JACG.view.MainView;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -15,21 +16,12 @@ public class Main extends Application {
         
 	@Override
 	public void start(Stage primaryStage) throws IOException {
-		this.primaryStage = primaryStage;
-		this.primaryStage.setTitle("JACG");
-		showMainView();
+	    Scene scene = new Scene(MainView.createContent());
+            primaryStage.setTitle("JUST ANOTHER CHESS GAME");
+            primaryStage.setScene(scene);
+            primaryStage.show();
 	}
-	
-	private void showMainView() throws IOException {
-	    FXMLLoader loader = new FXMLLoader();
-	    loader.setLocation(Main.class.getResource("view/MainView.fxml"));
-	    mainLayout = loader.load();
-	    Scene scene = new Scene(mainLayout);
-	    primaryStage.setScene(scene);
-	    primaryStage.show();
-	}
-
-	
+		
 	public static void main(String[] args) {
 		launch(args);
 	}

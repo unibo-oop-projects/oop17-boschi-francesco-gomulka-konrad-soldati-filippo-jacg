@@ -24,9 +24,9 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.*;
 
-public class MainView extends Application{
-        MainViewController controller = new MainViewController();
-        private Parent createContent() {
+        public class MainView {
+        static MainViewController controller = new MainViewController();
+        public static Parent createContent() {
                 Pane root = new Pane();
                 root.setId("rootPane");
                 root.setPrefSize(1050, 600);
@@ -61,14 +61,7 @@ public class MainView extends Application{
                 
                 return root;              
         }
-        @Override
-        public void start(Stage primaryStage) throws Exception{
-                Scene scene = new Scene(createContent());
-                primaryStage.setTitle("JUST ANOTHER CHESS GAME");
-                primaryStage.setScene(scene);
-                primaryStage.show();
-        }
-        
+      
         private static class Title extends StackPane{
                 public Title(String name) {
                         Rectangle bg = new Rectangle(375, 60);
@@ -103,7 +96,6 @@ public class MainView extends Application{
                 
         }
         
-
         private static class MenuItem extends StackPane{
                 public MenuItem(String name) {
                         LinearGradient gradient = new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE, new Stop[] { 
@@ -145,8 +137,4 @@ public class MainView extends Application{
                         }
                 }
 
-        public static void main(String[] args) {
-                
-                launch(args);
-        }
 }
