@@ -1,12 +1,13 @@
 package JACG.board;
 
+import JACG.Pieces.Piece;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
 public class Box extends Button {
     private int x;
     private int y;
-    //private Piece piece;
+    private Piece piece;
     
     public Box(boolean color, int x, int y)
     {
@@ -23,11 +24,11 @@ public class Box extends Button {
     }
     
     public boolean hasPiece() {
-       // return this.piece!=null;
+        return this.piece!=null;
     }
     
     public Piece getPiece(){
-        return this.Piece();
+        return this.piece;
     }
     
     public void drawPiece(Piece piece) {

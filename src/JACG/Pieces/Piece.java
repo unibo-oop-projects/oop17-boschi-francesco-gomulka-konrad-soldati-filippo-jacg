@@ -1,4 +1,4 @@
-package src.JACG.Pieces;
+package JACG.Pieces;
 
 import javafx.scene.image.Image;
 
