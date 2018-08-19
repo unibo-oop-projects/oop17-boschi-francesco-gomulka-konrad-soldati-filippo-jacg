@@ -1,4 +1,4 @@
-package JACG.Pieces;
+package justAnotherChessGame.model;
 
 import javafx.scene.image.Image;
 

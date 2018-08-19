@@ -1,6 +1,5 @@
-package JACG.board;
+package justAnotherChessGame.model;
 
-import JACG.Pieces.Piece;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 

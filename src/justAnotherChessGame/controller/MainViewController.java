@@ -1,6 +1,6 @@
-package JACG.view;
+package justAnotherChessGame.controller;
 
-import JACG.Game.Game;
+import justAnotherChessGame.model.Game;
 
 public class MainViewController {
     

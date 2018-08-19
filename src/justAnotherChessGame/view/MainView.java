@@ -1,14 +1,15 @@
-package JACG.view;
+package justAnotherChessGame.view;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-import JACG.ScreenController;
-import JACG.Game.Game;
 import javafx.application.*;
 import javafx.stage.*;
+import justAnotherChessGame.controller.MainViewController;
+import justAnotherChessGame.model.Game;
+import justAnotherChessGame.model.ScreenController;
 import javafx.geometry.*;
 import javafx.scene.*;
 import javafx.scene.image.Image;

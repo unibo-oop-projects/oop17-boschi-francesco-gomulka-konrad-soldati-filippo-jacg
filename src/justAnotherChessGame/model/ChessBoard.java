@@ -1,4 +1,4 @@
-package JACG.board;
+package justAnotherChessGame.model;
 
 import javafx.scene.layout.GridPane;
 

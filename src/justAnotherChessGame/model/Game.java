@@ -1,9 +1,7 @@
-package JACG.Game;
+package justAnotherChessGame.model;
 
 import com.sun.glass.ui.MenuBar;
 
-import JACG.ScreenController;
-import JACG.board.ChessBoard;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;

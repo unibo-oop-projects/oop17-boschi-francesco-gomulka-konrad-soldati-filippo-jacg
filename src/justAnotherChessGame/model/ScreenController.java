@@ -1,4 +1,4 @@
-package JACG;
+package justAnotherChessGame.model;
 
 import java.util.HashMap;
 
@@ -23,6 +23,7 @@ public class ScreenController {
         }
         return istanza;
     }
+    
     
     public void addScreen(String name, Pane pane){
          screenMap.put(name, pane);
