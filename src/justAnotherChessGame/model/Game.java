@@ -24,6 +24,7 @@ public class Game {
         BorderPane chessboard = new BorderPane();
         ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chessboard );
         ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");
+        ScreenController.getIstance(new Scene(new BorderPane())).resizeScreen(800, 800);
     }
     
     public void loadGame() {

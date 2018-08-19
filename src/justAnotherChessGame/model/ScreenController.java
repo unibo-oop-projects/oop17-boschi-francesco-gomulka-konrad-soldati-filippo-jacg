@@ -12,11 +12,11 @@ public class ScreenController {
     private static Scene main;
         
     private ScreenController(Scene main) {
-        this.main = main;
+        ScreenController.main = main;
     }
 
     public static ScreenController getIstance(Scene scene) {
-        System.out.println(main);
+        //System.out.println(main);
         if(istanza == null) {
             System.out.println("Creating new screenController");
             istanza = new ScreenController(scene);
@@ -24,6 +24,10 @@ public class ScreenController {
         return istanza;
     }
     
+    public void resizeScreen(double width, double height) {
+        main.getWindow().setWidth(width);
+        main.getWindow().setHeight(height);
+    }
     
     public void addScreen(String name, Pane pane){
          screenMap.put(name, pane);
