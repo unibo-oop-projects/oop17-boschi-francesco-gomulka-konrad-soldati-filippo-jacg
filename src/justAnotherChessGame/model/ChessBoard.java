@@ -29,7 +29,7 @@ public class ChessBoard extends GridPane {
                 final int xVal = x;
                 final int yVal = y;
                 //runs things that happen when a space is clicked
-                table[x][y].setOnAction( e -> onSpaceClick(xVal, yVal) );
+                //table[x][y].setOnAction( e -> onSpaceClick(xVal, yVal) );
             }
         }
 
@@ -41,6 +41,7 @@ public class ChessBoard extends GridPane {
     public void defineStartPositions()
     {
         // white pieces
+        /*
         this.table[0][0].drawPiece( new Rook  (true) );
         this.table[1][0].drawPiece( new Knight(true) );
         this.table[2][0].drawPiece( new Bishop(true) );
@@ -65,6 +66,7 @@ public class ChessBoard extends GridPane {
 
         for (int i = 0; i < this.table[0].length; i++)
             this.table[i][6].setPiece( new Pawn(false) );
+            */
     }
     
     public Box getActiveSpace()

@@ -32,12 +32,12 @@ import javafx.scene.text.*;
         public static Parent createContent() {
                 Pane root = new Pane();
                 root.setId("rootPane");
-                root.setPrefSize(1050, 600);
+                root.setPrefSize(1024, 768);
                 
                 try(InputStream is = Files.newInputStream(Paths.get("res/bg.jpg"))){
-                        ImageView img = new ImageView(new Image(is));
-                        img.setFitWidth(1050);
-                        img.setFitHeight(600);
+                        ImageView img = new ImageView(new Image(is));                
+                        img.setFitWidth(1024);
+                        img.setFitHeight(768);
                         root.getChildren().add(img);
                 }
                 catch(IOException e) {

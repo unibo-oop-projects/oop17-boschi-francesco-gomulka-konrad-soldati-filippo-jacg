@@ -25,8 +25,13 @@ public class Main extends Application {
             ScreenController.getIstance(scene);
             //view add to the controller
             ScreenController.getIstance(scene).addScreen("MainMenu", pane);
+            primaryStage.sizeToScene();
             primaryStage.setScene(scene);
             primaryStage.show();
+            System.out.println(primaryStage.getHeight());
+            System.out.println(primaryStage.getWidth());
+            System.out.println(scene.getHeight());
+            System.out.println(scene.getWidth());
 	}
 		
 		

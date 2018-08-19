@@ -1,23 +1,22 @@
 .chess-space {
-	/* stage size (400)/8 spaces */
-	-fx-min-height:  50px;
-	-fx-min-width:   50px;
-	-fx-pref-height: 50px;
-	-fx-pref-width:  50px;
-	-fx-max-height:  50px;
-	-fx-max-width:   50px;
+	-fx-min-height:  96px;
+	-fx-min-width:   96px;
+	-fx-pref-height: 96px;
+	-fx-pref-width:  96px;
+	-fx-max-height:  96px;
+	-fx-max-width:   96px;
 	
 	/* prevent rounded buttons */
 	-fx-background-radius: 0em;
 }
 
 .whiteButton {
-	-fx-background-color: #FFCE9E;
+	-fx-background-color: white;
 	
 }
 
 .blackButton {
-	-fx-background-color: #D18B47;
+	-fx-background-color: black;
 }
 
 .selectedSpace {

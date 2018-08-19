@@ -1,5 +1,6 @@
 package justAnotherChessGame.model;
 
+import java.io.File;
 import java.util.HashMap;
 
 import javafx.scene.Scene;
@@ -13,6 +14,9 @@ public class ScreenController {
         
     private ScreenController(Scene main) {
         ScreenController.main = main;
+        //File file = new File("justAnotherChessGame/view/style.css");
+        //System.out.println(file.getAbsolutePath());
+        ScreenController.main.getStylesheets().add("justAnotherChessGame/view/style.css");
     }
 
     public static ScreenController getIstance(Scene scene) {
@@ -25,8 +29,12 @@ public class ScreenController {
     }
     
     public void resizeScreen(double width, double height) {
-        main.getWindow().setWidth(width);
-        main.getWindow().setHeight(height);
+        //main.getWindow().setWidth(width);
+        //main.getWindow().setHeight(height);
+        System.out.println(main.getWindow().getHeight());
+        System.out.println(main.getWindow().getWidth());
+        System.out.println(main.getHeight());
+        System.out.println(main.getWidth());
     }
     
     public void addScreen(String name, Pane pane){
