@@ -1,6 +1,7 @@
 package justAnotherChessGame.model;
 
 import javafx.scene.image.Image;
+import justAnotherChessGame.model.Moves;
 
 public abstract class Piece
 {
