@@ -1,6 +1,7 @@
 package justAnotherChessGame.model;
 
 import javafx.scene.image.Image;
+import justAnotherChessGame.model.Moves;
 
 public abstract class Piece
 {
@@ -59,7 +60,7 @@ public abstract class Piece
         return (this.getName() + " " + this.getColor());
     }
 
-    protected abstract Moves[] getMoves();
+    //protected abstract Moves[] getMoves();
     protected abstract boolean usesSingleMove();
     protected abstract String getName();
 }
