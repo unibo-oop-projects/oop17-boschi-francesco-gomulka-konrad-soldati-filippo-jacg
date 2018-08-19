@@ -2,25 +2,34 @@ package JACG;
 
 import java.io.IOException;
 
+import JACG.board.ChessBoard;
 import JACG.view.MainView;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
-
-        private Stage primaryStage;
-        private AnchorPane mainLayout;
+        
+        private static Stage primaryStage;
         
 	@Override
-	public void start(Stage primaryStage) throws IOException {
-	    Scene scene = new Scene(MainView.createContent());
+	public void start(Stage stage) throws IOException {
+	    primaryStage = stage;
+	    Pane pane = (Pane)MainView.createContent();
+	    Scene scene = new Scene(pane);
             primaryStage.setTitle("JUST ANOTHER CHESS GAME");
+            //controller creation
+            ScreenController.getIstance(scene);
+            //view add to the controller
+            ScreenController.getIstance(scene).addScreen("MainMenu", pane);
             primaryStage.setScene(scene);
             primaryStage.show();
 	}
+		
 		
 	public static void main(String[] args) {
 		launch(args);

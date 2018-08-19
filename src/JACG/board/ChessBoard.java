@@ -83,7 +83,5 @@ public class ChessBoard extends GridPane {
         // Add style to new active space
         if (this.clickedSpace != null)
             this.clickedSpace.getStyleClass().add("selectedSpace");
-    }
-
-    
+    }   
 }

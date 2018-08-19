@@ -5,6 +5,8 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+import JACG.ScreenController;
+import JACG.Game.Game;
 import javafx.application.*;
 import javafx.stage.*;
 import javafx.geometry.*;
@@ -45,7 +47,9 @@ import javafx.scene.text.*;
                 title.setTranslateX(50);
                 title.setTranslateY(200);
                 MenuItem newGame = new MenuItem("NEW GAME");
-                newGame.setOnMouseClicked(e->controller.createNewGame());
+                newGame.setOnMouseClicked(e-> {
+                    MainViewController.createNewGame();
+                });
                 MenuItem loadGame=new MenuItem("LOAD GAME");
                 loadGame.setOnMouseClicked(e->controller.loadGame());
                 MenuItem gameMode=new MenuItem("GAME MODE");

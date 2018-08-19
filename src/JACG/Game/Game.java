@@ -1,6 +1,15 @@
 package JACG.Game;
 
+import com.sun.glass.ui.MenuBar;
+
+import JACG.ScreenController;
 import JACG.board.ChessBoard;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
 
 public class Game {
     ChessBoard chessboard;
@@ -13,7 +22,10 @@ public class Game {
     }
     
     public void newGame() {
-        this.chessboard = new ChessBoard(true);
+        //this.chessboard = new ChessBoard(true);
+        BorderPane chessboard = new BorderPane();
+        ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chessboard );
+        ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");
     }
     
     public void loadGame() {

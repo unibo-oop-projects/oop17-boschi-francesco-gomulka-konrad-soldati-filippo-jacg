@@ -23,7 +23,6 @@ public class BoardController {
         alert.setTitle(nome);
         alert.setHeaderText(null);
         alert.setContentText(nome);
-
         alert.showAndWait();
     }
 }
