@@ -5,11 +5,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-import javafx.application.*;
-import javafx.stage.*;
 import justAnotherChessGame.controller.MainViewController;
-import justAnotherChessGame.model.Game;
-import justAnotherChessGame.model.ScreenController;
 import javafx.geometry.*;
 import javafx.scene.*;
 import javafx.scene.image.Image;
