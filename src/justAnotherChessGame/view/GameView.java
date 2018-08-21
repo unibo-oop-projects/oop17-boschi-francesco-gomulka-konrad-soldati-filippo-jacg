@@ -43,6 +43,7 @@ public class GameView {
         lista.setOnMouseEntered(e->{
             lista.getScene().setCursor(Cursor.HAND);         
         });
+        
         lista.setOnMouseReleased(e->{
             lista.getScene().setCursor(Cursor.DEFAULT);         
         });
@@ -50,8 +51,7 @@ public class GameView {
                 if(lista.getScene() != null){
                     lista.getScene().setCursor(Cursor.DEFAULT);
                 }
-        });
-        
+        });      
         lista.setOnMousePressed(event -> {
             lista.getScene().setCursor(Cursor.HAND);                  
         });
