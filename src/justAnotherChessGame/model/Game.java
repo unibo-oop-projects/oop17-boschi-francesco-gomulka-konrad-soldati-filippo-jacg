@@ -31,9 +31,9 @@ public class Game {
     public void newGame() {
         //chessboard creation
         this.chessboard = new ChessBoard(true);
-        lista = new ListView<>();
-        lista2 = new ListView<>();
-        lista3 = new ListView<>();
+        lista = new ListView<String>();
+        lista2 = new ListView<String>();
+        lista3 = new ListView<String>();
         //two listview will be horizontal, the other one vertical
         lista2.setOrientation(Orientation.HORIZONTAL);
         lista3.setOrientation(Orientation.HORIZONTAL);      

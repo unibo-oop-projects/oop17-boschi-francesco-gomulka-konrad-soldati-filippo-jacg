@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import javafx.geometry.Orientation;
+import javafx.scene.Cursor;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.cell.TextFieldListCell;
@@ -19,6 +20,7 @@ import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import justAnotherChessGame.model.ChessBoard;
 
 public class GameView {
@@ -37,6 +39,23 @@ public class GameView {
         //creating the three containers that will be add in the left paragraph
         lista.getItems().add("Elemento aggiunto successivamente");
         lista.setCellFactory(TextFieldListCell.forListView());
+        //making the elements of the listview easier to click with the cursor switch
+        lista.setOnMouseEntered(e->{
+            lista.getScene().setCursor(Cursor.HAND);         
+        });
+        lista.setOnMouseReleased(e->{
+            lista.getScene().setCursor(Cursor.DEFAULT);         
+        });
+        lista.setOnMouseExited(event -> {         
+                if(lista.getScene() != null){
+                    lista.getScene().setCursor(Cursor.DEFAULT);
+                }
+        });
+        
+        lista.setOnMousePressed(event -> {
+            lista.getScene().setCursor(Cursor.HAND);                  
+        });
+        
         lista2.getItems().add("Elemento aggiunto successivamente");
         lista2.setCellFactory(TextFieldListCell.forListView());
         lista3.getItems().add("Elemento aggiunto successivamente");

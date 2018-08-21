@@ -41,21 +41,21 @@ import javafx.scene.text.*;
                 }
                 
                 Title title = new Title ("J-A-C-G");
-                title.setTranslateX(50);
+                title.setTranslateX(70);
                 title.setTranslateY(200);
-                MenuItem newGame = new MenuItem("NEW GAME");
+                MenuLine newGame = new MenuLine("NEW GAME");
                 newGame.setOnMouseClicked(e-> {
                     MainViewController.createNewGame();
                 });
-                MenuItem loadGame=new MenuItem("LOAD GAME");
+                MenuLine loadGame=new MenuLine("LOAD GAME");
                 loadGame.setOnMouseClicked(e->controller.loadGame());
-                MenuItem gameMode=new MenuItem("GAME MODE");
+                MenuLine gameMode=new MenuLine("GAME MODE");
                 gameMode.setOnMouseClicked(e->controller.gameMode());
-                MenuItem exit=new MenuItem("EXIT");
+                MenuLine exit=new MenuLine("EXIT");
                 exit.setOnMouseClicked(e->System.exit(0));
-                MenuBox vbox = new MenuBox(newGame,loadGame,gameMode,exit);
+                MenuContainer vbox = new MenuContainer(newGame,loadGame,gameMode,exit);
                                 
-                vbox.setTranslateX(100);
+                vbox.setTranslateX(150);
                 vbox.setTranslateY(300);
                 
                 root.getChildren().addAll(title,vbox);
@@ -79,61 +79,69 @@ import javafx.scene.text.*;
                 }
         }
         
-        private static class MenuBox extends VBox{
-                public MenuBox(MenuItem...items) {
-                        getChildren().add(createSeperator());
-                        
-                        for(MenuItem item : items) {
+        private static class MenuContainer extends VBox{
+                public MenuContainer(MenuLine...items) {
+                        getChildren().add(createSeperator());                      
+                        for(MenuLine item : items) {
                                 getChildren().addAll(item, createSeperator());
                         }
                 }
                 
                 private Line createSeperator() {
                         Line sep = new Line();
-                        sep.setEndX(255);
+                        sep.setEndX(200);
                         sep.setStroke(Color.rgb(188, 202, 224));
                         return sep;
                 }
                 
         }
         
-        private static class MenuItem extends StackPane{
-                public MenuItem(String name) {
+        private static class MenuLine extends StackPane{
+                public MenuLine(String name) {
+                    
                         LinearGradient gradient = new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE, new Stop[] { 
-                                new Stop(0, Color.DARKBLUE),
+                                new Stop(0, Color.GHOSTWHITE),
                                 new Stop(0.1, Color.BLACK),
                                 new Stop(0.9, Color.BLACK),
-                                new Stop(1, Color.DARKBLUE)
+                                new Stop(1, Color.GHOSTWHITE)
                                 
                         });
                         
-                        Rectangle bg = new Rectangle(200,30);
-                        bg.setOpacity(0.3);
+                        Rectangle background = new Rectangle(200,30);
+                        background.setOpacity(0.2);
                         
                         Text text = new Text(name);
-                        text.setFill(Color.DARKGREY);
-                        text.setFont(Font.font("Times New Roman", FontWeight.SEMI_BOLD,20));
+                        text.setFill(Color.WHITESMOKE);
+                        text.setFont(Font.font("November", FontWeight.SEMI_BOLD,20));
                         
                         setAlignment(Pos.CENTER);
-                        getChildren().addAll(bg, text);
-                        setOnMouseEntered(event -> {
-                                bg.setFill(gradient);
-                                text.setFill(Color.WHITE);
-                                
-                        });
+                        getChildren().addAll(background, text);
                         
-                        setOnMouseExited(event -> {
-                                bg.setFill(Color.BLACK);
-                                text.setFill(Color.DARKGREY);
-                        });
-                        setOnMousePressed(event -> {
-                                bg.setFill(Color.rgb(66, 163, 24));
-                                
+                        setOnMouseEntered(event -> {
+                                background.setFill(gradient);
+                                text.setFill(Color.ANTIQUEWHITE);
+                                background.getScene().setCursor(Cursor.HAND);                             
                         });
                         
                         setOnMouseReleased(event -> {
-                                bg.setFill(gradient);
+                            background.setFill(gradient);
+                            background.getScene().setCursor(Cursor.DEFAULT);
+                        });  
+                        
+                        setOnMouseExited(event -> {
+                            background.setFill(Color.BLACK);
+                                text.setFill(Color.WHITESMOKE);
+                                //need the check because the method is also called when the mouse is released
+                                if(background.getScene() != null){
+                                    background.getScene().setCursor(Cursor.DEFAULT);
+                                }
                         });
+                        
+                        setOnMousePressed(event -> {
+                            background.setFill(Color.rgb(66, 163, 24));                               
+                        });
+                        
+
                         
                         }
                 }
