@@ -39,27 +39,47 @@ import javafx.scene.text.*;
                 catch(IOException e) {
                         System.out.println("Couldn't load image");
                 }
-                
+                //creating the title
                 Title title = new Title ("J-A-C-G");
                 title.setTranslateX(70);
                 title.setTranslateY(200);
-                MenuLine newGame = new MenuLine("NEW GAME");
-                newGame.setOnMouseClicked(e-> {
+                //creating the popup menu shown after clicking new game
+                MenuLine normalMode = new MenuLine("NORMAL", false);
+                normalMode.setOnMousePressed(e-> {
                     MainViewController.createNewGame();
-                });
-                MenuLine loadGame=new MenuLine("LOAD GAME");
-                loadGame.setOnMouseClicked(e->controller.loadGame());
-                MenuLine gameMode=new MenuLine("GAME MODE");
-                gameMode.setOnMouseClicked(e->controller.gameMode());
-                MenuLine exit=new MenuLine("EXIT");
+                });               
+                MenuLine blitzMode = new MenuLine("BLITZ", false);
+                MenuLine challengeMode = new MenuLine("CHALL", false);
+                MenuContainer hiddenBox = new MenuContainer(false, normalMode, blitzMode, challengeMode);               
+                hiddenBox.setTranslateX(347);
+                hiddenBox.setTranslateY(300);                
+                //creating the main menu of the view
+                MenuLine newGame = new MenuLine("NEW GAME", true);
+                newGame.setOnMouseClicked(e-> {
+                    if(!root.getChildren().contains(hiddenBox) && root.getScene() != null) {
+                        root.getChildren().add(hiddenBox);
+                    }
+                });           
+                MenuLine loadGame=new MenuLine("LOAD GAME", true);
+                loadGame.setOnMouseClicked(e->{
+                    if(root.getChildren().contains(hiddenBox) && root.getScene() != null) {
+                        root.getChildren().remove(hiddenBox);
+                    }
+                    controller.loadGame();                   
+                    });
+                MenuLine gameMode=new MenuLine("GAME MODE", true);
+                gameMode.setOnMouseClicked(e->{
+                    if(root.getChildren().contains(hiddenBox) && root.getScene() != null) {
+                        root.getChildren().remove(hiddenBox);
+                    }
+                    controller.gameMode();}
+                );
+                MenuLine exit=new MenuLine("EXIT", true);
                 exit.setOnMouseClicked(e->System.exit(0));
-                MenuContainer vbox = new MenuContainer(newGame,loadGame,gameMode,exit);
-                                
+                MenuContainer vbox = new MenuContainer(true,newGame,loadGame,gameMode,exit);                                           
                 vbox.setTranslateX(150);
-                vbox.setTranslateY(300);
-                
-                root.getChildren().addAll(title,vbox);
-                
+                vbox.setTranslateY(300);                
+                root.getChildren().addAll(title,vbox);               
                 return root;              
         }
       
@@ -80,16 +100,22 @@ import javafx.scene.text.*;
         }
         
         private static class MenuContainer extends VBox{
-                public MenuContainer(MenuLine...items) {
-                        getChildren().add(createSeperator());                      
+                private boolean length = false;
+                public MenuContainer(boolean length, MenuLine...items) {
+                    this.length = length;
+                        getChildren().add(createSeperator(this.length));                      
                         for(MenuLine item : items) {
-                                getChildren().addAll(item, createSeperator());
+                                getChildren().addAll(item, createSeperator(this.length));
                         }
                 }
                 
-                private Line createSeperator() {
+                private Line createSeperator(boolean flag) {
                         Line sep = new Line();
-                        sep.setEndX(200);
+                        if(flag) {
+                            sep.setEndX(200);
+                        } else {
+                            sep.setEndX(115);
+                        }
                         sep.setStroke(Color.rgb(188, 202, 224));
                         return sep;
                 }
@@ -97,7 +123,7 @@ import javafx.scene.text.*;
         }
         
         private static class MenuLine extends StackPane{
-                public MenuLine(String name) {
+                public MenuLine(String name, boolean flag) {
                     
                         LinearGradient gradient = new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE, new Stop[] { 
                                 new Stop(0, Color.GHOSTWHITE),
@@ -107,7 +133,14 @@ import javafx.scene.text.*;
                                 
                         });
                         
-                        Rectangle background = new Rectangle(200,30);
+                        
+                        Rectangle background = new Rectangle();
+                        background.setHeight(30);
+                        if(flag) {
+                            background.setWidth(200);                            
+                        } else {
+                            background.setWidth(100);   
+                        }
                         background.setOpacity(0.2);
                         
                         Text text = new Text(name);
@@ -125,7 +158,9 @@ import javafx.scene.text.*;
                         
                         setOnMouseReleased(event -> {
                             background.setFill(gradient);
-                            background.getScene().setCursor(Cursor.DEFAULT);
+                            if(background.getScene() != null){
+                                background.getScene().setCursor(Cursor.DEFAULT);
+                            }
                         });  
                         
                         setOnMouseExited(event -> {
