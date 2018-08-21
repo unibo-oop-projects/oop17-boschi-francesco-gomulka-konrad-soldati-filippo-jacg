@@ -32,7 +32,6 @@ public class ChessBoard extends GridPane {
                 //table[x][y].setOnAction( e -> onSpaceClick(xVal, yVal) );
             }
         }
-
         //put pieces in start positions
         this.defineStartPositions();
     }

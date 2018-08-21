@@ -46,5 +46,5 @@ public class Pawn extends Piece
     }
 
     protected boolean usesSingleMove(){return true;}
-    protected String getName(){return "Pawn";}
+    public String getName(){return "Pawn";}
 }

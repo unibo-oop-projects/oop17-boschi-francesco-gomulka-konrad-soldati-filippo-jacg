@@ -20,5 +20,5 @@ public class Bishop extends Piece
     }
 
     protected boolean usesSingleMove(){return false;}
-    protected String getName(){return "Bishop";}
+    public String getName(){return "Bishop";}
 }

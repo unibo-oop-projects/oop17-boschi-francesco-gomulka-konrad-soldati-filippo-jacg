@@ -5,6 +5,7 @@ import javafx.geometry.Orientation;
 import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
+import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.view.GameView;
 
 public class Game {

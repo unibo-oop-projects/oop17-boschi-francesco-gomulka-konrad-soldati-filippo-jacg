@@ -2,6 +2,7 @@ package justAnotherChessGame.model;
 
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
+import justAnotherChessGame.controller.PieceImgController;
 
 public class Box extends Button {
     private int x;
@@ -33,7 +34,7 @@ public class Box extends Button {
     public void drawPiece(Piece piece) {
         this.piece = piece;
         if (this.piece != null)
-            this.setGraphic( new ImageView ( piece.getImage() ) );
+            this.setGraphic( new ImageView ( PieceImgController.getImage(piece)) );
         else
             this.setGraphic( new ImageView());
     }

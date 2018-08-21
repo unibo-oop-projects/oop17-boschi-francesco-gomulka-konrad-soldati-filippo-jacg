@@ -20,5 +20,5 @@ public class Rook extends Piece
     }
 
     protected boolean usesSingleMove(){return false;}
-    protected String getName(){return "Rook";}
+    public String getName(){return "Rook";}
 }

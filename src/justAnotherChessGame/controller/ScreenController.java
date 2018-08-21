@@ -1,4 +1,4 @@
-package justAnotherChessGame.model;
+package justAnotherChessGame.controller;
 
 import java.util.HashMap;
 
@@ -13,8 +13,6 @@ public class ScreenController {
         
     private ScreenController(Scene main) {
         ScreenController.main = main;
-        //File file = new File("justAnotherChessGame/view/style.css");
-        //System.out.println(file.getAbsolutePath());
         ScreenController.main.getStylesheets().add("justAnotherChessGame/view/style.css");
     }
 

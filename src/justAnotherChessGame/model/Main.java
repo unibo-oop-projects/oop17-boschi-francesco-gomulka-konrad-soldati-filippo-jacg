@@ -6,6 +6,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.view.MainView;
 
 public class Main extends Application {

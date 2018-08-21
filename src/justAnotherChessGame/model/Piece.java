@@ -6,7 +6,6 @@ import justAnotherChessGame.model.Moves;
 public abstract class Piece
 {
     protected boolean Moved;
-    protected Image image;
     protected boolean color;
 
     // validMoves
@@ -14,13 +13,8 @@ public abstract class Piece
     public Piece(boolean color)
     {
         this.color = color;
-
         //initializing variables to false
         Moved = false;
-
-        String location = "res/pieces/";
-        String filename = this.getColor() + "_" + this.getName() + ".png";
-        this.image = new Image(location + filename);
 
     }
 
@@ -34,11 +28,6 @@ public abstract class Piece
         this.Moved = firstmove;
     }
 
-    // Returns image of chess piece
-    public Image getImage()
-    {
-        return this.image;
-    }
 
     // Get piece color as string
     public String getColor()
@@ -62,5 +51,5 @@ public abstract class Piece
 
     //protected abstract Moves[] getMoves();
     protected abstract boolean usesSingleMove();
-    protected abstract String getName();
+    public abstract String getName();
 }

@@ -24,5 +24,5 @@ public class King extends Piece
     }
 
     protected boolean usesSingleMove(){return true;}
-    protected String getName(){return "King";}
+    public String getName(){return "King";}
 }
