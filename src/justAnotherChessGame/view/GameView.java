@@ -59,7 +59,7 @@ public class GameView {
         lista3.getItems().add("Elemento aggiunto successivamente");
         lista3.setCellFactory(TextFieldListCell.forListView());
         Image img = null;
-        try(InputStream is = Files.newInputStream(Paths.get("res/wood.jpg"))){
+        try(InputStream is = Files.newInputStream(Paths.get("res/img/wood.jpg"))){
             img = new Image(is);                
         } catch(IOException e) {
             System.out.println("Couldn't load image");

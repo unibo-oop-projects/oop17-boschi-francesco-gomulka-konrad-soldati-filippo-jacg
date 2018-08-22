@@ -30,7 +30,7 @@ import javafx.scene.text.*;
                 root.setId("rootPane");
                 root.setPrefSize(1024, 768);
                 
-                try(InputStream is = Files.newInputStream(Paths.get("res/bg.jpg"))){
+                try(InputStream is = Files.newInputStream(Paths.get("res/img/bg.jpg"))){
                         ImageView img = new ImageView(new Image(is));                
                         img.setFitWidth(1024);
                         img.setFitHeight(768);
