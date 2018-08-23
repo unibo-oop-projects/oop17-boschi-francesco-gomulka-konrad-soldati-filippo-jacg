@@ -2,9 +2,9 @@ package justAnotherChessGame.model;
 
 public class Rook extends Piece
 {
-    public Rook(boolean color)
+    public Rook(boolean color, int x, int y)
     {
-        super(color);
+        super(color,x,y);
     }
 
     protected Moves[] getMoves()

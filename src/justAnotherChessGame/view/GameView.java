@@ -27,6 +27,7 @@ import javafx.scene.layout.StackPane;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.ChessBoard;
+import justAnotherChessGame.model.Game;
 
 public class GameView {
     
@@ -150,7 +151,9 @@ public class GameView {
     public static BorderPane createLogView() {
         BorderPane chess = new BorderPane();
         //center of the view: the chessboard
-        StackPane center = new StackPane(new ChessBoard(true));
+        ChessBoard chessboard = new ChessBoard(true);
+        StackPane center = new StackPane(chessboard);
+        chessboard.loadPositions(Game.getIstance().saveChessboardState());
         chess.setCenter(center);
         chess.setMaxHeight(768);
         chess.setMaxWidth(768);

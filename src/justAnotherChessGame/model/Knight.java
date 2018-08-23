@@ -2,9 +2,9 @@ package justAnotherChessGame.model;
 
 public class Knight extends Piece
 {
-    public Knight(boolean color)
+    public Knight(boolean color, int x, int y)
     {
-        super(color);
+        super(color,x,y);
     }
 
     protected Moves[] getMoves()

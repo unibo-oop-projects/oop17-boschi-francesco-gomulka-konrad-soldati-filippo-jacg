@@ -8,10 +8,7 @@ import java.nio.file.Paths;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import justAnotherChessGame.model.ChessBoard;
 import justAnotherChessGame.view.GameView;
 
 public class BoardController {

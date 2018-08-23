@@ -1,5 +1,7 @@
 package justAnotherChessGame.model;
 
+import java.util.List;
+
 import javafx.scene.layout.GridPane;
 
 public class ChessBoard extends GridPane {
@@ -7,6 +9,9 @@ public class ChessBoard extends GridPane {
     public Box[][] table = new Box[8][8];
     //last clicked cell
     public Box clickedSpace = null;
+    
+    King white_king = new King(true,0,0); //test purpose
+    King black_king = new King(true,1,1); //test purpose
     
     public ChessBoard(boolean color) {
         super();
@@ -32,38 +37,44 @@ public class ChessBoard extends GridPane {
                 //table[x][y].setOnAction( e -> onSpaceClick(xVal, yVal) );
             }
         }
-        //put pieces in start positions
-        this.defineStartPositions();
     }
     
   //define the starting piece positions
     public void defineStartPositions()
     {
         // white pieces
-        this.table[0][0].drawPiece( new Rook  (true) );
-        this.table[1][0].drawPiece( new Knight(true) );
-        this.table[2][0].drawPiece( new Bishop(true) );
-        this.table[3][0].drawPiece( new Queen (true) );
-        this.table[4][0].drawPiece( new King  (true) );
-        this.table[5][0].drawPiece( new Bishop(true) );
-        this.table[6][0].drawPiece( new Knight(true) );
-        this.table[7][0].drawPiece( new Rook  (true) );
+        this.table[0][0].drawPiece( new Rook  (true, 0, 0) );
+        this.table[1][0].drawPiece( new Knight(true, 1, 0) );
+        this.table[2][0].drawPiece( new Bishop(true, 2, 0) );
+        this.table[3][0].drawPiece( new Queen (true, 3, 0) );
+        this.table[4][0].drawPiece( new King  (true, 4, 0) );
+        this.table[5][0].drawPiece( new Bishop(true, 5, 0) );
+        this.table[6][0].drawPiece( new Knight(true, 6, 0) );
+        this.table[7][0].drawPiece( new Rook  (true, 7, 0) );
 
         for (int i = 0; i < this.table[0].length; i++)
-            this.table[i][1].drawPiece( new Pawn(true) );
+            this.table[i][1].drawPiece( new Pawn(true, i, 1) );
 
         // black pieces
-        this.table[0][7].drawPiece( new Rook  (false) );
-        this.table[1][7].drawPiece( new Knight(false) );
-        this.table[2][7].drawPiece( new Bishop(false) );
-        this.table[3][7].drawPiece( new Queen (false) );
-        this.table[4][7].drawPiece( new King  (false) );
-        this.table[5][7].drawPiece( new Bishop(false) );
-        this.table[6][7].drawPiece( new Knight(false) );
-        this.table[7][7].drawPiece( new Rook  (false) );
+        this.table[0][7].drawPiece( new Rook  (false, 0, 7) );
+        this.table[1][7].drawPiece( new Knight(false, 1, 7) );
+        this.table[2][7].drawPiece( new Bishop(false, 2, 7) );
+        this.table[3][7].drawPiece( new Queen (false, 3, 7) );
+        this.table[4][7].drawPiece( new King  (false, 4, 7) );
+        this.table[5][7].drawPiece( new Bishop(false, 5, 7) );
+        this.table[6][7].drawPiece( new Knight(false, 6, 7) );
+        this.table[7][7].drawPiece( new Rook  (false, 7, 7) );
 
         for (int i = 0; i < this.table[0].length; i++)
-            this.table[i][6].drawPiece( new Pawn(false) );
+            this.table[i][6].drawPiece( new Pawn(false, i, 6) );
+    }
+    
+    //define the starting piece positions
+    public void loadPositions(List<Piece>list)
+    {
+        for(Piece x : list) {
+            this.table[x.getX()][x.getY()].drawPiece(x);
+        }
     }
     
     public Box getActiveSpace()
@@ -82,5 +93,45 @@ public class ChessBoard extends GridPane {
         // Add style to new active space
         if (this.clickedSpace != null)
             this.clickedSpace.getStyleClass().add("selectedSpace");
-    }   
+    }
+    
+    public boolean ValidateMove(MoveInfo move)
+    {
+    	Box oldb;
+    	Box newb;
+        Piece piece;
+        Moves[] movelist;
+
+    	// Check for null move
+        if (move == null) { return false; }
+        
+        // Check if oldSpace in range
+        try { 
+            oldb = table[move.getOldX()][move.getOldY()]; 
+        } catch (NullPointerException e) { 
+            return false; 
+        }
+
+        // Check if newSpace in range
+        try {
+            newb = table[move.getNewX()][move.getNewY()]; 
+        } catch (NullPointerException e) { 
+            return false; 
+        }
+
+        // Check if oldSpace is empty
+        if (!oldb.hasPiece()) { 
+            return false; 
+        }
+        
+        piece = oldb.getPiece();
+        movelist = piece.getMoves();
+        return false; // NOT FINISHED       
+    }
+    
+    public Box[][] getTable(){
+        return this.table;
+    }
+    
+   
 }

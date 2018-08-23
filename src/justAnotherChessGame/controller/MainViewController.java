@@ -4,9 +4,9 @@ import justAnotherChessGame.model.Game;
 
 public class MainViewController {
     
+    
     public static void createNewGame() {
-        Game game = new Game();
-        game.newGame();
+        Game.getIstance().newGame();
     }
     public void loadGame() {
         
