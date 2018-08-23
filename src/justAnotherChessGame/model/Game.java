@@ -39,13 +39,9 @@ public class Game {
         lista2.setOrientation(Orientation.HORIZONTAL);
         lista3.setOrientation(Orientation.HORIZONTAL);      
         //border pane creation wich left and center sector
-        BorderPane chess = GameView.creategameView(this.chessboard, this.lista, this.lista2, this.lista3);    
-        //adding the scene to the controller and switching to it
-        ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
-        ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");
-        this.lista.getItems().add("Merda");
-        this.lista2.getItems().add("Merda");
-        this.lista3.getItems().add("Merda");
+        GameView.creategameView(this.chessboard, this.lista, this.lista2, this.lista3);    
+        this.lista.getItems().add("ehehehe");
+        this.lista2.getItems().add("ehehehe");
     }
     
     public void loadGame() {

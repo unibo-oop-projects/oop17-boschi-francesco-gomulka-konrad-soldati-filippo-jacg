@@ -6,12 +6,15 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+import javafx.event.EventHandler;
 import javafx.geometry.Orientation;
 import javafx.scene.Cursor;
+import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.cell.TextFieldListCell;
 import javafx.scene.image.Image;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
@@ -19,11 +22,13 @@ import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
+import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.ChessBoard;
 
 public class GameView {
     
-    public static BorderPane creategameView(ChessBoard chessboard,  ListView<String> lista,  ListView<String> lista2,  ListView<String> lista3) {
+    public static void creategameView(ChessBoard chessboard,  ListView<String> lista,  ListView<String> lista2,  ListView<String> lista3) {
         BorderPane chess = new BorderPane();
         //center of the view: the chessboard
         StackPane center = new StackPane(chessboard);
@@ -37,6 +42,14 @@ public class GameView {
         //creating the three containers that will be add in the left paragraph
         lista.getItems().add("Elemento aggiunto successivamente");
         lista.setCellFactory(TextFieldListCell.forListView());
+        lista.setOnMouseClicked(new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(MouseEvent event) {
+                
+                System.out.println("clicked on " + lista.getSelectionModel().getSelectedItem());
+                BoardController.logClicked(lista.getSelectionModel().getSelectedIndex());
+            }
+        });
         //making the elements of the listview easier to click with the cursor switch
         lista.setOnMouseEntered(e->{
             lista.getScene().setCursor(Cursor.HAND);         
@@ -83,7 +96,13 @@ public class GameView {
         sp.getItems().addAll(s1, s2, s3);
         sp.setDividerPositions(0.3f, 0.6f, 0.9f);
         sp.setOrientation(Orientation.VERTICAL);
-        return chess;
+        //adding the scene to the controller and switching to it
+        ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
+        ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");
+        
+    }
+    
+    public static void createLogView() {
         
     }
 }
