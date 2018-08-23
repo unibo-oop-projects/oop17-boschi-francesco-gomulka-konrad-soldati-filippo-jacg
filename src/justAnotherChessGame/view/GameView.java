@@ -147,7 +147,13 @@ public class GameView {
         
     }
     
-    public static void createLogView() {
-        
+    public static BorderPane createLogView() {
+        BorderPane chess = new BorderPane();
+        //center of the view: the chessboard
+        StackPane center = new StackPane(new ChessBoard(true));
+        chess.setCenter(center);
+        chess.setMaxHeight(768);
+        chess.setMaxWidth(768);
+        return chess;
     }
 }
