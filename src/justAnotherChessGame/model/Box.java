@@ -20,7 +20,7 @@ public class Box extends Button {
         super();
         this.x = x;
         this.y = y;
-        //this.piece = null;
+        this.piece = null;
         this.getStyleClass().add("chess-space");
         
         if (color)

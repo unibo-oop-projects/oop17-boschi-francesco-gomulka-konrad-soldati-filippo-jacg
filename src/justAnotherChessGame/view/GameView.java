@@ -10,10 +10,12 @@ import javafx.event.EventHandler;
 import javafx.geometry.Orientation;
 import javafx.scene.Cursor;
 import javafx.scene.Scene;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.cell.TextFieldListCell;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
@@ -45,9 +47,10 @@ public class GameView {
         lista.setOnMouseClicked(new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent event) {
-                
                 System.out.println("clicked on " + lista.getSelectionModel().getSelectedItem());
-                BoardController.logClicked(lista.getSelectionModel().getSelectedIndex());
+                if(lista.getSelectionModel().getSelectedItem() != null) {
+                    BoardController.logClicked(lista.getSelectionModel().getSelectedIndex());
+                }
             }
         });
         //making the elements of the listview easier to click with the cursor switch
@@ -67,15 +70,57 @@ public class GameView {
             lista.getScene().setCursor(Cursor.HAND);                  
         });
         
-        lista2.getItems().add("Elemento aggiunto successivamente");
-        lista2.setCellFactory(TextFieldListCell.forListView());
-        lista3.getItems().add("Elemento aggiunto successivamente");
-        lista3.setCellFactory(TextFieldListCell.forListView());
+        lista2.setCellFactory(listview -> new ListCell<String>() {
+            private ImageView imageView = new ImageView();
+            @Override
+            public void updateItem(String item, boolean empty) {
+                Image img = null;
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    try(InputStream is = Files.newInputStream(Paths.get("res/img/"+item+".png"))){
+                        img = new Image(is);                
+                    } catch(IOException e) {
+                        System.out.println("Couldn't load image" + Paths.get("res/img/"+item+".png"));
+                    }        
+                    // true makes this load in background
+                    // see other constructors if you want to control the size, etc 
+                    imageView.setImage(img);
+                    setGraphic(imageView);
+                    setText("x0");
+                }
+            }
+        });
+        
+        lista3.setCellFactory(listview -> new ListCell<String>() {
+            private ImageView imageView = new ImageView();
+            @Override
+            public void updateItem(String item, boolean empty) {
+                Image img = null;
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    try(InputStream is = Files.newInputStream(Paths.get("res/img/"+item+".png"))){
+                        img = new Image(is);                
+                    } catch(IOException e) {
+                        System.out.println("Couldn't load image" + Paths.get("res/img/"+item+".png"));
+                    }        
+                    // true makes this load in background
+                    // see other constructors if you want to control the size, etc 
+                    imageView.setImage(img);
+                    setGraphic(imageView);
+                    setText("x0");
+                }
+            }
+        });
+               
         Image img = null;
         try(InputStream is = Files.newInputStream(Paths.get("res/img/wood.jpg"))){
             img = new Image(is);                
         } catch(IOException e) {
-            System.out.println("Couldn't load image");
+            System.out.println("Couldn't load image"+ Paths.get("res/img/wood.png"));
         }        
         lista.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));

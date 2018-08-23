@@ -41,7 +41,20 @@ public class Game {
         //border pane creation wich left and center sector
         GameView.creategameView(this.chessboard, this.lista, this.lista2, this.lista3);    
         this.lista.getItems().add("ehehehe");
-        this.lista2.getItems().add("ehehehe");
+      //initialize black catched pieces
+        this.lista2.getItems().add("black_tKing");
+        this.lista2.getItems().add("black_tQueen");
+        this.lista2.getItems().add("black_tBishop");
+        this.lista2.getItems().add("black_tKnight");
+        this.lista2.getItems().add("black_tRook");
+        this.lista2.getItems().add("black_tPawn");
+        //initialize white catched pieces
+        this.lista3.getItems().add("white_tKing");
+        this.lista3.getItems().add("white_tQueen");
+        this.lista3.getItems().add("white_tBishop");
+        this.lista3.getItems().add("white_tKnight");
+        this.lista3.getItems().add("white_tRook");
+        this.lista3.getItems().add("white_tPawn");
     }
     
     public void loadGame() {
