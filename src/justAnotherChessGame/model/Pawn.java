@@ -4,9 +4,9 @@ import java.util.ArrayList;
 
 public class Pawn extends Piece
 {
-    public Pawn(boolean color)
+    public Pawn(boolean color, int x, int y)
     {
-        super(color);
+        super(color,x,y);
     }
 
     protected Moves[] getMoves()

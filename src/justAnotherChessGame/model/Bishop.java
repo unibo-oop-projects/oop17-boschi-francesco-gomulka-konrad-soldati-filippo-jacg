@@ -2,9 +2,9 @@ package justAnotherChessGame.model;
 
 public class Bishop extends Piece
 {
-    public Bishop(boolean color)
+    public Bishop(boolean color, int x, int y)
     {
-        super(color);
+        super(color,x,y);
     }
 
     protected Moves[] getMoves()
