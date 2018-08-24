@@ -34,7 +34,7 @@ public class ChessBoard extends GridPane {
                 // Gets values into event handler
                 final int xVal = x;
                 final int yVal = y;
-                table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
+                //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
                 //runs things that happen when a space is clicked
                 //table[x][y].setOnAction( e -> onSpaceClick(xVal, yVal) );
             }
