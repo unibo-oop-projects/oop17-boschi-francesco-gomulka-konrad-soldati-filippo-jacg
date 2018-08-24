@@ -4,6 +4,7 @@ import java.util.List;
 
 import javafx.scene.layout.GridPane;
 import justAnotherChessGame.util.FileManagement;
+import justAnotherChessGame.view.PiecePromotionView;
 
 public class ChessBoard extends GridPane {
     //chessboard
@@ -35,7 +36,7 @@ public class ChessBoard extends GridPane {
                 final int xVal = x;
                 final int yVal = y;
                 //just to try methods
-                //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
+                //table[x][y].setOnMouseClicked(e->PiecePromotionView.createPromotionView(true, black_king));
                 //runs things that happen when a space is clicked
                 //table[x][y].setOnAction( e -> onSpaceClick(xVal, yVal) );
             }

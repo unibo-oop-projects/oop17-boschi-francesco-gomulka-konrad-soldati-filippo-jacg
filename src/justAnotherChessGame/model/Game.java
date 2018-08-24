@@ -3,6 +3,7 @@ package justAnotherChessGame.model;
 
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import javafx.geometry.Orientation;
@@ -15,6 +16,8 @@ public class Game {
     private static Game istanza = null;
     private ChessBoard chessboard;
     private int turn;
+    private final List<String> blackList = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
+    private final List<String> whiteList = Arrays.asList("white_tKing", "white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
     private  ListView<String> lista;    
     private  ListView<String> lista2;
     private  ListView<String> lista3;
@@ -58,20 +61,12 @@ public class Game {
         //two listview will be horizontal, the other one vertical
         Game.getIstance().lista2.setOrientation(Orientation.HORIZONTAL);
         Game.getIstance().lista3.setOrientation(Orientation.HORIZONTAL);    
-        //initialize black catched pieces
-        Game.getIstance().lista2.getItems().add("black_tKing");
-        Game.getIstance().lista2.getItems().add("black_tQueen");
-        Game.getIstance().lista2.getItems().add("black_tBishop");
-        Game.getIstance().lista2.getItems().add("black_tKnight");
-        Game.getIstance().lista2.getItems().add("black_tRook");
-        Game.getIstance().lista2.getItems().add("black_tPawn");
-        //initialize white catched pieces
-        Game.getIstance().lista3.getItems().add("white_tKing");
-        Game.getIstance().lista3.getItems().add("white_tQueen");
-        Game.getIstance().lista3.getItems().add("white_tBishop");
-        Game.getIstance().lista3.getItems().add("white_tKnight");
-        Game.getIstance().lista3.getItems().add("white_tRook");
-        Game.getIstance().lista3.getItems().add("white_tPawn");
+        for(String s : blackList) {
+            lista2.getItems().add(s);
+        }
+        for(String s : whiteList) {
+            lista3.getItems().add(s);
+        }
     }
     
     public List<Piece> saveChessboardState() {
