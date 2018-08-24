@@ -1,6 +1,7 @@
 package justAnotherChessGame.view;
 
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -24,14 +25,20 @@ import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.ChessBoard;
 import justAnotherChessGame.model.Game;
+import justAnotherChessGame.util.AudioPlayer;
 
 public class GameView {
     
     public static void creategameView(ChessBoard chessboard,  ListView<String> lista,  ListView<String> lista2,  ListView<String> lista3) {
+        AudioPlayer.createPlayer("GameAudio");
+        AudioPlayer.setVolume(0.1f);
+        AudioPlayer.startPlayer();
         BorderPane chess = new BorderPane();
         //center of the view: the chessboard
         StackPane center = new StackPane(chessboard);

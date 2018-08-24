@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import justAnotherChessGame.controller.MainViewController;
+import justAnotherChessGame.util.AudioPlayer;
 import javafx.geometry.*;
 import javafx.scene.*;
 import javafx.scene.image.Image;
@@ -26,6 +27,10 @@ import javafx.scene.text.*;
         public class MainView {
         static MainViewController controller = new MainViewController();
         public static Parent createContent() {
+                
+                AudioPlayer.createPlayer("MenuAudio");
+                AudioPlayer.setVolume(0.1f);
+                AudioPlayer.startPlayer();
                 Pane root = new Pane();
                 root.setId("rootPane");
                 root.setPrefSize(1024, 768);
@@ -46,6 +51,7 @@ import javafx.scene.text.*;
                 //creating the popup menu shown after clicking new game
                 MenuLine normalMode = new MenuLine("NORMAL", false);
                 normalMode.setOnMousePressed(e-> {
+                    AudioPlayer.closePlayer();
                     MainViewController.createNewGame();
                 });               
                 MenuLine blitzMode = new MenuLine("BLITZ", false);
