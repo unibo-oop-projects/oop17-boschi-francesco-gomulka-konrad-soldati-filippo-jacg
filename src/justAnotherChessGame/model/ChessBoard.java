@@ -36,7 +36,7 @@ public class ChessBoard extends GridPane {
                 final int xVal = x;
                 final int yVal = y;
                 //just to try methods
-                //table[x][y].setOnMouseClicked(e->PiecePromotionView.createPromotionView(true, black_king));
+                //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
                 //runs things that happen when a space is clicked
                 //table[x][y].setOnAction( e -> onSpaceClick(xVal, yVal) );
             }

@@ -47,10 +47,10 @@ public class Game {
 
     }
     
-    public static void loadGame(List<Piece>list) {
-        List<Piece> loadList = null;
+    public void loadGame(List<Piece>list) {
         Game.getIstance().chessboard = new ChessBoard(true);
         Game.getIstance().chessboard.loadPositions(list);
+        Game.getIstance().initializeLists();
         GameView.creategameView(Game.getIstance().chessboard, Game.getIstance().lista, Game.getIstance().lista2, Game.getIstance().lista3);
     }
     

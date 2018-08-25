@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 
 import justAnotherChessGame.controller.MainViewController;
 import justAnotherChessGame.util.AudioPlayer;
+import justAnotherChessGame.util.FileManagement;
 import javafx.geometry.*;
 import javafx.scene.*;
 import javafx.scene.image.Image;
@@ -71,7 +72,8 @@ import javafx.scene.text.*;
                     if(root.getChildren().contains(hiddenBox) && root.getScene() != null) {
                         root.getChildren().remove(hiddenBox);
                     }
-                    controller.loadGame();                   
+                    AudioPlayer.closePlayer();
+                    controller.loadGame();                  
                     });
                 MenuLine gameMode=new MenuLine("GAME MODE", true);
                 gameMode.setOnMouseClicked(e->{
