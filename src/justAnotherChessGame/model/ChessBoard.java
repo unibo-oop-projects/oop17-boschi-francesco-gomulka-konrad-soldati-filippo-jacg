@@ -86,7 +86,7 @@ public class ChessBoard extends GridPane {
         return this.clickedSpace;
     }
     
-    public void setActiveSpace(Box s)
+    public void setClickedSpace(Box s)
     {
         // Remove style from old active space
         if (this.clickedSpace != null)
@@ -136,6 +136,42 @@ public class ChessBoard extends GridPane {
     public Box[][] getTable(){
         return this.table;
     }
+    
+    public void onSpaceClick(int x, int y)
+    {
+        Box newSpace = table[x][y];
+        // if piece is selected && user didn't click on allied piece
+        if (this.clickedSpace != null &&
+        this.clickedSpace.getPiece() != null &&
+        newSpace.getPiece().getColor() != this.clickedSpace.getPiece().getColor())
+        {
+            MoveInfo p;
+            p = new MoveInfo(this.clickedSpace.getX(), this.clickedSpace.getY(), x, y);
+
+            /*
+            if (this.processMove(p) && !offlineMode) {
+                // send move to other player
+                if (this.sendMove(p)) {
+                    // lock board
+                    this.setDisable(true);
+                }
+            }
+            */
+
+            //decouples space from space on board
+            this.setClickedSpace(null);
+        }
+        else
+        {
+            //if there's a piece on the selected square when no active square
+            if (table[x][y].getPiece() != null)
+            {
+                //make active square clicked square
+                this.setClickedSpace(table[x][y]);
+            }
+        }
+    }
+
     
    
 }

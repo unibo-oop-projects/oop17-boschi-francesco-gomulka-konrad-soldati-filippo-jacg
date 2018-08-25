@@ -37,8 +37,10 @@ public class GameView {
         AudioPlayer.setVolume(0.1f);
         AudioPlayer.startPlayer();
         BorderPane chess = new BorderPane();
+        chess.setStyle("-fx-background-color: brown;");       
         //center of the view: the chessboard
         StackPane center = new StackPane(chessboard);
+        center.setPrefSize(728, 728);
         chess.setCenter(center);
         chess.setMaxHeight(768);
         chess.setMaxWidth(1024);
