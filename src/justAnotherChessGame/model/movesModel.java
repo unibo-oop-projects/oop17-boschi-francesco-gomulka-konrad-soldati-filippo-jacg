@@ -1,6 +1,62 @@
 package justAnotherChessGame.model;
 
 public class movesModel {
+	
+
+    public boolean ValidateMove(Box[][] table, MoveInfo move)
+    {
+    	Box oldb;
+    	Box newb;
+        Piece piece;
+        Moves[] movelist;
+
+    	// Check for null move
+        if (move == null) { return false; }
+        
+        // Check if oldSpace in range
+        try { 
+            oldb = table[move.getOldX()][move.getOldY()]; 
+        } catch (NullPointerException e) { 
+            return false; 
+        }
+
+        // Check if newSpace in range
+        try {
+            newb = table[move.getNewX()][move.getNewY()]; 
+        } catch (NullPointerException e) { 
+            return false; 
+        }
+
+        // Check if oldSpace is empty
+        if (!oldb.hasPiece()) { 
+            return false; 
+        }
+        
+        piece = oldb.getPiece();
+        movelist = piece.getMoves();
+        
+        //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
+        int multiMoveCount;
+        int stretchedMoveX;
+        int stretchedMoveY;
+        boolean hasCollided;
+        
+        multiMoveCount = 1;
+        if(piece.usesSingleMove() == false) {multiMoveCount = 8;}
+        
+        for(Moves m : movelist)
+        {
+        	hasCollided = false;
+        	 for(int i = 1; i <= multiMoveCount; i++)
+        	 {
+        		 
+        	 }
+        }
+
+        
+        return false; // NOT FINISHED       
+    }
+	
     public boolean KingCheck(King king, Box[][] table)
     {
         int kingx = king.getX();

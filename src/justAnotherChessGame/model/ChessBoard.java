@@ -12,9 +12,6 @@ public class ChessBoard extends GridPane {
     //last clicked cell
     public Box clickedSpace = null;
     
-    King white_king = new King(true,0,0); //test purpose
-    King black_king = new King(true,1,1); //test purpose
-    
     public ChessBoard(boolean color) {
         super();
         for (int x = 0; x < table[0].length; x++)
@@ -98,41 +95,7 @@ public class ChessBoard extends GridPane {
         if (this.clickedSpace != null)
             this.clickedSpace.getStyleClass().add("selectedSpace");
     }
-    
-    public boolean ValidateMove(MoveInfo move)
-    {
-    	Box oldb;
-    	Box newb;
-        Piece piece;
-        Moves[] movelist;
-
-    	// Check for null move
-        if (move == null) { return false; }
-        
-        // Check if oldSpace in range
-        try { 
-            oldb = table[move.getOldX()][move.getOldY()]; 
-        } catch (NullPointerException e) { 
-            return false; 
-        }
-
-        // Check if newSpace in range
-        try {
-            newb = table[move.getNewX()][move.getNewY()]; 
-        } catch (NullPointerException e) { 
-            return false; 
-        }
-
-        // Check if oldSpace is empty
-        if (!oldb.hasPiece()) { 
-            return false; 
-        }
-        
-        piece = oldb.getPiece();
-        movelist = piece.getMoves();
-        return false; // NOT FINISHED       
-    }
-    
+     
     public Box[][] getTable(){
         return this.table;
     }
