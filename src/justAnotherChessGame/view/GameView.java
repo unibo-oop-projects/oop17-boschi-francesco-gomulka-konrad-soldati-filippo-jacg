@@ -1,7 +1,5 @@
 package justAnotherChessGame.view;
 
-
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -32,20 +30,23 @@ import justAnotherChessGame.util.AudioPlayer;
 
 public class GameView {
     
-    public static void creategameView(ChessBoard chessboard,  ListView<String> lista,  ListView<String> lista2,  ListView<String> lista3) {
+    private static final String FORMAT = ".png";
+    private static final String RESFOLDER ="res/img/";
+    
+    public static void creategameView(final ChessBoard chessboard,  final ListView<String> lista,  final ListView<String> lista2,  final ListView<String> lista3) {
         AudioPlayer.createPlayer("GameAudio");
         AudioPlayer.setVolume(0.1f);
         AudioPlayer.startPlayer();
-        BorderPane chess = new BorderPane();
+        final BorderPane chess = new BorderPane();
         chess.setStyle("-fx-background-color: brown;");       
         //center of the view: the chessboard
-        StackPane center = new StackPane(chessboard);
+        final StackPane center = new StackPane(chessboard);
         center.setPrefSize(728, 728);
         chess.setCenter(center);
         chess.setMaxHeight(768);
         chess.setMaxWidth(1024);
         //split pane to create 2 containers on the left
-        SplitPane sp = new SplitPane();
+        final SplitPane sp = new SplitPane();
         sp.setPrefSize(256, 768);       
         //listviews creation. They will be the left panel       
         //creating the three containers that will be add in the left paragraph
@@ -53,7 +54,7 @@ public class GameView {
         lista.setCellFactory(TextFieldListCell.forListView());
         lista.setOnMouseClicked(new EventHandler<MouseEvent>() {
             @Override
-            public void handle(MouseEvent event) {
+            public void handle(final MouseEvent event) {
                 System.out.println("clicked on " + lista.getSelectionModel().getSelectedItem());
                 if(lista.getSelectionModel().getSelectedItem() != null) {
                     BoardController.logClicked(lista.getSelectionModel().getSelectedIndex());
@@ -80,16 +81,16 @@ public class GameView {
         lista2.setCellFactory(listview -> new ListCell<String>() {
             private ImageView imageView = new ImageView();
             @Override
-            public void updateItem(String item, boolean empty) {
+            public void updateItem(final String item, final boolean empty) {
                 Image img = null;
                 super.updateItem(item, empty);
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    try(InputStream is = Files.newInputStream(Paths.get("res/img/"+item+".png"))){
+                    try(InputStream is = Files.newInputStream(Paths.get(GameView.RESFOLDER + item + GameView.FORMAT))){
                         img = new Image(is);                
                     } catch(IOException e) {
-                        System.out.println("Couldn't load image" + Paths.get("res/img/"+item+".png"));
+                        System.out.println("Couldn't load image" + Paths.get(GameView.RESFOLDER + item + GameView.FORMAT));
                     }        
                     // true makes this load in background
                     // see other constructors if you want to control the size, etc 
@@ -109,10 +110,10 @@ public class GameView {
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    try(InputStream is = Files.newInputStream(Paths.get("res/img/"+item+".png"))){
+                    try(InputStream is = Files.newInputStream(Paths.get(GameView.RESFOLDER + item + GameView.FORMAT))){
                         img = new Image(is);                
                     } catch(IOException e) {
-                        System.out.println("Couldn't load image" + Paths.get("res/img/"+item+".png"));
+                        System.out.println("Couldn't load image" + Paths.get(GameView.RESFOLDER + item + GameView.FORMAT));
                     }        
                     // true makes this load in background
                     // see other constructors if you want to control the size, etc 
@@ -124,10 +125,10 @@ public class GameView {
         });
                
         Image img = null;
-        try(InputStream is = Files.newInputStream(Paths.get("res/img/wood.jpg"))){
+        try(InputStream is = Files.newInputStream(Paths.get(GameView.RESFOLDER + "wood.jpg"))){
             img = new Image(is);                
         } catch(IOException e) {
-            System.out.println("Couldn't load image"+ Paths.get("res/img/wood.png"));
+            System.out.println("Couldn't load image"+ Paths.get(GameView.RESFOLDER + "wood.png"));
         }        
         lista.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
@@ -136,9 +137,9 @@ public class GameView {
         lista3.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
         
-        StackPane s1 = new StackPane(lista2);
-        StackPane s2 = new StackPane(lista);
-        StackPane s3 = new StackPane(lista3);
+        final StackPane s1 = new StackPane(lista2);
+        final StackPane s2 = new StackPane(lista);
+        final StackPane s3 = new StackPane(lista3);
         //set the height and width of the left containers
         s1.maxHeightProperty().bind(sp.widthProperty().multiply(0.53));
         s1.minHeightProperty().bind(sp.widthProperty().multiply(0.53));
@@ -155,10 +156,10 @@ public class GameView {
     }
     
     public static BorderPane createLogView() {
-        BorderPane chess = new BorderPane();
+        final BorderPane chess = new BorderPane();
         //center of the view: the chessboard
-        ChessBoard chessboard = new ChessBoard(true);
-        StackPane center = new StackPane(chessboard);
+        final ChessBoard chessboard = new ChessBoard(true);
+        final StackPane center = new StackPane(chessboard);
         chessboard.loadPositions(Game.getIstance().saveChessboardState());
         chess.setCenter(center);
         chess.setMaxHeight(768);

@@ -10,15 +10,15 @@ public class ChessBoard extends GridPane {
     //chessboard
     public Box[][] table = new Box[8][8];
     //last clicked cell
-    public Box clickedSpace = null;
-    
+
+    public Box clickedSpace;
+        
+
     public ChessBoard(boolean color) {
         super();
-        for (int x = 0; x < table[0].length; x++)
-        {
-            for (int y = 0; y < table[1].length; y++)
-            {
-                boolean light = ( (x + y) % 2 != 0 ); 
+        for (int x = 0; x < table[0].length; x++){
+            for (int y = 0; y < table[1].length; y++) {
+                final boolean light = ( (x + y) % 2 != 0 ); 
                 table[x][y] = new Box(light, x, y);
 
                 //if white, add Spaces so ensured bottom left is 0,0
@@ -41,8 +41,7 @@ public class ChessBoard extends GridPane {
     }
     
   //define the starting piece positions
-    public void defineStartPositions()
-    {
+    public void defineStartPositions(){
         // white pieces
         this.table[0][0].drawPiece( new Rook  (true, 0, 0) );
         this.table[1][0].drawPiece( new Knight(true, 1, 0) );
@@ -53,8 +52,9 @@ public class ChessBoard extends GridPane {
         this.table[6][0].drawPiece( new Knight(true, 6, 0) );
         this.table[7][0].drawPiece( new Rook  (true, 7, 0) );
 
-        for (int i = 0; i < this.table[0].length; i++)
+        for (int i = 0; i < this.table[0].length; i++) {
             this.table[i][1].drawPiece( new Pawn(true, i, 1) );
+        }
 
         // black pieces
         this.table[0][7].drawPiece( new Rook  (false, 0, 7) );
@@ -66,50 +66,53 @@ public class ChessBoard extends GridPane {
         this.table[6][7].drawPiece( new Knight(false, 6, 7) );
         this.table[7][7].drawPiece( new Rook  (false, 7, 7) );
 
-        for (int i = 0; i < this.table[0].length; i++)
+        for (int i = 0; i < this.table[0].length; i++) {
             this.table[i][6].drawPiece( new Pawn(false, i, 6) );
+        }
     }
     
     //define the starting piece positions
-    public void loadPositions(List<Piece>list)
-    {
-        for(Piece x : list) {
+    public void loadPositions(final List<Piece>list){
+        for(final Piece x : list) {
             this.table[x.getX()][x.getY()].drawPiece(x);
         }
     }
     
-    public Box getActiveSpace()
-    {
+    public Box getActiveSpace(){
         return this.clickedSpace;
     }
     
-    public void setClickedSpace(Box s)
-    {
+    public void setClickedSpace(final Box s){
         // Remove style from old active space
-        if (this.clickedSpace != null)
+        if (this.clickedSpace != null) {
             this.clickedSpace.getStyleClass().removeAll("selectedSpace");
+        }
 
         this.clickedSpace = s;
 
         // Add style to new active space
-        if (this.clickedSpace != null)
+        if (this.clickedSpace != null) {
             this.clickedSpace.getStyleClass().add("selectedSpace");
+
+        }
     }
+    
+
+    
      
+
     public Box[][] getTable(){
         return this.table;
     }
     
-    public void onSpaceClick(int x, int y)
-    {
-        Box newSpace = table[x][y];
+    public void onSpaceClick(final int x, final int y){
+        final Box newSpace = table[x][y];
         // if piece is selected && user didn't click on allied piece
         if (this.clickedSpace != null &&
         this.clickedSpace.getPiece() != null &&
-        newSpace.getPiece().getColor() != this.clickedSpace.getPiece().getColor())
-        {
-            MoveInfo p;
-            p = new MoveInfo(this.clickedSpace.getX(), this.clickedSpace.getY(), x, y);
+        !newSpace.getPiece().getColor().equals(this.clickedSpace.getPiece().getColor())){
+            
+            MoveInfo p = new MoveInfo(this.clickedSpace.getX(), this.clickedSpace.getY(), x, y);
 
             /*
             if (this.processMove(p) && !offlineMode) {
@@ -124,17 +127,12 @@ public class ChessBoard extends GridPane {
             //decouples space from space on board
             this.setClickedSpace(null);
         }
-        else
-        {
+        else{
             //if there's a piece on the selected square when no active square
-            if (table[x][y].getPiece() != null)
-            {
+            if (table[x][y].getPiece() != null){
                 //make active square clicked square
                 this.setClickedSpace(table[x][y]);
             }
         }
-    }
-
-    
-   
+    } 
 }

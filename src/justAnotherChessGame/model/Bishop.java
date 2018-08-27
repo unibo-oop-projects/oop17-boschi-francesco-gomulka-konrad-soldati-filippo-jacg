@@ -2,14 +2,12 @@ package justAnotherChessGame.model;
 
 public class Bishop extends Piece
 {
-    public Bishop(boolean color, int x, int y)
-    {
+    public Bishop(final boolean color, final int x, final int y){
         super(color,x,y);
     }
 
-    protected Moves[] getMoves()
-    {
-    	Moves[] m =
+    protected Moves[] getMoves(){
+    	final Moves[] m =
             {
         		Moves.UP_RIGHT,
         		Moves.DOWN_RIGHT,
@@ -19,6 +17,11 @@ public class Bishop extends Piece
         return m;
     }
 
-    protected boolean usesSingleMove(){return false;}
-    public String getName(){return "Bishop";}
+    protected boolean usesSingleMove(){
+        return false;
+    }
+    
+    public String getName(){
+        return "Bishop";
+    }
 }

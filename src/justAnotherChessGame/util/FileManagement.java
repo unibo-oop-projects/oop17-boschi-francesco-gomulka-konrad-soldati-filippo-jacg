@@ -11,6 +11,7 @@ import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 
+import javafx.application.Platform;
 import justAnotherChessGame.model.Bishop;
 import justAnotherChessGame.model.Game;
 import justAnotherChessGame.model.King;
@@ -22,19 +23,19 @@ import justAnotherChessGame.model.Rook;
 public class FileManagement {
 
     public static void saveOnFile(){
-        Element root = new Element("Pieces");
-        Document doc = new Document();
-        List<Piece> list = Game.getIstance().saveChessboardState();
-        for(Piece x : list) {
-            Element parent = new Element("Piece");
-            Element child = new Element("Color");
+        final Element root = new Element("Pieces");
+        final Document doc = new Document();
+        final List<Piece> list = Game.getIstance().saveChessboardState();
+        for(final Piece x : list) {
+            final Element parent = new Element("Piece");
+            final Element child = new Element("Color");
             child.addContent(x.getColor());
-            Element child1 = new Element("Name");
+            final Element child1 = new Element("Name");
             child1.addContent(x.getName());
-            Element child2 = new Element("X");
-            child2.addContent("" + x.getX());
-            Element child3 = new Element("Y");
-            child3.addContent("" + x.getY());
+            final Element child2 = new Element("X");
+            child2.addContent(Integer.toString(x.getX()));
+            final Element child3 = new Element("Y");
+            child3.addContent(Integer.toString(x.getY()));
             parent.addContent(child);
             parent.addContent(child1);
             parent.addContent(child2);
@@ -42,7 +43,7 @@ public class FileManagement {
             root.addContent(parent);
         }
         doc.setRootElement(root);
-        XMLOutputter out = new XMLOutputter();
+        final XMLOutputter out = new XMLOutputter();
         out.setFormat(Format.getPrettyFormat());
         try {
             out.output(doc, new FileWriter(new File("Saving.xml")));
@@ -54,22 +55,22 @@ public class FileManagement {
     
     
     public static List<Piece> loadFromFile() {
-        SAXBuilder builder = new SAXBuilder();
-        File xmlFile = new File("Saving.xml");
-        List<Piece> lista = new ArrayList<Piece>();
+        final SAXBuilder builder = new SAXBuilder();
+        final File xmlFile = new File("Saving.xml");
+        final List<Piece> lista = new ArrayList<Piece>();
         try {
-            Document document = (Document) builder.build(xmlFile);
-            Element rootNode = document.getRootElement();
-            List<Element> list = rootNode.getChildren("Piece");
+            final Document document = (Document) builder.build(xmlFile);
+            final Element rootNode = document.getRootElement();
+            final List<Element> list = rootNode.getChildren("Piece");
             String name, color;
             int x, y;
             for (int i = 0; i < list.size(); i++) {
-               Element node = (Element) list.get(i);
+               final Element node = (Element) list.get(i);
                color = node.getChildText("Color");
                name = node.getChildText("Name");
                x = Integer.parseInt(node.getChildText("X"));
                y = Integer.parseInt(node.getChildText("Y"));
-               lista.add(generatePiece(name, color == "white" ? true : false, x, y));
+               lista.add(generatePiece(name, color.equals("white") ? true : false, x, y));
             }
         } catch (Exception io) {
             System.out.println(io.getMessage());
@@ -77,7 +78,7 @@ public class FileManagement {
         return lista;
     }
     
-    private static Piece generatePiece(String name, boolean color, int x, int y) {
+    private static Piece generatePiece(final String name, final boolean color, final int x, final int y) {
         Piece result = null;
         switch(name) {
             case "King":{
@@ -103,7 +104,10 @@ public class FileManagement {
             case "Pawn":{
                 result = new Pawn(color, x, y);
                 break;  
-            } 
+            }
+            default:{
+                Platform.exit();
+            }
         }
         return result;
       

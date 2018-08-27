@@ -1,59 +1,63 @@
 package justAnotherChessGame.model;
 
-import justAnotherChessGame.model.Moves;
-
 public abstract class Piece
 {
-    protected boolean Moved;
+    protected boolean moved;
     protected boolean color;
     protected int x;
     protected int y;
 
     // validMoves
 
-    public Piece(boolean color, int x, int y)
+    public Piece(final boolean color, final int x, final int y)
     {
         this.color = color;
         //initializing variables to false
-        Moved = false;
+        moved = false;
         this.x = x;
         this.y = y;
     }
 
-    public int getX(){ return x; }
-	public void setX(int x){ this.x = x; }
-
-	public int getY(){ return y; }
-	public void setY(int y){ this.y = y; }
+    public int getX(){ 
+        return x; 
+    }
     
-    public boolean getMoved()
-    {
-        return this.Moved;
+    public void setX(final int x){ 
+        this.x = x; 
     }
 
-    public void setMoved(boolean firstmove)
-    {
-        this.Moved = firstmove;
+    public int getY(){ 
+        return y; 
+    }
+	
+    public void setY(final int y){ 
+        this.y = y; 
+    }
+    
+    public boolean getMoved(){
+        return this.moved;
     }
 
+    public void setMoved(final boolean firstmove){
+        this.moved = firstmove;
+    }
 
     // Get piece color as string
-    public String getColor()
-    {
-        if (this.color)
+    public String getColor(){
+        if (this.color) {
             return "white";
-        else
+        }
+        else {
             return "black";
+        }
     }
 
     // returns true if color is white
-    public boolean isWhite()
-    {
+    public boolean isWhite() {
         return this.color;
     }
 
-    public String toString()
-    {
+    public String toString(){
         return (this.getName() + " " + this.getColor());
     }
 

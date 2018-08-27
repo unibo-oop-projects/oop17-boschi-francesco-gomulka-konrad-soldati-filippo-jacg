@@ -11,9 +11,9 @@ import javafx.scene.control.ListView;
 import justAnotherChessGame.view.GameView;
 
 
-public class Game {
+public final class Game {
     
-    private static Game istanza = null;
+    private static Game istanza;
     private ChessBoard chessboard;
     private int turn;
     private final List<String> blackList = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
@@ -47,7 +47,7 @@ public class Game {
 
     }
     
-    public void loadGame(List<Piece>list) {
+    public void loadGame(final List<Piece>list) {
         Game.getIstance().chessboard = new ChessBoard(true);
         Game.getIstance().chessboard.loadPositions(list);
         Game.getIstance().initializeLists();
@@ -61,17 +61,17 @@ public class Game {
         //two listview will be horizontal, the other one vertical
         Game.getIstance().lista2.setOrientation(Orientation.HORIZONTAL);
         Game.getIstance().lista3.setOrientation(Orientation.HORIZONTAL);    
-        for(String s : blackList) {
+        for(final String s : blackList) {
             lista2.getItems().add(s);
         }
-        for(String s : whiteList) {
+        for(final String s : whiteList) {
             lista3.getItems().add(s);
         }
     }
     
     public List<Piece> saveChessboardState() {
-        List<Piece> result = new ArrayList<Piece>();
-        Box[][]table = Game.getIstance().chessboard.getTable();
+        final List<Piece> result = new ArrayList<Piece>();
+        final Box[][]table = Game.getIstance().chessboard.getTable();
         for(int i = 0; i < 8; i++) {
             for(int j = 0; j < 8; j++) {
                 if(table[i][j].hasPiece()) {
@@ -82,7 +82,7 @@ public class Game {
         return result;
     }
     
-    public void addLog(String s) {
+    public void addLog(final String s) {
         Game.getIstance().lista.getItems().add(s);
     }
     
@@ -92,7 +92,7 @@ public class Game {
         return chessboard;
     }
 
-    public void setChessboard(ChessBoard chessboard) {
+    public void setChessboard(final ChessBoard chessboard) {
         Game.getIstance().chessboard = chessboard;
     }
 
@@ -100,7 +100,7 @@ public class Game {
         return turn;
     }
 
-    public void setTurn(int turn) {
+    public void setTurn(final int turn) {
         Game.getIstance().turn = turn;
     }
 
@@ -116,7 +116,7 @@ public class Game {
         return lista3;
     }
 
-    public void setLista(ListView<String> lista) {
+    public void setLista(final ListView<String> lista) {
         Game.getIstance().lista = lista;
     }
     

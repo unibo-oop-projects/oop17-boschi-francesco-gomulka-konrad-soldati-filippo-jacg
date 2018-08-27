@@ -11,18 +11,17 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import justAnotherChessGame.view.GameView;
 
-public class BoardController {
-
-    
-    public static void logClicked(int index) {
-        AnchorPane pane = new AnchorPane();
+public final class BoardController {
+   
+    public static void logClicked(final int index) {
+        final AnchorPane pane = new AnchorPane();
         pane.setPrefSize(768, 768);
-        Scene scene = new Scene(pane);
-        Stage stage = new Stage();
+        final Scene scene = new Scene(pane);
+        final Stage stage = new Stage();
         stage.setTitle("Review");    
         pane.getChildren().add(GameView.createLogView());
         try(InputStream is = Files.newInputStream(Paths.get("res/img/Icon.png"))){
-            Image img = new Image(is);
+            final Image img = new Image(is);
             stage.getIcons().add(img);
         } catch(IOException e) {
             System.out.println("Couldn't load image" + Paths.get("res/img/Icon.png"));

@@ -2,14 +2,12 @@ package justAnotherChessGame.model;
 
 public class King extends Piece
 {
-    public King(boolean color, int x, int y)
-    {
+    public King(final boolean color, final int x, final int y){
         super(color,x,y);
     }
 
-    protected Moves[] getMoves()
-    {
-    	Moves[] m =
+    protected Moves[] getMoves(){
+    	final Moves[] m =
             {
         		Moves.UP,
         		Moves.DOWN,
@@ -23,6 +21,11 @@ public class King extends Piece
         return m;
     }
 
-    protected boolean usesSingleMove(){return true;}
-    public String getName(){return "King";}
+    protected boolean usesSingleMove(){
+        return true;
+    }
+    
+    public String getName(){
+        return "King";
+    }
 }

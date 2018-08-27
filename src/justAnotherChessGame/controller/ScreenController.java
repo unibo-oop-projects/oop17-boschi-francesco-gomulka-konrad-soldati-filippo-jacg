@@ -5,18 +5,18 @@ import java.util.HashMap;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 
-public class ScreenController {
+public final class ScreenController {
     
     private static ScreenController istanza;
-    private HashMap<String, Pane> screenMap = new HashMap<>();
-    private static Scene main;
+    private final HashMap<String, Pane> screenMap = new HashMap<>();
+    private final Scene main;
         
-    private ScreenController(Scene main) {
-        ScreenController.main = main;
-        ScreenController.main.getStylesheets().add("justAnotherChessGame/view/style.css");
+    private ScreenController(final Scene main) {
+        this.main = main;
+        this.main.getStylesheets().add("justAnotherChessGame/view/style.css");
     }
 
-    public static ScreenController getIstance(Scene scene) {
+    public static ScreenController getIstance(final Scene scene) {
         //System.out.println(main);
         if(istanza == null) {
             System.out.println("Creating new screenController");
@@ -25,20 +25,20 @@ public class ScreenController {
         return istanza;
     }
     
-    public void resizeScreen(double width, double height) {
+    public void resizeScreen(final double width, final double height) {
         main.getWindow().setWidth(width);
         main.getWindow().setHeight(height);
     }
     
-    public void addScreen(String name, Pane pane){
+    public void addScreen(final String name, final Pane pane){
          screenMap.put(name, pane);
     }
 
-    public void removeScreen(String name){
+    public void removeScreen(final String name){
         screenMap.remove(name);
     }
 
-    public void activate(String name){
+    public void activate(final String name){
         main.setRoot( screenMap.get(name) );
     }
 }

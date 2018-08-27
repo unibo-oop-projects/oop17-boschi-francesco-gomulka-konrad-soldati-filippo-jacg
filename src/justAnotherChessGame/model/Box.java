@@ -15,18 +15,19 @@ public class Box extends Button {
     private int y;
     private Piece piece;
     
-    public Box(boolean color, int x, int y)
-    {
+    public Box(final boolean color, final int x, final int y){
         super();
         this.x = x;
         this.y = y;
         this.piece = null;
         this.getStyleClass().add("chess-space");
         
-        if (color)
+        if (color) {
             this.getStyleClass().add("whiteButton");
-        else
+        }
+        else {
             this.getStyleClass().add("blackButton");
+        }
     }
     
     public boolean hasPiece() {
@@ -37,30 +38,32 @@ public class Box extends Button {
         return this.piece;
     }
     
-    public void drawPiece(Piece piece) {
+    public void drawPiece(final Piece piece) {
         this.piece = piece;
         if (this.piece != null) {
             try(InputStream is = Files.newInputStream(Paths.get(PieceImgController.getImage(piece)))){
-                ImageView img = new ImageView(new Image(is));            
+                final ImageView img = new ImageView(new Image(is));            
                 img.setFitHeight(75);
                 img.setFitWidth(50);
                 this.setGraphic(img);
-            }catch(IOException e) {
+            } catch(IOException e) {
                 System.out.println("Couldn't load image" + Paths.get(PieceImgController.getImage(piece)) );
             }
         }
-        else
+        else {
             this.setGraphic( new ImageView());
+        }
     }
     
-    public void setX(int x) {
+    public void setX(final int x) {
         this.x = x;
     }
+    
     public int getX() {
         return this.x;
     }
 
-    public void setY(int y) {
+    public void setY(final int y) {
         this.y = y;
     }
     

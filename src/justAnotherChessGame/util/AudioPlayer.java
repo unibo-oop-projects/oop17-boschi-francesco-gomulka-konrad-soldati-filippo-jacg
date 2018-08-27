@@ -12,10 +12,10 @@ public class AudioPlayer {
     
     private static MediaPlayer player;
     
-    public static void createPlayer(String nome) {
-        String musicFile = "res/audio/" + nome + ".wav";     // For example 
-        Media sound = new Media(new File(musicFile).toURI().toString());        
-        MediaPlayer mediaPlayer = new MediaPlayer(sound);
+    public static void createPlayer(final String nome) {
+        final String musicFile = "res/audio/" + nome + ".wav";     // For example 
+        final Media sound = new Media(new File(musicFile).toURI().toString());        
+        final MediaPlayer mediaPlayer = new MediaPlayer(sound);
         AudioPlayer.player = mediaPlayer;
         
     }
@@ -28,7 +28,7 @@ public class AudioPlayer {
         AudioPlayer.player.stop();
     }
     
-    public static void setVolume(double vol1) {
+    public static void setVolume(final double vol1) {
         AudioPlayer.player.setVolume(vol1);
     }
 }

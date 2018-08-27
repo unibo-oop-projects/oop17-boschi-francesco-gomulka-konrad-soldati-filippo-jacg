@@ -26,13 +26,23 @@ public enum Moves {
 	private int x;
 	private int y;
 	
-	public int getX(){ return x; }
-	public void setX(int x){ this.x = x; }
-
-	public int getY(){ return y; }
-	public void setY(int y){ this.y = y; }
+	public int getX(){ 
+	    return x; 
+	}
 	
-	private Moves(int x,int y)
+	public void setX(final int x){ 
+	    this.x = x; 
+	}
+
+	public int getY(){ 
+	    return y; 
+	}
+	
+	public void setY(final int y){ 
+	    this.y = y; 
+	}
+	
+	private Moves(final int x, final int y)
 	{
 		this.x = x;
 		this.y = y;

@@ -15,13 +15,14 @@ import justAnotherChessGame.view.MainView;
 
 public class Main extends Application {
         
-        private static Stage primaryStage;
+
         
 	@Override
-	public void start(Stage stage) throws IOException {
+	public void start(final Stage stage) throws IOException {
+	    Stage primaryStage;
 	    primaryStage = stage;
-	    Pane pane = (Pane)MainView.createContent();
-	    Scene scene = new Scene(pane);
+	    final Pane pane = (Pane)MainView.createContent();
+	    final Scene scene = new Scene(pane);
             primaryStage.setTitle("JUST ANOTHER CHESS GAME");
             //controller creation
             ScreenController.getIstance(scene);
@@ -30,7 +31,7 @@ public class Main extends Application {
             primaryStage.sizeToScene();
             primaryStage.setScene(scene);
             try(InputStream is = Files.newInputStream(Paths.get("res/img/Icon.png"))){
-                Image img = new Image(is);
+                final Image img = new Image(is);
                 primaryStage.getIcons().add(img);
             } catch(IOException e) {
                 System.out.println("Couldn't load image" + Paths.get("res/img/Icon.png"));
@@ -40,7 +41,7 @@ public class Main extends Application {
 	}
 		
 		
-	public static void main(String[] args) {
+	public static void main(final String[] args) {
 		launch(args);
 	}
 }
