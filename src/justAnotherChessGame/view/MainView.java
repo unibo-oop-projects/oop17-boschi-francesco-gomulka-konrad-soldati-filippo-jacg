@@ -27,7 +27,7 @@ public class MainView {
     public static Parent createContent() {
 
         AudioPlayer.createPlayer("MenuAudio");
-        AudioPlayer.setVolume(0.1f);
+        AudioPlayer.setVolume(0.1);
         AudioPlayer.startPlayer();
         final Pane root = new Pane();
         root.setId("rootPane");

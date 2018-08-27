@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import javafx.event.Event;
+import javafx.event.EventHandler;
 import javafx.geometry.Orientation;
 import javafx.scene.control.ListView;
 import justAnotherChessGame.view.GameView;
@@ -84,6 +86,9 @@ public final class Game {
     
     public void addLog(final String s) {
         Game.getIstance().lista.getItems().add(s);
+    }
+    
+    public void updateList(Piece p, boolean color) {
     }
     
     ///getters and setters

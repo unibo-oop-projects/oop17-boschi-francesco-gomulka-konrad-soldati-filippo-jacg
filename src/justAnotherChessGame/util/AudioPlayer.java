@@ -31,4 +31,5 @@ public class AudioPlayer {
     public static void setVolume(final double vol1) {
         AudioPlayer.player.setVolume(vol1);
     }
+    
 }

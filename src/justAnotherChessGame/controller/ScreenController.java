@@ -4,6 +4,7 @@ import java.util.HashMap;
 
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
+import justAnotherChessGame.util.AudioPlayer;
 
 public final class ScreenController {
     

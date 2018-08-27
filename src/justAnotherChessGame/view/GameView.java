@@ -6,8 +6,10 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import javafx.event.EventHandler;
 import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SplitPane;
@@ -21,7 +23,10 @@ import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.ChessBoard;
@@ -35,7 +40,7 @@ public class GameView {
     
     public static void creategameView(final ChessBoard chessboard,  final ListView<String> lista,  final ListView<String> lista2,  final ListView<String> lista3) {
         AudioPlayer.createPlayer("GameAudio");
-        AudioPlayer.setVolume(0.1f);
+        AudioPlayer.setVolume(0.1);
         AudioPlayer.startPlayer();
         final BorderPane chess = new BorderPane();
         chess.setStyle("-fx-background-color: brown;");       
@@ -161,9 +166,24 @@ public class GameView {
         final ChessBoard chessboard = new ChessBoard(true);
         final StackPane center = new StackPane(chessboard);
         chessboard.loadPositions(Game.getIstance().saveChessboardState());
-        chess.setCenter(center);
+        chess.setCenter(GameView.createLabel());
+       chess.setCenter(center);
         chess.setMaxHeight(768);
         chess.setMaxWidth(768);
+        chess.getChildren().add(GameView.createLabel());
         return chess;
+    }
+    
+    private static HBox createLabel() {
+        final HBox result = new HBox();
+        result.setPrefSize(200, 200);
+        result.setAlignment(Pos.CENTER);
+        Label label = null;        
+        for(int i = 0; i > 8; i++) {
+            label = new Label(Integer.toString(i));
+            label.setPrefSize(20, 20);
+            result.getChildren().add(label);
+        }
+        return result;
     }
 }
