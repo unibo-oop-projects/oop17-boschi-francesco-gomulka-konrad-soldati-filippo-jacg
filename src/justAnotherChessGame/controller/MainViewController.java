@@ -12,11 +12,9 @@ public class MainViewController {
         Game.getIstance().newGame();
     }
 
-    public void loadGame() {
+    public static void loadGame() {
         final List<Piece> tmp = FileManagement.loadFromFile();
         Game.getIstance().loadGame(tmp);
     }
-    public void gameMode() {
-        
-    }
+
 }       

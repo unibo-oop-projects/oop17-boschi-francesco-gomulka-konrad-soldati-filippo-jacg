@@ -13,9 +13,13 @@ import justAnotherChessGame.model.Piece;
 
 public class BoxView extends Button {
 	private Piece piece;
+	private int x;
+	private int y;
 	
 	public BoxView(final boolean color, final int x, final int y){
         super();
+        this.x = x;
+        this.y = y;
         this.piece = null;
         this.getStyleClass().add("chess-space");       
         if (color) {
@@ -34,6 +38,14 @@ public class BoxView extends Button {
         return this.piece;
     }
     
+    public void selectBox() {
+        this.getStyleClass().add("selectedSpace");
+    }
+    
+    public void deselectBox() {
+        this.getStyleClass().remove("selectedSpace");
+    }
+    
     public void drawPiece(final Piece piece) {
         this.piece = piece;
         if (this.piece != null) {
@@ -50,4 +62,14 @@ public class BoxView extends Button {
             this.setGraphic( new ImageView());
         }
     }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+    
+    
 }

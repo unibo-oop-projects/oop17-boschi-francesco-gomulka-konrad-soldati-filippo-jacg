@@ -1,5 +1,7 @@
 package justAnotherChessGame.model;
 
+import justAnotherChessGame.view.BoxView;
+
 public class movesModel {
     
     private static final String KING = "King ";
@@ -9,10 +11,10 @@ public class movesModel {
     private static final String KNIGHT = "Knight ";
     private static final String PAWN = "Pawn ";
 
-    public boolean ValidateMove(Box[][] table,King king,MoveInfo move){
+    public boolean ValidateMove(BoxView[][] table,King king,MoveInfo move){
         
-        Box oldb;
-        Box newb;
+        BoxView oldb;
+        BoxView newb;
         Piece piece;
         Moves[] movelist;
         
@@ -50,7 +52,7 @@ public class movesModel {
         int stretchedMoveY;
         boolean hasCollided;
         boolean isReachable = false;
-        Box temp;
+        BoxView temp;
         
         multiMoveCount = 1;
         if(piece.usesSingleMove() == false) {
@@ -120,7 +122,7 @@ public class movesModel {
     	}
     }
         
-    private boolean kingCheck(King king, Box[][] table){
+    private boolean kingCheck(King king, BoxView[][] table){
         final int kingx = king.getX();
         final int kingy = king.getY();
 

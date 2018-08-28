@@ -69,18 +69,11 @@ public class MainView {
                 root.getChildren().remove(hiddenBox);
             }
             AudioPlayer.closePlayer();
-            controller.loadGame();
-        });
-        final MenuLine gameMode = new MenuLine("GAME MODE", true);
-        gameMode.setOnMouseClicked(e -> {
-            if (root.getChildren().contains(hiddenBox) && root.getScene() != null) {
-                root.getChildren().remove(hiddenBox);
-            }
-            controller.gameMode();
+            MainViewController.loadGame();
         });
         final MenuLine exit = new MenuLine("EXIT", true);
         exit.setOnMouseClicked(e -> System.exit(0));
-        final MenuContainer vbox = new MenuContainer(true, newGame, loadGame, gameMode, exit);
+        final MenuContainer vbox = new MenuContainer(true, newGame, loadGame, exit);
         vbox.setTranslateX(150);
         vbox.setTranslateY(300);
         root.getChildren().addAll(title, vbox);

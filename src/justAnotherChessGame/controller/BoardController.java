@@ -4,15 +4,27 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.List;
 
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import justAnotherChessGame.model.Bishop;
+import justAnotherChessGame.model.King;
+import justAnotherChessGame.model.Knight;
+import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.Pawn;
+import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.model.Queen;
+import justAnotherChessGame.model.Rook;
+import justAnotherChessGame.view.BoxView;
+import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
 
 public final class BoardController {
-   
+   private static BoxView clickedSpace;
+    
     public static void logClicked(final int index) {
         final AnchorPane pane = new AnchorPane();
         pane.setPrefSize(768, 768);
@@ -30,5 +42,97 @@ public final class BoardController {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();  
+    }
+    
+    public static void defineStartPositions(ChessboardView chessboard) {
+        // white pieces
+        chessboard.addPiece( 0, 0, new Rook(true, 0, 0) );
+        chessboard.addPiece( 1, 0, new Knight(true, 1, 0) );
+        chessboard.addPiece( 2, 0, new Bishop(true, 2, 0) );
+        chessboard.addPiece( 3, 0, new Queen(true, 3, 0) );
+        chessboard.addPiece( 4, 0, new King(true, 4, 0) );
+        chessboard.addPiece( 5, 0, new Bishop(true, 5, 0) );
+        chessboard.addPiece( 6, 0, new Knight(true, 6, 0) );
+        chessboard.addPiece( 7, 0, new Rook(true, 7, 0) );
+        for (int i = 0; i < 8; i++) {
+            chessboard.addPiece(i, 1, new Pawn(true, i, 1) );
+        }
+        // black pieces
+        chessboard.addPiece( 0, 7, new Rook(false, 0, 7) );
+        chessboard.addPiece( 1, 7, new Knight(false, 1, 7) );
+        chessboard.addPiece( 2, 7, new Bishop(false, 2, 7) );
+        chessboard.addPiece( 3, 7, new Queen(false, 3, 7) );
+        chessboard.addPiece( 4, 7, new King(false, 4, 7) );
+        chessboard.addPiece( 5, 7, new Bishop(false, 5, 7) );
+        chessboard.addPiece( 6, 7, new Knight(false, 6, 7) );
+        chessboard.addPiece( 7, 7, new Rook(false, 7, 7) );
+        for (int i = 0; i < 8; i++) {
+            chessboard.addPiece( i, 6, new Pawn(false, i, 6));
+        }
+    }
+    
+    public static void loadPositions(final List<Piece>list, ChessboardView chessboard){
+        for(final Piece x : list) {
+            chessboard.addPiece(x.getX(), x.getY(), x);
+        }
+    }
+    
+    public static void onSpaceClicked(int x, int y, BoxView[][] chessboard) {
+        final BoxView newSpace = chessboard[x][y];
+        // if piece is selected && user didn't click on allied piece
+        if (BoardController.getClickedSpace() != null &&
+        BoardController.getClickedSpace().getPiece() != null &&
+        !newSpace.getPiece().getColor().equals(BoardController.getClickedSpace().getPiece().getColor())){
+            
+            MoveInfo p = new MoveInfo(BoardController.getClickedSpace().getX(), BoardController.getClickedSpace().getY(), x, y);
+
+            /*
+            if (this.processMove(p) && !offlineMode) {
+                // send move to other player
+                if (this.sendMove(p)) {
+                    // lock board
+                    this.setDisable(true);
+                }
+            }
+            */
+
+            //decouples space from space on board
+            BoardController.ClickedSpace(null);
+        }
+        else{
+            //if there's a piece on the selected square when no active square
+            if (chessboard[x][y].getPiece() != null){
+                System.out.println("semo nell else");
+                //make active square clicked square
+                BoardController.ClickedSpace(chessboard[x][y]);
+            }
+        }
+    }
+    
+    private static void ClickedSpace(final BoxView s){
+       
+        // Remove style from old active space
+        if (BoardController.getClickedSpace() != null) {
+            System.out.println("deselenting");
+            BoardController.getClickedSpace().deselectBox();
+        }
+
+        BoardController.setClickedSpace(s);
+
+        // Add style to new active space
+        if (BoardController.getClickedSpace() != null) {
+            System.out.println("selecting");
+            BoardController.getClickedSpace().selectBox();
+
+        }
+    }
+    
+    
+    private static BoxView getClickedSpace() {
+        return BoardController.clickedSpace;
+    }
+    
+    private static void setClickedSpace(BoxView b) {
+        BoardController.clickedSpace = b;
     }
 }
