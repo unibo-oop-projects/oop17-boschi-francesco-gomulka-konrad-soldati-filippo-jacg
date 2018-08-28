@@ -23,21 +23,21 @@ public class Main extends Application {
 	    primaryStage = stage;
 	    final Pane pane = (Pane)MainView.createContent();
 	    final Scene scene = new Scene(pane);
-            primaryStage.setTitle("JUST ANOTHER CHESS GAME");
-            //controller creation
-            ScreenController.getIstance(scene);
-            //view add to the controller
-            ScreenController.getIstance(scene).addScreen("MainMenu", pane);
-            primaryStage.sizeToScene();
-            primaryStage.setScene(scene);
-            try(InputStream is = Files.newInputStream(Paths.get("res/img/Icon.png"))){
-                final Image img = new Image(is);
-                primaryStage.getIcons().add(img);
-            } catch(IOException e) {
-                System.out.println("Couldn't load image" + Paths.get("res/img/Icon.png"));
-            }        
-            primaryStage.setResizable(false);
-            primaryStage.show();
+        primaryStage.setTitle("JUST ANOTHER CHESS GAME");
+        //controller creation
+        ScreenController.getIstance(scene);
+        //view add to the controller
+        ScreenController.getIstance(scene).addScreen("MainMenu", pane);
+        primaryStage.sizeToScene();
+        primaryStage.setScene(scene);
+        try(InputStream is = Files.newInputStream(Paths.get("res/img/Icon.png"))){
+            final Image img = new Image(is);
+            primaryStage.getIcons().add(img);
+        } catch(IOException e) {
+            System.out.println("Couldn't load image" + Paths.get("res/img/Icon.png"));
+        }        
+        primaryStage.setResizable(false);
+        primaryStage.show();
 	}
 		
 		

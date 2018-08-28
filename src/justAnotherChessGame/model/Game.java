@@ -13,15 +13,18 @@ public final class Game {
     private static Game istanza;
     private ChessBoard chessboard;
     private int turn;
+<<<<<<< Updated upstream
     private  ListView<String> lista;    
     private  ListView<String> lista2;
     private  ListView<String> lista3;
+=======
+
+>>>>>>> Stashed changes
     
     private Game() {
         super();
         this.chessboard = null;
         this.turn = 0;
-        this.lista = null;
     }
     
     public static Game getIstance() {

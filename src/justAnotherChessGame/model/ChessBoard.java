@@ -97,9 +97,6 @@ public class ChessBoard extends GridPane {
     }
     
 
-    
-     
-
     public Box[][] getTable(){
         return this.table;
     }
