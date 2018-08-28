@@ -1,10 +1,10 @@
 .chess-space {
-	-fx-min-height:  91px;
-	-fx-min-width:   91px;
-	-fx-pref-height: 91px;
-	-fx-pref-width:  91px;
-	-fx-max-height:  91px;
-	-fx-max-width:   91px;
+	-fx-min-height:  96px;
+	-fx-min-width:   96px;
+	-fx-pref-height: 96px;
+	-fx-pref-width:  96px;
+	-fx-max-height:  96px;
+	-fx-max-width:   96px;
 	
 	/* prevent rounded buttons */
 	-fx-background-radius: 0em;

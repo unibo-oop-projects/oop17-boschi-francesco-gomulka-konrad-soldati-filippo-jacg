@@ -1,15 +1,10 @@
 package justAnotherChessGame.model;
 
-
-
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-
-import javafx.event.Event;
-import javafx.event.EventHandler;
 import javafx.geometry.Orientation;
 import javafx.scene.control.ListView;
+import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.view.GameView;
 
 
@@ -18,8 +13,6 @@ public final class Game {
     private static Game istanza;
     private ChessBoard chessboard;
     private int turn;
-    private final List<String> blackList = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
-    private final List<String> whiteList = Arrays.asList("white_tKing", "white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
     private  ListView<String> lista;    
     private  ListView<String> lista2;
     private  ListView<String> lista3;
@@ -46,7 +39,6 @@ public final class Game {
         Game.getIstance().initializeLists();
         //border pane creation wich left and center sector
         GameView.creategameView(Game.getIstance().chessboard, Game.getIstance().lista, Game.getIstance().lista2, Game.getIstance().lista3);    
-
     }
     
     public void loadGame(final List<Piece>list) {
@@ -63,12 +55,6 @@ public final class Game {
         //two listview will be horizontal, the other one vertical
         Game.getIstance().lista2.setOrientation(Orientation.HORIZONTAL);
         Game.getIstance().lista3.setOrientation(Orientation.HORIZONTAL);    
-        for(final String s : blackList) {
-            lista2.getItems().add(s);
-        }
-        for(final String s : whiteList) {
-            lista3.getItems().add(s);
-        }
     }
     
     public List<Piece> saveChessboardState() {
@@ -89,6 +75,11 @@ public final class Game {
     }
     
     public void updateList(Piece p, boolean color) {
+    	if(color) {
+    		Game.getIstance().lista3.getItems().add(PieceImgController.getTinyImage(p));
+    	} else {
+    		Game.getIstance().lista2.getItems().add(PieceImgController.getTinyImage(p));
+    	}
     }
     
     ///getters and setters
