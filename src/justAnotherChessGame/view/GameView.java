@@ -13,13 +13,12 @@ import justAnotherChessGame.util.AudioPlayer;
 
 public class GameView {
     
-
+    private static TakenListView lists = new TakenListView();
     
     public static void creategameView(final ChessboardView chessboard) {
         AudioPlayer.createPlayer("GameAudio");
         AudioPlayer.setVolume(0.1);
-        AudioPlayer.startPlayer();
-        TakenListView lists = new TakenListView();
+        AudioPlayer.startPlayer();      
         final BorderPane chess = new BorderPane();     
         //center of the view: the chessboard
         final StackPane center = new StackPane(chessboard);
@@ -46,6 +45,10 @@ public class GameView {
         //adding the scene to the controller and switching to it
         ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
         ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");
+    }
+    
+    public static TakenListView getLists() {
+        return lists;
     }
     
     public static BorderPane createLogView() {

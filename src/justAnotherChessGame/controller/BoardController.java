@@ -127,6 +127,9 @@ public final class BoardController {
         }
     }
     
+    public static void addTakenpiece(Piece p) {
+        GameView.getLists().addPiece(p);
+    }
     
     private static BoxView getClickedSpace() {
         return BoardController.clickedSpace;
