@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import javafx.geometry.Orientation;
+import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -20,10 +21,12 @@ import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.stage.Stage;
+import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.model.Queen;
 
 public class PiecePromotionView {
-    public static void createPromotionView(final boolean color, final Piece p) {
+    public static void createPromotionView(final BoxView box) {
         final Stage stage = new Stage();
         final AnchorPane root = new AnchorPane();
         final Scene scene = new Scene(root);
@@ -41,7 +44,7 @@ public class PiecePromotionView {
         List<String> list;
         final ListView<String> listview = new ListView<String>();
         listview.setOrientation(Orientation.HORIZONTAL);
-        if (!color) {
+        if (!box.getPiece().getColor().equals("white")) {
             list = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
         } else {
             list = Arrays.asList("white_tKing", "white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
@@ -63,12 +66,23 @@ public class PiecePromotionView {
                         img = new Image(is);
                     } catch (IOException e) {
                         System.out.println("Couldn't load image" + Paths.get("res/img/" + item + ".png"));
-                    }
-                    // true makes this load in background
-                    // see other constructors if you want to control the size, etc
+                    }                
                     imageView.setImage(img);
+                    setText("      ");
                     setGraphic(imageView);
                 }
+            }
+        });
+        listview.setOnMouseEntered(event->{           
+            listview.getScene().setCursor(Cursor.HAND);
+        });
+        listview.setOnMouseExited(event->{
+            listview.getScene().setCursor(Cursor.DEFAULT);           
+        });
+        listview.setOnMouseClicked(event->{
+            System.out.println("clicked on " + listview.getSelectionModel().getSelectedItem());
+            if(listview.getSelectionModel().getSelectedItem() != null) {
+                BoardController.promotePiece(box, /*listview.getSelectionModel().getSelectedIndex()*/ new Queen(true, box.getX(), box.getY()));
             }
         });
         Image img = null;
@@ -79,8 +93,8 @@ public class PiecePromotionView {
         }
         listview.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT,
                 BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-        listview.setPrefSize(400, 280);
-        root.setPrefSize(400, 280);
+        listview.setPrefSize(350, 200);
+        root.setPrefSize(350, 200);
         root.getChildren().add(listview);
         stage.show();
 

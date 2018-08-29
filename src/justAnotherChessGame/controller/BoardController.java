@@ -109,6 +109,10 @@ public final class BoardController {
         }
     }
     
+    public static void promotePiece(BoxView box, Piece p) {
+        box.drawPiece(p);
+    }
+    
     private static void ClickedSpace(final BoxView s){
        
         // Remove style from old active space
@@ -131,7 +135,7 @@ public final class BoardController {
         GameView.getLists().addPiece(p);
     }
     
-    private static BoxView getClickedSpace() {
+    public static BoxView getClickedSpace() {
         return BoardController.clickedSpace;
     }
     

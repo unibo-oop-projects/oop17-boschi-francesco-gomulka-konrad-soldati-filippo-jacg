@@ -22,7 +22,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.*;
 
 public class MainView {
-    private static MainViewController controller = new MainViewController();
 
     public static Parent createContent() {
 
