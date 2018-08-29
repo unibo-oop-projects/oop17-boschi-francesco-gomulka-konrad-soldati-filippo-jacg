@@ -22,7 +22,6 @@ import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.stage.Stage;
 import justAnotherChessGame.controller.BoardController;
-import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 
 public class PiecePromotionView {

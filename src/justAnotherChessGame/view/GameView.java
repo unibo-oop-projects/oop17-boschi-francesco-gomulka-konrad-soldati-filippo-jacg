@@ -1,11 +1,22 @@
 package justAnotherChessGame.view;
 
 
+import java.util.Optional;
+
+import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.SplitPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Popup;
+import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Game;
@@ -45,6 +56,21 @@ public class GameView {
         //adding the scene to the controller and switching to it
         ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
         ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");
+        chess.getScene().getWindow().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, e->{
+            e.consume();
+            Alert alert = new Alert(AlertType.CONFIRMATION);
+            alert.setTitle("Program closing");
+            alert.setHeaderText("You are closing the program.");
+            alert.setContentText("Do you want to save the game state?");
+            ButtonType buttonSave = new ButtonType("Save");
+            ButtonType buttonNo = new ButtonType("Don't save");         
+            alert.getButtonTypes().setAll(buttonSave, buttonNo);
+            Optional<ButtonType> result = alert.showAndWait();
+            if (result.get() == buttonSave){
+                BoardController.saveGame();
+            }
+            Platform.exit();
+        });
     }
     
     public static TakenListView getLists() {

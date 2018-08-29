@@ -52,6 +52,7 @@ public final class Game {
                 }
             }
         }
+        System.out.println("Same saved");
         return result;
     }         
 

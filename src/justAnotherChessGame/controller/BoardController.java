@@ -11,6 +11,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import justAnotherChessGame.model.Bishop;
+import justAnotherChessGame.model.Game;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;
@@ -18,6 +19,7 @@ import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
+import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
@@ -111,6 +113,10 @@ public final class BoardController {
     
     public static void promotePiece(BoxView box, Piece p) {
         box.drawPiece(p);
+    }
+    
+    public static void saveGame() {
+        FileManagement.saveOnFile();
     }
     
     private static void ClickedSpace(final BoxView s){
