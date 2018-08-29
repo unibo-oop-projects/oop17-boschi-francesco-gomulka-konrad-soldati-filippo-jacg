@@ -78,7 +78,7 @@ public class FileManagement {
         return lista;
     }
     
-    private static Piece generatePiece(final String name, final boolean color, final int x, final int y) {
+    public static Piece generatePiece(final String name, final boolean color, final int x, final int y) {
         Piece result = null;
         switch(name) {
             case "King":{

@@ -20,6 +20,7 @@ import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Game;
+import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.AudioPlayer;
 
 public class GameView {
@@ -73,8 +74,8 @@ public class GameView {
         });
     }
     
-    public static TakenListView getLists() {
-        return lists;
+    public static void addTakenpiece(Piece p) {
+        lists.addPiece(p);
     }
     
     public static BorderPane createLogView() {

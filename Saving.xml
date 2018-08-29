@@ -2,12 +2,6 @@
 <Pieces>
   <Piece>
     <Color>white</Color>
-    <Name>Rook</Name>
-    <X>0</X>
-    <Y>0</Y>
-  </Piece>
-  <Piece>
-    <Color>white</Color>
     <Name>Pawn</Name>
     <X>0</X>
     <Y>1</Y>
@@ -62,12 +56,6 @@
   </Piece>
   <Piece>
     <Color>black</Color>
-    <Name>Pawn</Name>
-    <X>2</X>
-    <Y>6</Y>
-  </Piece>
-  <Piece>
-    <Color>black</Color>
     <Name>Bishop</Name>
     <X>2</X>
     <Y>7</Y>
@@ -91,12 +79,6 @@
     <Y>6</Y>
   </Piece>
   <Piece>
-    <Color>black</Color>
-    <Name>Queen</Name>
-    <X>3</X>
-    <Y>7</Y>
-  </Piece>
-  <Piece>
     <Color>white</Color>
     <Name>King</Name>
     <X>4</X>
@@ -115,12 +97,6 @@
     <Y>6</Y>
   </Piece>
   <Piece>
-    <Color>black</Color>
-    <Name>King</Name>
-    <X>4</X>
-    <Y>7</Y>
-  </Piece>
-  <Piece>
     <Color>white</Color>
     <Name>Bishop</Name>
     <X>5</X>
@@ -131,18 +107,6 @@
     <Name>Pawn</Name>
     <X>5</X>
     <Y>1</Y>
-  </Piece>
-  <Piece>
-    <Color>black</Color>
-    <Name>Pawn</Name>
-    <X>5</X>
-    <Y>6</Y>
-  </Piece>
-  <Piece>
-    <Color>black</Color>
-    <Name>Bishop</Name>
-    <X>5</X>
-    <Y>7</Y>
   </Piece>
   <Piece>
     <Color>white</Color>

@@ -60,6 +60,7 @@ public abstract class Piece
     public String toString(){
         return (this.getName() + " " + this.getColor());
     }
+    
 
     protected abstract Moves[] getMoves();
     protected abstract boolean usesSingleMove();
