@@ -31,12 +31,15 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.model.Queen;
+import justAnotherChessGame.util.FileManagement;
 
 public class PiecePromotionView {
     public static void createPromotionView(final BoxView box) {
+        final List<String>staticList = Arrays.asList("King", "Queen", "Bishop", "Knight", "Rook");
         final Stage stage = new Stage();
         final BorderPane root = new BorderPane();
         final Scene scene = new Scene(root);
+        boolean color;
         stage.setScene(scene);
         stage.sizeToScene();
         stage.setResizable(false);
@@ -54,8 +57,10 @@ public class PiecePromotionView {
         root.setCenter(listview);
         listview.setOrientation(Orientation.HORIZONTAL);
         if (!box.getPiece().getColor().equals("white")) {
+            color = false;
             list = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
         } else {
+            color = true;
             list = Arrays.asList("white_tKing", "white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
         }
         for (final String s : list) {
@@ -91,7 +96,8 @@ public class PiecePromotionView {
         listview.setOnMouseClicked(event->{
             System.out.println("clicked on " + listview.getSelectionModel().getSelectedItem());
             if(listview.getSelectionModel().getSelectedItem() != null) {
-                BoardController.promotePiece(box, /*listview.getSelectionModel().getSelectedIndex()*/ new Queen(true, box.getX(), box.getY()));
+                BoardController.promotePiece(box, FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
+                root.getScene().getWindow().hide();
             }
         });
         Image img = null;
@@ -114,13 +120,13 @@ public class PiecePromotionView {
     private static class Title extends StackPane {
         public Title(final String name) {
             final Rectangle bg = new Rectangle(370, 60);
-            bg.setStroke(Color.rgb(201, 222, 255));
+            bg.setStroke(Color.SADDLEBROWN);
             bg.setStrokeWidth(2);
-            bg.setFill(null);
+            bg.setFill(Color.rgb(222,184,135));
 
             final Text text = new Text(name);
-            text.setFill(Color.rgb(201, 222, 255));
-            //text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 50));
+            text.setFill(Color.BLACK);
+            text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 20));
 
             setAlignment(Pos.CENTER);
             getChildren().addAll(bg, text);
