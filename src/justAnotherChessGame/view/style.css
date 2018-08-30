@@ -23,6 +23,10 @@
 	-fx-background-color: red;
 }
 
+.reachableSpace {
+	-fx-background-color: green;
+}
+
 .list-cell{
 	-fx-background-color: null;
 	-fx-font-size: 130%;

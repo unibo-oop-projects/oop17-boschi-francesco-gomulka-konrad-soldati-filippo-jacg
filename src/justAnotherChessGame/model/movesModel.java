@@ -13,7 +13,7 @@ public class movesModel {
     private static final String KNIGHT = "Knight ";
     private static final String PAWN = "Pawn ";
     
-    public List<BoxView> possibleMoves(BoxView[][] table,BoxView space) {
+    public static List<BoxView> possibleMoves(BoxView[][] table,BoxView space) {
     	
     	List<BoxView> result = new ArrayList<>();
     	Piece piece;
@@ -65,7 +65,7 @@ public class movesModel {
                     		 if(temp.getPiece().getColor() == space.getPiece().getColor()) {
                     			 break;
                     		 }
-                    		 else{
+                    		 else {
                     			 //otherwise check if the pawn can eat it or directly add to the possible moves
                     			 if(piece.getName().equals(PAWN)){
                         			 if(pawnReachable(new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY()))){
@@ -84,8 +84,17 @@ public class movesModel {
                     	 }
                     	 //if there's not it's reachable
                     	 else {
-            				 result.add(temp);
-                			 break;
+                        	 if(piece.getName().equals(PAWN)){
+                                     //since the pawn can't eat it can't move diagonally
+                                     if(!pawnReachable(new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY()))){
+                                         result.add(temp);
+                                         break;
+                                     }
+                             }
+                             else {
+                                 result.add(temp);
+                                 break;
+                             }   
                     	 }
                      }
                      catch(Exception e) {
@@ -217,7 +226,7 @@ public class movesModel {
         return kingCheck(FindKing(table,newb.getPiece().getColor()),table);
     }
     
-    private boolean pawnReachable(MoveInfo move)
+    private static boolean pawnReachable(MoveInfo move)
     {
     	if(move.getGapX() != 0) {
     		return true;

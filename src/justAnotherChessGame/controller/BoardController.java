@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 
 import javafx.scene.Scene;
@@ -19,6 +20,7 @@ import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
+import justAnotherChessGame.model.movesModel;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.ChessboardView;
@@ -26,6 +28,7 @@ import justAnotherChessGame.view.GameView;
 
 public final class BoardController {
    private static BoxView clickedSpace;
+   private static List<BoxView> reachableSpaces = new ArrayList<BoxView>();
     
     public static void logClicked(final int index) {
         final AnchorPane pane = new AnchorPane();
@@ -86,8 +89,9 @@ public final class BoardController {
         BoardController.getClickedSpace().getPiece() != null &&
         !newSpace.getPiece().getColor().equals(BoardController.getClickedSpace().getPiece().getColor())){
             
-            MoveInfo p = new MoveInfo(BoardController.getClickedSpace().getX(), BoardController.getClickedSpace().getY(), x, y);
-
+            
+            //MoveInfo p = new MoveInfo(BoardController.getClickedSpace().getX(), BoardController.getClickedSpace().getY(), x, y);
+            
             /*
             if (this.processMove(p) && !offlineMode) {
                 // send move to other player
@@ -102,9 +106,16 @@ public final class BoardController {
             BoardController.ClickedSpace(null);
         }
         else{
-            //if there's a piece on the selected square when no active square
+            //if there's a piece on the selected square when no active square, you can move it!
             if (chessboard[x][y].getPiece() != null){
-                System.out.println("semo nell else");
+                for(BoxView res : reachableSpaces) {
+                    res.notReachableBox();
+                }
+                reachableSpaces.clear();
+                for(BoxView res : movesModel.possibleMoves(chessboard, newSpace)) {
+                    res.reachableBox();
+                    reachableSpaces.add(res);
+                }
                 //make active square clicked square
                 BoardController.ClickedSpace(chessboard[x][y]);
             }

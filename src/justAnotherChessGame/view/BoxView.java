@@ -37,6 +37,14 @@ public class BoxView extends Button {
         return this.piece;
     }
     
+    public void reachableBox() {
+        this.getStyleClass().add("reachableSpace");
+    }
+    
+    public void notReachableBox() {
+        this.getStyleClass().remove("reachableSpace");
+    }
+    
     public void selectBox() {
         this.getStyleClass().add("selectedSpace");
     }
