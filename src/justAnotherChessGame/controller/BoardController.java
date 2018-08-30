@@ -102,13 +102,27 @@ public final class BoardController {
     	                }
     	            }
     	            */
-    	
-    	            //decouples space from space on board
-    	            BoardController.ClickedSpace(null);
+    	        	
+    	        	if(reachableSpaces.contains(newSpace)){
+    	        		movesModel.Move(chessboard, new MoveInfo(getClickedSpace().getX(), getClickedSpace().getY(),x,y));
+        	        	BoardController.ClickedSpace(null);
+        	        	for(BoxView res : reachableSpaces) {
+                            res.notReachableBox();
+                        }
+    	        	}
+    	        	else {
+    	        		BoardController.ClickedSpace(null);
+        	        	for(BoxView res : reachableSpaces) {
+                            res.notReachableBox();
+                        }
+    	        	}
     	        }
     	        //if its an ally
     	        else {
     	        	BoardController.ClickedSpace(null);
+    	        	for(BoxView res : reachableSpaces) {
+                        res.notReachableBox();
+                    }
     	        }     		
         	}
         	//selected space is empty

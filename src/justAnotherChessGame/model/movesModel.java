@@ -75,10 +75,12 @@ public class movesModel {
                         				 if(SimulateMove(table,possiblemove)) {
                         					 result.add(temp);
                         				 }
-                            			 break;
                         			 }
                         			 else {
-                        				 break MoveLoop;
+                        				 if(piece.getMoved())
+                        					 break;
+                        				 else
+                        					 break MoveLoop;
                         			 }
                         		 }
                     			 else {
@@ -86,7 +88,6 @@ public class movesModel {
                     				 if(SimulateMove(table,possiblemove)) {
                     					 result.add(temp);
                     				 }
-                        			 break;
                     			 }
                     		 }
                     	 }
@@ -100,14 +101,12 @@ public class movesModel {
                                 	 if(SimulateMove(table,possiblemove)) {
                     					 result.add(temp);
                     				 }
-                                     break;
                                  }
                              }
                              else {
                             	 if(SimulateMove(table,possiblemove)) {
                 					 result.add(temp);
                 				 }
-                                 break;
                              }   
                     	 }
                      }
