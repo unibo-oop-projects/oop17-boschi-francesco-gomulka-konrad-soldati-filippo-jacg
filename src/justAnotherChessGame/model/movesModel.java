@@ -1,6 +1,8 @@
 package justAnotherChessGame.model;
 
 import justAnotherChessGame.view.BoxView;
+import java.util.ArrayList;
+import java.util.List;
 
 public class movesModel {
     
@@ -10,14 +12,110 @@ public class movesModel {
     private static final String BISHOP = "Bishop ";
     private static final String KNIGHT = "Knight ";
     private static final String PAWN = "Pawn ";
+    
+    public List<BoxView> possibleMoves(BoxView[][] table,BoxView space) {
+    	
+    	List<BoxView> result = new ArrayList<>();
+    	Piece piece;
+    	
+    	 //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
+        int multiMoveCount;
+        int stretchedMoveX;
+        int stretchedMoveY;
+        boolean hasCollided;
+        BoxView temp;
+        
+    	if(space == null) {
+    		return null;
+    	}
+    	
+    	try { 
+            piece = table[space.getX()][space.getY()].getPiece(); 
+        } catch (NullPointerException e) { 
+            return null; 
+        }
+    	
+        multiMoveCount = 1;
+        if(piece.usesSingleMove() == false) {
+            multiMoveCount = 8;
+        }
+    	
+        //runs all the possible moves of the piece
+    	for(final Moves m : piece.getMoves()){
+    		hasCollided = false;
+            
+             for(int i = 1; i <= multiMoveCount; i++)
+             {
+                     if(hasCollided) {
+                    	 break;
+                     }
 
-    public boolean ValidateMove(BoxView[][] table,King king,MoveInfo move){
+                     //calculate the move length
+                     stretchedMoveX = m.getX() * i;
+                     stretchedMoveY = m.getY() * i;
+                     
+                     //try to get the space
+                     try {
+                    	 temp = table[space.getX() + stretchedMoveX][space.getY() + stretchedMoveY];
+                    	 
+                    	 //if in the new space there's a piece
+                    	 if(temp.hasPiece()) {
+                    		 hasCollided = true;
+                    		 //and its of the same color break
+                    		 if(temp.getPiece().getColor() == space.getPiece().getColor()) {
+                    			 break;
+                    		 }
+                    		 else{
+                    			 //otherwise check if the pawn can eat it or directly add to the possible moves
+                    			 if(piece.getName().equals(PAWN)){
+                        			 if(pawnReachable(new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY()))){
+                        				 result.add(temp);
+                            			 break;
+                        			 }
+                        			 else {
+                        				 break;
+                        			 }
+                        		 }
+                    			 else {
+                    				 result.add(temp);
+                        			 break;
+                    			 }
+                    		 }
+                    	 }
+                    	 //if there's not it's reachable
+                    	 else {
+            				 result.add(temp);
+                			 break;
+                    	 }
+                     }
+                     catch(Exception e) {
+                    	 break;
+                     }
+             }
+    	}
+    	
+    	return result;
+    	
+    }
+    
+    private King FindKing(BoxView[][] table,String color) {
+    	//checks the whole chessboard looking for the king
+    	for (final BoxView[] x: table) {
+    	    for (final BoxView y: x) {
+    	    	if(y.getPiece().toString().equals("King "+ color)) {
+    	    		return (King) y.getPiece();
+    	    	}
+    	    }
+    	}
+    	return null;
+    }
+
+    public boolean ValidateMove(BoxView[][] table,MoveInfo move){
         
         BoxView oldb;
         BoxView newb;
         Piece piece;
         Moves[] movelist;
-        
 
         // Check for null move
         if (move == null) { 
@@ -85,8 +183,15 @@ public class movesModel {
                         		 if(temp.getPiece().getColor() == oldb.getPiece().getColor()) {
                         			 break;
                         		 }
-                        		 else if(piece.getName().equals(PAWN)){
-                        			 isReachable = pawnReachable(move);
+                        		 else if(temp.getX() == newb.getX() && temp.getY() == newb.getY()) {
+                        			 if(piece.getName().equals(PAWN)){
+                            			 isReachable = pawnReachable(move);
+                            			 break;
+                            		 }
+                        			 else {
+	                        			 isReachable = true;
+	                        			 break;
+                        			 }
                         		 }
                         	 }
                         	 else {
@@ -109,7 +214,7 @@ public class movesModel {
         newb.drawPiece(oldb.getPiece());
         oldb.drawPiece(null);
         
-        return kingCheck(king,table);
+        return kingCheck(FindKing(table,newb.getPiece().getColor()),table);
     }
     
     private boolean pawnReachable(MoveInfo move)
