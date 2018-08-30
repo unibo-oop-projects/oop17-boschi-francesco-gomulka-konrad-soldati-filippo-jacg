@@ -113,8 +113,8 @@ public final class BoardController {
                 }
                 reachableSpaces.clear();
                 for(BoxView res : movesModel.possibleMoves(chessboard, newSpace)) {
-                    res.reachableBox();
-                    reachableSpaces.add(res);
+                    chessboard[res.getX()][res.getY()].reachableBox();
+                    reachableSpaces.add(chessboard[res.getX()][res.getY()]);
                 }
                 //make active square clicked square
                 BoardController.ClickedSpace(chessboard[x][y]);

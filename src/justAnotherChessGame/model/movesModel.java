@@ -1,6 +1,8 @@
 package justAnotherChessGame.model;
 
 import justAnotherChessGame.view.BoxView;
+import justAnotherChessGame.view.ChessboardView;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,8 +15,9 @@ public class movesModel {
     private static final String KNIGHT = "Knight";
     private static final String PAWN = "Pawn";
     
-    public static List<BoxView> possibleMoves(BoxView[][] table,BoxView space) {
+    public static List<BoxView> possibleMoves(BoxView[][] bView,BoxView space) {
     	
+    	BoxView[][] table = LocalCopy(bView);
     	List<BoxView> result = new ArrayList<>();
     	Piece piece;
     	
@@ -24,6 +27,7 @@ public class movesModel {
         int stretchedMoveY;
         boolean hasCollided;
         BoxView temp;
+        MoveInfo possiblemove;
         
     	if(space == null) {
     		return null;
@@ -49,7 +53,7 @@ public class movesModel {
                      if(hasCollided) {
                     	 break;
                      }
-
+                     
                      //calculate the move length
                      stretchedMoveX = m.getX() * i;
                      stretchedMoveY = m.getY() * i;
@@ -68,8 +72,11 @@ public class movesModel {
                     		 else {
                     			 //otherwise check if the pawn can eat it or directly add to the possible moves
                     			 if(piece.getName().equals(PAWN)){
-                        			 if(pawnReachable(new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY()))){
-                        				 result.add(temp);
+                        			 if(pawnReachable(possiblemove = new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY()))){
+                        				 if(SimulateMove(table,possiblemove)) {
+                        					 result.add(temp);
+                        				 }
+                        				 table = LocalCopy(bView);
                             			 break;
                         			 }
                         			 else {
@@ -77,22 +84,34 @@ public class movesModel {
                         			 }
                         		 }
                     			 else {
-                    				 result.add(temp);
+                    				 possiblemove = new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY());
+                    				 if(SimulateMove(table,possiblemove)) {
+                    					 result.add(temp);
+                    				 }
+                    				 table = LocalCopy(bView);
                         			 break;
                     			 }
                     		 }
                     	 }
-                    	 //if there's not it's reachable
+                    	 //if there's not, it's reachable
                     	 else {
+                    		 possiblemove = new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY());
+                    		 
                         	 if(piece.getName().equals(PAWN)){
                                  //since the pawn can't eat it can't move diagonally
-                                 if(!(pawnReachable(new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY())))){
-                                     result.add(temp);
+                                 if(!pawnReachable(possiblemove)){
+                                	 if(SimulateMove(table,possiblemove)) {
+                    					 result.add(temp);
+                    				 }
+                    				 table = LocalCopy(bView);
                                      break;
                                  }
                              }
                              else {
-                                 result.add(temp);
+                            	 if(SimulateMove(table,possiblemove)) {
+                					 result.add(temp);
+                				 }
+                				 table = LocalCopy(bView);
                                  break;
                              }   
                     	 }
@@ -107,18 +126,98 @@ public class movesModel {
     	
     }
     
-    private King FindKing(BoxView[][] table,String color) {
+    private static BoxView[][] LocalCopy(BoxView[][] table)
+    {
+    	if(table == null) {
+    		return null;
+    	}
+    	
+    	ChessboardView Chess_Copy = new ChessboardView(true);
+    	
+    	for (final BoxView[] x: table) {
+    	    for (final BoxView y: x) {
+    	    	if(y.hasPiece()) {
+    	    		switch(y.getPiece().getName())
+    	    		{
+    	    			case "Knight":
+    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Knight(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
+    	    				break;
+    	    			case "King":
+    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new King(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
+    	    				break;
+    	    			case "Queen":
+    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Queen(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
+    	    				break;
+    	    			case "Pawn":
+    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Pawn(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
+    	    				break;
+    	    			case "Rook":
+    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Rook(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
+    	    				break;
+    	    			case "Bishop":
+    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Bishop(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
+    	    				break;
+    	    			default:
+    	    				break;
+    	    			
+    	    		}
+    	    	}
+    	    }
+    	}
+    	
+    	return Chess_Copy.getTable();
+    }
+    
+    //simulate the move locally to check the king
+    private static boolean SimulateMove(BoxView[][] table, MoveInfo move) {
+    	BoxView oldb;
+        BoxView newb;
+
+        // Check for null move
+        if (move == null) { 
+            return false; 
+        }
+        
+        // Check if oldSpace in range
+        try { 
+            oldb = table[move.getOldX()][move.getOldY()]; 
+        } catch (NullPointerException e) { 
+            return false; 
+        }
+
+        // Check if newSpace in range
+        try {
+            newb = table[move.getNewX()][move.getNewY()]; 
+        } catch (NullPointerException e) { 
+            return false; 
+        }
+
+        // Check if oldSpace is empty
+        if (!oldb.hasPiece()) { 
+            return false; 
+        }
+        
+        newb.drawPiece(oldb.getPiece());
+        oldb.drawPiece(null);
+        
+        return kingCheck(FindKing(table,newb.getPiece().getColor()),table);
+        
+    }
+    
+    private static King FindKing(BoxView[][] table,String color) {
     	//checks the whole chessboard looking for the king
     	for (final BoxView[] x: table) {
     	    for (final BoxView y: x) {
-    	    	if(y.getPiece().toString().equals("King "+ color)) {
-    	    		return (King) y.getPiece();
+    	    	if(y.hasPiece()) {
+    	    		if(y.getPiece().toString().equals("King "+ color))
+    	    			return (King) y.getPiece();
     	    	}
     	    }
     	}
     	return null;
     }
 
+    /* DEPRECATED
     public boolean ValidateMove(BoxView[][] table,MoveInfo move){
         
         BoxView oldb;
@@ -225,6 +324,7 @@ public class movesModel {
         
         return kingCheck(FindKing(table,newb.getPiece().getColor()),table);
     }
+    */
     
     private static boolean pawnReachable(MoveInfo move)
     {
@@ -236,7 +336,7 @@ public class movesModel {
     	}
     }
         
-    private boolean kingCheck(King king, BoxView[][] table){
+    private static boolean kingCheck(King king, BoxView[][] table){
         final int kingx = king.getX();
         final int kingy = king.getY();
 
@@ -454,55 +554,87 @@ public class movesModel {
         }
         
         //check enemy knight
+
+        try {
+	        if(table[kingx+2][kingy+1].hasPiece()){                    	
+	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
+	                return false;
+	        	}
+	        }
+        }
+        catch(Exception e){
+        }
+
+        try {
+	        if(table[kingx+2][kingy-1].hasPiece()){                    	
+	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
+	                return false;
+	        	}
+	        }
+        }
+        catch(Exception e){
+        }
+
+        try {
+	        if(table[kingx+1][kingy+2].hasPiece()){                    	
+	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
+	                return false;
+	        	}
+	        }
+        }
+        catch(Exception e){
+        }
         
-        if(kingx+2 <= 7){                   
-                if(kingy+1 <= 7) {
-                        if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-                            return false;
-                        }
-                }
-                if(kingy-1 >= 0) {
-                        if(table[kingx+2][kingy-1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-                        	return false;
-                        }
-                }                              
-        }            
-        if(kingy+2 <= 7){
-                if(kingx+1 <= 7) {
-                        if(table[kingx+1][kingy+2].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-                            return false;
-                        }
-                }
-                if(kingx-1 >= 0) {
-                        if(table[kingx-1][kingy+2].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-                            return false; 
-                        }
-                }
-        }              
-        if(kingx-2 >= 0){
-                if(kingy+1 <= 7) {
-                        if(table[kingx-2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-                            return false;
-                        }
-                }
-                if(kingy-1 >= 0) {
-                        if(table[kingx-2][kingy-1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-                            return false; 
-                        }
-                }
-        }                 
-        if(kingy-2 >= 0){
-                if(kingx+1 <= 7) {
-                        if(table[kingx+1][kingy-2].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-                            return false;
-                        }
-                }
-                if(kingx-1 >= 0) {
-                        if(table[kingx-1][kingy-2].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-                            return false;
-                        }
-                }
-        }       
+        try {
+	        if(table[kingx-1][kingy+2].hasPiece()){                    	
+	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
+	                return false;
+	        	}
+	        }  
+        }
+        catch(Exception e){
+        }
+
+        try {
+	        if(table[kingx-2][kingy+1].hasPiece()){                    	
+	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
+	                return false;
+	        	}
+	        } 
+        }
+        catch(Exception e){
+        }
+
+        try {
+	        if(table[kingx-2][kingy-1].hasPiece()){                    	
+	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
+	                return false;
+	        	}
+	        } 
+        }
+        catch(Exception e){
+        }
+               
+        try {
+	        if(table[kingx+1][kingy-2].hasPiece()){                    	
+	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
+	                return false;
+	        	}
+	        }
+        }
+        catch(Exception e){
+        }
+            
+        try {
+	        if(table[kingx-1][kingy+-2].hasPiece()){                    	
+	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
+	                return false;
+	        	}
+	        }  
+        }
+        catch(Exception e){
+        }
+      
         return true;
     }
 }
