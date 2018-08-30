@@ -84,30 +84,48 @@ public final class BoardController {
     
     public static void onSpaceClicked(int x, int y, BoxView[][] chessboard) {
         final BoxView newSpace = chessboard[x][y];
-        // if piece is selected && user didn't click on allied piece
+        // if piece is selected
         if (BoardController.getClickedSpace() != null &&
-        BoardController.getClickedSpace().getPiece() != null &&
-        !newSpace.getPiece().getColor().equals(BoardController.getClickedSpace().getPiece().getColor())){
-            
-            
-            //MoveInfo p = new MoveInfo(BoardController.getClickedSpace().getX(), BoardController.getClickedSpace().getY(), x, y);
-            
-            /*
-            if (this.processMove(p) && !offlineMode) {
-                // send move to other player
-                if (this.sendMove(p)) {
-                    // lock board
-                    this.setDisable(true);
-                }
-            }
-            */
-
-            //decouples space from space on board
-            BoardController.ClickedSpace(null);
+        BoardController.getClickedSpace().getPiece() != null) {
+        	//if selected space has a piece
+        	if(newSpace.hasPiece()) {
+        		//if its an enemy piece
+    	        if(!newSpace.getPiece().getColor().equals(BoardController.getClickedSpace().getPiece().getColor())){
+    	            //MoveInfo p = new MoveInfo(BoardController.getClickedSpace().getX(), BoardController.getClickedSpace().getY(), x, y);
+    	            
+    	            /*
+    	            if (this.processMove(p) && !offlineMode) {
+    	                // send move to other player
+    	                if (this.sendMove(p)) {
+    	                    // lock board
+    	                    this.setDisable(true);
+    	                }
+    	            }
+    	            */
+    	
+    	            //decouples space from space on board
+    	            BoardController.ClickedSpace(null);
+    	        }
+    	        //if its an ally
+    	        else {
+    	        	BoardController.ClickedSpace(null);
+    	        }     		
+        	}
+        	//selected space is empty
+	        else {
+	        	if(reachableSpaces.contains(newSpace)){
+	        		movesModel.Move(chessboard, new MoveInfo(getClickedSpace().getX(), getClickedSpace().getY(),x,y));
+    	        	BoardController.ClickedSpace(null);
+    	        	for(BoxView res : reachableSpaces) {
+                        res.notReachableBox();
+                    }
+	        	}
+	        }
         }
+        //no piece was selected
         else{
             //if there's a piece on the selected square when no active square, you can move it!
-            if (chessboard[x][y].getPiece() != null){
+            if (chessboard[x][y].hasPiece()){
                 for(BoxView res : reachableSpaces) {
                     res.notReachableBox();
                 }

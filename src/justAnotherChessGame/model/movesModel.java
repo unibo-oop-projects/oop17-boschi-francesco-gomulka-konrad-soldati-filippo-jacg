@@ -1,7 +1,6 @@
 package justAnotherChessGame.model;
 
 import justAnotherChessGame.view.BoxView;
-import justAnotherChessGame.view.ChessboardView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,9 +14,8 @@ public class movesModel {
     private static final String KNIGHT = "Knight";
     private static final String PAWN = "Pawn";
     
-    public static List<BoxView> possibleMoves(BoxView[][] bView,BoxView space) {
+    public static List<BoxView> possibleMoves(BoxView[][] table,BoxView space) {
     	
-    	BoxView[][] table = LocalCopy(bView);
     	List<BoxView> result = new ArrayList<>();
     	Piece piece;
     	
@@ -45,6 +43,7 @@ public class movesModel {
         }
     	
         //runs all the possible moves of the piece
+        MoveLoop:
     	for(final Moves m : piece.getMoves()){
     		hasCollided = false;
             
@@ -72,15 +71,14 @@ public class movesModel {
                     		 else {
                     			 //otherwise check if the pawn can eat it or directly add to the possible moves
                     			 if(piece.getName().equals(PAWN)){
-                        			 if(pawnReachable(possiblemove = new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY()))){
+                        			 if(pawnReachable(possiblemove = new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY()))){                        				 
                         				 if(SimulateMove(table,possiblemove)) {
                         					 result.add(temp);
                         				 }
-                        				 table = LocalCopy(bView);
                             			 break;
                         			 }
                         			 else {
-                        				 break;
+                        				 break MoveLoop;
                         			 }
                         		 }
                     			 else {
@@ -88,7 +86,6 @@ public class movesModel {
                     				 if(SimulateMove(table,possiblemove)) {
                     					 result.add(temp);
                     				 }
-                    				 table = LocalCopy(bView);
                         			 break;
                     			 }
                     		 }
@@ -103,7 +100,6 @@ public class movesModel {
                                 	 if(SimulateMove(table,possiblemove)) {
                     					 result.add(temp);
                     				 }
-                    				 table = LocalCopy(bView);
                                      break;
                                  }
                              }
@@ -111,7 +107,6 @@ public class movesModel {
                             	 if(SimulateMove(table,possiblemove)) {
                 					 result.add(temp);
                 				 }
-                				 table = LocalCopy(bView);
                                  break;
                              }   
                     	 }
@@ -124,55 +119,52 @@ public class movesModel {
     	
     	return result;
     	
-    }
+    }  
     
-    private static BoxView[][] LocalCopy(BoxView[][] table)
+    public static void Move(BoxView[][] table, MoveInfo move)
     {
-    	if(table == null) {
-    		return null;
-    	}
-    	
-    	ChessboardView Chess_Copy = new ChessboardView(true);
-    	
-    	for (final BoxView[] x: table) {
-    	    for (final BoxView y: x) {
-    	    	if(y.hasPiece()) {
-    	    		switch(y.getPiece().getName())
-    	    		{
-    	    			case "Knight":
-    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Knight(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
-    	    				break;
-    	    			case "King":
-    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new King(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
-    	    				break;
-    	    			case "Queen":
-    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Queen(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
-    	    				break;
-    	    			case "Pawn":
-    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Pawn(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
-    	    				break;
-    	    			case "Rook":
-    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Rook(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
-    	    				break;
-    	    			case "Bishop":
-    	    				Chess_Copy.addPiece(y.getX(), y.getY(),new Bishop(y.getPiece().isWhite(),y.getPiece().getX(),y.getPiece().getY()));
-    	    				break;
-    	    			default:
-    	    				break;
-    	    			
-    	    		}
-    	    	}
-    	    }
-    	}
-    	
-    	return Chess_Copy.getTable();
+    	BoxView oldb;
+        BoxView newb;
+        
+        // Check for null move
+        if (move == null) { 
+            return; 
+        }
+        
+        // Check if oldSpace in range
+        try { 
+            oldb = table[move.getOldX()][move.getOldY()]; 
+        } catch (NullPointerException e) { 
+            return; 
+        }
+
+        // Check if newSpace in range
+        try {
+            newb = table[move.getNewX()][move.getNewY()]; 
+        } catch (NullPointerException e) { 
+            return; 
+        }
+
+        // Check if oldSpace is empty
+        if (!oldb.hasPiece()) { 
+            return; 
+        }
+        
+        newb.drawPiece(oldb.getPiece());
+        oldb.drawPiece(null);
+        
+        newb.getPiece().setMoved(true);
+        newb.getPiece().setX(newb.getX());
+        newb.getPiece().setY(newb.getY());
+        return;
     }
     
     //simulate the move locally to check the king
     private static boolean SimulateMove(BoxView[][] table, MoveInfo move) {
     	BoxView oldb;
         BoxView newb;
-
+        Piece eaten;
+        
         // Check for null move
         if (move == null) { 
             return false; 
@@ -197,10 +189,19 @@ public class movesModel {
             return false; 
         }
         
+        eaten = newb.getPiece();
         newb.drawPiece(oldb.getPiece());
         oldb.drawPiece(null);
         
-        return kingCheck(FindKing(table,newb.getPiece().getColor()),table);
+        if(kingCheck(FindKing(table,newb.getPiece().getColor()),table)){
+        	oldb.drawPiece(newb.getPiece());
+        	newb.drawPiece(eaten);            
+        	return true;
+        }
+        
+        oldb.drawPiece(newb.getPiece());
+    	newb.drawPiece(eaten);    
+        return false;
         
     }
     
@@ -217,115 +218,6 @@ public class movesModel {
     	return null;
     }
 
-    /* DEPRECATED
-    public boolean ValidateMove(BoxView[][] table,MoveInfo move){
-        
-        BoxView oldb;
-        BoxView newb;
-        Piece piece;
-        Moves[] movelist;
-
-        // Check for null move
-        if (move == null) { 
-            return false; 
-        }
-        
-        // Check if oldSpace in range
-        try { 
-            oldb = table[move.getOldX()][move.getOldY()]; 
-        } catch (NullPointerException e) { 
-            return false; 
-        }
-
-        // Check if newSpace in range
-        try {
-            newb = table[move.getNewX()][move.getNewY()]; 
-        } catch (NullPointerException e) { 
-            return false; 
-        }
-
-        // Check if oldSpace is empty
-        if (!oldb.hasPiece()) { 
-            return false; 
-        }
-        
-        piece = oldb.getPiece();
-        movelist = piece.getMoves();
-        
-        //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
-        int multiMoveCount;
-        int stretchedMoveX;
-        int stretchedMoveY;
-        boolean hasCollided;
-        boolean isReachable = false;
-        BoxView temp;
-        
-        multiMoveCount = 1;
-        if(piece.usesSingleMove() == false) {
-            multiMoveCount = 8;
-        }
-        
-        for(final Moves m : movelist){
-                hasCollided = false;
-                
-                if(isReachable) {
-                	break;
-                }
-                
-                 for(int i = 1; i <= multiMoveCount; i++)
-                 {
-                         if(hasCollided) {
-                        	 break;
-                         }
-                         
-                         //calculate the move length
-                         stretchedMoveX = m.getX() * i;
-                         stretchedMoveY = m.getY() * i;
-                         
-                         //try to get the space
-                         try {
-                        	 temp = table[move.getOldX() + stretchedMoveX][move.getOldY() + stretchedMoveY];
-                        	 
-                        	 if(temp.hasPiece()) {
-                        		 hasCollided = true;
-                        		 if(temp.getPiece().getColor() == oldb.getPiece().getColor()) {
-                        			 break;
-                        		 }
-                        		 else if(temp.getX() == newb.getX() && temp.getY() == newb.getY()) {
-                        			 if(piece.getName().equals(PAWN)){
-                            			 isReachable = pawnReachable(move);
-                            			 break;
-                            		 }
-                        			 else {
-	                        			 isReachable = true;
-	                        			 break;
-                        			 }
-                        		 }
-                        	 }
-                        	 else {
-                        		 if(temp.getX() == newb.getX() && temp.getY() == newb.getY()) {
-                        			 isReachable = true;
-                        			 break;
-                        		 }
-                        	 }
-                         }
-                         catch(Exception e) {
-                        	 break;
-                         }
-                 }
-        }
-        
-        if(!isReachable)
-        	return false;
-        
-        //simulate move to check king
-        newb.drawPiece(oldb.getPiece());
-        oldb.drawPiece(null);
-        
-        return kingCheck(FindKing(table,newb.getPiece().getColor()),table);
-    }
-    */
-    
     private static boolean pawnReachable(MoveInfo move)
     {
     	if(move.getGapX() != 0) {
