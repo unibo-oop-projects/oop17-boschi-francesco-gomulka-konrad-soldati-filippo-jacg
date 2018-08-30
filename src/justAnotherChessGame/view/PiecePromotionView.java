@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.ListCell;
@@ -20,6 +21,13 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.model.Queen;
@@ -27,7 +35,7 @@ import justAnotherChessGame.model.Queen;
 public class PiecePromotionView {
     public static void createPromotionView(final BoxView box) {
         final Stage stage = new Stage();
-        final AnchorPane root = new AnchorPane();
+        final BorderPane root = new BorderPane();
         final Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.sizeToScene();
@@ -40,8 +48,10 @@ public class PiecePromotionView {
         }
         stage.setTitle("PAWN PROMOTION");
         root.getStylesheets().add("justAnotherChessGame/view/style.css");
+        root.setTop(new Title("Promote your pawn"));
         List<String> list;
         final ListView<String> listview = new ListView<String>();
+        root.setCenter(listview);
         listview.setOrientation(Orientation.HORIZONTAL);
         if (!box.getPiece().getColor().equals("white")) {
             list = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
@@ -92,10 +102,28 @@ public class PiecePromotionView {
         }
         listview.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT,
                 BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-        listview.setPrefSize(350, 200);
-        root.setPrefSize(350, 200);
-        root.getChildren().add(listview);
+        listview.setPrefSize(370, 150);
+        root.getTop().prefHeight(60);
+        root.getTop().prefWidth(370);
+        root.setPrefSize(370, 210);
+        //root.getChildren().add(listview);
         stage.show();
 
+    }
+    
+    private static class Title extends StackPane {
+        public Title(final String name) {
+            final Rectangle bg = new Rectangle(370, 60);
+            bg.setStroke(Color.rgb(201, 222, 255));
+            bg.setStrokeWidth(2);
+            bg.setFill(null);
+
+            final Text text = new Text(name);
+            text.setFill(Color.rgb(201, 222, 255));
+            //text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 50));
+
+            setAlignment(Pos.CENTER);
+            getChildren().addAll(bg, text);
+        }
     }
 }
