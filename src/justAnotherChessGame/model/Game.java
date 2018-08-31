@@ -33,6 +33,10 @@ public final class Game {
         }
         return istanza;
     }
+    
+    public static void endGame() {
+        Game.istanza = null;
+    }
        
     public void newGame() {
         //chessboard creation

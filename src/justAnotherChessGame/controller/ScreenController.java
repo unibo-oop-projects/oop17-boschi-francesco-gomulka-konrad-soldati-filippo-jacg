@@ -3,6 +3,7 @@ package justAnotherChessGame.controller;
 import java.util.HashMap;
 
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import justAnotherChessGame.util.AudioPlayer;
 
@@ -24,6 +25,10 @@ public final class ScreenController {
             istanza = new ScreenController(scene);
         }
         return istanza;
+    }
+    
+    public static ScreenController getIstance() {
+       return getIstance(new Scene(new BorderPane()));
     }
     
     public void resizeScreen(final double width, final double height) {

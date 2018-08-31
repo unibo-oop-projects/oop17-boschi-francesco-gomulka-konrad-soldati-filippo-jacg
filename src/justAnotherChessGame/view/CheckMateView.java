@@ -23,6 +23,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.ScreenController;
+import justAnotherChessGame.model.Game;
 
 public class CheckMateView {
     public static void showCheckMateView(boolean color) {
@@ -54,6 +55,7 @@ public class CheckMateView {
             @Override
             public void handle(WindowEvent event) {
                 ScreenController.getIstance(new Scene(new BorderPane())).activate("MainMenu");
+                Game.endGame();
             }
         });
         stage.initModality(Modality.APPLICATION_MODAL);
