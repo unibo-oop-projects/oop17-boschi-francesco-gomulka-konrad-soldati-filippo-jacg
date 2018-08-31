@@ -5,8 +5,11 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
@@ -16,36 +19,57 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
+import justAnotherChessGame.controller.ScreenController;
 
 public class CheckMateView {
     public static void showCheckMateView(boolean color) {
         Stage stage = new Stage();
         BorderPane main = new BorderPane();
-        main.setPrefSize(300, 100);
-        StackPane top = new StackPane(new Title("CHECKMATE"));
-        StackPane bot = new StackPane(generateImage(true));
-        bot.setStyle("-fx-background-color: rgb(207,181,59)");
-        top.setPrefSize(300, 50);
-        bot.setPrefSize(300, 50);
-        main.setTop(top);
-        main.setCenter(bot);
+        main.setStyle("-fx-background-color:rgb(204, 255, 255)");
+        main.setPrefSize(333, 80);
+        StackPane left = new StackPane(generateImage(true));
+        StackPane right = new StackPane(generateImage(true));
+        StackPane center = new StackPane(new Title("CHECKMATE!"));
+        //bot.setStyle("-fx-background-color: rgb(207,181,59)");
+        center.setPrefSize(133, 80);
+        left.setPrefSize(100, 80);
+        right.setPrefSize(100, 80);
+        main.setRight(right);
+        main.setLeft(left);
+        main.setCenter(center);
         Scene scene = new Scene(main);
         stage.setScene(scene);
         stage.setResizable(false);
+        stage.setTitle("CHECKMATE!");
+        try(InputStream is = Files.newInputStream(Paths.get("res/img/Icon.png"))){
+            final Image img = new Image(is);
+            stage.getIcons().add(img);
+        } catch(IOException e) {
+            System.out.println("Couldn't load image" + Paths.get("res/img/Icon.png"));
+        }
+        stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+            @Override
+            public void handle(WindowEvent event) {
+                ScreenController.getIstance(new Scene(new BorderPane())).activate("MainMenu");
+            }
+        });
+        stage.initModality(Modality.APPLICATION_MODAL);
         stage.show();
     }
     
     private static class Title extends StackPane {
         public Title(final String name) {
-            final Rectangle bg = new Rectangle(300, 50);
-            bg.setStroke(Color.LIGHTCYAN);
-            bg.setStrokeWidth(0);
-            bg.setFill(Color.rgb(222,184,135));
+            final Rectangle bg = new Rectangle(133, 80);
+            //bg.setStroke(Color.LIGHTCYAN);
+            //bg.setStrokeWidth(0);
+            bg.setFill(Color.rgb(230, 255, 255));
             
             final Text text = new Text(name);
             text.setFill(Color.BLACK);
-            text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 30));
+            text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 20));
 
             setAlignment(Pos.CENTER);
             getChildren().addAll(bg, text);

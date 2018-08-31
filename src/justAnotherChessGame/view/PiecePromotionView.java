@@ -7,15 +7,17 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 
+import javafx.event.EventHandler;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
@@ -28,12 +30,14 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.BoardController;
-import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.util.FileManagement;
 
 public class PiecePromotionView {
+    private static boolean readyToClose = false;
     public static void createPromotionView(final BoxView box) {
         final List<String>staticList = Arrays.asList("King", "Queen", "Bishop", "Knight", "Rook");
         final Stage stage = new Stage();
@@ -68,7 +72,6 @@ public class PiecePromotionView {
         }
         listview.setCellFactory(e -> new ListCell<String>() {
             private ImageView imageView = new ImageView();
-
             @Override
             public void updateItem(final String item, final boolean empty) {
                 Image img = null;
@@ -113,6 +116,19 @@ public class PiecePromotionView {
         root.getTop().prefWidth(370);
         root.setPrefSize(370, 210);
         //root.getChildren().add(listview);
+        stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+            @Override
+            public void handle(WindowEvent event) {
+                // Consume the event a show a dialog
+                if (!readyToClose) {
+                    event.consume();             
+                    Alert alert = new Alert(AlertType.INFORMATION, "You must select a piece!");
+                    alert.setHeaderText("ERROR!");
+                    alert.showAndWait();
+                }
+            }
+        });
+        stage.initModality(Modality.APPLICATION_MODAL);
         stage.show();
 
     }

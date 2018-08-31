@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import justAnotherChessGame.controller.MainViewController;
 import justAnotherChessGame.util.AudioPlayer;
+import javafx.collections.ObservableList;
 import javafx.geometry.*;
 import javafx.scene.*;
 import javafx.scene.image.Image;
@@ -23,6 +24,7 @@ import javafx.scene.text.*;
 
 public class MainView {
 
+    private static MenuContainer hiddenBox;
     public static Parent createContent() {
 
         AudioPlayer.createPlayer("MenuAudio");
@@ -45,14 +47,16 @@ public class MainView {
         title.setTranslateX(70);
         title.setTranslateY(200);
         // creating the popup menu shown after clicking new game
+       
         final MenuLine normalMode = new MenuLine("NORMAL", false);
         normalMode.setOnMousePressed(e -> {
             AudioPlayer.closePlayer();
+            removeMenu(root.getChildren());
             MainViewController.createNewGame();
         });
         final MenuLine blitzMode = new MenuLine("BLITZ", false);
         final MenuLine challengeMode = new MenuLine("CHALL", false);
-        final MenuContainer hiddenBox = new MenuContainer(false, normalMode, blitzMode, challengeMode);
+        hiddenBox = new MenuContainer(false, normalMode, blitzMode, challengeMode);
         hiddenBox.setTranslateX(347);
         hiddenBox.setTranslateY(300);
         // creating the main menu of the view
@@ -77,6 +81,10 @@ public class MainView {
         vbox.setTranslateY(300);
         root.getChildren().addAll(title, vbox);
         return root;
+    }
+    
+    private static void removeMenu(ObservableList<Node>lista) {
+        lista.remove(hiddenBox);
     }
 
     private static class Title extends StackPane {
