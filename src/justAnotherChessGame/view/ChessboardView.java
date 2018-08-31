@@ -32,8 +32,8 @@ public class ChessboardView extends GridPane {
                     //just to try methods
                     //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
                     //runs things that happen when a space is clicked
-                    table[x][y].setOnAction( e -> BoardController.onSpaceClicked(xVal, yVal, this.table) );
-                    //table[x][y].setOnAction(e-> PiecePromotionView.createPromotionView(table[xVal][yVal]));
+                    //table[x][y].setOnAction( e -> BoardController.onSpaceClicked(xVal, yVal, this.table) );
+                    table[x][y].setOnAction(e-> CheckMateView.showCheckMateView(true));
                 }
             }
 	}
