@@ -35,6 +35,7 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.util.FileManagement;
+import justAnotherChessGame.util.ImageGenerator;
 
 public class PiecePromotionView {
     private static boolean readyToClose = false;
@@ -46,7 +47,7 @@ public class PiecePromotionView {
         boolean color;
         stage.setScene(scene);
         stage.sizeToScene();
-        stage.setResizable(false);
+        stage.setResizable(false);       
         try (InputStream is = Files.newInputStream(Paths.get("res/img/Icon.png"))) {
             final Image img = new Image(is);
             stage.getIcons().add(img);
@@ -74,17 +75,11 @@ public class PiecePromotionView {
             private ImageView imageView = new ImageView();
             @Override
             public void updateItem(final String item, final boolean empty) {
-                Image img = null;
                 super.updateItem(item, empty);
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    try (InputStream is = Files.newInputStream(Paths.get("res/img/" + item + ".png"))) {
-                        img = new Image(is);
-                    } catch (IOException e) {
-                        System.out.println("Couldn't load image" + Paths.get("res/img/" + item + ".png"));
-                    }                
-                    imageView.setImage(img);
+                    imageView = ImageGenerator.generateImage(item + ".png");
                     setText("      ");
                     setGraphic(imageView);
                 }

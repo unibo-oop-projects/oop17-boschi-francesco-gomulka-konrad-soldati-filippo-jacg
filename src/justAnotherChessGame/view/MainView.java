@@ -1,15 +1,12 @@
 package justAnotherChessGame.view;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+
 import justAnotherChessGame.controller.MainViewController;
 import justAnotherChessGame.util.AudioPlayer;
+import justAnotherChessGame.util.ImageGenerator;
 import javafx.collections.ObservableList;
 import javafx.geometry.*;
 import javafx.scene.*;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
@@ -33,15 +30,10 @@ public class MainView {
         final Pane root = new Pane();
         root.setId("rootPane");
         root.setPrefSize(1024, 768);
-
-        try (InputStream is = Files.newInputStream(Paths.get("res/img/bg.jpg"))) {
-            final ImageView img = new ImageView(new Image(is));
-            img.setFitWidth(1024);
-            img.setFitHeight(768);
-            root.getChildren().add(img);
-        } catch (IOException e) {
-            System.out.println("Couldn't load image");
-        }
+        ImageView img = ImageGenerator.generateImage("bg.jpg");
+        img.setFitWidth(1024);
+        img.setFitHeight(768);
+        root.getChildren().add(img);
         // creating the title
         final Title title = new Title("J-A-C-G");
         title.setTranslateX(70);

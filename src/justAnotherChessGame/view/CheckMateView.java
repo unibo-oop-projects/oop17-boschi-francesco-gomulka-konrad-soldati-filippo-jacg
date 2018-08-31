@@ -8,8 +8,6 @@ import java.nio.file.Paths;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
@@ -24,6 +22,7 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Game;
+import justAnotherChessGame.util.ImageGenerator;
 
 public class CheckMateView {
     public static void showCheckMateView(boolean color) {
@@ -31,8 +30,16 @@ public class CheckMateView {
         BorderPane main = new BorderPane();
         main.setStyle("-fx-background-color:rgb(204, 255, 255)");
         main.setPrefSize(333, 80);
-        StackPane left = new StackPane(generateImage(true));
-        StackPane right = new StackPane(generateImage(true));
+        ImageView imageView = ImageGenerator.generateImage((color != true? "blackCheckMate" : "whiteCheckMate") + ".png");
+        ImageView imageView1 = ImageGenerator.generateImage((color != true? "blackCheckMate" : "whiteCheckMate") + ".png");
+        imageView.setFitHeight(300);
+        imageView.setFitWidth(50);
+        imageView.setPreserveRatio(true);
+        imageView1.setFitHeight(300);
+        imageView1.setFitWidth(50);
+        imageView1.setPreserveRatio(true);
+        StackPane left = new StackPane(imageView);
+        StackPane right = new StackPane(imageView1);
         StackPane center = new StackPane(new Title("CHECKMATE!"));
         //bot.setStyle("-fx-background-color: rgb(207,181,59)");
         center.setPrefSize(133, 80);
@@ -78,18 +85,4 @@ public class CheckMateView {
         }
     }
     
-    private static ImageView generateImage(boolean color) {
-        Image img = null;
-        ImageView imageView = new ImageView();
-        try (InputStream is = Files.newInputStream(Paths.get("res/img/" + (color != true? "blackCheckMate" : "whiteCheckMate") + ".png"))) {
-            img = new Image(is);
-        } catch (IOException e) {
-            System.out.println("Couldn't load image checkmate image");
-        }                
-        imageView.setImage(img);
-        imageView.setFitHeight(300);
-        imageView.setFitWidth(50);
-        imageView.setPreserveRatio(true);
-        return imageView;
-    }
 }

@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
@@ -22,8 +21,8 @@ import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import justAnotherChessGame.controller.BoardController;
-import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.util.ImageGenerator;
 
 public class TakenListView {
     
@@ -97,18 +96,12 @@ public class TakenListView {
         lista2.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
             protected void updateItem(ChessPiece piece, boolean empty) {
-                ImageView imageView = new ImageView();
+                ImageView imageView;
                 super.updateItem(piece, empty);
-                Image img = null;
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    try(InputStream is = Files.newInputStream(Paths.get(TakenListView.RESFOLDER + piece.getImage() + TakenListView.FORMAT))){
-                        img = new Image(is);                
-                    } catch(IOException e) {
-                        System.out.println("Couldn't load image" + Paths.get(TakenListView.RESFOLDER + piece.getImage() + TakenListView.FORMAT));
-                    }        
-                    imageView.setImage(img);
+                    imageView = ImageGenerator.generateImage(piece.getImage() + TakenListView.FORMAT);
                     setGraphic(imageView);
                     setText("x" + piece.getCount());
                 }
@@ -123,16 +116,10 @@ public class TakenListView {
             protected void updateItem(ChessPiece piece, boolean empty) {
                 ImageView imageView = new ImageView();
                 super.updateItem(piece, empty);
-                Image img = null;
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    try(InputStream is = Files.newInputStream(Paths.get(TakenListView.RESFOLDER + piece.getImage() + TakenListView.FORMAT))){
-                        img = new Image(is);                
-                    } catch(IOException e) {
-                        System.out.println("Couldn't load image" + Paths.get(TakenListView.RESFOLDER + piece.getImage() + TakenListView.FORMAT));
-                    }        
-                    imageView.setImage(img);
+                    imageView = ImageGenerator.generateImage(piece.getImage() + TakenListView.FORMAT);
                     setGraphic(imageView);
                     setText("x" + piece.getCount());
                 }
