@@ -22,6 +22,7 @@ import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.model.movesModel;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.view.BoxView;
+import justAnotherChessGame.view.CheckMateView;
 import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
 import justAnotherChessGame.view.PiecePromotionView;
@@ -152,6 +153,10 @@ public final class BoardController {
                 BoardController.ClickedSpace(chessboard[x][y]);
             }
         }
+    }
+    
+    public static void callCheckMate(boolean color) {
+        CheckMateView.showCheckMateView(color);
     }
     
     public static void promotePiece(BoxView box, Piece p) {
