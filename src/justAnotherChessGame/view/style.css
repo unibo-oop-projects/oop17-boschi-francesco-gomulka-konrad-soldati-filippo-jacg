@@ -34,4 +34,7 @@
 	-fx-font-family: November;
 }
 
+* :disabled {
+    -fx-opacity: 1;
+}
 

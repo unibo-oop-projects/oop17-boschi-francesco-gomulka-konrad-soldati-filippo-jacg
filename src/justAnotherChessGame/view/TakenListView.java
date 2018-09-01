@@ -1,9 +1,6 @@
 package justAnotherChessGame.view;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
@@ -27,7 +24,6 @@ import justAnotherChessGame.util.ImageGenerator;
 public class TakenListView {
     
     private static final String FORMAT = ".png";
-    private static final String RESFOLDER ="res/img/";
     
     //private final List<String> blackList = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
     //private final List<String> whiteList = Arrays.asList("white_tKing", "white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
@@ -128,12 +124,7 @@ public class TakenListView {
         //binding the list to the listview
         lista3.setItems(whitePieces);       
         //setting the background of the left pane by setting the background of each list
-        Image img = null;
-        try(InputStream is = Files.newInputStream(Paths.get(TakenListView.RESFOLDER + "wood.jpg"))){
-            img = new Image(is);                
-        } catch(IOException e) {
-            System.out.println("Couldn't load image"+ Paths.get(TakenListView.RESFOLDER + "wood.png"));
-        }        
+        Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
         lista.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
         lista2.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,

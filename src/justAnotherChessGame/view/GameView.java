@@ -10,14 +10,18 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.SplitPane;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Game;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.AudioPlayer;
+import justAnotherChessGame.util.ImageGenerator;
 
 public class GameView {
     
@@ -74,11 +78,28 @@ public class GameView {
         lists.addPiece(p);
     }
     
-    public static BorderPane createLogView() {
+    public static void createLogView() {
+        final AnchorPane pane = new AnchorPane();
+        pane.setPrefSize(768, 768);
+        final Scene scene = new Scene(pane);
+        final Stage stage = new Stage();
+        ImageGenerator.IconGenerator(stage, "Icon.png");
+        stage.setTitle("Review");    
+        pane.getChildren().add(GameView.createLogChess());
+        scene.getStylesheets().add("justAnotherChessGame/view/style.css");
+        stage.setScene(scene);
+        stage.setResizable(false);
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.show();         
+    }
+    
+    private static BorderPane createLogChess() {
         final BorderPane chess = new BorderPane();
         //center of the view: the chessboard
         final ChessboardView chessboard = new ChessboardView(true);
+        chessboard.disabelAllSpaces();
         final StackPane center = new StackPane(chessboard);
+        //TODO:LOAD THE POSITION FROM THE CLICKED INDEX
         BoardController.loadPositions(Game.getIstance().saveChessboardState(), chessboard);
         chess.setCenter(center);
         chess.setMaxHeight(768);

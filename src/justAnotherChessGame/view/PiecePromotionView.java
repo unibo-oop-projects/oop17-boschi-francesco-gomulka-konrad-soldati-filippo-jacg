@@ -1,9 +1,6 @@
 package justAnotherChessGame.view;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -48,12 +45,7 @@ public class PiecePromotionView {
         stage.setScene(scene);
         stage.sizeToScene();
         stage.setResizable(false);       
-        try (InputStream is = Files.newInputStream(Paths.get("res/img/Icon.png"))) {
-            final Image img = new Image(is);
-            stage.getIcons().add(img);
-        } catch (IOException e) {
-            System.out.println("Couldn't load image" + Paths.get("res/img/Icon.png"));
-        }
+        ImageGenerator.IconGenerator(stage, "Icon.png");
         stage.setTitle("PAWN PROMOTION");
         root.getStylesheets().add("justAnotherChessGame/view/style.css");
         root.setTop(new Title("Promote your pawn"));
@@ -98,12 +90,7 @@ public class PiecePromotionView {
                 root.getScene().getWindow().hide();
             }
         });
-        Image img = null;
-        try (InputStream is = Files.newInputStream(Paths.get("res/img/wood.jpg"))) {
-            img = new Image(is);
-        } catch (IOException e) {
-            System.out.println("Couldn't load image" + Paths.get("res/img/wood.png"));
-        }
+        Image img = ImageGenerator.generateImage("wood.jpg").getImage();
         listview.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT,
                 BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
         listview.setPrefSize(370, 150);

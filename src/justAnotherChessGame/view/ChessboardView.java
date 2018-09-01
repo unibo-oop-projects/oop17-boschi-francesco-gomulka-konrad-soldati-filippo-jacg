@@ -33,7 +33,15 @@ public class ChessboardView extends GridPane {
                     //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
                     //runs things that happen when a space is clicked
                     table[x][y].setOnAction( e -> BoardController.onSpaceClicked(xVal, yVal, this.table) );
-                    //table[x][y].setOnAction(e->CheckMateView.showCheckMateView(true));
+                    //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
+                }
+            }
+	}
+	
+	public void disabelAllSpaces() {
+	    for (int x = 0; x < table[0].length; x++){
+                for (int y = 0; y < table[1].length; y++) {
+                    table[x][y].setDisable(true);
                 }
             }
 	}

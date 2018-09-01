@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 
 public class ImageGenerator {
     
@@ -20,5 +21,14 @@ public class ImageGenerator {
         }
         imageView.setImage(img);
         return imageView;
+    }
+    
+    public static void IconGenerator(Stage stage ,String path) {
+        try(InputStream is = Files.newInputStream(Paths.get("res/img/" + path))){
+            final Image img = new Image(is);
+            stage.getIcons().add(img);
+        } catch(IOException e) {
+            System.out.println("Couldn't load image" + Paths.get("res/img/" + path));
+        }
     }
 }

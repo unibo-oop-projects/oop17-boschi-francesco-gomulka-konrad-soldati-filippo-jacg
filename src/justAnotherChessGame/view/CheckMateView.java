@@ -52,12 +52,7 @@ public class CheckMateView {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.setTitle("CHECKMATE!");
-        try(InputStream is = Files.newInputStream(Paths.get("res/img/Icon.png"))){
-            final Image img = new Image(is);
-            stage.getIcons().add(img);
-        } catch(IOException e) {
-            System.out.println("Couldn't load image" + Paths.get("res/img/Icon.png"));
-        }
+        ImageGenerator.IconGenerator(stage, "Icon.png");
         stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
             @Override
             public void handle(WindowEvent event) {
