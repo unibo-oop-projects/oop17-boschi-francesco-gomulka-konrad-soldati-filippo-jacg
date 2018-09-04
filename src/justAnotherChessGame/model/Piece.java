@@ -1,7 +1,6 @@
 package justAnotherChessGame.model;
 
-public abstract class Piece
-{
+public abstract class Piece {
     protected boolean moved;
     protected boolean color;
     protected int x;
@@ -9,8 +8,7 @@ public abstract class Piece
 
     // validMoves
 
-    public Piece(final boolean color, final int x, final int y)
-    {
+    public Piece(final boolean color, final int x, final int y) {
         this.color = color;
         //initializing variables to false
         moved = false;
@@ -34,16 +32,16 @@ public abstract class Piece
         this.y = y; 
     }
     
-    public boolean getMoved(){
+    public boolean getMoved() {
         return this.moved;
     }
 
-    public void setMoved(final boolean firstmove){
+    public void setMoved(final boolean firstmove) {
         this.moved = firstmove;
     }
 
     // Get piece color as string
-    public String getColor(){
+    public String getColor() {
         if (this.color) {
             return "white";
         }
@@ -69,8 +67,7 @@ public abstract class Piece
     } 
     
     //check if the piece can move to the target x and y
-    public boolean canMoveTo(int finalx,int finaly)
-    {    	
+    public boolean canMoveTo(int finalx,int finaly) {    	
     	int x,y;
     	for(final Moves m : this.getMoves()){
     		x=this.getX();

@@ -289,7 +289,7 @@ public class movesModel {
     		x=king.getX()+m.getX();
     		y=king.getY()+m.getY();
 			if(onBoard(x,y)){
-				if(table[x][y].hasPiece() && table[x][y].getPiece().color != king.color && table[x][y].getPiece().canMoveTo(king.getX(), king.getY())) {
+				if(table[x][y].hasPiece() && table[x][y].getPiece().color != king.color && table[x][y].getPiece().getName() == "Knight") {
 					return false;
 				}
 			}	
