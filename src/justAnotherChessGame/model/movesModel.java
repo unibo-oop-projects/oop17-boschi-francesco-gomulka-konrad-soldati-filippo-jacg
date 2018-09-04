@@ -111,6 +111,7 @@ public class movesModel {
                     	 }
                      }
                      catch(Exception e) {
+                    	 System.out.println(e.getMessage());
                     	 break;
                      }
              }
@@ -188,18 +189,24 @@ public class movesModel {
             return false; 
         }
         
-        eaten = newb.getPiece();
+        eaten = newb.getPiece();        
         newb.drawPiece(oldb.getPiece());
+        newb.getPiece().setX(newb.getX());
+        newb.getPiece().setY(newb.getY());
         oldb.drawPiece(null);
         
         if(kingCheck(FindKing(table,newb.getPiece().getColor()),table)){
         	oldb.drawPiece(newb.getPiece());
+        	oldb.getPiece().setX(oldb.getX());
+        	oldb.getPiece().setY(oldb.getY());
         	newb.drawPiece(eaten);            
         	return true;
         }
         
         oldb.drawPiece(newb.getPiece());
-    	newb.drawPiece(eaten);    
+    	oldb.getPiece().setX(oldb.getX());
+    	oldb.getPiece().setY(oldb.getY());
+    	newb.drawPiece(eaten);       
         return false;
         
     }
@@ -226,306 +233,67 @@ public class movesModel {
     		return false;
     	}
     }
+    
+    protected static boolean onBoard(int x,int y)
+    {
+    	if(x<8 && x>=0 && y<8 && y>=0)
+    		return true;
+    	return false;
+    } 
         
     private static boolean kingCheck(King king, BoxView[][] table){
-        final int kingx = king.getX();
-        final int kingy = king.getY();
-
-        int checkx;
-        int checky;
-        String oppositecolor;
-        
-        //check until first collision
-        boolean collided = false;
-        //check the first adjacent box
-        boolean first = true;
-        
-        //opponent color
-        if(king.isWhite()) {
-            oppositecolor = "black";
-        }
-        else {
-            oppositecolor = "white";
-        }
-        
-        //position of checked coordinate
-        checkx = kingx;
-        checky = kingy + 1;
-        
-        //check straight down x
-        while(!collided && checky <= 7){
-            if(table[checkx][checky].hasPiece()){
-                collided = true;
-                if(first){
-                        if(table[checkx][checky].getPiece().toString().equals(movesModel.KING + " " + oppositecolor)) {
-                            return false; 
-                        }
-                        first = false;
-                }
-                //if the first piece encountered vertically is either a rook or a queen the king is under check
-                if(table[checkx][checky].getPiece().toString().equals(movesModel.ROOK + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.QUEEN + " " + oppositecolor)) {
-                        return false; 
-                }
-                break;
-            }
-            ++checky;
-        }
-        
-        collided=false;
-        first = true;
-        checkx = kingx;
-        checky = kingy-1;
-        
-        //check straight up x
-        while(!collided && checky >= 0){
-            if(table[checkx][checky].hasPiece()){
-                collided = true;
-                if(first){
-                        if(table[checkx][checky].getPiece().toString().equals(movesModel.KING + " " + oppositecolor)) {
-                            return false; 
-                        }
-                        first = false;
-                }
-                //if the first piece encountered vertically is either a rook or a queen the king is under check
-                if(table[checkx][checky].getPiece().toString().equals(movesModel.ROOK + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.QUEEN  + " " + oppositecolor)) {
-                        return false; 
-                }
-                break;
-            }
-            --checky;
-        }
-        
-        collided=false;
-        first = true;
-        checkx = kingx+1;
-        checky = kingy;
-        
-        //check straight right x
-        while(!collided && checkx <= 7){
-            if(table[checkx][checky].hasPiece()){
-                collided = true;
-                if(first){
-                        if(table[checkx][checky].getPiece().toString().equals(movesModel.KING + " " + oppositecolor)) {
-                            return false; 
-                        }
-                        first = false;
-                }
-                //if the first piece encountered horizontally is either a rook or a queen the king is under check
-                if(table[checkx][checky].getPiece().toString().equals(movesModel.ROOK + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.QUEEN + " " + oppositecolor)) {
-                        return false; 
-                }
-                break;
-            }
-            ++checkx;
-        }
-        
-        collided=false;
-        first = true;
-        checkx = kingx-1;
-        checky = kingy;    
-        //check straight left x
-        while(!collided && checkx >= 0){
-            if(table[checkx][checky].hasPiece()){
-                if(first){
-                        if(table[checkx][checky].getPiece().toString().equals(movesModel.KING + " " + oppositecolor)) {
-                            return false; 
-                        }
-                        first = false;
-                }
-                collided = true;
-                //if the first piece encountered horizontally is either a rook or a queen the king is under check
-                if(table[checkx][checky].getPiece().toString().equals(movesModel.ROOK + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.QUEEN + " " + oppositecolor)) {
-                        return false; 
-                }
-                break;
-            }
-            --checkx;
-        }
-        
-        collided=false;
-        first = true;
-        checkx = kingx+1;
-        checky = kingy+1;
-        
-        //check straight up-right
-        while(!collided && checkx <= 7 && checky <= 7 ){
-            if(table[checkx][checky].hasPiece()){
-                collided = true;
-                if(first){
-                        //since for the current player the chessboard will always be down-up we can check if the enemy pawns are up-right and up-left only
-                        if(table[checkx][checky].getPiece().toString().equals(movesModel.KING + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.PAWN + " " + oppositecolor)) {
-                            return false;
-                        }
-                        first = false;
-                }
-                //if the first piece encountered vertically is either a rook or a queen the king is under check
-                if(table[checkx][checky].getPiece().toString().equals(movesModel.BISHOP + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.QUEEN + " " + oppositecolor)) {
-                        return false; 
-                }
-                break;
-            }
-            ++checkx;
-            ++checky;
-        }
-        
-        collided=false;
-        first = true;
-        checkx = kingx-1;
-        checky = kingy+1;
-        
-        //check straight up-left
-        while(!collided && checkx >= 0 && checky <= 7 ){
-            if(table[checkx][checky].hasPiece()){
-                collided = true;
-                if(first){
-                        //since for the current player the chessboard will always be down-up we can check if the enemy pawns are up-right and up-left only
-                        if(table[checkx][checky].getPiece().toString().equals(movesModel.KING + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.PAWN + " " + oppositecolor)) {
-                            return false;
-                        }
-                        first = false;
-                }
-                //if the first piece encountered vertically is either a rook or a queen the king is under check
-                if(table[checkx][checky].getPiece().toString().equals(movesModel.BISHOP + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.QUEEN + " " + oppositecolor)) {
-                        return false; 
-                }
-                break;
-            }
-            --checkx;
-            ++checky;
-        }
-        
-        collided=false;
-        first = true;
-        checkx = kingx+1;
-        checky = kingy-1;
-        
-        //check straight down-right
-        while(!collided && checkx <= 7 && checky >= 0 ) {
-            if(table[checkx][checky].hasPiece()){
-                    collided = true;
-                    if(first){
-                        if(table[checkx][checky].getPiece().toString().equals(movesModel.KING + " " + oppositecolor)) {
-                            return false; 
-                        }
-                        first = false;
-                        }
-                    //if the first piece encountered vertically is either a rook or a queen the king is under check
-                    if(table[checkx][checky].getPiece().toString().equals(movesModel.BISHOP + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.QUEEN + " " + oppositecolor)) {
-                            return false; 
-                    }
-                    break;
-            }
-            ++checkx;
-            --checky;
-        }
-        
-        collided=false;
-        first = true;
-        checkx = kingx-1;
-        checky = kingy-1;
-        
-        //check straight down-left x
-        while(!collided && checkx >= 0 && checky >= 0 ){
-            if(table[checkx][checky].hasPiece()){
-                    collided = true;
-                    if(first){
-                        if(table[checkx][checky].getPiece().toString().equals(movesModel.KING + " " + oppositecolor)) {
-                            return false; 
-                        }
-                        first = false;
-                        }
-                    //if the first piece encountered vertically is either a rook or a queen the king is under check
-                    if(table[checkx][checky].getPiece().toString().equals(movesModel.BISHOP + " " + oppositecolor) || table[checkx][checky].getPiece().toString().equals(movesModel.QUEEN + " " + oppositecolor)) {
-                            return false; 
-                    }
-                    break;
-            }
-            --checkx;
-            --checky;
-        }
-        
-        //check enemy knight
-
-        try {
-	        if(table[kingx+2][kingy+1].hasPiece()){                    	
-	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-	                return false;
-	        	}
-	        }
-        }
-        catch(Exception e){
-        }
-
-        try {
-	        if(table[kingx+2][kingy-1].hasPiece()){                    	
-	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-	                return false;
-	        	}
-	        }
-        }
-        catch(Exception e){
-        }
-
-        try {
-	        if(table[kingx+1][kingy+2].hasPiece()){                    	
-	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-	                return false;
-	        	}
-	        }
-        }
-        catch(Exception e){
-        }
-        
-        try {
-	        if(table[kingx-1][kingy+2].hasPiece()){                    	
-	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-	                return false;
-	        	}
-	        }  
-        }
-        catch(Exception e){
-        }
-
-        try {
-	        if(table[kingx-2][kingy+1].hasPiece()){                    	
-	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-	                return false;
-	        	}
-	        } 
-        }
-        catch(Exception e){
-        }
-
-        try {
-	        if(table[kingx-2][kingy-1].hasPiece()){                    	
-	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-	                return false;
-	        	}
-	        } 
-        }
-        catch(Exception e){
-        }
-               
-        try {
-	        if(table[kingx+1][kingy-2].hasPiece()){                    	
-	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-	                return false;
-	        	}
-	        }
-        }
-        catch(Exception e){
-        }
-            
-        try {
-	        if(table[kingx-1][kingy+-2].hasPiece()){                    	
-	        	if(table[kingx+2][kingy+1].getPiece().toString().equals(movesModel.KNIGHT + " " + oppositecolor)) {
-	                return false;
-	        	}
-	        }  
-        }
-        catch(Exception e){
-        }
-      
-        return true;
+    	//check the king
+    	ArrayList<Moves> mosse = new ArrayList<Moves>();
+    	int x;
+    	int y;
+    	//normal pieces
+    	mosse.add(Moves.UP);
+    	mosse.add(Moves.DOWN);
+    	mosse.add(Moves.LEFT);
+    	mosse.add(Moves.RIGHT);
+    	mosse.add(Moves.UP_LEFT);
+    	mosse.add(Moves.UP_RIGHT);
+    	mosse.add(Moves.DOWN_LEFT);
+    	mosse.add(Moves.DOWN_RIGHT);
+    	
+    	//for each move in the moves list
+    	for(final Moves m : mosse){
+    		x=king.getX()+m.getX();
+    		y=king.getY()+m.getY();
+    		
+    		//if its on board and the space is free
+    		while(onBoard(x,y) && !table[x][y].hasPiece()){
+    			x+=m.getX();
+    			y+=m.getY();
+    		}
+    		
+			if(onBoard(x,y)){
+				//if the piece in next position can eat the king false
+				if(table[x][y].hasPiece() && table[x][y].getPiece().color != king.color && table[x][y].getPiece().canMoveTo(king.getX(), king.getY())) {
+					return false;
+				}
+			} 		
+    	}
+    	//knight
+    	mosse.clear();
+    	mosse.add(Moves.KNIGHT_UPL);
+    	mosse.add(Moves.KNIGHT_UPR);
+    	mosse.add(Moves.KNIGHT_LEFTU);
+    	mosse.add(Moves.KNIGHT_LEFTD);
+    	mosse.add(Moves.KNIGHT_RIGHTU);
+    	mosse.add(Moves.KNIGHT_RIGHTD);
+    	mosse.add(Moves.KNIGHT_DOWNL);
+    	mosse.add(Moves.KNIGHT_DOWNR);
+    	
+    	for(final Moves m : mosse){
+    		x=king.getX()+m.getX();
+    		y=king.getY()+m.getY();
+			if(onBoard(x,y)){
+				if(table[x][y].hasPiece() && table[x][y].getPiece().color != king.color && table[x][y].getPiece().canMoveTo(king.getX(), king.getY())) {
+					return false;
+				}
+			}	
+    	}
+    	return true;
     }
 }
