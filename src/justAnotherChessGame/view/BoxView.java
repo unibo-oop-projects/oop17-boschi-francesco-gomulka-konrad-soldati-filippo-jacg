@@ -57,6 +57,8 @@ public class BoxView extends Button {
             img.setFitHeight(75);
             img.setFitWidth(50);
             this.setGraphic(img);
+            this.piece.setX(x);
+            this.piece.setY(y);
         }
         else {
             this.setGraphic( new ImageView());

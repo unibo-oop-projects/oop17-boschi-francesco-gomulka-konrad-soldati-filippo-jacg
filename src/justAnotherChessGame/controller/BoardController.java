@@ -3,6 +3,8 @@ package justAnotherChessGame.controller;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+
+import javafx.util.Pair;
 import justAnotherChessGame.model.Bishop;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
@@ -168,6 +170,10 @@ public final class BoardController {
     
     public static void addTakenpiece(Piece p) {
         GameView.addTakenpiece(p);
+    }
+    
+    public static void addLog(Piece p, Pair<Integer, Integer> start) {
+        GameView.addLog(p, start);
     }
     
     public static BoxView getClickedSpace() {

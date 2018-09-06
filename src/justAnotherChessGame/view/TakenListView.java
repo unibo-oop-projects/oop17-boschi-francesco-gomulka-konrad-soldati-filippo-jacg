@@ -8,7 +8,6 @@ import javafx.geometry.Orientation;
 import javafx.scene.Cursor;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import javafx.scene.control.cell.TextFieldListCell;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -40,7 +39,8 @@ public class TakenListView {
         whiteList = new ListView<ChessPiece>();
         blackList = new ListView<ChessPiece>();
         blackPieces = FXCollections.observableArrayList();
-        whitePieces = FXCollections.observableArrayList();        
+        whitePieces = FXCollections.observableArrayList();   
+        logListComponents = FXCollections.observableArrayList();
         initializeLists();
     }
     

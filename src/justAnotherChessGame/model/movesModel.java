@@ -1,9 +1,13 @@
 package justAnotherChessGame.model;
 
+import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.view.BoxView;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javafx.util.Pair;
+
 
 public class movesModel {
     
@@ -152,7 +156,8 @@ public class movesModel {
         
         newb.drawPiece(oldb.getPiece());
         oldb.drawPiece(null);
-        
+        //Update the log list
+        BoardController.addLog(newb.getPiece(), new Pair<Integer, Integer>(move.getOldX(), move.getOldY()));
         newb.getPiece().setMoved(true);
         newb.getPiece().setX(newb.getX());
         newb.getPiece().setY(newb.getY());

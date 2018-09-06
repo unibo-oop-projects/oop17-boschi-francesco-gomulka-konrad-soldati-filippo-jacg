@@ -18,6 +18,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.MainViewController;
 import justAnotherChessGame.controller.ScreenController;
@@ -100,6 +101,10 @@ public class GameView {
     
     public static void addTakenpiece(Piece p) {
         lists.addPiece(p);
+    }
+    
+    public static void addLog(Piece p, Pair<Integer, Integer> start) {
+        lists.addLog(p, start, new Pair<Integer, Integer>(p.getX(), p.getY()));
     }
     
     public static void createLogView() {
