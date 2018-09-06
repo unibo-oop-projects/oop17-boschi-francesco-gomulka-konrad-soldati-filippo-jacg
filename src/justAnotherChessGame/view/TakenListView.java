@@ -17,6 +17,7 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
+import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
@@ -27,14 +28,15 @@ public class TakenListView {
     
     //private final List<String> blackList = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
     //private final List<String> whiteList = Arrays.asList("white_tKing", "white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
-    private  ListView<String> logList;    
+    private  ListView<listMove> logList;    
     private  ListView<ChessPiece> whiteList;
     private  ListView<ChessPiece> blackList;
     private ObservableList<ChessPiece>blackPieces;
     private ObservableList<ChessPiece>whitePieces;
+    private ObservableList<listMove>logListComponents;
     
     public TakenListView() {
-        logList = new ListView<String>(); 
+        logList = new ListView<listMove>(); 
         whiteList = new ListView<ChessPiece>();
         blackList = new ListView<ChessPiece>();
         blackPieces = FXCollections.observableArrayList();
@@ -60,7 +62,18 @@ public class TakenListView {
         //setting the orientation of the pieces litviews
         whiteList.setOrientation(Orientation.HORIZONTAL);    
         blackList.setOrientation(Orientation.HORIZONTAL);
-        logList.setCellFactory(TextFieldListCell.forListView());
+        logList.setCellFactory(listview -> new ListCell<listMove>() {
+            @Override
+            protected void updateItem(listMove move, boolean empty) {
+                super.updateItem(move, empty);
+                if (empty) {
+                    
+                } else {
+                    String result = move.getPiece().getColor() + "-" + move.getPiece().getName() + ":[" + move.getStartPos().getKey() + ";" + move.getStartPos().getValue() + "] ->" + "[" + move.getFinalPos().getKey() + ";" + move.getFinalPos().getValue() + "]";
+                    setText(result);
+                }
+            }
+        });
         
         logList.setOnMouseClicked(new EventHandler<MouseEvent>() {
             @Override
@@ -87,7 +100,8 @@ public class TakenListView {
         logList.setOnMousePressed(event -> {
             logList.getScene().setCursor(Cursor.HAND);                  
         });
-       
+        //binding the list to the listview
+        logList.setItems(logListComponents);
         //setting the type of each cell to display the counter and the image of each piece
         whiteList.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
@@ -133,7 +147,7 @@ public class TakenListView {
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
     }
 
-    public ListView<String> getLista() {
+    public ListView<listMove> getLista() {
         return logList;
     }
 
@@ -157,6 +171,11 @@ public class TakenListView {
         blackList.refresh();
     }
     
+    public void addLog(Piece p, Pair<Integer,Integer>start, Pair<Integer,Integer>end) {
+        logListComponents.add(new listMove(p, start, end));
+        logList.refresh();
+    }
+    
     private int findInList(Piece p) {
         int pos = 0;
         for(ChessPiece look : blackPieces) {
@@ -169,6 +188,31 @@ public class TakenListView {
     }
 }
 
+
+
+class listMove{
+    private final Piece piece;
+    private final Pair<Integer, Integer> startPos;
+    private final Pair<Integer, Integer> finalPos;
+    
+    public listMove(Piece p, Pair<Integer, Integer> start, Pair<Integer, Integer> end ) {
+        piece = p;
+        startPos = start;
+        finalPos = end;
+    }
+    
+    public Piece getPiece() {
+        return piece;
+    }
+    
+    public Pair<Integer, Integer> getStartPos() {
+        return startPos;
+    }
+    
+    public Pair<Integer, Integer> getFinalPos() {
+        return finalPos;
+    }
+}
 
 class ChessPiece{
     private final String name;
