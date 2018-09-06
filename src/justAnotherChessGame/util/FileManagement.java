@@ -22,7 +22,7 @@ import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
 public class FileManagement {
 
-    public static void saveOnFile(){
+    public static void saveOnFile(File file){
         final Element root = new Element("Pieces");
         final Document doc = new Document();
         final List<Piece> list = Game.getIstance().saveChessboardState();
@@ -46,7 +46,7 @@ public class FileManagement {
         final XMLOutputter out = new XMLOutputter();
         out.setFormat(Format.getPrettyFormat());
         try {
-            out.output(doc, new FileWriter(new File("Saving.xml")));
+            out.output(doc, new FileWriter(file));
         } catch (IOException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();

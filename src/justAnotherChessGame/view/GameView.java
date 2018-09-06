@@ -1,6 +1,7 @@
 package justAnotherChessGame.view;
 
 
+import java.io.File;
 import java.util.Optional;
 
 import javafx.application.Platform;
@@ -13,12 +14,15 @@ import javafx.scene.control.SplitPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.controller.MainViewController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Game;
+import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.AudioPlayer;
 import justAnotherChessGame.util.ImageGenerator;
@@ -68,7 +72,20 @@ public class GameView {
             alert.getButtonTypes().setAll(buttonSave, buttonNo);
             Optional<ButtonType> result = alert.showAndWait();
             if (result.get() == buttonSave){
-                BoardController.saveGame();
+                //TODO: MAKE THE USER ABLE TO CHOSE THE SAVING FILE
+                FileChooser fileChooser = new FileChooser();
+                
+                //Set extension filter
+                FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
+                fileChooser.getExtensionFilters().add(extFilter);
+                
+                //Show save file dialog
+                File file = fileChooser.showSaveDialog( Main.getStage());
+                
+                if(file != null){
+                    AudioPlayer.closePlayer();
+                    BoardController.saveGame(file);
+                }             
             }
             Platform.exit();
         });

@@ -1,5 +1,6 @@
 package justAnotherChessGame.controller;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import justAnotherChessGame.model.Bishop;
@@ -143,8 +144,8 @@ public final class BoardController {
         PiecePromotionView.createPromotionView(box);
     }
     
-    public static void saveGame() {
-        FileManagement.saveOnFile();
+    public static void saveGame(File file) {
+        FileManagement.saveOnFile(file);
     }
     
     private static void ClickedSpace(final BoxView s){
