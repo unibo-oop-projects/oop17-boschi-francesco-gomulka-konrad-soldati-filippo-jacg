@@ -15,24 +15,32 @@ public class Pawn extends Piece
     	final ArrayList<Moves> temp = new ArrayList<Moves>();
     	
     	if(this.color){
-    		temp.add(Moves.UP);
     		
     		//in order to capture other pieces
     		temp.add(Moves.UP_RIGHT);
     		temp.add(Moves.UP_LEFT);
-    		
+    		/*
+    		 * TODO: reasonable way to compute and stop "path-like" moves, 
+    		 * such as Moves.UP2 or Moves.DOWN2
+    		 * It's not behaving correctly because (for pawns) it currently stop looking
+    		 * for any kind of moves after it finds an obstacle, but you can still move 
+    		 * diagonally in that case. Changing the order of the moves properly fixed this,
+    		 * but it's meant just a temporary workaround.
+    		 */
+    		temp.add(Moves.UP);
     		//first move
     		if(!moved) {
     			temp.add(Moves.UP2);
     		}
     	}
     	else{
-    		temp.add(Moves.DOWN);
-    		
     		//in order to capture other pieces
     		temp.add(Moves.DOWN_RIGHT);
     		temp.add(Moves.DOWN_LEFT);
-    		
+    		/*
+    		 * Read the same comment regarding white-colored pawns
+    		 */
+    		temp.add(Moves.DOWN);
     		//first move
     		if(!moved) {
     			temp.add(Moves.DOWN2);
