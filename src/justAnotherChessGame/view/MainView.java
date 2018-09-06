@@ -2,8 +2,12 @@ package justAnotherChessGame.view;
 
 
 import justAnotherChessGame.controller.MainViewController;
+import justAnotherChessGame.model.Main;
 import justAnotherChessGame.util.AudioPlayer;
 import justAnotherChessGame.util.ImageGenerator;
+
+import java.io.File;
+
 import javafx.collections.ObservableList;
 import javafx.geometry.*;
 import javafx.scene.*;
@@ -18,6 +22,8 @@ import javafx.scene.paint.Stop;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.*;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
 public class MainView {
 
@@ -63,8 +69,7 @@ public class MainView {
             if (root.getChildren().contains(hiddenBox) && root.getScene() != null) {
                 root.getChildren().remove(hiddenBox);
             }
-            AudioPlayer.closePlayer();
-            MainViewController.loadGame();
+            generateFileChooser(Main.getStage());
         });
         final MenuLine exit = new MenuLine("EXIT", true);
         exit.setOnMouseClicked(e -> System.exit(0));
@@ -77,6 +82,22 @@ public class MainView {
     
     private static void removeMenu(ObservableList<Node>lista) {
         lista.remove(hiddenBox);
+    }
+    
+    private static void generateFileChooser(Stage stage) {
+        FileChooser fileChooser = new FileChooser();
+        
+        //Set extension filter
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
+        fileChooser.getExtensionFilters().add(extFilter);
+        
+        //Show save file dialog
+        File file = fileChooser.showOpenDialog(stage);
+        
+        if(file != null){
+            AudioPlayer.closePlayer();
+            MainViewController.loadGame(file);
+        }
     }
 
     private static class Title extends StackPane {

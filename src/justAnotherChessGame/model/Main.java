@@ -16,7 +16,7 @@ import justAnotherChessGame.view.MainView;
 
 public class Main extends Application {
         
-
+        private static Stage mainStage;
         
 	@Override
 	public void start(final Stage stage) throws IOException {
@@ -33,7 +33,12 @@ public class Main extends Application {
             primaryStage.setScene(scene);
             ImageGenerator.IconGenerator(primaryStage, "Icon.png");
             primaryStage.setResizable(false);
+            mainStage = primaryStage;
             primaryStage.show();
+	}
+	
+	public static Stage getStage() {
+	    return mainStage;
 	}
 		
 		

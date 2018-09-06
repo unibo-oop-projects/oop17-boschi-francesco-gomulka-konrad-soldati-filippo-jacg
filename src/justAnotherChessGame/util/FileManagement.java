@@ -54,9 +54,8 @@ public class FileManagement {
     }
     
     
-    public static List<Piece> loadFromFile() {
+    public static List<Piece> loadFromFile(File xmlFile) {
         final SAXBuilder builder = new SAXBuilder();
-        final File xmlFile = new File("Saving.xml");
         final List<Piece> lista = new ArrayList<Piece>();
         try {
             final Document document = (Document) builder.build(xmlFile);

@@ -5,7 +5,6 @@
 	-fx-pref-width:  96px;
 	-fx-max-height:  96px;
 	-fx-max-width:   96px;
-	
 	/* prevent rounded buttons */
 	-fx-background-radius: 0em;
 }
@@ -20,11 +19,13 @@
 }
 
 .selectedSpace {
-	-fx-background-color: red;
+	-fx-background-color: rgb(255, 56, 56);
 }
 
 .reachableSpace {
-	-fx-background-color: green;
+	-fx-background-color: rgb(70, 255, 45);
+	-fx-border-width: 0.5px;
+	-fx-border-style: solid;
 }
 
 .list-cell{

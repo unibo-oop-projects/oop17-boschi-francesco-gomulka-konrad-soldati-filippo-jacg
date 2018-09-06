@@ -1,5 +1,6 @@
 package justAnotherChessGame.controller;
 
+import java.io.File;
 import java.util.List;
 
 import justAnotherChessGame.model.Game;
@@ -12,8 +13,8 @@ public class MainViewController {
         Game.getIstance().newGame();
     }
 
-    public static void loadGame() {
-        final List<Piece> tmp = FileManagement.loadFromFile();
+    public static void loadGame(File file) {
+        final List<Piece> tmp = FileManagement.loadFromFile(file);
         Game.getIstance().loadGame(tmp);
     }
 
