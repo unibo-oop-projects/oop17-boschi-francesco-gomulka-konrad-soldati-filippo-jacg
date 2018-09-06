@@ -12,7 +12,7 @@ public class Rook extends Piece
         		Moves.UP,
         		Moves.DOWN,
         		Moves.LEFT,
-        		Moves.LEFT
+        		Moves.RIGHT
             };
         return m;
     }
