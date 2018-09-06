@@ -27,16 +27,16 @@ public class TakenListView {
     
     //private final List<String> blackList = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
     //private final List<String> whiteList = Arrays.asList("white_tKing", "white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
-    private  ListView<String> lista;    
-    private  ListView<ChessPiece> lista2;
-    private  ListView<ChessPiece> lista3;
+    private  ListView<String> logList;    
+    private  ListView<ChessPiece> whiteList;
+    private  ListView<ChessPiece> blackList;
     private ObservableList<ChessPiece>blackPieces;
     private ObservableList<ChessPiece>whitePieces;
     
     public TakenListView() {
-        lista = new ListView<String>(); 
-        lista2 = new ListView<ChessPiece>();
-        lista3 = new ListView<ChessPiece>();
+        logList = new ListView<String>(); 
+        whiteList = new ListView<ChessPiece>();
+        blackList = new ListView<ChessPiece>();
         blackPieces = FXCollections.observableArrayList();
         whitePieces = FXCollections.observableArrayList();        
         initializeLists();
@@ -58,38 +58,38 @@ public class TakenListView {
         whitePieces.add(new ChessPiece("Rook", "white_tRook", 0));
         whitePieces.add(new ChessPiece("Pawn", "white_tPawn", 0));
         //setting the orientation of the pieces litviews
-        lista2.setOrientation(Orientation.HORIZONTAL);    
-        lista3.setOrientation(Orientation.HORIZONTAL);
-        lista.setCellFactory(TextFieldListCell.forListView());
+        whiteList.setOrientation(Orientation.HORIZONTAL);    
+        blackList.setOrientation(Orientation.HORIZONTAL);
+        logList.setCellFactory(TextFieldListCell.forListView());
         
-        lista.setOnMouseClicked(new EventHandler<MouseEvent>() {
+        logList.setOnMouseClicked(new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent event) {
-                System.out.println("clicked on " + lista.getSelectionModel().getSelectedItem());
-                if(lista.getSelectionModel().getSelectedItem() != null) {
-                    BoardController.logClicked(lista.getSelectionModel().getSelectedIndex());
+                System.out.println("clicked on " + logList.getSelectionModel().getSelectedItem());
+                if(logList.getSelectionModel().getSelectedItem() != null) {
+                    BoardController.logClicked(logList.getSelectionModel().getSelectedIndex());
                 }
             }
         });
         //making the elements of the listview easier to click with the cursor switch
-        lista.setOnMouseEntered(e->{
-            lista.getScene().setCursor(Cursor.HAND);         
+        logList.setOnMouseEntered(e->{
+            logList.getScene().setCursor(Cursor.HAND);         
         });
         
-        lista.setOnMouseReleased(e->{
-            lista.getScene().setCursor(Cursor.DEFAULT);         
+        logList.setOnMouseReleased(e->{
+            logList.getScene().setCursor(Cursor.DEFAULT);         
         });
-        lista.setOnMouseExited(event -> {         
-                if(lista.getScene() != null){
-                    lista.getScene().setCursor(Cursor.DEFAULT);
+        logList.setOnMouseExited(event -> {         
+                if(logList.getScene() != null){
+                    logList.getScene().setCursor(Cursor.DEFAULT);
                 }
         });      
-        lista.setOnMousePressed(event -> {
-            lista.getScene().setCursor(Cursor.HAND);                  
+        logList.setOnMousePressed(event -> {
+            logList.getScene().setCursor(Cursor.HAND);                  
         });
        
         //setting the type of each cell to display the counter and the image of each piece
-        lista2.setCellFactory(listview -> new ListCell<ChessPiece>() {
+        whiteList.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
             protected void updateItem(ChessPiece piece, boolean empty) {
                 ImageView imageView;
@@ -104,10 +104,10 @@ public class TakenListView {
             }
         });
         //binding the list to the listview
-        lista2.setItems(blackPieces);
+        whiteList.setItems(whitePieces);
         
         //setting the type of each cell to display the counter and the image of each piece
-        lista3.setCellFactory(listview -> new ListCell<ChessPiece>() {
+        blackList.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
             protected void updateItem(ChessPiece piece, boolean empty) {
                 ImageView imageView = new ImageView();
@@ -122,27 +122,27 @@ public class TakenListView {
             }
         });
         //binding the list to the listview
-        lista3.setItems(whitePieces);       
+        blackList.setItems(blackPieces);       
         //setting the background of the left pane by setting the background of each list
         Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
-        lista.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+        logList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-        lista2.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+        whiteList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-        lista3.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+        blackList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
     }
 
     public ListView<String> getLista() {
-        return lista;
+        return logList;
     }
 
     public ListView<ChessPiece> getLista2() {
-        return lista2;
+        return whiteList;
     }
 
     public ListView<ChessPiece> getLista3() {
-        return lista3;
+        return blackList;
     }
     
     public void addPiece(Piece p) {
@@ -153,8 +153,8 @@ public class TakenListView {
             piece = whitePieces.get(findInList(p));
         }
         piece.setCount(piece.getCount() + 1);
-        lista2.refresh();
-        lista3.refresh();
+        whiteList.refresh();
+        blackList.refresh();
     }
     
     private int findInList(Piece p) {

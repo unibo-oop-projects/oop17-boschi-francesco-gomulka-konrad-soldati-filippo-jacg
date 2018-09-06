@@ -79,10 +79,17 @@ public class GameView {
                 FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
                 fileChooser.getExtensionFilters().add(extFilter);
                 
+                
+                
                 //Show save file dialog
-                File file = fileChooser.showSaveDialog( Main.getStage());
+                File file = fileChooser.showSaveDialog(Main.getStage());
+                
+                
                 
                 if(file != null){
+                    if(!file.getName().contains(".")){
+                        file = new File(file.getAbsolutePath() + ".xml");
+                    }
                     AudioPlayer.closePlayer();
                     BoardController.saveGame(file);
                 }             
