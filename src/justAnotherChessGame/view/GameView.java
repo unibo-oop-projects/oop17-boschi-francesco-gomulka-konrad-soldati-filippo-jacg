@@ -5,11 +5,15 @@ import java.io.File;
 import java.util.Optional;
 
 import javafx.application.Platform;
+import javafx.collections.ObservableList;
 import javafx.geometry.Orientation;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.control.SplitPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
@@ -20,7 +24,6 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
-import justAnotherChessGame.controller.MainViewController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Game;
 import justAnotherChessGame.model.Main;
@@ -37,13 +40,13 @@ public class GameView {
         AudioPlayer.setVolume(0.1);
         AudioPlayer.startPlayer();      
         final BorderPane chess = new BorderPane();
-        chess.setStyle("-fx-background-color: rgb(102, 51, 0)");
         //center of the view: the chessboard
         final StackPane center = new StackPane(chessboard);
         center.setPrefSize(738, 738);
         chess.setCenter(center);
         chess.setMaxHeight(768);
         chess.setMaxWidth(1024);
+        center.getChildren().add(createBorders());
         //split pane to create 2 containers on the left
         final SplitPane sp = new SplitPane();
         sp.setPrefSize(256, 768);
@@ -79,19 +82,12 @@ public class GameView {
             Optional<ButtonType> result = alert.showAndWait();
             if (result.get() == buttonSave){
                 //TODO: MAKE THE USER ABLE TO CHOSE THE SAVING FILE
-                FileChooser fileChooser = new FileChooser();
-                
+                FileChooser fileChooser = new FileChooser();                
                 //Set extension filter
                 FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
-                fileChooser.getExtensionFilters().add(extFilter);
-                
-                
-                
+                fileChooser.getExtensionFilters().add(extFilter);                                              
                 //Show save file dialog
-                File file = fileChooser.showSaveDialog(Main.getStage());
-                
-                
-                
+                File file = fileChooser.showSaveDialog(Main.getStage());                                                
                 if(file != null){
                     if(!file.getName().contains(".")){
                         file = new File(file.getAbsolutePath() + ".xml");
@@ -126,6 +122,32 @@ public class GameView {
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.show();         
     }
+    
+    private static ListView<String> createBorders(){
+        ListView<String> border = new ListView<String>();
+        border.setCellFactory(lv -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty ? null : item);
+            }
+        });
+        border.getItems().add("        1        ");
+        border.getItems().add("       2        ");
+        border.getItems().add("       3     ");
+        border.getItems().add("          4       ");
+        border.getItems().add("         5  ");
+        border.getItems().add("             6");
+        border.getItems().add("               7");
+        border.getItems().add("               8");
+        border.setPrefSize(768, 30);
+        border.setMaxSize(768, 30);
+        border.setTranslateY(370.5);
+        border.setStyle("-fx-background-color: rgb(102, 51, 0); -fx-text-fill-color: white");
+        border.setOrientation(Orientation.HORIZONTAL);
+        return border;
+    }
+    
     
     private static BorderPane createLogChess() {
         final BorderPane chess = new BorderPane();
