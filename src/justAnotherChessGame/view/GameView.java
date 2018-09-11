@@ -36,16 +36,21 @@ public class GameView {
         AudioPlayer.createPlayer("GameAudio");
         AudioPlayer.setVolume(0.1);
         AudioPlayer.startPlayer();      
-        final BorderPane chess = new BorderPane();     
+        final BorderPane chess = new BorderPane();
+        chess.setStyle("-fx-background-color: rgb(102, 51, 0)");
         //center of the view: the chessboard
         final StackPane center = new StackPane(chessboard);
-        center.setPrefSize(768, 768);
+        center.setPrefSize(738, 738);
         chess.setCenter(center);
         chess.setMaxHeight(768);
         chess.setMaxWidth(1024);
         //split pane to create 2 containers on the left
         final SplitPane sp = new SplitPane();
-        sp.setPrefSize(256, 768);       
+        sp.setPrefSize(256, 768);
+        StackPane right = new StackPane();
+        right.setPrefSize(30, 768);
+        right.setStyle("-fx-background-color: rgb(102, 51, 0)");
+        chess.setRight(right);
         //listviews creation. They will be the left panel               
         final StackPane s1 = new StackPane(lists.getLista2());
         final StackPane s2 = new StackPane(lists.getLista());
