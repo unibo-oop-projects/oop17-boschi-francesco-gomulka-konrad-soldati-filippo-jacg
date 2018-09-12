@@ -135,7 +135,7 @@ public class GameView {
         });
         for(int i = 1 ; i < 9 ; i++) {
             if(!flag) {
-                border.getItems().add(Integer.toString(i));
+                border.getItems().add(Integer.toString(9-i));
             } else {
                 border.getItems().add(Character.toString((char) (i+64)));
             }
