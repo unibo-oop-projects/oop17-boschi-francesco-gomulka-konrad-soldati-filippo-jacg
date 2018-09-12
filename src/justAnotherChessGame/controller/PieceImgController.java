@@ -11,8 +11,8 @@ public class PieceImgController {
 	}
 	
 	public static String getTinyImage(final Piece piece) {
-	    final String location = "res/img/";
+	    //final String location = "res/img/";
 	    final String filename = piece.getColor() + "_t" + piece.getName() + ".png";
-            return location+filename;
+            return filename;
 	}
 }

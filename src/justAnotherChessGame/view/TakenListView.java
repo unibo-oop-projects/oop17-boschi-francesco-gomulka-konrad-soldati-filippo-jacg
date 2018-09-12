@@ -18,6 +18,7 @@ import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 
@@ -70,9 +71,15 @@ public class TakenListView {
             protected void updateItem(listMove move, boolean empty) {
                 super.updateItem(move, empty);
                 if (empty) {
-                    
+                    setGraphic(null);
+                    setText(null);
                 } else {
-                    String result = move.getPiece().getColor() + "-" + move.getPiece().getName() + ":[" + Character.toString((char) (move.getStartPos().getKey() + 65) ) + ";" + (move.getStartPos().getValue() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getKey() + 65) ) + ";" + (move.getFinalPos().getValue() + 1) + "]";
+                    ImageView img = ImageGenerator.generateImage(PieceImgController.getTinyImage(move.getPiece()));
+                    img.setFitHeight(50);
+                    img.setFitWidth(35);
+                    img.setPreserveRatio(true);
+                    String result = ":[" + Character.toString((char) (move.getStartPos().getKey() + 65) ) + ";" + (move.getStartPos().getValue() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getKey() + 65) ) + ";" + (move.getFinalPos().getValue() + 1) + "]";
+                    setGraphic(img);
                     setText(result);
                 }
             }
@@ -177,6 +184,7 @@ public class TakenListView {
     
     public void addLog(Piece p, Pair<Integer,Integer>start, Pair<Integer,Integer>end) {
         logListComponents.add(new listMove(p, start, end));
+        System.out.println(logListComponents.size());
         logList.refresh();
     }
     
