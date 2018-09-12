@@ -2,6 +2,7 @@ package justAnotherChessGame.view;
 
 
 import java.io.File;
+import java.util.Arrays;
 import java.util.Optional;
 
 import javafx.application.Platform;
@@ -132,18 +133,14 @@ public class GameView {
                 setText(empty ? null : item);
             }
         });
-        border.getItems().add("        1        ");
-        border.getItems().add("       2        ");
-        border.getItems().add("       3     ");
-        border.getItems().add("          4       ");
-        border.getItems().add("         5  ");
-        border.getItems().add("             6");
-        border.getItems().add("               7");
-        border.getItems().add("               8");
+        for(int i = 1 ; i < 9 ; i++) {
+            border.getItems().add(Integer.toString(i));
+        }
         border.setPrefSize(768, 30);
         border.setMaxSize(768, 30);
-        border.setTranslateY(370.5);
-        border.setStyle("-fx-background-color: rgb(102, 51, 0); -fx-text-fill-color: white");
+        border.setTranslateY(370);
+        border.getStyleClass().add("borderList");
+        border.setStyle("-fx-background-color: rgb(102, 51, 0)");
         border.setOrientation(Orientation.HORIZONTAL);
         return border;
     }

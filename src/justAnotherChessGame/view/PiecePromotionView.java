@@ -63,6 +63,7 @@ public class PiecePromotionView {
         for (final String s : list) {
             listview.getItems().add(s);
         }
+        listview.getStyleClass().add("transpList");
         listview.setCellFactory(e -> new ListCell<String>() {
             private ImageView imageView = new ImageView();
             @Override

@@ -45,6 +45,9 @@ public class TakenListView {
     }
     
     private void initializeLists() {
+        logList.getStyleClass().add("transpList");
+        whiteList.getStyleClass().add("transpList");
+        blackList.getStyleClass().add("transpList");
       //adding the pieces to black listview
         blackPieces.add(new ChessPiece("King", "black_tKing", 0));
         blackPieces.add(new ChessPiece("Queen", "black_tQueen", 0));
@@ -74,6 +77,7 @@ public class TakenListView {
                 }
             }
         });
+       
         
         logList.setOnMouseClicked(new EventHandler<MouseEvent>() {
             @Override
