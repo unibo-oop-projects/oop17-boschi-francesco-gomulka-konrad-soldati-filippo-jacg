@@ -47,13 +47,13 @@ public class GameView {
         chess.setCenter(center);
         chess.setMaxHeight(768);
         chess.setMaxWidth(1024);
-        center.getChildren().add(createBorders());
+        center.getChildren().add(createBorders(true));
         //split pane to create 2 containers on the left
         final SplitPane sp = new SplitPane();
         sp.setPrefSize(256, 768);
-        StackPane right = new StackPane();
+        StackPane right = new StackPane(createBorders(false));
         right.setPrefSize(30, 768);
-        right.setStyle("-fx-background-color: rgb(102, 51, 0)");
+        right.setStyle("-fx-background-color: rgb(153, 102, 0)");
         chess.setRight(right);
         //listviews creation. They will be the left panel               
         final StackPane s1 = new StackPane(lists.getLista2());
@@ -124,7 +124,7 @@ public class GameView {
         stage.show();         
     }
     
-    private static ListView<String> createBorders(){
+    private static ListView<String> createBorders(boolean flag){
         ListView<String> border = new ListView<String>();
         border.setCellFactory(lv -> new ListCell<String>() {
             @Override
@@ -134,14 +134,24 @@ public class GameView {
             }
         });
         for(int i = 1 ; i < 9 ; i++) {
-            border.getItems().add(Integer.toString(i));
-        }
-        border.setPrefSize(768, 30);
-        border.setMaxSize(768, 30);
-        border.setTranslateY(370);
-        border.getStyleClass().add("borderList");
-        border.setStyle("-fx-background-color: rgb(102, 51, 0)");
-        border.setOrientation(Orientation.HORIZONTAL);
+            if(!flag) {
+                border.getItems().add(Integer.toString(i));
+            } else {
+                border.getItems().add(Character.toString((char) (i+64)));
+            }
+            
+        }       
+        if(flag) {
+            border.setTranslateY(370);
+            border.setPrefSize(768, 30);
+            border.setMaxSize(768, 30);
+        } else {
+            border.setPrefSize(30, 738);
+            border.setMaxSize(30, 738);
+        }  
+        border.getStyleClass().add(flag == true ? "oBorderList" : "vBorderList");
+        border.setStyle("-fx-background-color: rgb(153, 102, 0)");
+        border.setOrientation(flag == true ? Orientation.HORIZONTAL : Orientation.VERTICAL);
         return border;
     }
     

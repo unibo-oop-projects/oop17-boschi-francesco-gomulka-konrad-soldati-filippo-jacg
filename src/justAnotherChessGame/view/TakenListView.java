@@ -72,7 +72,7 @@ public class TakenListView {
                 if (empty) {
                     
                 } else {
-                    String result = move.getPiece().getColor() + "-" + move.getPiece().getName() + ":[" + move.getStartPos().getKey() + ";" + move.getStartPos().getValue() + "] ->" + "[" + move.getFinalPos().getKey() + ";" + move.getFinalPos().getValue() + "]";
+                    String result = move.getPiece().getColor() + "-" + move.getPiece().getName() + ":[" + Character.toString((char) (move.getStartPos().getKey() + 64) ) + ";" + (move.getStartPos().getValue() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getKey() + 64) ) + ";" + (move.getFinalPos().getValue() + 1) + "]";
                     setText(result);
                 }
             }

@@ -35,18 +35,33 @@
 	-fx-font-family: November;
 }
 
-.borderList .list-cell{
+.oBorderList .list-cell{
 	-fx-background-color: null;
 	-fx-font-size: 130%;
 	-fx-font-weight: bold;
-	-fx-padding: 0px 42px, 0px 0px;
+	-fx-padding: 0px 39px 0px 45px;
 	-fx-background-insets: 0px, 2px ;
 }
 
-.borderList .scroll-bar:horizontal .increment-arrow,
-.borderList .scroll-bar:horizontal .decrement-arrow,
-.borderList .scroll-bar:horizontal .increment-button,
-.borderList .scroll-bar:horizontal .decrement-button {
+.vBorderList .list-cell{
+	-fx-background-color: null;
+	-fx-font-size: 130%;
+	-fx-font-weight: bold;
+	-fx-padding: 23px 7px 46px 0px;
+	-fx-background-insets: 0px, 2px ;
+}
+
+.oBorderList .scroll-bar:horizontal .increment-arrow,
+.oBorderList .scroll-bar:horizontal .decrement-arrow,
+.oBorderList .scroll-bar:horizontal .increment-button,
+.oBorderList .scroll-bar:horizontal .decrement-button {
+    -fx-padding:0;
+}
+
+.vBorderList .scroll-bar:horizontal .increment-arrow,
+.vBorderList .scroll-bar:horizontal .decrement-arrow,
+.vBorderList .scroll-bar:horizontal .increment-button,
+.vBorderList .scroll-bar:horizontal .decrement-button {
     -fx-padding:0;
 }
 
