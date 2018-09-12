@@ -11,11 +11,13 @@ import javafx.util.Pair;
 
 public class movesModel {
     
+    /*
     private static final String KING = "King";
     private static final String ROOK = "Rook";
     private static final String QUEEN = "Queen";
     private static final String BISHOP = "Bishop";
     private static final String KNIGHT = "Knight";
+    */
     private static final String PAWN = "Pawn";
     
     public static List<BoxView> possibleMoves(BoxView[][] table,BoxView space) {
