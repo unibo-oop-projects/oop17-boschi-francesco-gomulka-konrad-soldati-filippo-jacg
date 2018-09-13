@@ -1,0 +1,35 @@
+package justAnotherChessGame.util;
+
+public class Point {
+	public int x;
+	public int y;
+	
+	public Point(final int x,final int y){
+		this.x=x;
+		this.y=y;
+	}
+	
+	public int getX(){ 
+        return x; 
+    }
+    
+    public void setX(final int x){ 
+        this.x = x; 
+    }
+
+    public int getY(){ 
+        return y; 
+    }
+	
+    public void setY(final int y){ 
+        this.y = y; 
+    }
+	
+    public boolean onBoard()
+    {
+    	if(x<8 && x>=0 && y<8 && y>=0) {
+    		return true;
+    	}
+    	return false;
+    } 
+}

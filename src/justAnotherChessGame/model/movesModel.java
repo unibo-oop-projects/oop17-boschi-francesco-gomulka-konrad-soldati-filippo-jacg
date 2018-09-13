@@ -1,7 +1,8 @@
 package justAnotherChessGame.model;
 
 import justAnotherChessGame.controller.BoardController;
-import justAnotherChessGame.view.BoxView;
+import justAnotherChessGame.model.ChessboardModel;
+import justAnotherChessGame.util.Point;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,11 +19,22 @@ public class movesModel {
     private static final String BISHOP = "Bishop";
     private static final String KNIGHT = "Knight";
     */
+	
     private static final String PAWN = "Pawn";
+    private static ChessboardModel board = new ChessboardModel();
+	
+	public static void Initialize(){
+		board.getStartingBoard();
+	}
+	
+	public static void Initialize(ChessboardModel saved){
+		//TODO: Restore a previous chessboard
+	}
     
-    public static List<BoxView> possibleMoves(BoxView[][] table,BoxView space) {
+    public static List<MoveInfo> possibleMoves(int x,int y) {
     	
-    	List<BoxView> result = new ArrayList<>();
+    	List<MoveInfo> result = new ArrayList<>();
+    	Point p = new Point(x,y);
     	Piece piece;
     	
     	 //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
@@ -30,15 +42,15 @@ public class movesModel {
         int stretchedMoveX;
         int stretchedMoveY;
         boolean hasCollided;
-        BoxView temp;
+        Piece temp;
         MoveInfo possiblemove;
         
-    	if(space == null) {
+    	if(!p.onBoard()) {
     		return null;
     	}
     	
     	try { 
-            piece = table[space.getX()][space.getY()].getPiece(); 
+            piece = board.getSquare(p);
         } catch (NullPointerException e) { 
             return null; 
         }
@@ -65,21 +77,21 @@ public class movesModel {
                      
                      //try to get the space
                      try {
-                    	 temp = table[space.getX() + stretchedMoveX][space.getY() + stretchedMoveY];
+                    	 temp = board.getSquare((x + stretchedMoveX),(y + stretchedMoveY));
                     	 
                     	 //if in the new space there's a piece
-                    	 if(temp.hasPiece()) {
+                    	 if(temp != null) {
                     		 hasCollided = true;
                     		 //and its of the same color break
-                    		 if(temp.getPiece().getColor() == space.getPiece().getColor()) {
+                    		 if(temp.getColor() == piece.getColor()) {
                     			 break;
                     		 }
                     		 else {
                     			 //otherwise check if the pawn can eat it or directly add to the possible moves
                     			 if(piece.getName().equals(PAWN)){
-                        			 if(pawnReachable(possiblemove = new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY()))){                        				 
-                        				 if(SimulateMove(table,possiblemove)) {
-                        					 result.add(temp);
+                        			 if(pawnReachable(possiblemove = new MoveInfo(x,y,temp.getX(),temp.getY()))){                        				 
+                        				 if(SimulateMove(possiblemove)) {
+                        					 result.add(possiblemove);
                         				 }
                         			 }
                         			 else {
@@ -90,28 +102,28 @@ public class movesModel {
                         			 }
                         		 }
                     			 else {
-                    				 possiblemove = new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY());
-                    				 if(SimulateMove(table,possiblemove)) {
-                    					 result.add(temp);
+                    				 possiblemove = new MoveInfo(x,y,temp.getX(),temp.getY());
+                    				 if(SimulateMove(possiblemove)) {
+                    					 result.add(possiblemove);
                     				 }
                     			 }
                     		 }
                     	 }
                     	 //if there's not, it's reachable
                     	 else {
-                    		 possiblemove = new MoveInfo(space.getX(),space.getY(),temp.getX(),temp.getY());
+                    		 possiblemove = new MoveInfo(x,y,x + stretchedMoveX,y + stretchedMoveY);
                     		 
                         	 if(piece.getName().equals(PAWN)){
                                  //since the pawn can't eat it can't move diagonally
                                  if(!pawnReachable(possiblemove)){
-                                	 if(SimulateMove(table,possiblemove)) {
-                    					 result.add(temp);
+                                	 if(SimulateMove(possiblemove)) {
+                    					 result.add(possiblemove);
                     				 }
                                  }
                              }
                              else {
-                            	 if(SimulateMove(table,possiblemove)) {
-                					 result.add(temp);
+                            	 if(SimulateMove(possiblemove)) {
+                					 result.add(possiblemove);
                 				 }
                              }   
                     	 }
@@ -127,110 +139,68 @@ public class movesModel {
     	
     }  
     
-    public static void Move(BoxView[][] table, MoveInfo move)
+    public static void Move(MoveInfo move)
     {
-    	BoxView oldb;
-        BoxView newb;
-        
-        // Check for null move
-        if (move == null) { 
-            return; 
-        }
-        
-        // Check if oldSpace in range
-        try { 
-            oldb = table[move.getOldX()][move.getOldY()]; 
-        } catch (NullPointerException e) { 
-            return; 
-        }
-
-        // Check if newSpace in range
-        try {
-            newb = table[move.getNewX()][move.getNewY()]; 
-        } catch (NullPointerException e) { 
-            return; 
-        }
-
-        // Check if oldSpace is empty
-        if (!oldb.hasPiece()) { 
-            return; 
-        }
-        
-        newb.drawPiece(oldb.getPiece());
-        oldb.drawPiece(null);
-        //Update the log list
-        BoardController.addLog(newb.getPiece(), new Pair<Integer, Integer>(move.getOldX(), move.getOldY()));
-        newb.getPiece().setMoved(true);
-        newb.getPiece().setX(newb.getX());
-        newb.getPiece().setY(newb.getY());
-        return;
+    	board.Move(move);
     }
     
-    //simulate the move locally to check the king
-    private static boolean SimulateMove(BoxView[][] table, MoveInfo move) {
-    	BoxView oldb;
-        BoxView newb;
-        Piece eaten;
-        
+	//simulate the move locally to check the king
+    public static boolean SimulateMove(MoveInfo move) {
+
         // Check for null move
         if (move == null) { 
             return false; 
         }
         
-        // Check if oldSpace in range
-        try { 
-            oldb = table[move.getOldX()][move.getOldY()]; 
-        } catch (NullPointerException e) { 
+        Piece[][] localBoard = board.getBoard();
+
+        Point oldb = new Point(move.getOldX(),move.getOldY());
+        Point newb = new Point(move.getNewX(),move.getNewY());    
+        Piece eaten;
+        
+        // Check if oldSpace in range        
+        if(!oldb.onBoard()) {
             return false; 
         }
 
-        // Check if newSpace in range
-        try {
-            newb = table[move.getNewX()][move.getNewY()]; 
-        } catch (NullPointerException e) { 
+        // Check if newSpace in range      
+        if(!newb.onBoard()) {
             return false; 
         }
 
         // Check if oldSpace is empty
-        if (!oldb.hasPiece()) { 
+        if (localBoard[oldb.getX()][oldb.getY()] == null) { 
             return false; 
         }
         
-        eaten = newb.getPiece();        
-        newb.drawPiece(oldb.getPiece());
-        newb.getPiece().setX(newb.getX());
-        newb.getPiece().setY(newb.getY());
-        oldb.drawPiece(null);
-        
-        if(kingCheck(FindKing(table,newb.getPiece().getColor()),table)){
-        	oldb.drawPiece(newb.getPiece());
-        	oldb.getPiece().setX(oldb.getX());
-        	oldb.getPiece().setY(oldb.getY());
-        	newb.drawPiece(eaten);            
+        eaten = localBoard[newb.getX()][newb.getY()];
+        if(eaten != null && eaten.getName() == "King" && eaten.getColor() != localBoard[oldb.getX()][oldb.getY()].getColor()) {
         	return true;
         }
         
-        oldb.drawPiece(newb.getPiece());
-    	oldb.getPiece().setX(oldb.getX());
-    	oldb.getPiece().setY(oldb.getY());
-    	newb.drawPiece(eaten);       
+        localBoard[newb.getX()][newb.getY()] = localBoard[oldb.getX()][oldb.getY()];
+        
+        localBoard[newb.getX()][newb.getY()].setX(newb.getX());
+        localBoard[newb.getX()][newb.getY()].setY(newb.getY());
+        localBoard[oldb.getX()][oldb.getY()] = null;
+        
+        if(kingCheck(localBoard[newb.getX()][newb.getY()].isWhite() ? board.getKing(true) : board.getKing(false))){
+        	localBoard[oldb.getX()][oldb.getY()] = localBoard[newb.getX()][newb.getY()];
+        	localBoard[oldb.getX()][oldb.getY()].setX(oldb.getX());
+        	localBoard[oldb.getX()][oldb.getY()].setY(oldb.getY());
+        	localBoard[newb.getX()][newb.getY()] = eaten;            
+        	return true;
+        }
+        
+        localBoard[oldb.getX()][oldb.getY()] = localBoard[newb.getX()][newb.getY()];
+    	localBoard[oldb.getX()][oldb.getY()].setX(oldb.getX());
+    	localBoard[oldb.getX()][oldb.getY()].setY(oldb.getY());
+    	localBoard[newb.getX()][newb.getY()] = eaten;         
         return false;
         
-    }
-    
-    private static King FindKing(BoxView[][] table,String color) {
-    	//checks the whole chessboard looking for the king
-    	for (final BoxView[] x: table) {
-    	    for (final BoxView y: x) {
-    	    	if(y.hasPiece()) {
-    	    		if(y.getPiece().toString().equals("King "+ color))
-    	    			return (King) y.getPiece();
-    	    	}
-    	    }
-    	}
-    	return null;
-    }
+    }    
 
+    //check if the square has a different x
     private static boolean pawnReachable(MoveInfo move)
     {
     	if(move.getGapX() != 0) {
@@ -239,20 +209,12 @@ public class movesModel {
     	else {
     		return false;
     	}
-    }
-    
-    protected static boolean onBoard(int x,int y)
-    {
-    	if(x<8 && x>=0 && y<8 && y>=0)
-    		return true;
-    	return false;
-    } 
-        
-    private static boolean kingCheck(King king, BoxView[][] table){
+    }        	   
+	
+	private static boolean kingCheck(King king){
     	//check the king
     	ArrayList<Moves> mosse = new ArrayList<Moves>();
-    	int x;
-    	int y;
+    	Point p;
     	//normal pieces
     	mosse.add(Moves.UP);
     	mosse.add(Moves.DOWN);
@@ -265,18 +227,17 @@ public class movesModel {
     	
     	//for each move in the moves list
     	for(final Moves m : mosse){
-    		x=king.getX()+m.getX();
-    		y=king.getY()+m.getY();
+    		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
     		
     		//if its on board and the space is free
-    		while(onBoard(x,y) && !table[x][y].hasPiece()){
-    			x+=m.getX();
-    			y+=m.getY();
+    		while(p.onBoard() && board.getSquare(p) == null){
+    			p.x+=m.getX();
+    			p.y+=m.getY();
     		}
     		
-			if(onBoard(x,y)){
+			if(p.onBoard()){
 				//if the piece in next position can eat the king false
-				if(table[x][y].hasPiece() && table[x][y].getPiece().color != king.color && table[x][y].getPiece().canMoveTo(king.getX(), king.getY())) {
+				if(board.getSquare(p) != null && board.getSquare(p).color != king.color && board.getSquare(p).canMoveTo(king.getX(), king.getY())) {
 					return false;
 				}
 			} 		
@@ -293,10 +254,9 @@ public class movesModel {
     	mosse.add(Moves.KNIGHT_DOWNR);
     	
     	for(final Moves m : mosse){
-    		x=king.getX()+m.getX();
-    		y=king.getY()+m.getY();
-			if(onBoard(x,y)){
-				if(table[x][y].hasPiece() && table[x][y].getPiece().color != king.color && table[x][y].getPiece().getName() == "Knight") {
+    		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
+			if(p.onBoard()){
+				if(board.getSquare(p) != null && board.getSquare(p).color != king.color && board.getSquare(p).getName() == "Knight") {
 					return false;
 				}
 			}	

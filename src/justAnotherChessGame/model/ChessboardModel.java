@@ -1,14 +1,32 @@
 package justAnotherChessGame.model;
 
+import java.util.ArrayList;
+
+import javafx.util.Pair;
+import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.util.Point;
 
 public class ChessboardModel {
 	private final static int BOARD_SIZE = 8;
-	private Piece[][] board;
+	private static Piece[][] board;
+	private static King wking;
+	private static King bking;
 	
 	public ChessboardModel(){
 		board = new Piece[BOARD_SIZE][BOARD_SIZE];
 	}
 	
+	public Piece[][] getBoard() {
+		return board;
+	}
+	
+	public King getKing(boolean white)
+	{
+		if(white) {
+			return wking;
+		}
+		return bking;
+	}
 	
 	static public ChessboardModel getStartingBoard() {
 		//Assumes that a canonical board has a BOARD_SIZE of 8.
@@ -32,7 +50,13 @@ public class ChessboardModel {
 			board.addPiece(new Bishop(color, -1, -1), 5, color ? 0 : 7);
 			//Insert queen and king
 			board.addPiece(new Queen(color, -1, -1), 3, color ? 0 : 7);
-			board.addPiece(new King(color, -1, -1), 4, color ? 0 : 7);
+			if(color) {
+				board.addPiece(wking = new King(color, -1, -1), 4, color ? 0 : 7);
+			}
+			else
+			{
+				board.addPiece(bking = new King(color, -1, -1), 4, color ? 0 : 7);
+			}
 		}
 		return board;
 	}
@@ -50,8 +74,9 @@ public class ChessboardModel {
 		return true;
 	}
 	
+	/*
 	public boolean move(int x1, int y1, int x2, int y2) {
-		/*
+		
 		 * TODO
 		 * Multiples things to be checked:
 		 * - there is a piece in x1, y1
@@ -59,11 +84,52 @@ public class ChessboardModel {
 		 * - move is valid, i.e. piece can perform such move, king is not left in check, it's a legit castling...
 		 * If any of the above fails, returns false
 		 * Otherwise, returns true, update boards and moves
-		 */
+		 
 		return false;
-	}
+	}*/
+	
+	public static void Move(MoveInfo move)
+    {
+        // Check for null move
+        if (move == null) { 
+            return; 
+        }
+        
+    	Point oldb = new Point(move.getOldX(),move.getOldY());
+        Point newb = new Point(move.getNewX(),move.getNewY());    
+        
+        
+        // Check if oldSpace in range        
+        if(!oldb.onBoard()) {
+            return; 
+        }
+
+        // Check if newSpace in range      
+        if(!newb.onBoard()) {
+            return; 
+        }
+
+        // Check if oldSpace is empty
+        if (getSquare(oldb) == null) { 
+            return; 
+        }
+        
+        board[newb.getX()][newb.getY()] = getSquare(oldb);
+        board[oldb.getX()][oldb.getY()] = null;
+        //Update the log list
+        //TODO: Log With Points
+        BoardController.addLog(getSquare(newb), new Pair<Integer, Integer>(move.getOldX(), move.getOldY()));
+        getSquare(newb).setMoved(true);
+        getSquare(newb).setX(move.getNewX());
+        getSquare(newb).setY(move.getNewY());
+        return;
+    }
 	
 	public Piece getSquare(int x, int y) {
 		return board[x][y];
+	}
+	
+	public static Piece getSquare(Point p) {
+		return board[p.getX()][p.getY()];
 	}
 }

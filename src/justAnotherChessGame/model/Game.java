@@ -11,6 +11,7 @@ import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
+import justAnotherChessGame.model.movesModel;
 
 
 public final class Game {
@@ -41,9 +42,12 @@ public final class Game {
     public void newGame() {
         //chessboard creation
         Game.getIstance().chessboard = new ChessboardView(true);
+        //initialize chessboard for model
+        movesModel.Initialize();
+        
         BoardController.defineStartPositions(Game.getIstance().chessboard);
         //border pane creation wich left and center sector
-        GameView.creategameView(Game.getIstance().chessboard);    
+        GameView.creategameView(Game.getIstance().chessboard);
     }
     
     public void loadGame(final List<Piece>list) {

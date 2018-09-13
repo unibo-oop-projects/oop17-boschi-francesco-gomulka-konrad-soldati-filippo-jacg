@@ -15,6 +15,7 @@ import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.model.movesModel;
 import justAnotherChessGame.util.FileManagement;
+import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.CheckMateView;
 import justAnotherChessGame.view.ChessboardView;
@@ -67,6 +68,7 @@ public final class BoardController {
         // if piece is selected
         if (BoardController.getClickedSpace() != null &&
         BoardController.getClickedSpace().getPiece() != null) {
+        	MoveInfo move = new MoveInfo(getClickedSpace().getX(), getClickedSpace().getY(),x,y);
         	//if selected space has a piece
         	if(newSpace.hasPiece()) {
         		//if its an enemy piece
@@ -84,7 +86,8 @@ public final class BoardController {
     	            */
     	        	
     	        	if(reachableSpaces.contains(newSpace)){
-    	        		movesModel.Move(chessboard, new MoveInfo(getClickedSpace().getX(), getClickedSpace().getY(),x,y));
+    	        		movesModel.Move(move);
+    	        		drawMove(chessboard,move);
         	        	BoardController.ClickedSpace(null);
         	        	for(BoxView res : reachableSpaces) {
                                     res.notReachableBox();
@@ -108,7 +111,8 @@ public final class BoardController {
         	//selected space is empty
 	        else {
 	        	if(reachableSpaces.contains(newSpace)){
-	        		movesModel.Move(chessboard, new MoveInfo(getClickedSpace().getX(), getClickedSpace().getY(),x,y));
+	        		movesModel.Move(move);
+	        		drawMove(chessboard,move);
     	        	BoardController.ClickedSpace(null);
     	        	for(BoxView res : reachableSpaces) {
                         res.notReachableBox();
@@ -124,9 +128,9 @@ public final class BoardController {
                     res.notReachableBox();
                 }
                 reachableSpaces.clear();
-                for(BoxView res : movesModel.possibleMoves(chessboard, newSpace)) {
-                    chessboard[res.getX()][res.getY()].reachableBox();
-                    reachableSpaces.add(chessboard[res.getX()][res.getY()]);
+                for(MoveInfo res : movesModel.possibleMoves(newSpace.getX(),newSpace.getY())) {
+                    chessboard[res.getNewX()][res.getNewY()].reachableBox();
+                    reachableSpaces.add(chessboard[res.getNewX()][res.getNewY()]);
                 }
                 //make active square clicked square
                 BoardController.ClickedSpace(chessboard[x][y]);
@@ -136,6 +140,11 @@ public final class BoardController {
     
     public static void callCheckMate(boolean color) {
         CheckMateView.showCheckMateView(color);
+    }
+    
+    public static void drawMove(BoxView[][] chessboard,MoveInfo move) {
+    	chessboard[move.getNewX()][move.getNewY()].drawPiece(chessboard[move.getOldX()][move.getOldY()].getPiece());
+    	chessboard[move.getOldX()][move.getOldY()].drawPiece(null);
     }
     
     public static void promotePiece(BoxView box, Piece p) {
