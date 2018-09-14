@@ -163,7 +163,6 @@ public final class BoardController {
        
         // Remove style from old active space
         if (BoardController.getClickedSpace() != null) {
-            System.out.println("deselenting");
             BoardController.getClickedSpace().deselectBox();
         }
 
@@ -171,7 +170,6 @@ public final class BoardController {
 
         // Add style to new active space
         if (BoardController.getClickedSpace() != null) {
-            System.out.println("selecting");
             BoardController.getClickedSpace().selectBox();
 
         }

@@ -66,7 +66,6 @@ public class FileManagement {
             int oldX, oldY, newX, newY;
             for (int i = 0; i < list.size(); i++) {
                final Element node = (Element) list.get(i);
-               System.out.println(node.getChildText("StartX") + "--" + node.getChildText("StartY"));
                oldX = Integer.parseInt(node.getChildText("StartX"));
                oldY = Integer.parseInt(node.getChildText("StartY"));
                newX = Integer.parseInt(node.getChildText("FinalX"));

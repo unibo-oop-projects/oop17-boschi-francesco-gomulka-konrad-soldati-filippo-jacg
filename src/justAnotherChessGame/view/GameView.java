@@ -98,7 +98,6 @@ public class GameView {
     }
     
     public static void addTakenpiece(Piece p) {
-        System.out.println("ADDING A PIECE");
         lists.addPiece(p);
     }
     

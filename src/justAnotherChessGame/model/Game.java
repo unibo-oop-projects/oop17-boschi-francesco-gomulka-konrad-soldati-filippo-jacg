@@ -16,7 +16,7 @@ public final class Game {
     
     private static Game istance;
     private ChessboardView chessboard;
-    private int turn;
+    private boolean turn;
     private MovesHistory moves;
     private ChessboardModel chesss;
     private Map<Pair<String,Boolean>, Integer> map = new HashMap<Pair<String,Boolean>, Integer>();
@@ -28,7 +28,7 @@ public final class Game {
         chesss = new ChessboardModel();
         BoardController.defineStartPositions(this.chessboard);
         this.chesss.setStartingBoard();   
-        this.turn = 0;
+        this.turn = true;
     }
     
     public static Game getIstance() {
@@ -54,6 +54,8 @@ public final class Game {
         //create the view with the loaded chessboard
         fillMap();
         fillGameList();
+        this.turn = moves.nextColor();
+        
     }
  
     private void fillGameList(){
@@ -67,7 +69,6 @@ public final class Game {
                 i = 1;
             } 
             for(; i - map.get(p) > 0; i--) {
-                System.out.println("adding a piece to the list xd");
                 BoardController.addTakenpiece(FileManagement.generatePiece(p.getKey(), p.getValue(), 0, 0));
             }          
         }
@@ -106,11 +107,10 @@ public final class Game {
                 }
             }
         }
-        System.out.println("Same saved");
         return result;
     }         
 
-    public int getTurn() {
+    public boolean getTurn() {
         return turn;
     }
 
@@ -127,7 +127,7 @@ public final class Game {
     }
     
     
-    public void setTurn(final int turn) {
+    public void setTurn(final boolean turn) {
         Game.getIstance().turn = turn;
     }
 
