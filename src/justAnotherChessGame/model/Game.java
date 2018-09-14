@@ -11,8 +11,6 @@ import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
-import justAnotherChessGame.model.movesModel;
-
 
 public final class Game {
     
@@ -25,7 +23,6 @@ public final class Game {
    
     private Game() {
         super();
-        System.out.println("Creating new game");
         this.chessboard = new ChessboardView(true);
         this.moves = new MovesHistory();
         chesss = new ChessboardModel();
@@ -47,17 +44,15 @@ public final class Game {
     }
        
     public void newGame() {
-        //initialize chessboard for model
-
         //border pane creation wich left and center sector
         GameView.creategameView(Game.getIstance().chessboard);
     }
     
     public void loadGame() {
         System.out.println("Loading game"); 
-        GameView.creategameView(Game.getIstance().chessboard);
+        GameView.creategameView(Game.getIstance().getChessBoard());
         //create the view with the loaded chessboard
-        //fillMap(list);
+        fillMap();
         fillGameList();
     }
  
@@ -72,13 +67,14 @@ public final class Game {
                 i = 1;
             } 
             for(; i - map.get(p) > 0; i--) {
+                System.out.println("adding a piece to the list xd");
                 BoardController.addTakenpiece(FileManagement.generatePiece(p.getKey(), p.getValue(), 0, 0));
             }          
         }
     }
     
     
-    private void fillMap(final List<Piece>list) {
+    private void fillMap() {
         boolean color;
         map.put(new Pair<String,Boolean>("King", true), 0);
         map.put(new Pair<String,Boolean>("King", false), 0);
@@ -93,14 +89,10 @@ public final class Game {
         map.put(new Pair<String,Boolean>("Pawn", true), 0);
         map.put(new Pair<String,Boolean>("Pawn", false), 0);
         Pair<String, Boolean> pa;
-        for(Piece p : list) {
+        for(Piece p : Game.getIstance().getChesss().getPieceOnBoard()) {
             color = p.getColor().equals("white")?true:false;
             pa = new Pair<String,Boolean>(p.getName(),color);
             map.put(pa, map.get(pa)+ 1);
-        }
-        
-        for(Pair<String, Boolean> p : map.keySet()) {
-            System.out.println(p.getKey() + " " + (p).getValue() + "" + map.get(p));
         }
     }
       

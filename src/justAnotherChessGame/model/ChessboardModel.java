@@ -1,6 +1,9 @@
 package justAnotherChessGame.model;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.util.Point;
@@ -73,6 +76,18 @@ public class ChessboardModel {
 		return true;
 	}
 	
+	public List<Piece> getPieceOnBoard(){
+	    List<Piece> result = new ArrayList<Piece>();
+	    for(int i = 0; i < BOARD_SIZE; i++) {
+	        for(int j = 0; j < BOARD_SIZE; j++) {
+	            if(board[i][j] != null) {
+	                result.add(board[i][j]);
+	            }
+	        }
+	    }
+	    return result;
+	}
+	
 	/*
 	public boolean move(int x1, int y1, int x2, int y2) {
 		
@@ -113,7 +128,7 @@ public class ChessboardModel {
             return; 
         }
         
-        board[newb.getX()][newb.getY()] = getSquare(oldb);
+        board[newb.getX()][newb.getY()] = getSquare(oldb);    
         board[oldb.getX()][oldb.getY()] = null;
         //Update the log list
         //TODO: Log With Points

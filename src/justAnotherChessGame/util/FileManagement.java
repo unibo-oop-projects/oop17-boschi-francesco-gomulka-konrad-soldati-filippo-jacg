@@ -3,7 +3,6 @@ package justAnotherChessGame.util;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.jdom2.*;
@@ -13,7 +12,7 @@ import org.jdom2.output.XMLOutputter;
 
 import javafx.application.Platform;
 import justAnotherChessGame.model.Bishop;
-import justAnotherChessGame.model.ChessboardModel;
+
 import justAnotherChessGame.model.Game;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
@@ -23,7 +22,7 @@ import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
-import justAnotherChessGame.view.ChessboardView;
+
 public class FileManagement {
 
     public static void saveOnFile(File file, MovesHistory moves){
@@ -59,8 +58,6 @@ public class FileManagement {
     
     public static void loadFromFile(File xmlFile) {
         final SAXBuilder builder = new SAXBuilder();
-        ChessboardModel chess = new ChessboardModel();
-        ChessboardView chess1 = new ChessboardView(true);
         Game.getIstance();
         try {
             final Document document = (Document) builder.build(xmlFile);
