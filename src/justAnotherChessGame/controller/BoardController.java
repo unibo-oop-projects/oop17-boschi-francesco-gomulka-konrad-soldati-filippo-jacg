@@ -6,6 +6,7 @@ import java.util.List;
 
 import javafx.util.Pair;
 import justAnotherChessGame.model.Bishop;
+import justAnotherChessGame.model.Game;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;
@@ -15,7 +16,6 @@ import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.model.movesModel;
 import justAnotherChessGame.util.FileManagement;
-import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.CheckMateView;
 import justAnotherChessGame.view.ChessboardView;
@@ -156,7 +156,7 @@ public final class BoardController {
     }
     
     public static void saveGame(File file) {
-        FileManagement.saveOnFile(file);
+        FileManagement.saveOnFile(file, Game.getIstance().getHistory());
     }
     
     private static void ClickedSpace(final BoxView s){
@@ -182,7 +182,10 @@ public final class BoardController {
     }
     
     public static void addLog(Piece p, Pair<Integer, Integer> start) {
+        //Add log to the view
         GameView.addLog(p, start);
+        //add log to the model
+        Game.getIstance().getHistory().addMove(new MoveInfo(start.getKey(), start.getValue(), p.getX(), p.getY()));
     }
     
     public static BoxView getClickedSpace() {

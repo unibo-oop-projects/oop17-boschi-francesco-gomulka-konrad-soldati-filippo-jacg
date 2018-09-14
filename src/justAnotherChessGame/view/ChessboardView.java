@@ -2,6 +2,7 @@ package justAnotherChessGame.view;
 
 import javafx.scene.layout.GridPane;
 import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 
 public class ChessboardView extends GridPane {
@@ -44,6 +45,12 @@ public class ChessboardView extends GridPane {
                     table[x][y].setDisable(true);
                 }
             }
+	}
+	
+	public void makeMove(MoveInfo m) {
+	    addPiece(m.getNewX(), m.getNewY(), table[m.getOldX()][m.getOldY()].getPiece());	    
+	    table[m.getOldX()][m.getOldY()].drawPiece(null);
+	    table[m.getOldX()][m.getOldY()].drawPiece(table[m.getOldX()][m.getOldY()].getPiece());
 	}
 	
 	public void addPiece(int x, int y, Piece p) {

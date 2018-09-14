@@ -1,13 +1,9 @@
 package justAnotherChessGame.model;
 
-import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.util.Point;
-
 import java.util.ArrayList;
 import java.util.List;
-
-import javafx.util.Pair;
 
 
 public class movesModel {
@@ -21,14 +17,13 @@ public class movesModel {
     */
 	
     private static final String PAWN = "Pawn";
-    private static ChessboardModel board = new ChessboardModel();
 	
 	public static void Initialize(){
-		board.getStartingBoard();
+		//Game.getIstance().getChesss().setStartingBoard();
 	}
 	
 	public static void Initialize(ChessboardModel saved){
-		//TODO: Restore a previous chessboard
+	    //TODO: Restore a previous chessboard
 	}
     
     public static List<MoveInfo> possibleMoves(int x,int y) {
@@ -50,7 +45,7 @@ public class movesModel {
     	}
     	
     	try { 
-            piece = board.getSquare(p);
+            piece = Game.getIstance().getChesss().getSquare(p);
         } catch (NullPointerException e) { 
             return null; 
         }
@@ -77,7 +72,7 @@ public class movesModel {
                      
                      //try to get the space
                      try {
-                    	 temp = board.getSquare((x + stretchedMoveX),(y + stretchedMoveY));
+                    	 temp = Game.getIstance().getChesss().getSquare((x + stretchedMoveX),(y + stretchedMoveY));
                     	 
                     	 //if in the new space there's a piece
                     	 if(temp != null) {
@@ -141,7 +136,7 @@ public class movesModel {
     
     public static void Move(MoveInfo move)
     {
-    	board.Move(move);
+    	Game.getIstance().getChesss().Move(move);
     }
     
 	//simulate the move locally to check the king
@@ -152,7 +147,7 @@ public class movesModel {
             return false; 
         }
         
-        Piece[][] localBoard = board.getBoard();
+        Piece[][] localBoard = Game.getIstance().getChesss().getBoard();
 
         Point oldb = new Point(move.getOldX(),move.getOldY());
         Point newb = new Point(move.getNewX(),move.getNewY());    
@@ -184,7 +179,7 @@ public class movesModel {
         localBoard[newb.getX()][newb.getY()].setY(newb.getY());
         localBoard[oldb.getX()][oldb.getY()] = null;
         
-        if(kingCheck(localBoard[newb.getX()][newb.getY()].isWhite() ? board.getKing(true) : board.getKing(false))){
+        if(kingCheck(localBoard[newb.getX()][newb.getY()].isWhite() ? Game.getIstance().getChesss().getKing(true) : Game.getIstance().getChesss().getKing(false))){
         	localBoard[oldb.getX()][oldb.getY()] = localBoard[newb.getX()][newb.getY()];
         	localBoard[oldb.getX()][oldb.getY()].setX(oldb.getX());
         	localBoard[oldb.getX()][oldb.getY()].setY(oldb.getY());
@@ -230,14 +225,14 @@ public class movesModel {
     		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
     		
     		//if its on board and the space is free
-    		while(p.onBoard() && board.getSquare(p) == null){
+    		while(p.onBoard() && Game.getIstance().getChesss().getSquare(p) == null){
     			p.x+=m.getX();
     			p.y+=m.getY();
     		}
     		
 			if(p.onBoard()){
 				//if the piece in next position can eat the king false
-				if(board.getSquare(p) != null && board.getSquare(p).color != king.color && board.getSquare(p).canMoveTo(king.getX(), king.getY())) {
+				if(Game.getIstance().getChesss().getSquare(p) != null && Game.getIstance().getChesss().getSquare(p).color != king.color && Game.getIstance().getChesss().getSquare(p).canMoveTo(king.getX(), king.getY())) {
 					return false;
 				}
 			} 		
@@ -256,7 +251,7 @@ public class movesModel {
     	for(final Moves m : mosse){
     		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
 			if(p.onBoard()){
-				if(board.getSquare(p) != null && board.getSquare(p).color != king.color && board.getSquare(p).getName() == "Knight") {
+				if(Game.getIstance().getChesss().getSquare(p) != null && Game.getIstance().getChesss().getSquare(p).color != king.color && Game.getIstance().getChesss().getSquare(p).getName() == "Knight") {
 					return false;
 				}
 			}	

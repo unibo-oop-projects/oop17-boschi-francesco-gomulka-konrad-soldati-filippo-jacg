@@ -16,45 +16,48 @@ import justAnotherChessGame.model.movesModel;
 
 public final class Game {
     
-    private static Game istanza;
+    private static Game istance;
     private ChessboardView chessboard;
     private int turn;
+    private MovesHistory moves;
+    private ChessboardModel chesss;
     private Map<Pair<String,Boolean>, Integer> map = new HashMap<Pair<String,Boolean>, Integer>();
    
     private Game() {
         super();
-        this.chessboard = null;
+        System.out.println("Creating new game");
+        this.chessboard = new ChessboardView(true);
+        this.moves = new MovesHistory();
+        chesss = new ChessboardModel();
+        BoardController.defineStartPositions(this.chessboard);
+        this.chesss.setStartingBoard();   
         this.turn = 0;
     }
     
     public static Game getIstance() {
         //System.out.println(main);
-        if(istanza == null) {
-            istanza = new Game();
+        if(istance == null) {
+            istance = new Game();
         }
-        return istanza;
+        return istance;
     }
     
     public static void endGame() {
-        Game.istanza = null;
+        Game.istance = null;
     }
        
     public void newGame() {
-        //chessboard creation
-        Game.getIstance().chessboard = new ChessboardView(true);
         //initialize chessboard for model
-        movesModel.Initialize();
-        
-        BoardController.defineStartPositions(Game.getIstance().chessboard);
+
         //border pane creation wich left and center sector
         GameView.creategameView(Game.getIstance().chessboard);
     }
     
-    public void loadGame(final List<Piece>list) {
-        Game.getIstance().chessboard = new ChessboardView(true);
-        BoardController.loadPositions(list, Game.getIstance().chessboard);
+    public void loadGame() {
+        System.out.println("Loading game"); 
         GameView.creategameView(Game.getIstance().chessboard);
-        fillMap(list);
+        //create the view with the loaded chessboard
+        //fillMap(list);
         fillGameList();
     }
  
@@ -119,8 +122,31 @@ public final class Game {
         return turn;
     }
 
+    public MovesHistory getHistory() {
+        return moves;
+    }
+    
+    public ChessboardModel getChesss() {
+        return this.chesss;
+    }
+    
+    public ChessboardView getChessBoard() {
+        return this.chessboard;
+    }
+    
+    
     public void setTurn(final int turn) {
         Game.getIstance().turn = turn;
+    }
+
+    public void setChessboard(ChessboardView chessboard) {
+        this.chessboard = chessboard;
+    }
+
+    public void setChesss(ChessboardModel chesss) {
+        this.chesss = chesss;
     }   
+    
+    
     
 }

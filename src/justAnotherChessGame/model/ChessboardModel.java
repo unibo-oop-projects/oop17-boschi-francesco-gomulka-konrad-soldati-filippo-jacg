@@ -1,6 +1,5 @@
 package justAnotherChessGame.model;
 
-import java.util.ArrayList;
 
 import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
@@ -28,7 +27,7 @@ public class ChessboardModel {
 		return bking;
 	}
 	
-	static public ChessboardModel getStartingBoard() {
+	public ChessboardModel setStartingBoard() {
 		//Assumes that a canonical board has a BOARD_SIZE of 8.
 		//TODO: either generalize everything or leave this as is
 		ChessboardModel board = new ChessboardModel();
@@ -88,7 +87,7 @@ public class ChessboardModel {
 		return false;
 	}*/
 	
-	public static void Move(MoveInfo move)
+	public void Move(MoveInfo move)
     {
         // Check for null move
         if (move == null) { 
@@ -118,10 +117,10 @@ public class ChessboardModel {
         board[oldb.getX()][oldb.getY()] = null;
         //Update the log list
         //TODO: Log With Points
-        BoardController.addLog(getSquare(newb), new Pair<Integer, Integer>(move.getOldX(), move.getOldY()));
         getSquare(newb).setMoved(true);
         getSquare(newb).setX(move.getNewX());
         getSquare(newb).setY(move.getNewY());
+        BoardController.addLog(getSquare(newb), new Pair<Integer, Integer>(move.getOldX(), move.getOldY()));
         return;
     }
 	
@@ -129,7 +128,7 @@ public class ChessboardModel {
 		return board[x][y];
 	}
 	
-	public static Piece getSquare(Point p) {
+	public Piece getSquare(Point p) {
 		return board[p.getX()][p.getY()];
 	}
 }
