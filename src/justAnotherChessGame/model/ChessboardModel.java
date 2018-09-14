@@ -44,7 +44,7 @@ public class ChessboardModel {
 			board.addPiece(new Rook(color, -1, -1), 7, color ? 0 : 7);
 			//Insert knights
 			board.addPiece(new Knight(color, -1, -1), 1, color ? 0 : 7);
-			board.addPiece(new Rook(color, -1, -1), 6, color ? 0 : 7);
+			board.addPiece(new Knight(color, -1, -1), 6, color ? 0 : 7);
 			//Insert bishop
 			board.addPiece(new Bishop(color, -1, -1), 2, color ? 0 : 7);
 			board.addPiece(new Bishop(color, -1, -1), 5, color ? 0 : 7);
