@@ -4,10 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
-import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
