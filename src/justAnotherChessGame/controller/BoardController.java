@@ -154,7 +154,8 @@ public final class BoardController {
         box.drawPiece(p);
     }
     
-    public static void askForPromotion(ChessboardView chess, Point p) {
+    public static void askForPromotion(ChessboardView chess, Point p ,Piece temp) {
+    	chess.getTable()[p.x][p.y].drawPiece(temp);
         PiecePromotionView.createPromotionView(chess.getTable()[p.x][p.y]);
     }
     
