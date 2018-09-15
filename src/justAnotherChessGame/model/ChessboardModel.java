@@ -135,6 +135,11 @@ public class ChessboardModel {
         getSquare(newb).setMoved(true);
         getSquare(newb).setX(move.getNewX());
         getSquare(newb).setY(move.getNewY());
+        
+        if(getSquare(newb).getName().equals("Pawn") && newb.getY() == (getSquare(newb).isWhite() ? (BOARD_SIZE -1) : 0)) {
+        	BoardController.askForPromotion(Game.getIstance().getChessBoard(), newb);
+        }
+        
         BoardController.addLog(getSquare(newb), new Pair<Integer, Integer>(move.getOldX(), move.getOldY()));
         return;
     }

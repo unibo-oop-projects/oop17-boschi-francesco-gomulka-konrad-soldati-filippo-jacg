@@ -53,7 +53,7 @@ public class PiecePromotionView {
         final ListView<String> listview = new ListView<String>();
         root.setCenter(listview);
         listview.setOrientation(Orientation.HORIZONTAL);
-        if (!box.getPiece().getColor().equals("white")) {
+        if (!box.getPiece().isWhite()) {
             color = false;
             list = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
         } else {

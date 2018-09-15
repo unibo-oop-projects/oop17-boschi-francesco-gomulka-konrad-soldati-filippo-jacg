@@ -14,8 +14,10 @@ import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
+import justAnotherChessGame.model.SpecialMoves;
 import justAnotherChessGame.model.movesModel;
 import justAnotherChessGame.util.FileManagement;
+import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.CheckMateView;
 import justAnotherChessGame.view.ChessboardView;
@@ -148,11 +150,12 @@ public final class BoardController {
     }
     
     public static void promotePiece(BoxView box, Piece p) {
+    	SpecialMoves.piecePromote(new Point(p.getX(),p.getY()),p.isWhite(),p.getClass());
         box.drawPiece(p);
     }
     
-    public static void askForPromotion(BoxView box) {
-        PiecePromotionView.createPromotionView(box);
+    public static void askForPromotion(ChessboardView chess, Point p) {
+        PiecePromotionView.createPromotionView(chess.getTable()[p.x][p.y]);
     }
     
     public static void saveGame(File file) {

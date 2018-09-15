@@ -1,6 +1,5 @@
 package justAnotherChessGame.model;
 
-import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.util.Point;
 import java.util.ArrayList;
 import java.util.List;
@@ -8,8 +7,9 @@ import java.util.List;
 
 public class movesModel {
     
-    /*
     private static final String KING = "King";
+    
+    /*
     private static final String ROOK = "Rook";
     private static final String QUEEN = "Queen";
     private static final String BISHOP = "Bishop";
@@ -72,6 +72,11 @@ public class movesModel {
                      
                      //try to get the space
                      try {
+                    	 
+                    	 if(!new Point((x + stretchedMoveX),(y + stretchedMoveY)).onBoard()) {
+                    		 break;
+                    	 }
+                    	 
                     	 temp = Game.getIstance().getChesss().getSquare((x + stretchedMoveX),(y + stretchedMoveY));
                     	 
                     	 //if in the new space there's a piece
@@ -130,6 +135,12 @@ public class movesModel {
              }
     	}
     	
+        if(piece.getName() == KING){
+        	List<MoveInfo> castling = SpecialMoves.checkCastling((King)piece);
+        	if(castling != null) {
+        		System.out.println("Castling");
+        	}
+        }        
     	return result;
     	
     }  
@@ -206,7 +217,7 @@ public class movesModel {
     	}
     }        	   
 	
-	private static boolean kingCheck(King king){
+	public static boolean kingCheck(King king){
     	//check the king
     	ArrayList<Moves> mosse = new ArrayList<Moves>();
     	Point p;
