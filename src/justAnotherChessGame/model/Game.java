@@ -19,7 +19,8 @@ public final class Game {
     private boolean turn;
     private MovesHistory moves;
     private ChessboardModel chesss;
-    private Map<Pair<String,Boolean>, Integer> map = new HashMap<Pair<String,Boolean>, Integer>();
+    //private Map<Pair<String,Boolean>, Integer> map = new HashMap<Pair<String,Boolean>, Integer>();
+    private Map<Piece,Integer> map = new HashMap<Piece,Integer>();
    
     private Game() {
         super();
@@ -57,46 +58,46 @@ public final class Game {
         this.turn = moves.nextColor();
         
     }
- 
+    
     private void fillGameList(){
         int i;
-        for(Pair<String, Boolean> p : map.keySet()) {
-            if(p.getKey() == "Rook" || p.getKey() == "Bishop" || p.getKey() == "Knight") {
+        for(Piece p : map.keySet()) {
+            if(p.getName().equals("Rook") || p.getName().equals("Knight") || p.getName().equals("Bishop")) {
                 i=2;
-            } else if(p.getKey() == "Pawn") {
+            } else if(p.getName().equals("Pawn")) {
                 i = 8;
             } else {
                 i = 1;
             } 
             for(; i - map.get(p) > 0; i--) {
-                BoardController.addTakenpiece(FileManagement.generatePiece(p.getKey(), p.getValue(), 0, 0));
+                BoardController.addTakenpiece(p);
             }          
         }
     }
     
     
     private void fillMap() {
-        boolean color;
-        map.put(new Pair<String,Boolean>("King", true), 0);
-        map.put(new Pair<String,Boolean>("King", false), 0);
-        map.put(new Pair<String,Boolean>("Queen", true), 0);
-        map.put(new Pair<String,Boolean>("Queen", false), 0);
-        map.put(new Pair<String,Boolean>("Bishop", true), 0);
-        map.put(new Pair<String,Boolean>("Bishop", false), 0);
-        map.put(new Pair<String,Boolean>("Knight", true), 0);
-        map.put(new Pair<String,Boolean>("Knight", false), 0);
-        map.put(new Pair<String,Boolean>("Rook", true), 0);
-        map.put(new Pair<String,Boolean>("Rook", false), 0);
-        map.put(new Pair<String,Boolean>("Pawn", true), 0);
-        map.put(new Pair<String,Boolean>("Pawn", false), 0);
-        Pair<String, Boolean> pa;
+        initializeMap();
         for(Piece p : Game.getIstance().getChesss().getPieceOnBoard()) {
-            color = p.getColor().equals("white")?true:false;
-            pa = new Pair<String,Boolean>(p.getName(),color);
-            map.put(pa, map.get(pa)+ 1);
+            map.put(p, map.get(p)+ 1);
         }
     }
-      
+    
+    private void initializeMap() {
+        map.put(new King(true, 0 , 0), 0);
+        map.put(new King(false, 0 , 0), 0);
+        map.put(new Queen(true, 0 , 0), 0);
+        map.put(new Queen(false, 0 , 0), 0);
+        map.put(new Bishop(true, 0 , 0), 0);
+        map.put(new Bishop(false, 0 , 0), 0);
+        map.put(new Knight(true, 0 , 0), 0);
+        map.put(new Knight(false, 0 , 0), 0);
+        map.put(new Rook(true, 0 , 0), 0);
+        map.put(new Rook(false, 0 , 0), 0);
+        map.put(new Pawn(true, 0 , 0), 0);
+        map.put(new Pawn(false, 0 , 0), 0);
+    }
+    
     public List<Piece> saveChessboardState() {
         final List<Piece> result = new ArrayList<Piece>();
         final BoxView[][]table = Game.getIstance().chessboard.getTable();

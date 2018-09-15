@@ -97,6 +97,53 @@ public abstract class Piece {
 		return false;
     }
     
+    @Override
+    public int hashCode() {
+        int result = 0;
+        switch(this.getName()) {
+            case "King":{
+                //System.out.println("case1");
+                result += 1;
+                break;
+            }
+            case "Queen":{
+                //System.out.println("case2");
+                result += 2;
+                break;
+            }
+            case "Bishop":{
+                //System.out.println("case3");
+                result += 3;
+                break;
+            }
+            case "Knight":{
+                //System.out.println("case4");
+                result += 4;
+                break;
+            }
+            case "Rook":{
+                //System.out.println("case5");
+                result += 5;
+                break;
+            }
+            case "Pawn":{
+                //System.out.println("case6");
+                result += 6;
+                break;
+            }
+        }
+        if(this.isWhite()) {
+            result += 20;
+        } else {
+            result += 30;
+        }
+        return result;
+    }
+    
+    @Override
+    public boolean equals(Object obj) {
+        return this.hashCode() == obj.hashCode();
+    }
 
     protected abstract Moves[] getMoves();
     protected abstract boolean usesSingleMove();
