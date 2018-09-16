@@ -59,8 +59,7 @@ public abstract class Piece {
         return (this.getName() + " " + this.getColor());
     }
     
-    protected static boolean onBoard(int x,int y)
-    {
+    protected static boolean onBoard(int x,int y){
     	if(x<8 && x>=0 && y<8 && y>=0)
     		return true;
     	return false;
@@ -81,8 +80,7 @@ public abstract class Piece {
 	    				return true;
 	    			}
     			}
-    		}
-    		else { 			
+    		} else { 			
 	    		while(onBoard(x,y)){
 	    			x+=m.getX();
 	    			y+=m.getY();

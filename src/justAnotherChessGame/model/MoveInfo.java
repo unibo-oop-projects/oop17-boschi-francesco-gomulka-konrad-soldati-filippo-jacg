@@ -4,9 +4,6 @@ import java.io.Serializable;
 
 public class MoveInfo implements Serializable
 {
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
     private int oldX;
     private int newX;

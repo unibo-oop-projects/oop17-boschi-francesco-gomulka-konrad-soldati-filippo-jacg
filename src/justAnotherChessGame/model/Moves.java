@@ -42,8 +42,7 @@ public enum Moves {
 	    this.y = y; 
 	}
 	
-	private Moves(final int x, final int y)
-	{
+	private Moves(final int x, final int y){
 		this.x = x;
 		this.y = y;
 	}

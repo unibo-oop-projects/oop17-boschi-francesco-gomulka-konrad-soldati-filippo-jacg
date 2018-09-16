@@ -25,8 +25,7 @@ public class Point {
         this.y = y; 
     }
 	
-    public boolean onBoard()
-    {
+    public boolean onBoard(){
     	if(x<8 && x>=0 && y<8 && y>=0) {
     		return true;
     	}

@@ -60,8 +60,7 @@ public class movesModel {
     	for(final Moves m : piece.getMoves()){
     		hasCollided = false;
             
-             for(int i = 1; i <= multiMoveCount; i++)
-             {
+             for(int i = 1; i <= multiMoveCount; i++){
                      if(hasCollided) {
                     	 break;
                      }
@@ -145,8 +144,7 @@ public class movesModel {
     	
     }  
     
-    public static void Move(MoveInfo move)
-    {
+    public static void Move(MoveInfo move){
     	Game.getIstance().getChesss().Move(move);
     }
     
@@ -207,12 +205,10 @@ public class movesModel {
     }    
 
     //check if the square has a different x
-    private static boolean pawnReachable(MoveInfo move)
-    {
+    private static boolean pawnReachable(MoveInfo move){
     	if(move.getGapX() != 0) {
     		return true;
-    	}
-    	else {
+    	} else {
     		return false;
     	}
     }        	   

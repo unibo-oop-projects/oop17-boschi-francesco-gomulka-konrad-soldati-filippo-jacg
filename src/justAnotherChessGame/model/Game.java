@@ -66,6 +66,7 @@ public final class Game {
             } else {
                 i = 1;
             } 
+            
             for(; i - map.get(p) > 0; i--) {
                 BoardController.addTakenpiece(p);
             }          

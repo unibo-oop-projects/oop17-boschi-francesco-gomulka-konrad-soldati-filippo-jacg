@@ -22,8 +22,7 @@ public class ChessboardModel {
 		return board;
 	}
 	
-	public King getKing(boolean white)
-	{
+	public King getKing(boolean white){
 		if(white) {
 			return wking;
 		}
@@ -54,9 +53,7 @@ public class ChessboardModel {
 			board.addPiece(new Queen(color, -1, -1), 3, color ? 0 : 7);
 			if(color) {
 				board.addPiece(wking = new King(color, -1, -1), 4, color ? 0 : 7);
-			}
-			else
-			{
+			} else{
 				board.addPiece(bking = new King(color, -1, -1), 4, color ? 0 : 7);
 			}
 		}
@@ -102,8 +99,7 @@ public class ChessboardModel {
 		return false;
 	}*/
 	
-	public void Move(MoveInfo move)
-    {
+	public void Move(MoveInfo move){
         // Check for null move
         if (move == null) { 
             return; 

@@ -32,8 +32,7 @@ public class Pawn extends Piece
     		if(!moved) {
     			temp.add(Moves.UP2);
     		}
-    	}
-    	else{
+    	} else{
     		//in order to capture other pieces
     		temp.add(Moves.DOWN_RIGHT);
     		temp.add(Moves.DOWN_LEFT);
@@ -51,19 +50,18 @@ public class Pawn extends Piece
     	return pawnm;
     }
     
-    public boolean canMoveTo(int finalx,int finaly)
-    {    	
+    public boolean canMoveTo(int finalx,int finaly){    	
     	final ArrayList<Moves> temp = new ArrayList<Moves>();
     	int x,y;
     	
     	if(this.color){
     		temp.add(Moves.UP_RIGHT);
     		temp.add(Moves.UP_LEFT);
-    	}
-    	else{
+    	} else{
     		temp.add(Moves.DOWN_RIGHT);
     		temp.add(Moves.DOWN_LEFT);
     	}
+    	
     	for(final Moves m : temp){
     		x=this.getX()+m.getX();
     		y=this.getY()+m.getY();

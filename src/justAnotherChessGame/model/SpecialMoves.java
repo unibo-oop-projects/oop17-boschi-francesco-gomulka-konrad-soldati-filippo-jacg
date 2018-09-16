@@ -47,6 +47,7 @@ public class SpecialMoves {
 				break;
 			}
 		}
+		
 		if(result.size() > 0) {
 			return result;
 		}
