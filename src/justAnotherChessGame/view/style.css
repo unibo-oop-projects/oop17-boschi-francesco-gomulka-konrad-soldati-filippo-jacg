@@ -28,6 +28,12 @@
 	-fx-border-style: solid;
 }
 
+.indList .list-cell{
+	-fx-background-color: null;
+	-fx-padding: 0px 21px 0px 21px;
+	-fx-background-insets: 0px, 2px ;
+}
+
 .transpList .list-cell{
 	-fx-background-color: null;
 	-fx-font-size: 130%;
@@ -55,6 +61,13 @@
 .oBorderList .scroll-bar:horizontal .decrement-arrow,
 .oBorderList .scroll-bar:horizontal .increment-button,
 .oBorderList .scroll-bar:horizontal .decrement-button {
+    -fx-padding:0;
+}
+
+.indList .scroll-bar:horizontal .increment-arrow,
+.indList .scroll-bar:horizontal .decrement-arrow,
+.indList .scroll-bar:horizontal .increment-button,
+.indList .scroll-bar:horizontal .decrement-button {
     -fx-padding:0;
 }
 

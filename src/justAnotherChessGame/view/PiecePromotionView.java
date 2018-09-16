@@ -37,7 +37,7 @@ import justAnotherChessGame.util.ImageGenerator;
 public class PiecePromotionView {
     private static boolean readyToClose = false;
     public static void createPromotionView(final BoxView box) {
-        final List<String>staticList = Arrays.asList("King", "Queen", "Bishop", "Knight", "Rook");
+        final List<String>staticList = Arrays.asList("Queen", "Bishop", "Knight", "Rook");
         final Stage stage = new Stage();
         final BorderPane root = new BorderPane();
         final Scene scene = new Scene(root);
@@ -55,15 +55,15 @@ public class PiecePromotionView {
         listview.setOrientation(Orientation.HORIZONTAL);
         if (!box.getPiece().isWhite()) {
             color = false;
-            list = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
+            list = Arrays.asList("black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
         } else {
             color = true;
-            list = Arrays.asList("white_tKing", "white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
+            list = Arrays.asList("white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
         }
         for (final String s : list) {
             listview.getItems().add(s);
         }
-        listview.getStyleClass().add("transpList");
+        listview.getStyleClass().add("indList");
         listview.setCellFactory(e -> new ListCell<String>() {
             private ImageView imageView = new ImageView();
             @Override
