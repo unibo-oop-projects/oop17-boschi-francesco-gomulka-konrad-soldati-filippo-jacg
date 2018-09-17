@@ -32,6 +32,9 @@ public final class BoardController {
 	public static Player whitePlayer;
 	public static Player blackPlayer;
 	
+	//TODO: make non static reference
+	public static ChessboardView cb;
+	
 	//TODO: no longer use statically
     private static BoxView clickedSpace;
     private static List<BoxView> reachableSpaces = new ArrayList<BoxView>();
@@ -41,6 +44,8 @@ public final class BoardController {
     }
     
     public static void defineStartPositions(ChessboardView chessboard) {
+    	//TODO: remove this cheap trick and move this assignment to constructor
+    	cb = chessboard;
         // white pieces
         chessboard.addPiece( 0, 0, new Rook(true, 0, 0) );
         chessboard.addPiece( 1, 0, new Knight(true, 1, 0) );
@@ -120,7 +125,6 @@ public final class BoardController {
 	        else if(reachableSpaces.contains(newSpace)){
         		Player owner = (clickedSpace.getPiece().isWhite()) ? whitePlayer : blackPlayer;
         		owner.requestMove(move);
-        		drawMove(chessboard,move);
 	        	BoardController.ClickedSpace(null);
 	        	for(BoxView res : reachableSpaces) {
                     res.notReachableBox();
@@ -135,8 +139,10 @@ public final class BoardController {
                     res.notReachableBox();
                 }
                 reachableSpaces.clear();
+                //TODO: ask Flavio about this part
+                Piece pi = chessboard[x][y].getPiece();
                 //TODO: make call to player
-                Player owner = (clickedSpace.getPiece().isWhite()) ? whitePlayer : blackPlayer;
+                Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
                 for(MoveInfo res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))){
                 	Point p = res.getTo();
                     chessboard[p.getX()][p.getY()].reachableBox();
@@ -153,10 +159,14 @@ public final class BoardController {
     }
     
     public static void drawMove(BoxView[][] chessboard,MoveInfo move) {
+    	//TODO: remove dbg prints
+    	System.out.println("drawing move");
     	Point from = move.getFrom();
     	Point to = move.getTo();
+    	System.out.println("still drawing");
     	chessboard[to.getX()][to.getY()].drawPiece(chessboard[from.getX()][from.getY()].getPiece());
     	chessboard[from.getX()][from.getY()].drawPiece(null);
+    	System.out.println("done drawing");
     }
     
     public static void promotePiece(BoxView box, Piece p) {
@@ -205,4 +215,8 @@ public final class BoardController {
     private static void setClickedSpace(BoxView b) {
         BoardController.clickedSpace = b;
     }
+
+	public static void notifyMove(MoveInfo m) {
+		drawMove(cb.getTable(), m);
+	}
 }

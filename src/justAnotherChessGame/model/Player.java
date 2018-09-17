@@ -4,8 +4,8 @@ import java.util.List;
 import justAnotherChessGame.util.Point;
 
 public abstract class Player {
-	private boolean color;
-	private GameModel game;
+	protected boolean color;
+	protected GameModel game;
 	public boolean getColor() {
 		return this.color;
 	}

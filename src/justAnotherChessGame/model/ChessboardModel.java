@@ -29,7 +29,7 @@ public class ChessboardModel {
         return bking;
     }
     
-    public ChessboardModel setStartingBoard() {
+    static public ChessboardModel getStartingBoard() {
         //Assumes that a canonical board has a BOARD_SIZE of 8.
         //TODO: either generalize everything or leave this as is
         ChessboardModel board = new ChessboardModel();

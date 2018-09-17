@@ -25,7 +25,7 @@ public final class Game {
         this.moves = new MovesHistory();
         chesss = new ChessboardModel();
         BoardController.defineStartPositions(this.chessboard);
-        this.chesss.setStartingBoard();   
+        chesss = ChessboardModel.getStartingBoard();   
         this.turn = true;
     }
     

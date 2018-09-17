@@ -1,6 +1,7 @@
 package justAnotherChessGame.model;
 
 import justAnotherChessGame.util.Point;
+import justAnotherChessGame.model.ChessboardModel;
 import java.util.*;
 
 /*
@@ -18,18 +19,36 @@ import java.util.*;
  */
 
 public class GameModel {
-	private Player whitePlayer;
-	private Player blackPlayer;
+	//TODO: make private and add setter/getter
+	public Player whitePlayer;
+	public Player blackPlayer;
 	private ChessboardModel board;
 	private MovesHistory history;
+	public GameModel() {
+		history = new MovesHistory();
+		//TODO: why so many todos? Make a proper constructor for standard chessboard...
+		board = ChessboardModel.getStartingBoard();
+	}
 	public void requestMove(MoveInfo m) {
+		//Check turn validity
+		//TODO: avoid possible exceptions
+		if(board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
+			return;
+		}
 		//TODO: add security checks
 		if(board.move(m)) {
+			//TODO: remove dbg prints
+			System.out.println("check passed");
 			history.addMove(m);
 			//TODO: make notify a-sync
+			System.out.println("notify white");
 			whitePlayer.notifyMove(m);
+			System.out.println("notify black");
 			blackPlayer.notifyMove(m);
 			//TODO: check for check/stale mate and notify it
+		}else {
+			//TODO: Shall we do anything when game gets a bad request?
+			System.out.println("Check not passed");			
 		}
 	}
 	public List<MoveInfo> getValidMoves(Point p){
