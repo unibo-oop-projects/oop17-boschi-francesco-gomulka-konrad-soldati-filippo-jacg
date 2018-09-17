@@ -132,11 +132,6 @@ public class ChessboardModel {
     	return p != null && p instanceof King;
     }
     
-    //TODO: this should be deprecated
-    public Piece getSquare(int x, int y) {
-        return board[x][y];
-    }
-    
     public Piece getSquare(Point p) {
         return board[p.getX()][p.getY()];
     }

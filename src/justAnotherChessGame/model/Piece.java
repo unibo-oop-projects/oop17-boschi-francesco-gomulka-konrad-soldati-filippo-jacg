@@ -1,10 +1,11 @@
 package justAnotherChessGame.model;
 
+import justAnotherChessGame.util.Point;
+
 public abstract class Piece {
     protected boolean moved;
     protected boolean color;
-    protected int x;
-    protected int y;
+    protected Point point;
 
     // validMoves
 
@@ -12,26 +13,35 @@ public abstract class Piece {
         this.color = color;
         //initializing variables to false
         moved = false;
-        this.x = x;
-        this.y = y;
+        point = new Point(x, y);
     }
 
     public int getX(){ 
-        return x; 
+        return point.getX();
     }
     
     public void setX(final int x){ 
-        this.x = x; 
+    	point.setX(x);
     }
 
     public int getY(){ 
-        return y; 
+        return point.getY();
     }
 	
     public void setY(final int y){ 
-        this.y = y; 
+        point.setY(y);
     }
     
+    public void setPoint(Point p) {
+    	point.setX(p.getX());
+    	point.setY(p.getY());
+    }
+    
+
+	public Point getPoint() {
+		return point;
+	}
+	
     public boolean getMoved() {
         return this.moved;
     }
@@ -146,4 +156,5 @@ public abstract class Piece {
     protected abstract Moves[] getMoves();
     protected abstract boolean usesSingleMove();
     public abstract String getName();
+
 }

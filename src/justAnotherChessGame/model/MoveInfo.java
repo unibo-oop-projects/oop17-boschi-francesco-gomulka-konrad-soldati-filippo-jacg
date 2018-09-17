@@ -10,12 +10,12 @@ public class MoveInfo implements Serializable
     
     //TODO: embed moved Pieces. This is import for both Moves reversing and move displaying...
 
-    public MoveInfo(final int oldX, final int oldY, final int newX, final int newY) {
-        from = new Point(oldX, oldY);
-        to = new Point(newX, newY);
+    public MoveInfo(Point from, Point to) {
+    	this.from = from;
+    	this.to = to;
     }
 
-    public String toString(){
+	public String toString(){
         return (getCharLabel(from.getX()+1) + (from.getX()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)); 
     }
 

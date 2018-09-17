@@ -31,8 +31,7 @@ public class MovesChecker {
     	
     	 //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
         int multiMoveCount;
-        int stretchedMoveX;
-        int stretchedMoveY;
+        Point stretchedMove;
         boolean hasCollided;
         Piece temp;
         MoveInfo possiblemove;
@@ -63,17 +62,16 @@ public class MovesChecker {
                      }
                      
                      //calculate the move length
-                     stretchedMoveX = m.getX() * i;
-                     stretchedMoveY = m.getY() * i;
+                     stretchedMove = Point.mul(new Point(m.getX(), m.getY()), i);
                      
                      //try to get the space
                      try {
-                    	 
-                    	 if(!new Point((x + stretchedMoveX),(y + stretchedMoveY)).onBoard()) {
+                    	 Point reach = Point.sum(stretchedMove, p);
+                    	 if(!reach.onBoard()) {
                     		 break;
                     	 }
                     	 
-                    	 temp = chessboard.getSquare((x + stretchedMoveX),(y + stretchedMoveY));
+                    	 temp = chessboard.getSquare(reach);
                     	 
                     	 //if in the new space there's a piece
                     	 if(temp != null) {
@@ -81,33 +79,31 @@ public class MovesChecker {
                     		 //and its of the same color break
                     		 if(temp.getColor() == piece.getColor()) {
                     			 break;
-                    		 }
-                    		 else {
+                    		 } else {
                     			 //otherwise check if the pawn can eat it or directly add to the possible moves
                     			 if(piece.getName().equals(PAWN)){
-                        			 if(pawnReachable(possiblemove = new MoveInfo(x,y,temp.getX(),temp.getY()))){                        				 
+                    				 //TODO: please don't use assignments inside ifs
+                        			 if(pawnReachable(possiblemove = new MoveInfo(p, temp.getPoint()))) {
                         				 if(isLegal(chessboard, possiblemove)) {
                         					 result.add(possiblemove);
                         				 }
-                        			 }
-                        			 else {
-                        				 if(piece.getMoved())
+                        			 } else {
+                        				 if(piece.getMoved()) {
                         					 break;
-                        				 else
+                        				 } else {
                         					 break MoveLoop;
+                        				 }
                         			 }
-                        		 }
-                    			 else {
-                    				 possiblemove = new MoveInfo(x,y,temp.getX(),temp.getY());
+                    			 } else {
+                    				 // if there's not, it's reachable
+                    				 possiblemove = new MoveInfo(p, temp.getPoint());
                     				 if(isLegal(chessboard, possiblemove)) {
                     					 result.add(possiblemove);
                     				 }
                     			 }
                     		 }
-                    	 }
-                    	 //if there's not, it's reachable
-                    	 else {
-                    		 possiblemove = new MoveInfo(x,y,x + stretchedMoveX,y + stretchedMoveY);
+                    	 }  else {
+                    		 possiblemove = new MoveInfo(p, reach);
                     		 
                         	 if(piece.getName().equals(PAWN)){
                                  //since the pawn can't eat it can't move diagonally
@@ -116,8 +112,7 @@ public class MovesChecker {
                     					 result.add(possiblemove);
                     				 }
                                  }
-                             }
-                             else {
+                             } else {
                             	 if(isLegal(chessboard, possiblemove)) {
                 					 result.add(possiblemove);
                 				 }
@@ -132,7 +127,7 @@ public class MovesChecker {
     	}
     	
         if(piece.getName() == KING){
-        	List<MoveInfo> castling = SpecialMoves.checkCastling((King)piece);
+        	List<MoveInfo> castling = SpecialMoves.checkCastling(chessboard, (King)piece);
         	if(castling != null) {
         		System.out.println("Castling");
         	}
