@@ -10,7 +10,7 @@ public class SpecialMoves {
 	
 	public static List<MoveInfo> checkCastling(King king){
 		
-		if(king.getMoved() || !movesModel.kingCheck(king)) {
+		if(king.getMoved() || !MovesChecker.kingCheck(king)) {
 			return null;
 		}		
 		
@@ -28,7 +28,7 @@ public class SpecialMoves {
 				break;
 			}
 			//either if the king goes under check trough that space
-			else if(!movesModel.SimulateMove(new MoveInfo(king.getX(),king.getY(),king.getX()+i,king.getY()))){
+			else if(!MovesChecker.SimulateMove(new MoveInfo(king.getX(),king.getY(),king.getX()+i,king.getY()))){
 				break;
 			}
 		}
@@ -43,7 +43,7 @@ public class SpecialMoves {
 			else if(Game.getIstance().getChesss().getSquare(king.getX()+i, king.getY()) != null) {
 				break;
 			}
-			else if(!movesModel.SimulateMove(new MoveInfo(king.getX(),king.getY(),king.getX()+i,king.getY()))){
+			else if(!MovesChecker.SimulateMove(new MoveInfo(king.getX(),king.getY(),king.getX()+i,king.getY()))){
 				break;
 			}
 		}

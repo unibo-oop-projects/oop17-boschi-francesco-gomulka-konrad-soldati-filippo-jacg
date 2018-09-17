@@ -1,64 +1,28 @@
 package justAnotherChessGame.model;
 
 import java.io.Serializable;
+import justAnotherChessGame.util.Point;
 
 public class MoveInfo implements Serializable
 {
     private static final long serialVersionUID = 1L;
-    private int oldX;
-    private int newX;
-    private int oldY;
-    private int newY;
+    private Point from, to;
 
     public MoveInfo(final int oldX, final int oldY, final int newX, final int newY) {
-        this.oldX = oldX;
-        this.oldY = oldY;
-        this.newX = newX;
-        this.newY = newY;
+        from = new Point(oldX, oldY);
+        to = new Point(newX, newY);
     }
 
     public String toString(){
         return (getCharLabel(oldX+1) + (oldY+1) + " to " + getCharLabel(newX+1) + (newY+1)); 
     }
 
-    public int getOldX(){
-        return this.oldX;
+    public final Point getFrom(){
+        return from;
     }
     
-    public int getOldY(){
-        return this.oldY;
-    }
-    
-    public int getNewX(){
-        return this.newX;
-    }
-    
-    public int getNewY(){
-        return this.newY;
-    }
-
-    public void setOldX(final int oldX){
-        this.oldX = oldX;
-    }
-    
-    public void setOldY(final int oldY){
-        this.oldY = oldY;
-    }
-    
-    public void setNewX(final int newX){
-        this.newX = newX;
-    }
-    
-    public void setNewY(final int newX){
-        this.newY = newX;
-    }
-
-    public int getGapX(){
-        return this.newX - this.oldX;
-    }
-    
-    public int getGapY(){
-        return this.newY - this.oldY;
+    public final Point getTo(){
+        return to;
     }
 
     // Convert x position into letter

@@ -1,13 +1,12 @@
 package justAnotherChessGame.model;
-import justAnotherChessGame.controller.GameController;
 
 public abstract class Player {
 	private boolean color;
-	private GameController game;
+	private GameModel game;
 	public boolean getColor() {
 		return this.color;
 	}
-	protected Player(GameController game, boolean color) {
+	protected Player(GameModel game, boolean color) {
 		this.game = game;
 		this.color = color;
 	}

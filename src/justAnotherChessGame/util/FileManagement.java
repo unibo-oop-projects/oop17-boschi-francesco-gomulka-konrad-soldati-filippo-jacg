@@ -72,7 +72,7 @@ public class FileManagement {
                newY = Integer.parseInt(node.getChildText("FinalY"));
                MoveInfo move = new MoveInfo(oldX, oldY, newX, newY);
                Game.getIstance().getChessBoard().makeMove(move);
-               Game.getIstance().getChesss().Move(move);
+               Game.getIstance().getChesss().move(move);
                Game.getIstance().getHistory().addMove(move);
             }
         } catch (Exception io) {

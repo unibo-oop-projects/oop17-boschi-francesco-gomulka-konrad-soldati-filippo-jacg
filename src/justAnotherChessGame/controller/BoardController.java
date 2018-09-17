@@ -15,7 +15,7 @@ import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.model.SpecialMoves;
-import justAnotherChessGame.model.movesModel;
+import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxView;
@@ -88,7 +88,7 @@ public final class BoardController {
     	            */
     	        	
     	        	if(reachableSpaces.contains(newSpace)){
-    	        		movesModel.Move(move);
+    	        		MovesChecker.Move(move);
     	        		drawMove(chessboard,move);
         	        	BoardController.ClickedSpace(null);
         	        	for(BoxView res : reachableSpaces) {
@@ -113,7 +113,7 @@ public final class BoardController {
         	//selected space is empty
 	        else {
 	        	if(reachableSpaces.contains(newSpace)){
-	        		movesModel.Move(move);
+	        		MovesChecker.Move(move);
 	        		drawMove(chessboard,move);
     	        	BoardController.ClickedSpace(null);
     	        	for(BoxView res : reachableSpaces) {
@@ -130,7 +130,7 @@ public final class BoardController {
                     res.notReachableBox();
                 }
                 reachableSpaces.clear();
-                for(MoveInfo res : movesModel.possibleMoves(newSpace.getX(),newSpace.getY())) {
+                for(MoveInfo res : MovesChecker.possibleMoves(newSpace.getX(),newSpace.getY())) {
                     chessboard[res.getNewX()][res.getNewY()].reachableBox();
                     reachableSpaces.add(chessboard[res.getNewX()][res.getNewY()]);
                 }
