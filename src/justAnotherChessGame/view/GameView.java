@@ -9,6 +9,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -39,7 +40,7 @@ public class GameView {
     private static BorderPane chess = null;
     private static ChessboardView Chessboard = null;
     private static StackPane center = null;
-    
+       
     public static void creategameView(final ChessboardView chessboard) {
     	Chessboard = chessboard;
     	
@@ -79,7 +80,7 @@ public class GameView {
         right = new SplitPane();
         right.setMinSize(100, 100);
         final StackPane s4 = new StackPane();
-        final StackPane s5 = new StackPane();
+        final StackPane s5 = new StackPane(new ListView<String>());
         final StackPane s6 = new StackPane();
         //set the height and width of the left containers
         s4.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
@@ -90,8 +91,29 @@ public class GameView {
         right.setDividerPositions(0.3f, 0.6f, 0.9f);
         right.setOrientation(Orientation.VERTICAL);
         chess.setRight(right);
+       
+        TimerView t1 = new TimerView(true, 0);
+        t1.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
+        t1.minHeightProperty().bind(right.widthProperty().multiply(0.53));
+        t1.maxWidthProperty().bind(right.widthProperty());
+        t1.minWidthProperty().bind(right.widthProperty());
+        TimerView t2 = new TimerView(false, 50);
+        t2.minHeightProperty().bind(right.widthProperty().multiply(0.53));
+        t2.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
+        t2.maxWidthProperty().bind(right.widthProperty());
+        t2.minWidthProperty().bind(right.widthProperty());
+        t2.setPrefWidth(right.getWidth());
+        s4.getChildren().add(t1);
+        s6.getChildren().add(t2);
         
-
+        Button btn = new Button("sTOP");
+        s5.getChildren().add(btn);
+        btn.setOnMouseClicked(e->{
+            t1.stopTimer();
+            t2.stopTimer();
+        });
+        
+        
         //adding the scene to the controller and switching to it
         ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
         ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");
@@ -126,6 +148,7 @@ public class GameView {
         });
         resize();
     }
+    
     
     public static void resize() {
     	stageWidth = Main.getStageWidth();
