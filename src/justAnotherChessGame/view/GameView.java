@@ -31,8 +31,8 @@ import justAnotherChessGame.util.ImageGenerator;
 
 public class GameView {
     
-	private static double stageHeight = Main.getStageHeight();
-	private static double stageWidth = Main.getStageWidth();
+    private static double stageHeight = Main.getStageHeight();
+    private static double stageWidth = Main.getStageWidth();
     private static TakenListView lists = new TakenListView();
     private static SplitPane leftPane = null;
     private static SplitPane right = null;
@@ -42,33 +42,25 @@ public class GameView {
     
     public static void creategameView(final ChessboardView chessboard) {
     	Chessboard = chessboard;
+    	
     	//creating audioplayer
         AudioPlayer.createPlayer("GameAudio");
         AudioPlayer.setVolume(0.1);
         AudioPlayer.startPlayer();
-        //creating the main container
+        
+        //creating the main container        
         chess = new BorderPane();
         chess.setStyle("-fx-background-color: blue;");
         chess.setPrefSize(stageWidth, stageHeight);
-        //CENTER OF THE VIEW
         
+        //CENTER OF THE VIEW      
         center = new StackPane(chessboard);
         chessboard.setAlignment(Pos.CENTER);
-        //center.setPrefSize(738, 738);
-        if(stageHeight > stageWidth ) {
-        	center.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
-        	chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
-        } else {
-        	center.setPrefSize(stageHeight * 0.5, stageHeight * 0.5);
-        	chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
-        }
         chess.setCenter(center);
-        //center.getChildren().add(createBorders(true));
         
         //LEFT COLUMN OF THE VIEW
         leftPane = new SplitPane();
         leftPane.setMinSize(100, 100);
-        leftPane.setPrefSize(stageWidth * 0.25, stageHeight);
         //listviews creation. They will be the left panel               
         final StackPane s1 = new StackPane(lists.getLista2());
         final StackPane s2 = new StackPane(lists.getLista());
@@ -86,7 +78,6 @@ public class GameView {
         //RIGHT COLUMN OF THE VIEW
         right = new SplitPane();
         right.setMinSize(100, 100);
-        right.setPrefSize(stageWidth * 0.25, stageHeight);
         final StackPane s4 = new StackPane();
         final StackPane s5 = new StackPane();
         final StackPane s6 = new StackPane();
@@ -133,6 +124,7 @@ public class GameView {
             }
             Platform.exit();
         });
+        resize();
     }
     
     public static void resize() {
