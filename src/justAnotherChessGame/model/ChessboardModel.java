@@ -100,7 +100,36 @@ public class ChessboardModel {
     }
     //Given a legal move, applies it to the chessboard
     private void applyMove(MoveInfo move) {
-    	
+    	//we update board positions
+    	Point from = move.getFrom();
+    	Point to = move.getTo();
+    	//TODO: track/untrack feature
+    	Piece p = board[from.getX()][from.getY()];
+    	//untrack + track
+    	p.setPoint(to);
+    	board[to.getX()][to.getY()] = p;
+    	//untrack
+    	board[from.getX()][from.getY()] = null;
+    }
+    
+    private void track(Piece p) {
+    	// If piece is not interesting
+    	if(toTrack(p) == false) {
+    		return;
+    	}
+    }
+    private void untrack(Piece p) {
+    	// If piece is not interesting
+    	if(toTrack(p) == false) {
+    		return;
+    	}
+    	//TODO: positions[p.Type].remove(p.Point);
+    }
+    
+    //Track non-null Kings only
+    //TODO: track knights?
+    private boolean toTrack(Piece p) {
+    	return p != null && p instanceof King;
     }
     
     //TODO: this should be deprecated

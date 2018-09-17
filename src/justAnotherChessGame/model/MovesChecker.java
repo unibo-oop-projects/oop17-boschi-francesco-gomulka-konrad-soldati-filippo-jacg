@@ -151,55 +151,56 @@ public class MovesChecker {
         
         Piece[][] localBoard = chessboard.getBoard();
 
-        Point oldb = new Point(move.getOldX(),move.getOldY());
-        Point newb = new Point(move.getNewX(),move.getNewY());    
+        Point from = move.getFrom();
+        Point to = move.getTo();    
         Piece eaten;
         
         // Check if oldSpace in range        
-        if(!oldb.onBoard()) {
+        if(!from.onBoard()) {
             return false; 
         }
 
         // Check if newSpace in range      
-        if(!newb.onBoard()) {
+        if(!to.onBoard()) {
             return false; 
         }
 
         // Check if oldSpace is empty
-        if (localBoard[oldb.getX()][oldb.getY()] == null) { 
+        if (localBoard[from.getX()][from.getY()] == null) { 
             return false; 
         }
         
-        eaten = localBoard[newb.getX()][newb.getY()];
-        if(eaten != null && eaten.getName() == "King" && eaten.getColor() != localBoard[oldb.getX()][oldb.getY()].getColor()) {
+        eaten = localBoard[to.getX()][to.getY()];
+        if(eaten != null && eaten.getName() == "King" && eaten.getColor() != localBoard[from.getX()][from.getY()].getColor()) {
         	return true;
         }
         
-        localBoard[newb.getX()][newb.getY()] = localBoard[oldb.getX()][oldb.getY()];
         
-        localBoard[newb.getX()][newb.getY()].setX(newb.getX());
-        localBoard[newb.getX()][newb.getY()].setY(newb.getY());
-        localBoard[oldb.getX()][oldb.getY()] = null;
+        //TODO: codice veramente brutto, almeno da commentare :(
+        localBoard[to.getX()][to.getY()] = localBoard[from.getX()][from.getY()];
+        localBoard[to.getX()][to.getY()].setX(to.getX());
+        localBoard[to.getX()][to.getY()].setY(to.getY());
+        localBoard[from.getX()][from.getY()] = null;
         
-        if(kingCheck(localBoard[newb.getX()][newb.getY()].isWhite() ? chessboard.getKing(true) : chessboard.getKing(false))){
-        	localBoard[oldb.getX()][oldb.getY()] = localBoard[newb.getX()][newb.getY()];
-        	localBoard[oldb.getX()][oldb.getY()].setX(oldb.getX());
-        	localBoard[oldb.getX()][oldb.getY()].setY(oldb.getY());
-        	localBoard[newb.getX()][newb.getY()] = eaten;            
+        if(kingCheck(localBoard[to.getX()][to.getY()].isWhite() ? chessboard.getKing(true) : chessboard.getKing(false))){
+        	localBoard[from.getX()][from.getY()] = localBoard[to.getX()][to.getY()];
+        	localBoard[from.getX()][from.getY()].setX(from.getX());
+        	localBoard[from.getX()][from.getY()].setY(from.getY());
+        	localBoard[to.getX()][to.getY()] = eaten;
         	return true;
         }
         
-        localBoard[oldb.getX()][oldb.getY()] = localBoard[newb.getX()][newb.getY()];
-    	localBoard[oldb.getX()][oldb.getY()].setX(oldb.getX());
-    	localBoard[oldb.getX()][oldb.getY()].setY(oldb.getY());
-    	localBoard[newb.getX()][newb.getY()] = eaten;         
+        localBoard[from.getX()][from.getY()] = localBoard[to.getX()][to.getY()];
+    	localBoard[from.getX()][from.getY()].setX(from.getX());
+    	localBoard[from.getX()][from.getY()].setY(from.getY());
+    	localBoard[to.getX()][to.getY()] = eaten;         
         return false;
         
     }    
 
     //check if the square has a different x
     private static boolean pawnReachable(MoveInfo move){
-    	if(move.getGapX() != 0) {
+    	if(Point.subtract(move.getTo(), move.getFrom()).getX() != 0) {
     		return true;
     	} else {
     		return false;

@@ -6,7 +6,9 @@ import java.util.List;
 
 import javafx.util.Pair;
 import justAnotherChessGame.model.Bishop;
+import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.model.Game;
+import justAnotherChessGame.model.GameModel;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;
@@ -130,9 +132,11 @@ public final class BoardController {
                     res.notReachableBox();
                 }
                 reachableSpaces.clear();
-                for(MoveInfo res : MovesChecker.possibleMoves(newSpace.getX(),newSpace.getY())) {
-                    chessboard[res.getNewX()][res.getNewY()].reachableBox();
-                    reachableSpaces.add(chessboard[res.getNewX()][res.getNewY()]);
+                //TODO: make call to player
+                for(MoveInfo res : MovesChecker.possibleMoves(new ChessboardModel(), new Point(newSpace.getX(), newSpace.getY()))) {
+                	Point p = res.getTo();
+                    chessboard[p.getX()][p.getY()].reachableBox();
+                    reachableSpaces.add(chessboard[p.getX()][p.getY()]);
                 }
                 //make active square clicked square
                 BoardController.ClickedSpace(chessboard[x][y]);
@@ -145,8 +149,10 @@ public final class BoardController {
     }
     
     public static void drawMove(BoxView[][] chessboard,MoveInfo move) {
-    	chessboard[move.getNewX()][move.getNewY()].drawPiece(chessboard[move.getOldX()][move.getOldY()].getPiece());
-    	chessboard[move.getOldX()][move.getOldY()].drawPiece(null);
+    	Point from = move.getFrom();
+    	Point to = move.getTo();
+    	chessboard[to.getX()][to.getY()].drawPiece(chessboard[from.getX()][from.getY()].getPiece());
+    	chessboard[from.getX()][from.getY()].drawPiece(null);
     }
     
     public static void promotePiece(BoxView box, Piece p) {
