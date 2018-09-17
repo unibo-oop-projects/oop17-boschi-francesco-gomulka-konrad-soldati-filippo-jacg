@@ -4,6 +4,7 @@ package justAnotherChessGame.view;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import justAnotherChessGame.controller.PieceImgController;
+import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 
@@ -11,13 +12,15 @@ public class BoxView extends Button {
 	private Piece piece;
 	private int x;
 	private int y;
+	private static double size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8;
 	
 	public BoxView(final boolean color, final int x, final int y){
         super();
         this.x = x;
         this.y = y;
         this.piece = null;
-        this.getStyleClass().add("chess-space");       
+        this.setStyle("-fx-background-radius: 0em;");
+        this.setPrefSize(size, size);
         if (color) {
             this.getStyleClass().add("whiteButton");
         }
@@ -25,6 +28,10 @@ public class BoxView extends Button {
             this.getStyleClass().add("blackButton");
         }   
     }
+	
+	public static void resize() {
+		size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8;
+	}
 		
     public boolean hasPiece() {
         return this.piece!=null;
@@ -52,16 +59,19 @@ public class BoxView extends Button {
     
     public void drawPiece(final Piece piece) {
         this.piece = piece;
+        ImageView img;
         if (this.piece != null) {
-            ImageView img = ImageGenerator.generateImage(PieceImgController.getImage(piece));
-            img.setFitHeight(75);
-            img.setFitWidth(50);
+            img = ImageGenerator.generateImage(PieceImgController.getImage(piece));
+            img.setFitWidth(Main.getStageWidth() * 0.3 / 10);
+            img.setFitHeight(Main.getStageWidth() * 0.3 / 10);
+            img.setPreserveRatio(true);
             this.setGraphic(img);
             this.piece.setX(x);
             this.piece.setY(y);
         }
         else {
-            this.setGraphic( new ImageView());
+        	img = new ImageView();
+            this.setGraphic(img);
         }
     }
 

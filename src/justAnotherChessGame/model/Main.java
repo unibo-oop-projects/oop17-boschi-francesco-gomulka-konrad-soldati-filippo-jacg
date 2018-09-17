@@ -7,6 +7,8 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.util.ImageGenerator;
+import justAnotherChessGame.view.BoxView;
+import justAnotherChessGame.view.GameView;
 import justAnotherChessGame.view.MainView;
 
 public class Main extends Application {
@@ -22,14 +24,33 @@ public class Main extends Application {
 	    primaryStage.setTitle("JUST ANOTHER CHESS GAME");
 	    //controller creation
 	    ScreenController.getIstance(scene);
-            //view add to the controller
+        //view add to the controller
 	    ScreenController.getIstance(scene).addScreen("MainMenu", pane);
-            primaryStage.sizeToScene();
-            primaryStage.setScene(scene);
-            ImageGenerator.IconGenerator(primaryStage, "Icon.png");
-            primaryStage.setResizable(false);
-            mainStage = primaryStage;
-            primaryStage.show();
+        //primaryStage.sizeToScene();
+	    primaryStage.setMinHeight(300);
+	    primaryStage.setMinWidth(300);
+        primaryStage.setScene(scene);
+        ImageGenerator.IconGenerator(primaryStage, "Icon.png");
+        primaryStage.setResizable(true);
+        mainStage = primaryStage;
+        mainStage.widthProperty().addListener((obs, oldVal, newVal) -> {
+            BoxView.resize();
+            GameView.resize();
+       });
+
+        mainStage.heightProperty().addListener((obs, oldVal, newVal) -> {
+            BoxView.resize();
+            GameView.resize();
+       });
+        primaryStage.show();
+	}
+	
+	public static double getStageWidth() {
+		return mainStage.getWidth();
+	}
+	
+	public static double getStageHeight() {
+		return mainStage.getHeight();
 	}
 	
 	public static Stage getStage() {

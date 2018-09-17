@@ -5,6 +5,7 @@ import java.io.File;
 import java.util.Optional;
 import javafx.application.Platform;
 import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -30,43 +31,81 @@ import justAnotherChessGame.util.ImageGenerator;
 
 public class GameView {
     
+	private static double stageHeight = Main.getStageHeight();
+	private static double stageWidth = Main.getStageWidth();
     private static TakenListView lists = new TakenListView();
+    private static SplitPane leftPane = null;
+    private static SplitPane right = null;
+    private static BorderPane chess = null;
+    private static ChessboardView Chessboard = null;
+    private static StackPane center = null;
     
     public static void creategameView(final ChessboardView chessboard) {
+    	Chessboard = chessboard;
+    	//creating audioplayer
         AudioPlayer.createPlayer("GameAudio");
         AudioPlayer.setVolume(0.1);
-        AudioPlayer.startPlayer();      
-        final BorderPane chess = new BorderPane();
-        //center of the view: the chessboard
-        final StackPane center = new StackPane(chessboard);
-        center.setPrefSize(738, 738);
+        AudioPlayer.startPlayer();
+        //creating the main container
+        chess = new BorderPane();
+        chess.setStyle("-fx-background-color: blue;");
+        chess.setPrefSize(stageWidth, stageHeight);
+        //CENTER OF THE VIEW
+        
+        center = new StackPane(chessboard);
+        chessboard.setAlignment(Pos.CENTER);
+        //center.setPrefSize(738, 738);
+        if(stageHeight * 0.4 > stageWidth * 0.4) {
+        	center.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+        	chessboard.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+        } else {
+        	center.setPrefSize(stageHeight * 0.4, stageHeight * 0.4);
+        	chessboard.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+        }
         chess.setCenter(center);
-        chess.setMaxHeight(768);
-        chess.setMaxWidth(1024);
-        center.getChildren().add(createBorders(true));
-        //split pane to create 2 containers on the left
-        final SplitPane sp = new SplitPane();
-        sp.setPrefSize(256, 768);
-        StackPane right = new StackPane(createBorders(false));
-        right.setPrefSize(30, 768);
-        right.setStyle("-fx-background-color: rgb(153, 102, 0)");
-        chess.setRight(right);
+        //center.getChildren().add(createBorders(true));
+        
+        //LEFT COLUMN OF THE VIEW
+        leftPane = new SplitPane();
+        leftPane.setMinSize(100, 100);
+        leftPane.setPrefSize(stageWidth * 0.3, stageHeight);
         //listviews creation. They will be the left panel               
         final StackPane s1 = new StackPane(lists.getLista2());
         final StackPane s2 = new StackPane(lists.getLista());
         final StackPane s3 = new StackPane(lists.getLista3());
         //set the height and width of the left containers
-        s1.maxHeightProperty().bind(sp.widthProperty().multiply(0.53));
-        s1.minHeightProperty().bind(sp.widthProperty().multiply(0.53));
-        s3.minHeightProperty().bind(sp.widthProperty().multiply(0.53));
-        s3.maxHeightProperty().bind(sp.widthProperty().multiply(0.53));
-        chess.setLeft(sp);
-        sp.getItems().addAll(s1, s2, s3);
-        sp.setDividerPositions(0.3f, 0.6f, 0.9f);
-        sp.setOrientation(Orientation.VERTICAL);
+        s1.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
+        s1.minHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
+        s3.minHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
+        s3.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
+        leftPane.getItems().addAll(s1, s2, s3);
+        leftPane.setDividerPositions(0.3f, 0.6f, 0.9f);
+        leftPane.setOrientation(Orientation.VERTICAL);
+        chess.setLeft(leftPane);
+        
+        //RIGHT COLUMN OF THE VIEW
+        right = new SplitPane();
+        right.setMinSize(100, 100);
+        right.setPrefSize(stageWidth * 0.3, stageHeight);
+        final StackPane s4 = new StackPane();
+        final StackPane s5 = new StackPane();
+        final StackPane s6 = new StackPane();
+        //set the height and width of the left containers
+        s4.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
+        s4.minHeightProperty().bind(right.widthProperty().multiply(0.53));
+        s6.minHeightProperty().bind(right.widthProperty().multiply(0.53));
+        s6.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
+        right.getItems().addAll(s4, s5, s6);
+        right.setDividerPositions(0.3f, 0.6f, 0.9f);
+        right.setOrientation(Orientation.VERTICAL);
+        chess.setRight(right);
+        
+
         //adding the scene to the controller and switching to it
         ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
         ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");
+        
+        //Manage the window closing event to save the game state
         chess.getScene().getWindow().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, e->{
             e.consume();
             Alert alert = new Alert(AlertType.CONFIRMATION);
@@ -78,7 +117,6 @@ public class GameView {
             alert.getButtonTypes().setAll(buttonSave, buttonNo);
             Optional<ButtonType> result = alert.showAndWait();
             if (result.get() == buttonSave){
-                //TODO: MAKE THE USER ABLE TO CHOSE THE SAVING FILE
                 FileChooser fileChooser = new FileChooser();                
                 //Set extension filter
                 FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
@@ -95,6 +133,28 @@ public class GameView {
             }
             Platform.exit();
         });
+    }
+    
+    public static void resize() {
+    	stageWidth = Main.getStageWidth();
+    	stageHeight = Main.getStageHeight();
+    	if(right != null && leftPane != null && center != null && Chessboard != null) {
+	    	right.setPrefSize(stageWidth * 0.3, stageHeight);
+	    	leftPane.setPrefSize(stageWidth * 0.3, stageHeight);
+	        if(stageHeight * 0.4 > stageWidth * 0.4) {
+	        	center.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+	        	Chessboard.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+	        } else {
+	        	center.setPrefSize(stageHeight * 0.4, stageHeight * 0.4);
+	        	Chessboard.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+	        }
+	        
+	        for(int i = 0; i < 8; i++) {
+	        	for(int j = 0; j < 8; j++) {
+	        		Chessboard.getTable()[i][j].setPrefSize(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8, Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8);
+	        	}
+	        }
+    	}
     }
     
     public static void addTakenpiece(Piece p) {

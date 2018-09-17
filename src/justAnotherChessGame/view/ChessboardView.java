@@ -38,6 +38,7 @@ public class ChessboardView extends GridPane {
                 }
             }
 	}
+
 	
 	public void disabelAllSpaces() {
 	    for (int x = 0; x < table[0].length; x++){
