@@ -34,12 +34,10 @@ public class Main extends Application {
         primaryStage.setResizable(true);
         mainStage = primaryStage;
         mainStage.widthProperty().addListener((obs, oldVal, newVal) -> {
-            BoxView.resize();
             GameView.resize();
        });
 
         mainStage.heightProperty().addListener((obs, oldVal, newVal) -> {
-            BoxView.resize();
             GameView.resize();
        });
         primaryStage.show();

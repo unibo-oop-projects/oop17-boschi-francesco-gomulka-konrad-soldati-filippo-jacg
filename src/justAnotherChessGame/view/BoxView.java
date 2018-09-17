@@ -12,6 +12,7 @@ public class BoxView extends Button {
 	private Piece piece;
 	private int x;
 	private int y;
+	private ImageView img = null;
 	private static double size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8;
 	
 	public BoxView(final boolean color, final int x, final int y){
@@ -29,9 +30,6 @@ public class BoxView extends Button {
         }   
     }
 	
-	public static void resize() {
-		size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8;
-	}
 		
     public boolean hasPiece() {
         return this.piece!=null;
@@ -59,7 +57,6 @@ public class BoxView extends Button {
     
     public void drawPiece(final Piece piece) {
         this.piece = piece;
-        ImageView img;
         if (this.piece != null) {
             img = ImageGenerator.generateImage(PieceImgController.getImage(piece));
             img.setFitWidth(Main.getStageWidth() * 0.3 / 10);
@@ -70,8 +67,16 @@ public class BoxView extends Button {
             this.piece.setY(y);
         }
         else {
-        	img = new ImageView();
+            img = new ImageView();
             this.setGraphic(img);
+        }
+    }
+    
+    public  void resize() {
+        size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8;
+        if(img != null) {
+            img.setFitWidth(Main.getStageWidth() * 0.3 / 10);
+            img.setFitHeight(Main.getStageWidth() * 0.3 / 10);
         }
     }
 

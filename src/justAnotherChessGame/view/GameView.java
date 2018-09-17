@@ -152,6 +152,7 @@ public class GameView {
 	        for(int i = 0; i < 8; i++) {
 	        	for(int j = 0; j < 8; j++) {
 	        		Chessboard.getTable()[i][j].setPrefSize(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8, Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8);
+	        		Chessboard.getTable()[i][j].resize();
 	        	}
 	        }
     	}
