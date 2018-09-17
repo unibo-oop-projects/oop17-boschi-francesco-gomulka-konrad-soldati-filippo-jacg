@@ -55,12 +55,12 @@ public class GameView {
         center = new StackPane(chessboard);
         chessboard.setAlignment(Pos.CENTER);
         //center.setPrefSize(738, 738);
-        if(stageHeight * 0.4 > stageWidth * 0.4) {
-        	center.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
-        	chessboard.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+        if(stageHeight > stageWidth ) {
+        	center.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
+        	chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
         } else {
-        	center.setPrefSize(stageHeight * 0.4, stageHeight * 0.4);
-        	chessboard.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+        	center.setPrefSize(stageHeight * 0.5, stageHeight * 0.5);
+        	chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
         }
         chess.setCenter(center);
         //center.getChildren().add(createBorders(true));
@@ -68,7 +68,7 @@ public class GameView {
         //LEFT COLUMN OF THE VIEW
         leftPane = new SplitPane();
         leftPane.setMinSize(100, 100);
-        leftPane.setPrefSize(stageWidth * 0.3, stageHeight);
+        leftPane.setPrefSize(stageWidth * 0.25, stageHeight);
         //listviews creation. They will be the left panel               
         final StackPane s1 = new StackPane(lists.getLista2());
         final StackPane s2 = new StackPane(lists.getLista());
@@ -86,7 +86,7 @@ public class GameView {
         //RIGHT COLUMN OF THE VIEW
         right = new SplitPane();
         right.setMinSize(100, 100);
-        right.setPrefSize(stageWidth * 0.3, stageHeight);
+        right.setPrefSize(stageWidth * 0.25, stageHeight);
         final StackPane s4 = new StackPane();
         final StackPane s5 = new StackPane();
         final StackPane s6 = new StackPane();
@@ -139,19 +139,19 @@ public class GameView {
     	stageWidth = Main.getStageWidth();
     	stageHeight = Main.getStageHeight();
     	if(right != null && leftPane != null && center != null && Chessboard != null) {
-	    	right.setPrefSize(stageWidth * 0.3, stageHeight);
-	    	leftPane.setPrefSize(stageWidth * 0.3, stageHeight);
-	        if(stageHeight * 0.4 > stageWidth * 0.4) {
-	        	center.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
-	        	Chessboard.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+	    	right.setPrefSize(stageWidth * 0.25, stageHeight);
+	    	leftPane.setPrefSize(stageWidth * 0.25, stageHeight);
+	        if(stageHeight > stageWidth) {
+	        	center.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
+	        	Chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
 	        } else {
-	        	center.setPrefSize(stageHeight * 0.4, stageHeight * 0.4);
-	        	Chessboard.setPrefSize(stageWidth * 0.4, stageWidth * 0.4);
+	        	center.setPrefSize(stageHeight * 0.5, stageHeight * 0.5);
+	        	Chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
 	        }
 	        
 	        for(int i = 0; i < 8; i++) {
 	        	for(int j = 0; j < 8; j++) {
-	        		Chessboard.getTable()[i][j].setPrefSize(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8, Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8);
+	        		Chessboard.getTable()[i][j].setPrefSize(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8, Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8);
 	        	}
 	        }
     	}

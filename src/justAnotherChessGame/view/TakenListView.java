@@ -76,8 +76,8 @@ public class TakenListView {
                     setText(null);
                 } else {
                     ImageView img = ImageGenerator.generateImage(PieceImgController.getTinyImage(move.getPiece()));
-                    img.setFitHeight(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8);
-                    img.setFitWidth(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8);
+                    img.setFitHeight(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8);
+                    img.setFitWidth(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8);
                     img.setPreserveRatio(true);
                     String result = ":[" + Character.toString((char) (move.getStartPos().getKey() + 65) ) + ";" + (move.getStartPos().getValue() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getKey() + 65) ) + ";" + (move.getFinalPos().getValue() + 1) + "]";
                     setGraphic(img);

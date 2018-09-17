@@ -12,7 +12,7 @@ public class BoxView extends Button {
 	private Piece piece;
 	private int x;
 	private int y;
-	private static double size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8;
+	private static double size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8;
 	
 	public BoxView(final boolean color, final int x, final int y){
         super();
@@ -30,7 +30,7 @@ public class BoxView extends Button {
     }
 	
 	public static void resize() {
-		size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8;
+		size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8;
 	}
 		
     public boolean hasPiece() {
