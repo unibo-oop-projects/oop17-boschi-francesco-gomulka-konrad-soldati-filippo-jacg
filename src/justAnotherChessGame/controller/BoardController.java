@@ -25,10 +25,16 @@ import justAnotherChessGame.view.CheckMateView;
 import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
 import justAnotherChessGame.view.PiecePromotionView;
+import justAnotherChessGame.model.Player;
 
 public final class BoardController {
-   private static BoxView clickedSpace;
-   private static List<BoxView> reachableSpaces = new ArrayList<BoxView>();
+	//TODO: make this private and use accordingly
+	public static Player whitePlayer;
+	public static Player blackPlayer;
+	
+	//TODO: no longer use statically
+    private static BoxView clickedSpace;
+    private static List<BoxView> reachableSpaces = new ArrayList<BoxView>();
     
     public static void logClicked(final int index) {
         GameView.createLogView();
@@ -70,9 +76,8 @@ public final class BoardController {
     public static void onSpaceClicked(int x, int y, BoxView[][] chessboard) {
         final BoxView newSpace = chessboard[x][y];
         // if piece is selected
-        if (BoardController.getClickedSpace() != null &&
-        BoardController.getClickedSpace().getPiece() != null) {
-        	MoveInfo move = new MoveInfo(getClickedSpace().getX(), getClickedSpace().getY(),x,y);
+        if (BoardController.getClickedSpace() != null && BoardController.getClickedSpace().getPiece() != null) {
+        	MoveInfo move = new MoveInfo(new Point(getClickedSpace().getX(), getClickedSpace().getY()), new Point(x,y));
         	//if selected space has a piece
         	if(newSpace.hasPiece()) {
         		//if its an enemy piece
@@ -90,39 +95,37 @@ public final class BoardController {
     	            */
     	        	
     	        	if(reachableSpaces.contains(newSpace)){
-    	        		MovesChecker.Move(move);
-    	        		drawMove(chessboard,move);
+    	        		Player owner = (clickedSpace.getPiece().isWhite()) ? whitePlayer : blackPlayer;
+    	        		owner.requestMove(move);
         	        	BoardController.ClickedSpace(null);
         	        	for(BoxView res : reachableSpaces) {
-                                    res.notReachableBox();
-                                }
-    	        	}
-    	        	else {
+        	        		res.notReachableBox();
+                        }
+    	        	} else {
     	        		BoardController.ClickedSpace(null);
         	        	for(BoxView res : reachableSpaces) {
-                                    res.notReachableBox();
-                                }
-    	        	}
-    	        }
-    	        //if its an ally
-    	        else {
-    	        	BoardController.ClickedSpace(null);
-    	        	for(BoxView res : reachableSpaces) {
                             res.notReachableBox();
                         }
-    	        }     		
-        	}
-        	//selected space is empty
-	        else {
-	        	if(reachableSpaces.contains(newSpace)){
-	        		MovesChecker.Move(move);
-	        		drawMove(chessboard,move);
+    	        	}
+    	        } else {
+    	        	//if its an ally
     	        	BoardController.ClickedSpace(null);
     	        	for(BoxView res : reachableSpaces) {
-                        res.notReachableBox();
-                    }
-	        	}
-	        }
+    	        		res.notReachableBox();
+    	        	}
+    	        }     		
+        	}
+        	//TODO: else if are not handled in a very smart way, so the same code is repeated twice!
+        	//selected space is empty
+	        else if(reachableSpaces.contains(newSpace)){
+        		Player owner = (clickedSpace.getPiece().isWhite()) ? whitePlayer : blackPlayer;
+        		owner.requestMove(move);
+        		drawMove(chessboard,move);
+	        	BoardController.ClickedSpace(null);
+	        	for(BoxView res : reachableSpaces) {
+                    res.notReachableBox();
+                }
+        	}
         }
         //no piece was selected
         else{
@@ -133,7 +136,8 @@ public final class BoardController {
                 }
                 reachableSpaces.clear();
                 //TODO: make call to player
-                for(MoveInfo res : MovesChecker.possibleMoves(new ChessboardModel(), new Point(newSpace.getX(), newSpace.getY()))) {
+                Player owner = (clickedSpace.getPiece().isWhite()) ? whitePlayer : blackPlayer;
+                for(MoveInfo res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))){
                 	Point p = res.getTo();
                     chessboard[p.getX()][p.getY()].reachableBox();
                     reachableSpaces.add(chessboard[p.getX()][p.getY()]);
@@ -192,8 +196,6 @@ public final class BoardController {
     public static void addLog(Piece p, Pair<Integer, Integer> start) {
         //Add log to the view
         GameView.addLog(p, start);
-        //add log to the model
-        Game.getIstance().getHistory().addMove(new MoveInfo(start.getKey(), start.getValue(), p.getX(), p.getY()));
     }
     
     public static BoxView getClickedSpace() {

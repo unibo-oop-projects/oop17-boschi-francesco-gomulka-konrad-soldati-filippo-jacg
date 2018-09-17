@@ -1,5 +1,8 @@
 package justAnotherChessGame.model;
 
+import java.util.List;
+import justAnotherChessGame.util.Point;
+
 public abstract class Player {
 	private boolean color;
 	private GameModel game;
@@ -11,6 +14,6 @@ public abstract class Player {
 		this.color = color;
 	}
 	public abstract void notifyMove(MoveInfo m);
-	public abstract void notifyTurn();	
-
+	public abstract void requestMove(MoveInfo m);
+	public abstract List<MoveInfo> possibleMoves(Point p);
 }
