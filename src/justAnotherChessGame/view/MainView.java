@@ -29,9 +29,9 @@ import javafx.stage.Stage;
 
 public class MainView {
 
-    private static MenuContainer hiddenBox;
+
     private static Pane root = null;
-    private static Title title = new Title("J--A-C-G");
+    private static Title title = new Title("J-A-C-G");
     
     //TODO:CREATE AN ARRAY INSTEAD OF A LIST
     private static MenuLine normalMode;
@@ -40,8 +40,12 @@ public class MainView {
     private static MenuLine challengeMode;
     private static MenuLine loadGame;
     private static MenuLine exit;
+    private static MenuLine duoLocal;
+    private static MenuLine online;
+    private static MenuLine singlePlayer;
     
-    
+    private static MenuContainer hiddenBox;
+    private static MenuContainer hiddenBox2;
     private static MenuContainer vbox;
     private static ImageView img;
     
@@ -55,22 +59,39 @@ public class MainView {
         root.setId("rootPane");
         //remove
         root.setPrefSize(1024, 768);
-        img = ImageGenerator.generateImage("bg.jpg");
-        
+        img = ImageGenerator.generateImage("bg.jpg");     
         root.getChildren().add(img);
-        // creating the title
+
         
+        //menu lines of the first hidden menu
         // creating the popup menu shown after clicking new game     
         normalMode = new MenuLine("NORMAL", false);
         normalMode.setOnMousePressed(e -> {
-            AudioPlayer.closePlayer();
-            removeMenu(root.getChildren());
-            MainViewController.createNewGame();
-        });
+            if (!root.getChildren().contains(hiddenBox2) && root.getScene() != null) {
+                root.getChildren().add(hiddenBox2);
+            }
+       });
         blitzMode = new MenuLine("BLITZ", false);
         challengeMode = new MenuLine("CHALL", false);
-        hiddenBox = new MenuContainer(false, normalMode, blitzMode, challengeMode);
         
+        //menu lines of the second hidden menu
+        duoLocal = new MenuLine("DUO LOCAL", false);
+        duoLocal.setOnMousePressed(e->{
+            //TODO: CREATE A NEW GAME WITH TWO LOCAL PLAYER
+        });
+        online = new MenuLine("ONLINE", false);
+        online.setOnMousePressed(e->{
+            //TODO:CREATE ONLINE GAME
+        });
+        singlePlayer = new MenuLine("SOLO", false);
+        singlePlayer.setOnMousePressed(e->{
+            AudioPlayer.closePlayer();
+            removeMenu(root.getChildren(), true);
+            removeMenu(root.getChildren(), false);
+            MainViewController.createNewGame();
+        });
+        hiddenBox = new MenuContainer(2, normalMode, blitzMode, challengeMode);
+        hiddenBox2 = new MenuContainer(3, singlePlayer, duoLocal, online);
         // creating the main menu of the view
         newGame = new MenuLine("NEW GAME", true);
         newGame.setOnMouseClicked(e -> {
@@ -87,7 +108,7 @@ public class MainView {
         });
         exit = new MenuLine("EXIT", true);
         exit.setOnMouseClicked(e -> System.exit(0));
-        vbox = new MenuContainer(true, newGame, loadGame, exit);     
+        vbox = new MenuContainer(1, newGame, loadGame, exit);     
         root.getChildren().addAll(title, vbox);
         return root;
     }
@@ -104,6 +125,9 @@ public class MainView {
         if(hiddenBox != null) {
             hiddenBox.resize();
         }
+        if(hiddenBox2 != null) {
+            hiddenBox2.resize();
+        }
         //resizing items
         normalMode.resize();
         newGame.resize();
@@ -111,12 +135,19 @@ public class MainView {
         challengeMode.resize();
         loadGame.resize();
         exit.resize();
+        duoLocal.resize();
+        singlePlayer.resize();
+        online.resize();
 
     	
     }
     
-    private static void removeMenu(ObservableList<Node>lista) {
-        lista.remove(hiddenBox);
+    private static void removeMenu(ObservableList<Node>lista, boolean choice) {
+        if(choice == true) {
+            lista.remove(hiddenBox);
+        } else {
+            lista.remove(hiddenBox2);
+        }
     }
     
     private static void generateFileChooser(Stage stage) {
@@ -135,7 +166,6 @@ public class MainView {
         }
     }
 
-    //DONE
     private static class Title extends StackPane {
     	private Rectangle bg;
     	private Text text;
@@ -144,40 +174,36 @@ public class MainView {
             bg.setStroke(Color.rgb(201, 222, 255));
             bg.setStrokeWidth(2);
             bg.setFill(null);
-
             text = new Text(name);
             text.setFill(Color.rgb(201, 222, 255));
-
 
             setAlignment(Pos.CENTER);
             getChildren().addAll(bg, text);
         }
         
         public void resize( ) {
-            System.out.println("Resizing title");
             double width = Main.getStageWidth();
             this.setTranslateX(Main.getStageWidth() * 0.10);
-            this.setTranslateY(Main.getStageHeight() * 0.25);
+            this.setTranslateY(Main.getStageHeight() * 0.20);
             this.bg.setWidth(width * 0.3);
             this.bg.setHeight(width * 0.3 / 3.5);  
             this.text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, width * 0.2 / 3.5 - 10));        
         }
     }
     
-    //TODO:CHANDE TRANSLATION ON X AND Y TO BE BETTER
     private static class MenuContainer extends VBox {
-        private final boolean length;
+        private final int marker;
         private List<Line> list;
-        public MenuContainer(final boolean length, final MenuLine... items) {
-            this.length = length;
+        public MenuContainer(final int marker, final MenuLine... items) {
+            this.marker = marker;
             int number = items.length;           
             list = new ArrayList<Line>();          
             //add one separator for each menuitem
             for(int i = 0; i < number; i++) {
-                list.add(createSeperator(this.length));
+                list.add(createSeperator(this.marker));
             }
             //add the first separator
-            list.add(createSeperator(this.length));
+            list.add(createSeperator(this.marker));
             //now add all the separator to the view
             getChildren().add(list.get(list.size() - 1));
             int index = 0;
@@ -186,7 +212,7 @@ public class MainView {
             }
         }
 
-        private Line createSeperator(final boolean flag) {
+        private Line createSeperator(final int marker) {
             final Line sep = new Line();
             sep.setStroke(Color.rgb(188, 202, 224));
             sep.setStrokeWidth(2);
@@ -195,19 +221,22 @@ public class MainView {
         
         public void resize() {
             this.list.forEach(e->{
-                if(this.length) {
+                if(this.marker == 1) {
                     e.setEndX(Main.getStageWidth() * 0.2);
                     this.setTranslateX(Main.getStageWidth() * 0.15);
                     this.setTranslateY(Main.getStageHeight() * 0.4);
-                } else {
+                } else if(this.marker == 2) {
                     e.setEndX(Main.getStageWidth() * 0.15);
                     this.setTranslateX(Main.getStageWidth() * 0.38);
+                    this.setTranslateY(Main.getStageHeight() * 0.4);
+                } else {
+                    e.setEndX(Main.getStageWidth() * 0.15);
+                    this.setTranslateX(Main.getStageWidth() * 0.56);
                     this.setTranslateY(Main.getStageHeight() * 0.4);
                 }
             });
 
         }
-
     }
 
     private static class MenuLine extends StackPane {
@@ -269,7 +298,6 @@ public class MainView {
                 this.bg.setHeight(Main.getStageHeight() * 0.04);
             }
             this.text.setFont(Font.font("November", FontWeight.SEMI_BOLD, Main.getStageHeight() * 0.025));
-
         }
         
     }

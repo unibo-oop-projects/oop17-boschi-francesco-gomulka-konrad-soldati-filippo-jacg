@@ -76,8 +76,8 @@ public class TakenListView {
                     setText(null);
                 } else {
                     ImageView img = ImageGenerator.generateImage(PieceImgController.getTinyImage(move.getPiece()));
-                    img.setFitHeight(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8);
-                    img.setFitWidth(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8);
+                    img.setFitHeight(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.5 / 8);
+                    img.setFitWidth(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.5 / 8);
                     img.setPreserveRatio(true);
                     String result = ":[" + Character.toString((char) (move.getStartPos().getKey() + 65) ) + ";" + (move.getStartPos().getValue() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getKey() + 65) ) + ";" + (move.getFinalPos().getValue() + 1) + "]";
                     setGraphic(img);
@@ -124,8 +124,8 @@ public class TakenListView {
                     setGraphic(null);
                 } else {
                     imageView = ImageGenerator.generateImage(piece.getImage() + TakenListView.FORMAT);
-                    imageView.setFitHeight(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8);
-                    imageView.setFitWidth(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8);
+                    imageView.setFitHeight(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.4 / 8);
+                    imageView.setFitWidth(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.4 / 8);
                     imageView.setPreserveRatio(true);
                     setGraphic(imageView);
                     setText("x" + piece.getCount());
@@ -143,10 +143,11 @@ public class TakenListView {
                 super.updateItem(piece, empty);
                 if (empty) {
                     setGraphic(null);
+                    setText(null);
                 } else {
                     imageView = ImageGenerator.generateImage(piece.getImage() + TakenListView.FORMAT);
-                    imageView.setFitHeight(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8);
-                    imageView.setFitWidth(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.4 / 8 : Main.getStageWidth() * 0.4 / 8);
+                    imageView.setFitHeight(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.4 / 8);
+                    imageView.setFitWidth(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.4 / 8);
                     imageView.setPreserveRatio(true);
                     setGraphic(imageView);
                     setText("x" + piece.getCount());
@@ -176,6 +177,7 @@ public class TakenListView {
     public ListView<ChessPiece> getLista3() {
         return blackList;
     }
+    
     
     public void addPiece(Piece p) {
         ChessPiece piece;

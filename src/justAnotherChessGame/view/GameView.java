@@ -156,11 +156,9 @@ public class GameView {
 	    	right.setPrefSize(stageWidth * 0.25, stageHeight);
 	    	leftPane.setPrefSize(stageWidth * 0.25, stageHeight);
 	        if(stageHeight > stageWidth) {
-	        	System.out.println("Height > width");
 	        	center.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
 	        	Chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
 	        } else {
-	        	System.out.println("Width > height");
 	        	center.setPrefSize(stageHeight * 0.5, stageHeight * 0.5);
 	        	Chessboard.setPrefSize(stageHeight * 0.5, stageHeight * 0.5);
 	        }
