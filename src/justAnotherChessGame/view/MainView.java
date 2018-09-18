@@ -31,7 +31,7 @@ public class MainView {
     private static Pane root = null;
     private static Title title = new Title("J-A-C-G");
     
-    //TODO:CREATE AN ARRAY INSTEAD OF A LIST
+    //TODO:CREATE AN ARRAY INSTEAD OF A LIST and use variable instead of magic numbers
     private static MenuLine normalMode;
     private static MenuLine newGame;
     private static MenuLine blitzMode;
@@ -56,7 +56,7 @@ public class MainView {
         root = new Pane();
         root.setId("rootPane");
         //remove
-        root.setPrefSize(1024, 768);
+        //root.setPrefSize(1024, 768);
         img = ImageGenerator.generateImage("bg.jpg");     
         root.getChildren().add(img);
 

@@ -24,7 +24,7 @@ public class TimerView extends Label {
         this.setTextFill(Color.RED);
         this.setContentDisplay(ContentDisplay.CENTER);
         timeSeconds = new SimpleIntegerProperty(limit);
-        this.textProperty().bind(timeSeconds.asString());
+        //this.textProperty().bind(timeSeconds.asString());
         this.getStyleClass().add("Timer");
         initializeTimer();
     }
@@ -34,6 +34,7 @@ public class TimerView extends Label {
         // increment seconds
         int seconds = timeSeconds.get();
         timeSeconds.set(way ? seconds + 1 : seconds - 1);
+        this.setText(Integer.toString(timeSeconds.get() / 60) + " : " + Integer.toString(timeSeconds.get() % 60) );
     }
     
     public void initializeTimer() {
