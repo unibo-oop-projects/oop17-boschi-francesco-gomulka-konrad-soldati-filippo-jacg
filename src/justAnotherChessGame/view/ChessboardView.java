@@ -10,7 +10,7 @@ public class ChessboardView extends GridPane {
 	private BoxView[][] table = new BoxView[8][8];
 	
 	public ChessboardView(boolean color) {
-        super();
+        super();	
         initialize(color);
     }
 	

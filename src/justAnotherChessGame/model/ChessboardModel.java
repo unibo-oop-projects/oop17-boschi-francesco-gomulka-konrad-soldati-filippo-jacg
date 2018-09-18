@@ -105,6 +105,8 @@ public class ChessboardModel {
     	Point to = move.getTo();
     	//TODO: track/untrack feature
     	Piece p = board[from.getX()][from.getY()];
+    	//Mark piece as moved
+    	p.setMoved(true);
     	//untrack + track
     	p.setPoint(to);
     	board[to.getX()][to.getY()] = p;
