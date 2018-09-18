@@ -26,9 +26,8 @@ import justAnotherChessGame.util.ImageGenerator;
 public class TakenListView {
     
     private static final String FORMAT = ".png";
+    private static final double LIST_PIECE_PROP = 0.4;
     
-    //private final List<String> blackList = Arrays.asList("black_tKing", "black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
-    //private final List<String> whiteList = Arrays.asList("white_tKing", "white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
     private  ListView<listMove> logList;    
     private  ListView<ChessPiece> whiteList;
     private  ListView<ChessPiece> blackList;
@@ -76,8 +75,9 @@ public class TakenListView {
                     setText(null);
                 } else {
                     ImageView img = ImageGenerator.generateImage(PieceImgController.getTinyImage(move.getPiece()));
-                    img.setFitHeight(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.5 / 8);
-                    img.setFitWidth(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.5 / 8);
+                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * GameView.CHESSBOARD_PROPORTION / GameView.ROW_LENGTH;
+                    img.setFitHeight(dim);
+                    img.setFitWidth(dim);
                     img.setPreserveRatio(true);
                     String result = ":[" + Character.toString((char) (move.getStartPos().getKey() + 65) ) + ";" + (move.getStartPos().getValue() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getKey() + 65) ) + ";" + (move.getFinalPos().getValue() + 1) + "]";
                     setGraphic(img);
@@ -124,8 +124,9 @@ public class TakenListView {
                     setGraphic(null);
                 } else {
                     imageView = ImageGenerator.generateImage(piece.getImage() + TakenListView.FORMAT);
-                    imageView.setFitHeight(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.4 / 8);
-                    imageView.setFitWidth(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.4 / 8);
+                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * TakenListView.LIST_PIECE_PROP / GameView.ROW_LENGTH;
+                    imageView.setFitHeight(dim);
+                    imageView.setFitWidth(dim);
                     imageView.setPreserveRatio(true);
                     setGraphic(imageView);
                     setText("x" + piece.getCount());
@@ -146,8 +147,9 @@ public class TakenListView {
                     setText(null);
                 } else {
                     imageView = ImageGenerator.generateImage(piece.getImage() + TakenListView.FORMAT);
-                    imageView.setFitHeight(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.4 / 8);
-                    imageView.setFitWidth(Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.4 / 8);
+                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * TakenListView.LIST_PIECE_PROP / GameView.ROW_LENGTH;
+                    imageView.setFitHeight(dim);
+                    imageView.setFitWidth(dim);
                     imageView.setPreserveRatio(true);
                     setGraphic(imageView);
                     setText("x" + piece.getCount());
@@ -158,11 +160,11 @@ public class TakenListView {
         blackList.setItems(blackPieces);       
         //setting the background of the left pane by setting the background of each list
         Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
-        logList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+        logList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-        whiteList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+        whiteList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-        blackList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+        blackList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
     }
 
@@ -244,11 +246,6 @@ class ChessPiece{
         this.name = name;
         this.image = image;
         this.count = count;
-
-        // Resize the image, if necessary
-        //this.image.setFitHeight(25);
-        //this.image.setFitWidth(20);
-
     }
 
     public String getName() {

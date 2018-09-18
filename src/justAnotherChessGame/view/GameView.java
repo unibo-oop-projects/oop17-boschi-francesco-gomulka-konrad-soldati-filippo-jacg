@@ -31,8 +31,14 @@ import justAnotherChessGame.util.ImageGenerator;
 
 public class GameView {
     
+    public static final double CHESSBOARD_PROPORTION = 0.5;
+    public static final double MARGIN_PROPORTION = 0.25;
+    public static final int ROW_LENGTH = 8;
+    
     private static double stageHeight = Main.getStageHeight();
     private static double stageWidth = Main.getStageWidth();
+    
+    //All graphichs component needed to resize the view
     private static TakenListView lists = new TakenListView();
     private static SplitPane leftPane = null;
     private static SplitPane right = null;
@@ -153,19 +159,19 @@ public class GameView {
     	stageWidth = Main.getStageWidth();
     	stageHeight = Main.getStageHeight();
     	if(right != null && leftPane != null && center != null && Chessboard != null) {
-	    	right.setPrefSize(stageWidth * 0.25, stageHeight);
-	    	leftPane.setPrefSize(stageWidth * 0.25, stageHeight);
+	    	right.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
+	    	leftPane.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
 	        if(stageHeight > stageWidth) {
-	        	center.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
-	        	Chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
+	        	center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+	        	Chessboard.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
 	        } else {
-	        	center.setPrefSize(stageHeight * 0.5, stageHeight * 0.5);
-	        	Chessboard.setPrefSize(stageHeight * 0.5, stageHeight * 0.5);
+	        	center.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
+	        	Chessboard.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
 	        }
 	        
-	        for(int i = 0; i < 8; i++) {
-	        	for(int j = 0; j < 8; j++) {
-	        		double size = Math.min(Main.getStageWidth() * 0.5 , Main.getStageHeight()) / 8;
+	        for(int i = 0; i < ROW_LENGTH; i++) {
+	        	for(int j = 0; j < ROW_LENGTH; j++) {
+	        		double size = Math.min(Main.getStageWidth() * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
 	        		Chessboard.getTable()[i][j].setPrefSize(size, size);
 	        		Chessboard.getTable()[i][j].resize();
 	        	}

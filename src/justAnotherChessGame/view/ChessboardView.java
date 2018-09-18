@@ -2,7 +2,6 @@ package justAnotherChessGame.view;
 
 import javafx.scene.layout.GridPane;
 import justAnotherChessGame.controller.BoardController;
-import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 
 public class ChessboardView extends GridPane {

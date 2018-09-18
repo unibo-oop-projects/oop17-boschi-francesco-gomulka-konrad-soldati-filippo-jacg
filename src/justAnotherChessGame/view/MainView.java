@@ -5,11 +5,9 @@ import justAnotherChessGame.controller.MainViewController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.util.AudioPlayer;
 import justAnotherChessGame.util.ImageGenerator;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-
 import javafx.collections.ObservableList;
 import javafx.geometry.*;
 import javafx.scene.*;
