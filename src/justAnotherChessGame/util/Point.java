@@ -30,5 +30,15 @@ public class Point {
     		return true;
     	}
     	return false;
-    } 
+    }
+    //Basic math operators
+    public static Point sum(Point a, Point b) {
+    	return new Point(a.getX() + b.getX(), a.getY() + b.getY());
+    }
+    public static Point subtract(Point a, Point b) {
+    	return new Point(a.getX() - b.getX(), a.getY() - b.getY());
+    }
+    public static Point mul(Point a, int k) {
+    	return new Point(a.getX() * k, a.getY() * k);
+    }
 }

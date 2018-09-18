@@ -24,7 +24,6 @@ import javafx.stage.WindowEvent;
 import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.ScreenController;
-import justAnotherChessGame.model.Game;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.AudioPlayer;
@@ -237,8 +236,8 @@ public class GameView {
         final ChessboardView chessboard = new ChessboardView(true);
         chessboard.disabelAllSpaces();
         final StackPane center = new StackPane(chessboard);
-        //TODO:LOAD THE POSITION FROM THE CLICKED INDEX
-        BoardController.loadPositions(Game.getIstance().saveChessboardState(), chessboard);
+        //TODO: Call get history from the game
+        //BoardController.loadPositions(Game.getIstance().saveChessboardState(), chessboard);
         chess.setCenter(center);
         chess.setMaxHeight(768);
         chess.setMaxWidth(768);

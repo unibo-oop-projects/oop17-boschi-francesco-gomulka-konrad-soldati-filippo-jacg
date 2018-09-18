@@ -5,9 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class movesModel {
+public class MovesChecker {
     
+	//TODO: I'm 100% sure this is ugly and should be removed
     private static final String KING = "King";
+    private static final String PAWN = "Pawn";
     
     /*
     private static final String ROOK = "Rook";
@@ -16,26 +18,20 @@ public class movesModel {
     private static final String KNIGHT = "Knight";
     */
 	
-    private static final String PAWN = "Pawn";
-	
-	public static void Initialize(){
-		//Game.getIstance().getChesss().setStartingBoard();
-	}
-	
-	public static void Initialize(ChessboardModel saved){
-	    //TODO: Restore a previous chessboard
-	}
     
-    public static List<MoveInfo> possibleMoves(int x,int y) {
-    	
+    /*
+     * Method that given a chessboard and a point on it,
+     * returns all possible moves that can be performed
+     * by moving the piece located there
+     * TODO: check for code quality
+     */
+    public static List<MoveInfo> possibleMoves(ChessboardModel chessboard, Point p) {
     	List<MoveInfo> result = new ArrayList<>();
-    	Point p = new Point(x,y);
     	Piece piece;
     	
     	 //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
         int multiMoveCount;
-        int stretchedMoveX;
-        int stretchedMoveY;
+        Point stretchedMove;
         boolean hasCollided;
         Piece temp;
         MoveInfo possiblemove;
@@ -45,7 +41,7 @@ public class movesModel {
     	}
     	
     	try { 
-            piece = Game.getIstance().getChesss().getSquare(p);
+            piece = chessboard.getSquare(p);
         } catch (NullPointerException e) { 
             return null; 
         }
@@ -56,7 +52,7 @@ public class movesModel {
         }
     	
         //runs all the possible moves of the piece
-        MoveLoop:
+        MoveLoop: //TODO: check if this is a proper coding style
     	for(final Moves m : piece.getMoves()){
     		hasCollided = false;
             
@@ -66,17 +62,16 @@ public class movesModel {
                      }
                      
                      //calculate the move length
-                     stretchedMoveX = m.getX() * i;
-                     stretchedMoveY = m.getY() * i;
+                     stretchedMove = Point.mul(new Point(m.getX(), m.getY()), i);
                      
                      //try to get the space
                      try {
-                    	 
-                    	 if(!new Point((x + stretchedMoveX),(y + stretchedMoveY)).onBoard()) {
+                    	 Point reach = Point.sum(stretchedMove, p);
+                    	 if(!reach.onBoard()) {
                     		 break;
                     	 }
                     	 
-                    	 temp = Game.getIstance().getChesss().getSquare((x + stretchedMoveX),(y + stretchedMoveY));
+                    	 temp = chessboard.getSquare(reach);
                     	 
                     	 //if in the new space there's a piece
                     	 if(temp != null) {
@@ -84,44 +79,41 @@ public class movesModel {
                     		 //and its of the same color break
                     		 if(temp.getColor() == piece.getColor()) {
                     			 break;
-                    		 }
-                    		 else {
+                    		 } else {
                     			 //otherwise check if the pawn can eat it or directly add to the possible moves
                     			 if(piece.getName().equals(PAWN)){
-                        			 if(pawnReachable(possiblemove = new MoveInfo(x,y,temp.getX(),temp.getY()))){                        				 
-                        				 if(SimulateMove(possiblemove)) {
+                    				 //TODO: please don't use assignments inside ifs
+                        			 if(pawnReachable(possiblemove = new MoveInfo(p, temp.getPoint()))) {
+                        				 if(isLegal(chessboard, possiblemove)) {
                         					 result.add(possiblemove);
                         				 }
-                        			 }
-                        			 else {
-                        				 if(piece.getMoved())
+                        			 } else {
+                        				 if(piece.getMoved()) {
                         					 break;
-                        				 else
+                        				 } else {
                         					 break MoveLoop;
+                        				 }
                         			 }
-                        		 }
-                    			 else {
-                    				 possiblemove = new MoveInfo(x,y,temp.getX(),temp.getY());
-                    				 if(SimulateMove(possiblemove)) {
+                    			 } else {
+                    				 // if there's not, it's reachable
+                    				 possiblemove = new MoveInfo(p, temp.getPoint());
+                    				 if(isLegal(chessboard, possiblemove)) {
                     					 result.add(possiblemove);
                     				 }
                     			 }
                     		 }
-                    	 }
-                    	 //if there's not, it's reachable
-                    	 else {
-                    		 possiblemove = new MoveInfo(x,y,x + stretchedMoveX,y + stretchedMoveY);
+                    	 }  else {
+                    		 possiblemove = new MoveInfo(p, reach);
                     		 
                         	 if(piece.getName().equals(PAWN)){
                                  //since the pawn can't eat it can't move diagonally
                                  if(!pawnReachable(possiblemove)){
-                                	 if(SimulateMove(possiblemove)) {
+                                	 if(isLegal(chessboard, possiblemove)) {
                     					 result.add(possiblemove);
                     				 }
                                  }
-                             }
-                             else {
-                            	 if(SimulateMove(possiblemove)) {
+                             } else {
+                            	 if(isLegal(chessboard, possiblemove)) {
                 					 result.add(possiblemove);
                 				 }
                              }   
@@ -135,85 +127,82 @@ public class movesModel {
     	}
     	
         if(piece.getName() == KING){
-        	List<MoveInfo> castling = SpecialMoves.checkCastling((King)piece);
+        	List<MoveInfo> castling = SpecialMoves.checkCastling(chessboard, (King)piece);
         	if(castling != null) {
         		System.out.println("Castling");
         	}
         }        
     	return result;
     	
-    }  
-    
-    public static void Move(MoveInfo move){
-    	Game.getIstance().getChesss().Move(move);
     }
     
 	//simulate the move locally to check the king
-    public static boolean SimulateMove(MoveInfo move) {
+    public static boolean isLegal(ChessboardModel chessboard, MoveInfo move) {
 
         // Check for null move
         if (move == null) { 
             return false; 
         }
         
-        Piece[][] localBoard = Game.getIstance().getChesss().getBoard();
+        Piece[][] localBoard = chessboard.getBoard();
 
-        Point oldb = new Point(move.getOldX(),move.getOldY());
-        Point newb = new Point(move.getNewX(),move.getNewY());    
+        Point from = move.getFrom();
+        Point to = move.getTo();    
         Piece eaten;
         
         // Check if oldSpace in range        
-        if(!oldb.onBoard()) {
+        if(!from.onBoard()) {
             return false; 
         }
 
         // Check if newSpace in range      
-        if(!newb.onBoard()) {
+        if(!to.onBoard()) {
             return false; 
         }
 
         // Check if oldSpace is empty
-        if (localBoard[oldb.getX()][oldb.getY()] == null) { 
+        if (localBoard[from.getX()][from.getY()] == null) { 
             return false; 
         }
         
-        eaten = localBoard[newb.getX()][newb.getY()];
-        if(eaten != null && eaten.getName() == "King" && eaten.getColor() != localBoard[oldb.getX()][oldb.getY()].getColor()) {
+        eaten = localBoard[to.getX()][to.getY()];
+        if(eaten != null && eaten.getName() == "King" && eaten.getColor() != localBoard[from.getX()][from.getY()].getColor()) {
         	return true;
         }
         
-        localBoard[newb.getX()][newb.getY()] = localBoard[oldb.getX()][oldb.getY()];
         
-        localBoard[newb.getX()][newb.getY()].setX(newb.getX());
-        localBoard[newb.getX()][newb.getY()].setY(newb.getY());
-        localBoard[oldb.getX()][oldb.getY()] = null;
+        //TODO: codice veramente brutto, almeno da commentare :(
+        localBoard[to.getX()][to.getY()] = localBoard[from.getX()][from.getY()];
+        localBoard[to.getX()][to.getY()].setX(to.getX());
+        localBoard[to.getX()][to.getY()].setY(to.getY());
+        localBoard[from.getX()][from.getY()] = null;
         
-        if(kingCheck(localBoard[newb.getX()][newb.getY()].isWhite() ? Game.getIstance().getChesss().getKing(true) : Game.getIstance().getChesss().getKing(false))){
-        	localBoard[oldb.getX()][oldb.getY()] = localBoard[newb.getX()][newb.getY()];
-        	localBoard[oldb.getX()][oldb.getY()].setX(oldb.getX());
-        	localBoard[oldb.getX()][oldb.getY()].setY(oldb.getY());
-        	localBoard[newb.getX()][newb.getY()] = eaten;            
+        if(kingCheck(chessboard, localBoard[to.getX()][to.getY()].isWhite() ? chessboard.getKing(true) : chessboard.getKing(false))){
+        	localBoard[from.getX()][from.getY()] = localBoard[to.getX()][to.getY()];
+        	localBoard[from.getX()][from.getY()].setX(from.getX());
+        	localBoard[from.getX()][from.getY()].setY(from.getY());
+        	localBoard[to.getX()][to.getY()] = eaten;
         	return true;
         }
         
-        localBoard[oldb.getX()][oldb.getY()] = localBoard[newb.getX()][newb.getY()];
-    	localBoard[oldb.getX()][oldb.getY()].setX(oldb.getX());
-    	localBoard[oldb.getX()][oldb.getY()].setY(oldb.getY());
-    	localBoard[newb.getX()][newb.getY()] = eaten;         
+        localBoard[from.getX()][from.getY()] = localBoard[to.getX()][to.getY()];
+    	localBoard[from.getX()][from.getY()].setX(from.getX());
+    	localBoard[from.getX()][from.getY()].setY(from.getY());
+    	localBoard[to.getX()][to.getY()] = eaten;         
         return false;
         
     }    
 
     //check if the square has a different x
     private static boolean pawnReachable(MoveInfo move){
-    	if(move.getGapX() != 0) {
+    	if(Point.subtract(move.getTo(), move.getFrom()).getX() != 0) {
     		return true;
     	} else {
     		return false;
     	}
     }        	   
 	
-	public static boolean kingCheck(King king){
+	public static boolean kingCheck(ChessboardModel cb, King king){
     	//check the king
     	ArrayList<Moves> mosse = new ArrayList<Moves>();
     	Point p;
@@ -232,14 +221,14 @@ public class movesModel {
     		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
     		
     		//if its on board and the space is free
-    		while(p.onBoard() && Game.getIstance().getChesss().getSquare(p) == null){
+    		while(p.onBoard() && cb.getSquare(p) == null){
     			p.x+=m.getX();
     			p.y+=m.getY();
     		}
     		
 			if(p.onBoard()){
 				//if the piece in next position can eat the king false
-				if(Game.getIstance().getChesss().getSquare(p) != null && Game.getIstance().getChesss().getSquare(p).color != king.color && Game.getIstance().getChesss().getSquare(p).canMoveTo(king.getX(), king.getY())) {
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p).canMoveTo(king.getX(), king.getY())) {
 					return false;
 				}
 			} 		
@@ -258,7 +247,7 @@ public class movesModel {
     	for(final Moves m : mosse){
     		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
 			if(p.onBoard()){
-				if(Game.getIstance().getChesss().getSquare(p) != null && Game.getIstance().getChesss().getSquare(p).color != king.color && Game.getIstance().getChesss().getSquare(p).getName() == "Knight") {
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p).getName() == "Knight") {
 					return false;
 				}
 			}	
