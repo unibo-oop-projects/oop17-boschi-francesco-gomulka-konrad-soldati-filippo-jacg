@@ -16,7 +16,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.ScreenController;
-import justAnotherChessGame.model.Game;
 import justAnotherChessGame.util.ImageGenerator;
 
 public class CheckMateView {
@@ -52,7 +51,8 @@ public class CheckMateView {
             @Override
             public void handle(WindowEvent event) {
                 ScreenController.getIstance(new Scene(new BorderPane())).activate("MainMenu");
-                Game.endGame();
+                //TODO: to end the game locally, we comunicate to the controller, not to the model
+                //Game.endGame();
             }
         });
         stage.initModality(Modality.APPLICATION_MODAL);

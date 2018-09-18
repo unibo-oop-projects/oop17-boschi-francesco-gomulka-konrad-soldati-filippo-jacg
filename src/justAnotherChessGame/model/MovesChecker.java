@@ -177,7 +177,7 @@ public class MovesChecker {
         localBoard[to.getX()][to.getY()].setY(to.getY());
         localBoard[from.getX()][from.getY()] = null;
         
-        if(kingCheck(localBoard[to.getX()][to.getY()].isWhite() ? chessboard.getKing(true) : chessboard.getKing(false))){
+        if(kingCheck(chessboard, localBoard[to.getX()][to.getY()].isWhite() ? chessboard.getKing(true) : chessboard.getKing(false))){
         	localBoard[from.getX()][from.getY()] = localBoard[to.getX()][to.getY()];
         	localBoard[from.getX()][from.getY()].setX(from.getX());
         	localBoard[from.getX()][from.getY()].setY(from.getY());
@@ -202,7 +202,7 @@ public class MovesChecker {
     	}
     }        	   
 	
-	public static boolean kingCheck(King king){
+	public static boolean kingCheck(ChessboardModel cb, King king){
     	//check the king
     	ArrayList<Moves> mosse = new ArrayList<Moves>();
     	Point p;
@@ -221,14 +221,14 @@ public class MovesChecker {
     		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
     		
     		//if its on board and the space is free
-    		while(p.onBoard() && Game.getIstance().getChesss().getSquare(p) == null){
+    		while(p.onBoard() && cb.getSquare(p) == null){
     			p.x+=m.getX();
     			p.y+=m.getY();
     		}
     		
 			if(p.onBoard()){
 				//if the piece in next position can eat the king false
-				if(Game.getIstance().getChesss().getSquare(p) != null && Game.getIstance().getChesss().getSquare(p).color != king.color && Game.getIstance().getChesss().getSquare(p).canMoveTo(king.getX(), king.getY())) {
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p).canMoveTo(king.getX(), king.getY())) {
 					return false;
 				}
 			} 		
@@ -247,7 +247,7 @@ public class MovesChecker {
     	for(final Moves m : mosse){
     		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
 			if(p.onBoard()){
-				if(Game.getIstance().getChesss().getSquare(p) != null && Game.getIstance().getChesss().getSquare(p).color != king.color && Game.getIstance().getChesss().getSquare(p).getName() == "Knight") {
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p).getName() == "Knight") {
 					return false;
 				}
 			}	

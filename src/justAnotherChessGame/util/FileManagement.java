@@ -13,7 +13,6 @@ import org.jdom2.output.XMLOutputter;
 import javafx.application.Platform;
 import justAnotherChessGame.model.Bishop;
 
-import justAnotherChessGame.model.Game;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;

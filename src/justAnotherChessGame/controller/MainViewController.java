@@ -3,7 +3,6 @@ package justAnotherChessGame.controller;
 import java.io.File;
 
 
-import justAnotherChessGame.model.Game;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
@@ -24,8 +23,9 @@ public class MainViewController {
     	game.blackPlayer = black;
     	//setup view
     	//TODO: check everything is created correctly
-    	ChessboardView cv = new ChessboardView(true);
-    	BoardController.defineStartPositions(cv);
+    	ChessboardView cv = BoardController.cb = new ChessboardView(true);
+    	//TODO: read above
+    	BoardController.defineStartPositions();
     	GameView.creategameView(cv);
     	BoardController.whitePlayer = white;
     	BoardController.blackPlayer = black;
