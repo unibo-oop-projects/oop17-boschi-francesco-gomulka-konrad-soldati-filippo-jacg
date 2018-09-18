@@ -26,8 +26,8 @@ public class GameModel {
 	private MovesHistory history;
 	public GameModel() {
 		history = new MovesHistory();
-		//TODO: why so many todos? Make a proper constructor for standard chessboard...
-		board = ChessboardModel.getStartingBoard();
+		// Builds chessboard as default one
+		board = new ChessboardModel(true);
 	}
 	public void requestMove(MoveInfo m) {
 		//Check turn validity
@@ -40,11 +40,13 @@ public class GameModel {
 			//TODO: remove dbg prints
 			System.out.println("check passed");
 			history.addMove(m);
-			//TODO: make notify a-sync
-			System.out.println("notify white");
-			whitePlayer.notifyMove(m);
-			System.out.println("notify black");
-			blackPlayer.notifyMove(m);
+			//notifies white and black separately
+			new Thread(()->{
+				whitePlayer.notifyMove(m);
+			}).run();
+			new Thread(()->{
+				blackPlayer.notifyMove(m);				
+			}).run();
 			//TODO: check for check/stale mate and notify it
 		}else {
 			//TODO: Shall we do anything when game gets a bad request?
