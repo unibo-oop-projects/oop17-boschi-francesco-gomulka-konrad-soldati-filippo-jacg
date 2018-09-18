@@ -23,23 +23,24 @@ public class Main extends Application {
 	    primaryStage.setTitle("JUST ANOTHER CHESS GAME");
 	    //controller creation
 	    ScreenController.getIstance(scene);
-        //view add to the controller
+            //view add to the controller
 	    ScreenController.getIstance(scene).addScreen("MainMenu", pane);
-        //primaryStage.sizeToScene();
-	primaryStage.setMinHeight(490);
-	primaryStage.setMinWidth(490);
-        primaryStage.setScene(scene);
-        ImageGenerator.IconGenerator(primaryStage, "Icon.png");
-        primaryStage.setResizable(true);
-        mainStage = primaryStage;
-        mainStage.widthProperty().addListener((obs, oldVal, newVal) -> {
-            GameView.resize();
-       });
-
-        mainStage.heightProperty().addListener((obs, oldVal, newVal) -> {
-            GameView.resize();
-       });
-        primaryStage.show();
+    	    primaryStage.setMinHeight(490);
+    	    primaryStage.setMinWidth(490);
+            primaryStage.setScene(scene);
+            ImageGenerator.IconGenerator(primaryStage, "Icon.png");
+            primaryStage.setResizable(true);
+            mainStage = primaryStage;
+            mainStage.widthProperty().addListener((obs, oldVal, newVal) -> {
+                GameView.resize();
+                MainView.resize();
+           });
+    
+            mainStage.heightProperty().addListener((obs, oldVal, newVal) -> {
+                GameView.resize();
+                MainView.resize();
+           });
+           primaryStage.show();
 	}
 	
 	public static double getStageWidth() {
