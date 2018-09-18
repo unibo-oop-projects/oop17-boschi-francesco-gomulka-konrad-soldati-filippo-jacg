@@ -157,16 +157,19 @@ public class GameView {
 	    	right.setPrefSize(stageWidth * 0.25, stageHeight);
 	    	leftPane.setPrefSize(stageWidth * 0.25, stageHeight);
 	        if(stageHeight > stageWidth) {
+	        	System.out.println("Height > width");
 	        	center.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
 	        	Chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
 	        } else {
+	        	System.out.println("Width > height");
 	        	center.setPrefSize(stageHeight * 0.5, stageHeight * 0.5);
-	        	Chessboard.setPrefSize(stageWidth * 0.5, stageWidth * 0.5);
+	        	Chessboard.setPrefSize(stageHeight * 0.5, stageHeight * 0.5);
 	        }
 	        
 	        for(int i = 0; i < 8; i++) {
 	        	for(int j = 0; j < 8; j++) {
-	        		Chessboard.getTable()[i][j].setPrefSize(Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8, Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8);
+	        		double size = Math.min(Main.getStageWidth() * 0.5 , Main.getStageHeight()) / 8;
+	        		Chessboard.getTable()[i][j].setPrefSize(size, size);
 	        		Chessboard.getTable()[i][j].resize();
 	        	}
 	        }

@@ -13,7 +13,7 @@ public class BoxView extends Button {
 	private int x;
 	private int y;
 	private ImageView img = null;
-	private static double size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8;
+	private static double size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
 	
 	public BoxView(final boolean color, final int x, final int y){
         super();
@@ -21,7 +21,7 @@ public class BoxView extends Button {
         this.y = y;
         this.piece = null;
         this.setStyle("-fx-background-radius: 0em;");
-        this.setPrefSize(size, size);
+        this.setPrefSize(size / 16, size / 16);
         if (color) {
             this.getStyleClass().add("whiteButton");
         }
@@ -59,8 +59,6 @@ public class BoxView extends Button {
         this.piece = piece;
         if (this.piece != null) {
             img = ImageGenerator.generateImage(PieceImgController.getImage(piece));
-            img.setFitWidth(Main.getStageWidth() * 0.3 / 10);
-            img.setFitHeight(Main.getStageWidth() * 0.3 / 10);
             img.setPreserveRatio(true);
             this.setGraphic(img);
             this.piece.setX(x);
@@ -70,13 +68,14 @@ public class BoxView extends Button {
             img = new ImageView();
             this.setGraphic(img);
         }
+        resize();
     }
     
     public  void resize() {
-        size = Main.getStageHeight() > Main.getStageWidth() ? Main.getStageWidth() * 0.5 / 8 : Main.getStageWidth() * 0.5 / 8;
+        size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
         if(img != null) {
-            img.setFitWidth(Main.getStageWidth() * 0.3 / 10);
-            img.setFitHeight(Main.getStageWidth() * 0.3 / 10);
+            img.setFitWidth(size * 0.5 / 10);
+            img.setFitHeight(size * 0.5 / 10);
         }
     }
 
