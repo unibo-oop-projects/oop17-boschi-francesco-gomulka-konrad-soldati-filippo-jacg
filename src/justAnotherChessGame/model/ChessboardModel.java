@@ -10,55 +10,54 @@ import justAnotherChessGame.util.Point;
 
 public class ChessboardModel {
     private final static int BOARD_SIZE = 8;
-    private static Piece[][] board;
-    private static King wking;
-    private static King bking;
+    private Piece[][] board;
+    private King wking;
+    private King bking;
+    private MoveInfo lastMove;
     
-    public ChessboardModel(){
+    //TODO: are other constructors appropriate?
+    public ChessboardModel(boolean standardBoard){
         board = new Piece[BOARD_SIZE][BOARD_SIZE];
+        if(standardBoard) {
+        	//TODO: either generalize everything or leave this as is
+        	//For each color
+        	for(int player = 0; player < 2; player++) {
+        		boolean color = player == 0 ? true : false;
+        		//Insert pawns
+        		for(int c = 0; c < BOARD_SIZE; c++) {
+        			addPiece(new Pawn(color, -1, -1), c, color ? 1 : 6);
+        		}
+        		//Insert rooks
+        		addPiece(new Rook(color, -1, -1), 0, color ? 0 : 7);
+        		addPiece(new Rook(color, -1, -1), 7, color ? 0 : 7);
+        		//Insert knights
+        		addPiece(new Knight(color, -1, -1), 1, color ? 0 : 7);
+        		addPiece(new Knight(color, -1, -1), 6, color ? 0 : 7);
+        		//Insert bishop
+        		addPiece(new Bishop(color, -1, -1), 2, color ? 0 : 7);
+        		addPiece(new Bishop(color, -1, -1), 5, color ? 0 : 7);
+        		//Insert queen and king
+        		addPiece(new Queen(color, -1, -1), 3, color ? 0 : 7);
+        		if(color) {
+        			addPiece(wking = new King(color, -1, -1), 4, color ? 0 : 7);
+        		} else{
+        			addPiece(bking = new King(color, -1, -1), 4, color ? 0 : 7);
+        		}
+        	}
+        }
     }
     
     public Piece[][] getBoard() {
         return board;
     }
     
-    public King getKing(boolean white){
-        if(white) {
+    public King getKing(boolean color){
+        if(color) {
             return wking;
         }
         return bking;
     }
     
-    static public ChessboardModel getStartingBoard() {
-        //Assumes that a canonical board has a BOARD_SIZE of 8.
-        //TODO: either generalize everything or leave this as is
-        ChessboardModel board = new ChessboardModel();
-        //For each color
-        for(int player = 0; player < 2; player++) {
-            boolean color = player == 0 ? true : false;
-            //Insert pawns
-            for(int c = 0; c < BOARD_SIZE; c++) {
-                board.addPiece(new Pawn(color, -1, -1), c, color ? 1 : 6);
-            }
-            //Insert rooks
-            board.addPiece(new Rook(color, -1, -1), 0, color ? 0 : 7);
-            board.addPiece(new Rook(color, -1, -1), 7, color ? 0 : 7);
-            //Insert knights
-            board.addPiece(new Knight(color, -1, -1), 1, color ? 0 : 7);
-            board.addPiece(new Knight(color, -1, -1), 6, color ? 0 : 7);
-            //Insert bishop
-            board.addPiece(new Bishop(color, -1, -1), 2, color ? 0 : 7);
-            board.addPiece(new Bishop(color, -1, -1), 5, color ? 0 : 7);
-            //Insert queen and king
-            board.addPiece(new Queen(color, -1, -1), 3, color ? 0 : 7);
-            if(color) {
-                board.addPiece(wking = new King(color, -1, -1), 4, color ? 0 : 7);
-            } else{
-                board.addPiece(bking = new King(color, -1, -1), 4, color ? 0 : 7);
-            }
-        }
-        return board;
-    }
     
     protected boolean addPiece(Piece p, int x, int y) {
         // If the board is not empty, the piece cannot be added accordingly.
@@ -100,6 +99,8 @@ public class ChessboardModel {
     }
     //Given a legal move, applies it to the chessboard
     private void applyMove(MoveInfo move) {
+    	//update lastMove
+    	lastMove = move;
     	//we update board positions
     	Point from = move.getFrom();
     	Point to = move.getTo();
