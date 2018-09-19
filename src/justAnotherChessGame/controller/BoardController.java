@@ -15,7 +15,6 @@ import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
-import justAnotherChessGame.model.SpecialMoves;
 import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.Point;
@@ -37,6 +36,9 @@ public final class BoardController {
 	//TODO: no longer use statically
     private static BoxView clickedSpace;
     private static List<BoxView> reachableSpaces = new ArrayList<BoxView>();
+    
+    //for the piece promotion
+    private static MoveInfo m;
     
     public static void logClicked(final int index) {
         GameView.createLogView();
@@ -78,7 +80,7 @@ public final class BoardController {
     public static void onSpaceClicked(int x, int y, BoxView[][] chessboard) {
         final BoxView newSpace = chessboard[x][y];
         // if piece is selected
-        if (BoardController.getClickedSpace() != null && BoardController.getClickedSpace().getPiece() != null) {
+        if (getClickedSpace() != null && getClickedSpace().getPiece() != null) {
         	MoveInfo move = new MoveInfo(new Point(getClickedSpace().getX(), getClickedSpace().getY()), new Point(x,y));
         	//if selected space has a piece
         	if(newSpace.hasPiece()) {
@@ -86,7 +88,7 @@ public final class BoardController {
     	        if(!newSpace.getPiece().getColor().equals(BoardController.getClickedSpace().getPiece().getColor())){
     	            //MoveInfo p = new MoveInfo(BoardController.getClickedSpace().getX(), BoardController.getClickedSpace().getY(), x, y);
     	            
-    	            /*
+    	            /* 
     	            if (this.processMove(p) && !offlineMode) {
     	                // send move to other player
     	                if (this.sendMove(p)) {
@@ -168,14 +170,24 @@ public final class BoardController {
     	System.out.println("done drawing");
     }
     
-    public static void promotePiece(BoxView box, Piece p) {
-    	SpecialMoves.piecePromote(new Point(p.getX(),p.getY()),p.isWhite(),p.getClass());
-        box.drawPiece(p);
+    public static void promotePiece(Piece p) {
+    	//TODO: is this correct?
+    	p.setMoved(true);
+    	BoardController.m.promotePiece(new Point(p.getX(),p.getY()),p.isWhite(),p.getClass());
+        cb.getTable()[p.getX()][p.getY()].drawPiece(p);
     }
     
-    public static void askForPromotion(ChessboardView chess, Point p ,Piece temp) {
-    	chess.getTable()[p.x][p.y].drawPiece(temp);
-        PiecePromotionView.createPromotionView(chess.getTable()[p.x][p.y]);
+    public static void askForPromotion(Point p) {
+    	PiecePromotionView.createPromotionView(cb.getTable()[p.x][p.y]);
+    }
+    
+    //for the piece promotion
+    public static void trackMove(MoveInfo move) {
+    	BoardController.m = move;
+    }
+    
+    public static void untrackMove() {
+    	BoardController.m = null;
     }
     
     public static void saveGame(File file) {

@@ -87,7 +87,7 @@ public class PiecePromotionView {
         listview.setOnMouseClicked(event->{
             System.out.println("clicked on " + listview.getSelectionModel().getSelectedItem());
             if(listview.getSelectionModel().getSelectedItem() != null) {
-                BoardController.promotePiece(box, FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
+                BoardController.promotePiece(FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
                 root.getScene().getWindow().hide();
             }
         });
@@ -112,7 +112,7 @@ public class PiecePromotionView {
             }
         });
         stage.initModality(Modality.APPLICATION_MODAL);
-        stage.show();
+        stage.showAndWait();
 
     }
     

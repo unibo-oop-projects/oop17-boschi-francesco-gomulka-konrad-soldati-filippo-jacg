@@ -88,6 +88,7 @@ public class ChessboardModel {
      * If possible, applies a move on the chessboard
      */
     public boolean move(MoveInfo move){
+    	move.setPiece(board[move.getFrom().getX()][move.getFrom().getY()]);
         // If move is legal, perform it
         if(MovesChecker.isLegal(this, move)) {
             applyMove(move);
@@ -105,7 +106,7 @@ public class ChessboardModel {
     	Point from = move.getFrom();
     	Point to = move.getTo();
     	//TODO: track/untrack feature
-    	Piece p = board[from.getX()][from.getY()];
+    	Piece p = move.getPiece();
     	//Mark piece as moved
     	p.setMoved(true);
     	//untrack + track
