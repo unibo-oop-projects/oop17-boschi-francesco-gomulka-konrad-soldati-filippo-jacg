@@ -76,7 +76,7 @@ public abstract class Piece {
     } 
     
     //check if the piece can move to the target x and y
-    public boolean canMoveTo(int finalx,int finaly) {    	
+    public boolean canEatTo(int finalx,int finaly) {    	
     	int x,y;
     	for(final Moves m : this.getMoves()){
     		x=this.getX();

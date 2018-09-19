@@ -50,7 +50,7 @@ public class Pawn extends Piece
     	return pawnm;
     }
     
-    public boolean canMoveTo(int finalx,int finaly){    	
+    public boolean canEatTo(int finalx,int finaly){    	
     	final ArrayList<Moves> temp = new ArrayList<Moves>();
     	int x,y;
     	

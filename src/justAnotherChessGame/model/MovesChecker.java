@@ -82,8 +82,8 @@ public class MovesChecker {
                     		 } else {
                     			 //otherwise check if the pawn can eat it or directly add to the possible moves
                     			 if(piece.getName().equals(PAWN)){
-                    				 //TODO: please don't use assignments inside ifs
-                        			 if(pawnReachable(possiblemove = new MoveInfo(p, temp.getPoint()))) {
+                    				 possiblemove = new MoveInfo(p, temp.getPoint());
+                        			 if(piece.canEatTo(temp.getX(), temp.getY())) {
                         				 if(isLegal(chessboard, possiblemove)) {
                         					 result.add(possiblemove);
                         				 }
@@ -103,11 +103,12 @@ public class MovesChecker {
                     			 }
                     		 }
                     	 }  else {
+                    		 //there isn't any piece in new square
                     		 possiblemove = new MoveInfo(p, reach);
                     		 
                         	 if(piece.getName().equals(PAWN)){
                                  //since the pawn can't eat it can't move diagonally
-                                 if(!pawnReachable(possiblemove)){
+                                 if(!piece.canEatTo(reach.getX(),reach.getY())){
                                 	 if(isLegal(chessboard, possiblemove)) {
                     					 result.add(possiblemove);
                     				 }
@@ -192,15 +193,6 @@ public class MovesChecker {
         return false;
         
     }    
-
-    //check if the square has a different x
-    private static boolean pawnReachable(MoveInfo move){
-    	if(Point.subtract(move.getTo(), move.getFrom()).getX() != 0) {
-    		return true;
-    	} else {
-    		return false;
-    	}
-    }        	   
 	
 	public static boolean kingCheck(ChessboardModel cb, King king){
     	//check the king
@@ -228,7 +220,7 @@ public class MovesChecker {
     		
 			if(p.onBoard()){
 				//if the piece in next position can eat the king false
-				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p).canMoveTo(king.getX(), king.getY())) {
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p).canEatTo(king.getX(), king.getY())) {
 					return false;
 				}
 			} 		
