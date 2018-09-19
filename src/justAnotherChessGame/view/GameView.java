@@ -9,7 +9,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -39,6 +38,10 @@ public class GameView {
     private static double stageWidth = Main.getStageWidth();
     
     //All graphichs component needed to resize the view
+    private static MenuContainer menu;
+    private static MenuLine save;
+    private static MenuLine sound;
+    private static MenuLine back;
     private static TakenListView lists = new TakenListView();
     private static SplitPane leftPane = null;
     private static SplitPane right = null;
@@ -97,6 +100,8 @@ public class GameView {
         right.setOrientation(Orientation.VERTICAL);
         chess.setRight(right);
        
+        //timers
+        //TODO: MAKE TIMERS WORKING WITH MODEL TIME
         TimerView t1 = new TimerView(true, 0);
         t1.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
         t1.minHeightProperty().bind(right.widthProperty().multiply(0.53));
@@ -111,12 +116,25 @@ public class GameView {
         s4.getChildren().add(t1);
         s6.getChildren().add(t2);
         
-        Button btn = new Button("sTOP");
-        s5.getChildren().add(btn);
-        btn.setOnMouseClicked(e->{
-            t1.stopTimer();
-            t2.stopTimer();
+        //initialize menu
+        save = new GameMenuLine("Save");
+        save.setOnMouseClicked(e->{
+            
         });
+        back = new GameMenuLine("Back");
+        back.setOnMouseClicked(e->{
+            
+        });
+        sound = new GameMenuLine("Sound");
+        sound.setOnMouseClicked(e->{
+            if(AudioPlayer.isPLaying()) {
+                AudioPlayer.pausePlayer();
+            } else {
+                AudioPlayer.startPlayer();
+            }
+        });
+        menu = new GameMenuContainer(save, sound, back);
+        s5.getChildren().add(menu);
         
         
         //adding the scene to the controller and switching to it
@@ -176,7 +194,12 @@ public class GameView {
 	        		Chessboard.getTable()[i][j].resize();
 	        	}
 	        }
+	        save.resize();
+	        back.resize();
+	        sound.resize();
+	        menu.resize();
     	}
+
     }
     
     public static void addTakenpiece(Piece p) {

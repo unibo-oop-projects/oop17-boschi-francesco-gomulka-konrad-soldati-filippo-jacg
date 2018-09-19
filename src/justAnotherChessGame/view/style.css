@@ -6,6 +6,10 @@
 	-fx-text-alignment: center;
 }
 
+.gameMenu{
+	-fx-background-color : brown;
+}
+
 .whiteButton {
 	-fx-background-color: white;
 	

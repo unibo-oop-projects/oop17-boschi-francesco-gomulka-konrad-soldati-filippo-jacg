@@ -6,6 +6,7 @@ import java.io.File;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaPlayer.Status;
 
 
 public class AudioPlayer {
@@ -28,8 +29,16 @@ public class AudioPlayer {
         AudioPlayer.player.stop();
     }
     
+    public static void pausePlayer() {
+        AudioPlayer.player.pause();
+    }
+    
     public static void setVolume(final double vol1) {
         AudioPlayer.player.setVolume(vol1);
+    }
+    
+    public static boolean isPLaying() {
+        return (player.getStatus() == Status.PLAYING);
     }
     
 }

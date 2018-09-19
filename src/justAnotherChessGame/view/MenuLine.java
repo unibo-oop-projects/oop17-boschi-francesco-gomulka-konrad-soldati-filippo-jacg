@@ -1,0 +1,61 @@
+package justAnotherChessGame.view;
+
+import javafx.geometry.Pos;
+import javafx.scene.Cursor;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
+
+public abstract class MenuLine extends StackPane {
+    protected Rectangle bg = null;
+    protected Text text = null;
+    
+    public MenuLine(final String name) {
+        final LinearGradient gradient = new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE,
+                new Stop[] { new Stop(0, Color.GHOSTWHITE), new Stop(0.1, Color.BLACK), new Stop(0.9, Color.BLACK),
+                        new Stop(1, Color.GHOSTWHITE)
+    
+                });
+        bg = new Rectangle();
+        bg.setOpacity(0.2);
+    
+        text = new Text(name);
+        text.setFill(Color.WHITESMOKE);
+    
+    
+        setAlignment(Pos.CENTER);
+        getChildren().addAll(bg, text);
+    
+        setOnMouseEntered(event -> {
+            bg.setFill(gradient);
+            text.setFill(Color.ANTIQUEWHITE);
+            bg.getScene().setCursor(Cursor.HAND);
+        });
+    
+        setOnMouseReleased(event -> {
+            bg.setFill(gradient);
+            if (bg.getScene() != null) {
+                    bg.getScene().setCursor(Cursor.DEFAULT);
+            }
+        });
+    
+        setOnMouseExited(event -> {
+            bg.setFill(Color.BLACK);
+            text.setFill(Color.WHITESMOKE);
+            // need the check because the method is also called when the mouse is released
+            if (bg.getScene() != null) {
+                    bg.getScene().setCursor(Cursor.DEFAULT);
+            }
+        });
+    
+        setOnMousePressed(event -> {
+            bg.setFill(Color.rgb(66, 163, 24));
+        });
+    }
+    
+    public abstract void resize();
+}
