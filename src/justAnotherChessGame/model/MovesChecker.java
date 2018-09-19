@@ -5,20 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class MovesChecker {
-    
-	//TODO: I'm 100% sure this is ugly and should be removed
-    private static final String KING = "King";
-    private static final String PAWN = "Pawn";
-    
-    /*
-    private static final String ROOK = "Rook";
-    private static final String QUEEN = "Queen";
-    private static final String BISHOP = "Bishop";
-    private static final String KNIGHT = "Knight";
-    */
-	
-    
+public class MovesChecker {      
     /*
      * Method that given a chessboard and a point on it,
      * returns all possible moves that can be performed
@@ -81,7 +68,7 @@ public class MovesChecker {
                     			 break;
                     		 } else {
                     			 //otherwise check if the pawn can eat it or directly add to the possible moves
-                    			 if(piece.getName().equals(PAWN)){
+                    			 if(piece instanceof Pawn){
                     				 possiblemove = new MoveInfo(p, temp.getPoint());
                         			 if(piece.canEatTo(temp.getX(), temp.getY())) {
                         				 if(isLegal(chessboard, possiblemove)) {
@@ -106,7 +93,7 @@ public class MovesChecker {
                     		 //there isn't any piece in new square
                     		 possiblemove = new MoveInfo(p, reach);
                     		 
-                        	 if(piece.getName().equals(PAWN)){
+                        	 if(piece instanceof Pawn){
                                  //since the pawn can't eat it can't move diagonally
                                  if(!piece.canEatTo(reach.getX(),reach.getY())){
                                 	 if(isLegal(chessboard, possiblemove)) {
@@ -127,7 +114,7 @@ public class MovesChecker {
              }
     	}
     	
-        if(piece.getName() == KING){
+        if(piece instanceof King){
         	List<MoveInfo> castling = SpecialMoves.checkCastling(chessboard, (King)piece);
         	if(castling != null) {
         		System.out.println("Castling");
@@ -167,7 +154,7 @@ public class MovesChecker {
         }
         
         eaten = localBoard[to.getX()][to.getY()];
-        if(eaten != null && eaten.getName() == "King" && eaten.getColor() != localBoard[from.getX()][from.getY()].getColor()) {
+        if(eaten != null && eaten instanceof King && eaten.getColor() != localBoard[from.getX()][from.getY()].getColor()) {
         	return true;
         }
         
@@ -239,7 +226,7 @@ public class MovesChecker {
     	for(final Moves m : mosse){
     		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
 			if(p.onBoard()){
-				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p).getName() == "Knight") {
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p) instanceof Knight) {
 					return false;
 				}
 			}	

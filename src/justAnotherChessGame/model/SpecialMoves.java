@@ -20,7 +20,7 @@ public class SpecialMoves {
 		List<MoveInfo> result = new ArrayList<>();
 		for(int i = 1;i <= 3;i++){
 			if(i>=3){
-				if(chessboard.getSquare(new Point(king.getX()+3, king.getY())) != null && chessboard.getSquare(new Point(king.getX()+3, king.getY())).toString().equals("Rook "+ king.getColor()) && !chessboard.getSquare(new Point(king.getX()+3, king.getY())).getMoved()) {
+				if(chessboard.getSquare(new Point(king.getX()+3, king.getY())) instanceof Rook && chessboard.getSquare(new Point(king.getX()+3, king.getY())).isWhite() == king.isWhite() && !chessboard.getSquare(new Point(king.getX()+3, king.getY())).getMoved()) {
 					result.add(new MoveInfo(king.getX(),king.getY(),king.getX()+2,king.getY()));
 					result.add(new MoveInfo(king.getX()+3,king.getY(),king.getX()+1,king.getY()));
 				}				
@@ -37,7 +37,7 @@ public class SpecialMoves {
 		}
 		for(int i = -1;i >= -4;i--){
 			if(i<=-4){
-				if(chessboard.getSquare(new Point(king.getX()-4, king.getY())) != null && chessboard.getSquare(new Point(king.getX()-4, king.getY())).toString().equals("Rook "+ king.getColor()) && !chessboard.getSquare(new Point(king.getX()-4, king.getY())).getMoved()) {
+				if(chessboard.getSquare(new Point(king.getX()-4, king.getY())) instanceof Rook && chessboard.getSquare(new Point(king.getX()-4, king.getY())).isWhite() == king.isWhite() && !chessboard.getSquare(new Point(king.getX()-4, king.getY())).getMoved()) {
 					result.add(new MoveInfo(king.getX(),king.getY(),king.getX()-2,king.getY()));
 					result.add(new MoveInfo(king.getX()-4,king.getY(),king.getX()-1,king.getY()));
 				}
