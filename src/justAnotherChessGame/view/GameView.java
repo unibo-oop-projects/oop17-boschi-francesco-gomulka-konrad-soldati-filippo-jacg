@@ -102,7 +102,7 @@ public class GameView {
         t1.minHeightProperty().bind(right.widthProperty().multiply(0.53));
         t1.maxWidthProperty().bind(right.widthProperty());
         t1.minWidthProperty().bind(right.widthProperty());
-        TimerView t2 = new TimerView(false, 50);
+        TimerView t2 = new TimerView(false, 3789);
         t2.minHeightProperty().bind(right.widthProperty().multiply(0.53));
         t2.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
         t2.maxWidthProperty().bind(right.widthProperty());
