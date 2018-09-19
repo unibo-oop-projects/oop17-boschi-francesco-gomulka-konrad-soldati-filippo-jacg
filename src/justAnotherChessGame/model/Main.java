@@ -30,7 +30,6 @@ public class Main extends Application {
             primaryStage.setScene(scene);
             ImageGenerator.IconGenerator(primaryStage, "Icon.png");
             primaryStage.setResizable(true);
-      
             mainStage = primaryStage;
             mainStage.widthProperty().addListener((obs, oldVal, newVal) -> {
                 GameView.resize();

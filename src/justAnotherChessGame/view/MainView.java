@@ -3,7 +3,6 @@ package justAnotherChessGame.view;
 
 import justAnotherChessGame.controller.MainViewController;
 import justAnotherChessGame.model.Main;
-import justAnotherChessGame.util.AudioPlayer;
 import justAnotherChessGame.util.ImageGenerator;
 import java.io.File;
 import javafx.collections.ObservableList;
@@ -12,11 +11,14 @@ import javafx.scene.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class MainView {
 
@@ -40,11 +42,19 @@ public class MainView {
     private static MainMenuContainer vbox;
     private static ImageView img;
     
+    private static MediaPlayer player;
+    
     public static Parent createContent() {
     	//creating audioPlayer
-        AudioPlayer.createPlayer("MenuAudio");
-        AudioPlayer.setVolume(0.1);
-        AudioPlayer.startPlayer();
+        final String musicFile = "res/audio/MenuAudio.wav";
+        final Media sound = new Media(new File(musicFile).toURI().toString());        
+        player = new MediaPlayer(sound);
+        player.play();
+        player.setOnEndOfMedia(new Runnable() {
+            public void run() {
+                player.seek(Duration.ZERO);
+            }
+        });
         //create the root of the view
         root = new Pane();
         root.setId("rootPane");
@@ -76,7 +86,7 @@ public class MainView {
         });
         singlePlayer = new MainMenuLine("SOLO", false);
         singlePlayer.setOnMousePressed(e->{
-            AudioPlayer.closePlayer();
+            player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);
             MainViewController.createNewGame();
@@ -95,6 +105,7 @@ public class MainView {
             if (root.getChildren().contains(hiddenBox) && root.getScene() != null) {
                 root.getChildren().remove(hiddenBox);
             }
+            player.pause();
             generateFileChooser(Main.getStage());
         });
         exit = new MainMenuLine("EXIT", true);
@@ -152,8 +163,10 @@ public class MainView {
         File file = fileChooser.showOpenDialog(stage);
         
         if(file != null){
-            AudioPlayer.closePlayer();
+            player.stop();
             MainViewController.loadGame(file);
+        } else {
+            player.play();
         }
     }
 

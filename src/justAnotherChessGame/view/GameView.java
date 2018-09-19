@@ -16,16 +16,19 @@ import javafx.scene.control.SplitPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaPlayer.Status;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import javafx.util.Duration;
 import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.util.AudioPlayer;
 import justAnotherChessGame.util.ImageGenerator;
 
 public class GameView {
@@ -48,14 +51,22 @@ public class GameView {
     private static BorderPane chess = null;
     private static ChessboardView Chessboard = null;
     private static StackPane center = null;
+    
+    private static MediaPlayer player;
        
     public static void creategameView(final ChessboardView chessboard) {
     	Chessboard = chessboard;
     	
     	//creating audioplayer
-        AudioPlayer.createPlayer("GameAudio");
-        AudioPlayer.setVolume(0.1);
-        AudioPlayer.startPlayer();
+        final String musicFile = "res/audio/GameAudio.wav";
+        final Media song = new Media(new File(musicFile).toURI().toString());        
+        player = new MediaPlayer(song);
+        player.play();
+        player.setOnEndOfMedia(new Runnable() {
+            public void run() {
+                player.seek(Duration.ZERO);
+            }
+        });
         
         //creating the main container        
         chess = new BorderPane();
@@ -117,20 +128,22 @@ public class GameView {
         s6.getChildren().add(t2);
         
         //initialize menu
+        //TODO: DISABLE WHEN IS CLICKED AND NO MOVE IS MADE (DECIDE WHICH FLAG USE)
         save = new GameMenuLine("Save");
         save.setOnMouseClicked(e->{
-            
+            saveView();
+            player.play();
         });
         back = new GameMenuLine("Back");
         back.setOnMouseClicked(e->{
-            
+            ScreenController.getIstance().activate("MainMenu");
         });
         sound = new GameMenuLine("Sound");
         sound.setOnMouseClicked(e->{
-            if(AudioPlayer.isPLaying()) {
-                AudioPlayer.pausePlayer();
+            if(player.getStatus() == Status.PLAYING) {
+                player.pause();
             } else {
-                AudioPlayer.startPlayer();
+                player.play();
             }
         });
         menu = new GameMenuContainer(save, sound, back);
@@ -153,23 +166,36 @@ public class GameView {
             alert.getButtonTypes().setAll(buttonSave, buttonNo);
             Optional<ButtonType> result = alert.showAndWait();
             if (result.get() == buttonSave){
-                FileChooser fileChooser = new FileChooser();                
-                //Set extension filter
-                FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
-                fileChooser.getExtensionFilters().add(extFilter);                                              
-                //Show save file dialog
-                File file = fileChooser.showSaveDialog(Main.getStage());                                                
-                if(file != null){
-                    if(!file.getName().contains(".")){
-                        file = new File(file.getAbsolutePath() + ".xml");
-                    }
-                    AudioPlayer.closePlayer();
-                    BoardController.saveGame(file);
-                }             
+                if(saveView() == 1) {
+                    player.stop();
+                    Platform.exit();
+                } else {
+                    player.play();
+                }
+            } else {
+                Platform.exit();
             }
-            Platform.exit();
+
         });
         resize();
+    }
+    
+    private static int saveView() {
+        player.pause();
+        FileChooser fileChooser = new FileChooser();                
+        //Set extension filter
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
+        fileChooser.getExtensionFilters().add(extFilter);                                              
+        //Show save file dialog
+        File file = fileChooser.showSaveDialog(Main.getStage());                                                
+        if(file != null){
+            if(!file.getName().contains(".")){
+                file = new File(file.getAbsolutePath() + ".xml");
+            }
+            BoardController.saveGame(file);
+            return 1;
+        }
+        return 0;
     }
     
     
