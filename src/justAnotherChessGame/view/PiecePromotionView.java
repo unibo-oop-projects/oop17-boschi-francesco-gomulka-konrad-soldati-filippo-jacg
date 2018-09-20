@@ -100,11 +100,11 @@ public class PiecePromotionView {
 	                	break;
 	                }
 	                case 2:{
-	                	returnValue = Bishop.class;
+	                	returnValue = Knight.class;
 	                	break;
 	                }
 	                case 3:{
-	                	returnValue = Knight.class;
+	                	returnValue = Bishop.class;
 	                	break;
 	                }
 	                default:{
