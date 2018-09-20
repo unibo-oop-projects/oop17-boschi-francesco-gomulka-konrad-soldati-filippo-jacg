@@ -15,6 +15,13 @@ public abstract class Piece {
         moved = false;
         point = new Point(x, y);
     }
+    
+    //TODO: probably should be a whole different class
+    public Piece(final boolean color) {
+    	point = null;
+    	moved = false;
+    	this.color = color;
+    }
 
     public int getX(){ 
         return point.getX();
