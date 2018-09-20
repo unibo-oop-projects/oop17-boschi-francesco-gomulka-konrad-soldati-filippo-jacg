@@ -41,4 +41,11 @@ public class Point {
     public static Point mul(Point a, int k) {
     	return new Point(a.getX() * k, a.getY() * k);
     }
+    
+    public boolean equals(Point p) {
+    	if(this.x == p.x && this.y == p.y) {
+    		return true;
+    	}
+    	return false;
+    }
 }

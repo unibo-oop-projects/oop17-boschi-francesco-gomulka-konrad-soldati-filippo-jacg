@@ -165,7 +165,7 @@ public class MovesChecker {
         localBoard[to.getX()][to.getY()].setY(to.getY());
         localBoard[from.getX()][from.getY()] = null;
         
-        if(kingCheck(chessboard, localBoard[to.getX()][to.getY()].isWhite() ? chessboard.getKing(true) : chessboard.getKing(false))){
+        if(kingCheck(chessboard, localBoard[to.getX()][to.getY()].isWhite() ? chessboard.getKing(true).getPoint() : chessboard.getKing(false).getPoint(), localBoard[to.getX()][to.getY()].isWhite())){
         	localBoard[from.getX()][from.getY()] = localBoard[to.getX()][to.getY()];
         	localBoard[from.getX()][from.getY()].setX(from.getX());
         	localBoard[from.getX()][from.getY()].setY(from.getY());
@@ -181,7 +181,7 @@ public class MovesChecker {
         
     }    
 	
-	public static boolean kingCheck(ChessboardModel cb, King king){
+	public static boolean kingCheck(ChessboardModel cb, Point check, boolean color){
     	//check the king
     	ArrayList<Moves> mosse = new ArrayList<Moves>();
     	Point p;
@@ -197,17 +197,17 @@ public class MovesChecker {
     	
     	//for each move in the moves list
     	for(final Moves m : mosse){
-    		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
+    		p = new Point(check.getX()+m.getX(),check.getY()+m.getY());
     		
     		//if its on board and the space is free
-    		while(p.onBoard() && cb.getSquare(p) == null){
+    		while(p.onBoard() && (cb.getSquare(p) == null || p.equals(cb.getKing(color).getPoint()))){
     			p.x+=m.getX();
     			p.y+=m.getY();
     		}
     		
 			if(p.onBoard()){
 				//if the piece in next position can eat the king false
-				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p).canEatTo(king.getX(), king.getY())) {
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p).canEatTo(check.getX(),check.getY())) {
 					return false;
 				}
 			} 		
@@ -224,9 +224,9 @@ public class MovesChecker {
     	mosse.add(Moves.KNIGHT_DOWNR);
     	
     	for(final Moves m : mosse){
-    		p = new Point(king.getX()+m.getX(),king.getY()+m.getY());
+    		p = new Point(check.getX()+m.getX(),check.getY()+m.getY());
 			if(p.onBoard()){
-				if(cb.getSquare(p) != null && cb.getSquare(p).color != king.color && cb.getSquare(p) instanceof Knight) {
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p) instanceof Knight) {
 					return false;
 				}
 			}	
@@ -239,7 +239,7 @@ public class MovesChecker {
 			//TODO: uncomment and refactor...
 			return null;
 			/*
-			if(king.getMoved() || !MovesChecker.kingCheck(king)) {
+			if(king.getMoved() || !MovesChecker.kingCheck(chessboard,king.getPoint(),king.isWhite())) {
 				return null;
 			}		
 			
@@ -247,8 +247,8 @@ public class MovesChecker {
 			for(int i = 1;i <= 3;i++){
 				if(i>=3){
 					if(chessboard.getSquare(new Point(king.getX()+3, king.getY())) instanceof Rook && chessboard.getSquare(new Point(king.getX()+3, king.getY())).isWhite() == king.isWhite() && !chessboard.getSquare(new Point(king.getX()+3, king.getY())).getMoved()) {
-						result.add(new MoveInfo(king.getX(),king.getY(),king.getX()+2,king.getY()));
-						result.add(new MoveInfo(king.getX()+3,king.getY(),king.getX()+1,king.getY()));
+						result.add(new MoveInfo(new Point(king.getX(),king.getY()), new Point(king.getX()+2,king.getY())));
+						result.add(new MoveInfo(new Point(king.getX()+3,king.getY()), new Point(king.getX()+1,king.getY())));
 					}				
 				}	
 				//if the space isn't empty break
@@ -256,23 +256,22 @@ public class MovesChecker {
 					break;
 				}
 				//either if the king goes under check trough that space
-				//TODO: should use something like MovesChecker.isChecked(board, color)
-				else if(!MovesChecker.isLegal(chessboard, new MoveInfo(king.getX(),king.getY(),king.getX()+i,king.getY()))){
+				else if(!MovesChecker.kingCheck(chessboard, new Point(king.getX()+i,king.getY()),king.isWhite())){
 					break;
 				}
 			}
 			for(int i = -1;i >= -4;i--){
 				if(i<=-4){
 					if(chessboard.getSquare(new Point(king.getX()-4, king.getY())) instanceof Rook && chessboard.getSquare(new Point(king.getX()-4, king.getY())).isWhite() == king.isWhite() && !chessboard.getSquare(new Point(king.getX()-4, king.getY())).getMoved()) {
-						result.add(new MoveInfo(king.getX(),king.getY(),king.getX()-2,king.getY()));
-						result.add(new MoveInfo(king.getX()-4,king.getY(),king.getX()-1,king.getY()));
+						result.add(new MoveInfo(new Point(king.getX(),king.getY()), new Point(king.getX()-2,king.getY())));
+						result.add(new MoveInfo(new Point(king.getX()-4,king.getY()), new Point(king.getX()-1,king.getY())));
 					}
 				}
 				else if(chessboard.getSquare(new Point(king.getX()+i, king.getY())) != null) {
 					break;
 				}
 				//TODO: should use something like MovesChecker.isChecked(board, color)
-				else if(!MovesChecker.isLegal(chessboard, new MoveInfo(king.getX(),king.getY(),king.getX()+i,king.getY()))){
+				else if(!MovesChecker.kingCheck(chessboard, new Point(king.getX()+i,king.getY()),king.isWhite())){
 					break;
 				}
 			}
@@ -282,20 +281,7 @@ public class MovesChecker {
 			}
 			return null;
 			*/
-		}
-		
-		//TODO: are promotions ok?
-		
-		public static void piecePromote(Point p,Boolean color,Class<? extends Piece> newc){
-			/*Object newp = null;
-			try {
-				Constructor<? extends Piece> constr = newc.getConstructor(Boolean.TYPE, Integer.TYPE,Integer.TYPE);
-				newp = constr.newInstance(color,p.x,p.y);
-			} catch(Exception e) {
-		       	 System.out.println(e.getMessage());
-	        }
-			chessboard.getBoard()[p.x][p.y] = (Piece)newp;*/
-		}
+		}		
 
 		public static boolean willPromote(Piece p, Point point) {
 			// Only pawns promote
