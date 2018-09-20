@@ -36,6 +36,7 @@ import justAnotherChessGame.util.ImageGenerator;
 
 public class PiecePromotionView {
     private static boolean readyToClose = false;
+    private static int returnValue;
     public static void createPromotionView(final BoxView box) {
         final List<String>staticList = Arrays.asList("Queen", "Bishop", "Knight", "Rook");
         final Stage stage = new Stage();
@@ -87,7 +88,8 @@ public class PiecePromotionView {
         listview.setOnMouseClicked(event->{
             System.out.println("clicked on " + listview.getSelectionModel().getSelectedItem());
             if(listview.getSelectionModel().getSelectedItem() != null) {
-                BoardController.promotePiece(FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
+                //BoardController.promotePiece(FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
+                returnValue = listview.getSelectionModel().getSelectedIndex();
                 root.getScene().getWindow().hide();
             }
         });
@@ -114,6 +116,10 @@ public class PiecePromotionView {
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.showAndWait();
 
+    }
+    
+    public static int getChoice() {
+        return returnValue;
     }
     
     private static class Title extends StackPane {
