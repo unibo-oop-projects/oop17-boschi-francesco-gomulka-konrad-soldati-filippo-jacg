@@ -6,13 +6,10 @@ import java.io.IOException;
 import java.util.List;
 
 import org.jdom2.*;
-import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
-
 import javafx.application.Platform;
 import justAnotherChessGame.model.Bishop;
-
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;
@@ -25,12 +22,12 @@ import justAnotherChessGame.util.Point;
 
 public class FileManagement {
 
-    public static void saveOnFile(File file, MovesHistory moves){
+	//TODO: GET NAME FROM PROMOTED
+    public static void saveOnFile(File file, List<MoveInfo> moves){
     	//TODO: uncomment and fix
-    	/*
     	final Element root = new Element("Moves");
         final Document doc = new Document();
-        for(final MoveInfo x : moves.getMoves()) {
+        for(final MoveInfo x : moves) {
         	Point from = x.getFrom();
         	Point to = x.getTo();
             final Element parent = new Element("Move");
@@ -42,10 +39,13 @@ public class FileManagement {
             child2.addContent(Integer.toString(to.getX()));
             final Element child3 = new Element("FinalY");
             child3.addContent(Integer.toString(to.getY()));
+            final Element child4 = new Element("Promotion");
+            child4.addContent(x.getPromotion() == null? "": x.getPromotion().getName());
             parent.addContent(child);
             parent.addContent(child1);
             parent.addContent(child2);
             parent.addContent(child3);
+            parent.addContent(child4);
             root.addContent(parent);
         }
         doc.setRootElement(root);
@@ -57,7 +57,6 @@ public class FileManagement {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        */
     }
     
     

@@ -1,5 +1,6 @@
 package justAnotherChessGame.model;
 
+import java.io.File;
 import java.util.List;
 import justAnotherChessGame.util.Point;
 
@@ -16,4 +17,5 @@ public abstract class Player {
 	public abstract void notifyMove(MoveInfo m);
 	public abstract void requestMove(MoveInfo m);
 	public abstract List<MoveInfo> possibleMoves(Point p);
+	public abstract void saveGame(File file);
 }

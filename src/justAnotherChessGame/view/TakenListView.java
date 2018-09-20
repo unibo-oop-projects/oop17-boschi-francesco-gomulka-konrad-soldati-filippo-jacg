@@ -19,6 +19,7 @@ import javafx.scene.layout.BackgroundSize;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.model.Main;
+import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 import justAnotherChessGame.util.Point;
@@ -193,8 +194,8 @@ public class TakenListView {
         blackList.refresh();
     }
     
-    public void addLog(Piece p, Point start, Point end) {
-        logListComponents.add(new listMove(p, start, end));
+    public void addLog(Piece p, MoveInfo m) {
+        logListComponents.add(new listMove(p, m));
         System.out.println(logListComponents.size());
         logList.refresh();
     }
@@ -212,16 +213,24 @@ public class TakenListView {
 }
 
 
-
+//TODO: FIND HOW TO GET NAME FROM PROMOTED
 class listMove{
     private final Piece piece;
     private final Point startPos;
     private final Point finalPos;
+    private Class<? extends Piece> promoted = null;
     
-    public listMove(Piece p, Point start, Point end ) {
+    public listMove(Piece p, MoveInfo m) {
         piece = p;
-        startPos = start;
-        finalPos = end;
+        startPos = m.getFrom();
+        finalPos = m.getTo();
+        if(m.getPromotion() != null) {
+        	promoted = m.getPromotion();
+        }
+    }
+    
+    public Piece getPromoted() {
+    	return null;
     }
     
     public Piece getPiece() {
@@ -235,6 +244,7 @@ class listMove{
     public Point getFinalPos() {
         return finalPos;
     }
+    
 }
 
 class ChessPiece{

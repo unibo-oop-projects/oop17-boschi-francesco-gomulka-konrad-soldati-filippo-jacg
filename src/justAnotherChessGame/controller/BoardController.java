@@ -158,8 +158,11 @@ public final class BoardController {
     }
     
     public static void saveGame(File file) {
-        //TODO: do without game
-    	//FileManagement.saveOnFile(file, Game.getIstance().getHistory());
+    	if(whitePlayer != null) {
+    		whitePlayer.saveGame(file);
+    	} else if(blackPlayer != null) {
+    		blackPlayer.saveGame(file);
+    	}
     }
     
     private static void ClickedSpace(final BoxView s){

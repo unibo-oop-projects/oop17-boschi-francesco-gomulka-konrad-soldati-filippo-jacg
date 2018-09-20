@@ -1,5 +1,6 @@
 package justAnotherChessGame.model;
 
+import java.io.File;
 import java.util.List;
 
 import justAnotherChessGame.controller.BoardController;
@@ -41,6 +42,10 @@ public class LocalPlayer extends Player {
 	@Override
 	public List<MoveInfo> possibleMoves(Point p) {
 		return game.getValidMoves(p);
+	}
+	
+	public void saveGame(File file) {
+		this.game.saveGame(file);
 	}
 
 }

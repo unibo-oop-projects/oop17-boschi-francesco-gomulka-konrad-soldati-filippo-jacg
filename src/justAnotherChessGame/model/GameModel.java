@@ -1,7 +1,10 @@
 package justAnotherChessGame.model;
 
+import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.model.ChessboardModel;
+
+import java.io.File;
 import java.util.*;
 
 /*
@@ -51,5 +54,9 @@ public class GameModel {
 	}
 	public List<MoveInfo> getValidMoves(Point p){
 		return MovesChecker.possibleMoves(board, p);
+	}
+	
+	public void saveGame(File file) {
+		FileManagement.saveOnFile(file, history.getMoves());
 	}
 }

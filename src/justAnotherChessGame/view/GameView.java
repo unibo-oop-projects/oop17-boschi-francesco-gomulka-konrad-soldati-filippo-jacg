@@ -225,7 +225,7 @@ public class GameView {
     }
     
     public static void addLog(Piece p, MoveInfo m) {
-        lists.addLog(p, m.getFrom(), m.getTo());
+        lists.addLog(p, m);
     }
     
     public static void createLogView() {
