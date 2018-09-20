@@ -59,6 +59,7 @@ public class GameView {
     //TODO: Make non static
     private static Controller controller;
     public static void setController(Controller controller) {
+        System.out.println("sett controller");
     	GameView.controller = controller;
     	lists = new TakenListView(controller);
     }
@@ -236,6 +237,7 @@ public class GameView {
     }
     
     public static void addLog(Piece p, MoveInfo m) {
+        System.out.println("adding log gameview");
         lists.addLog(p, m);
     }
     

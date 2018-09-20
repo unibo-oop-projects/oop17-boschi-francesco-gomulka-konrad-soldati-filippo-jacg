@@ -3,9 +3,11 @@ package justAnotherChessGame.util;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.jdom2.*;
+import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 import javafx.application.Platform;
@@ -13,7 +15,6 @@ import justAnotherChessGame.model.Bishop;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;
-import justAnotherChessGame.model.MovesHistory;
 import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
@@ -60,32 +61,34 @@ public class FileManagement {
     }
     
     
-    public static void loadFromFile(File xmlFile) {
-    	//TODO: uncomment and fix...
-        /*
-		final SAXBuilder builder = new SAXBuilder();
-        Game.getIstance();
+    public static List<MoveInfo> loadFromFile(File xmlFile) {
+	final SAXBuilder builder = new SAXBuilder();
+	List<MoveInfo> result = new ArrayList<MoveInfo>();
         try {
             final Document document = (Document) builder.build(xmlFile);
             final Element rootNode = document.getRootElement();
             final List<Element> list = rootNode.getChildren("Move");
             int oldX, oldY, newX, newY;
+            String promotion = null;
             for (int i = 0; i < list.size(); i++) {
                final Element node = (Element) list.get(i);
                oldX = Integer.parseInt(node.getChildText("StartX"));
                oldY = Integer.parseInt(node.getChildText("StartY"));
                newX = Integer.parseInt(node.getChildText("FinalX"));
                newY = Integer.parseInt(node.getChildText("FinalY"));
-               MoveInfo move = new MoveInfo(oldX, oldY, newX, newY);
-               Game.getIstance().getChessBoard().makeMove(move);
-               Game.getIstance().getChesss().move(move);
-               Game.getIstance().getHistory().addMove(move);
+               promotion = node.getChildText("Promotion");
+               MoveInfo move = null;
+               if(promotion.isEmpty() || promotion == null) {
+                   move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY));
+               } else {
+                   move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY), generateClass(promotion));
+               }
+               result.add(move);
             }
         } catch (Exception io) {
             System.out.println("Exception" + io.getMessage());
         }
-        Game.getIstance().loadGame();
-        */
+        return result;
     }
     
     public static Piece generatePiece(final String name, final boolean color, final int x, final int y) {
@@ -119,7 +122,40 @@ public class FileManagement {
                 Platform.exit();
             }
         }
-        return result;
-      
+        return result;    
+    }
+    
+    public static Class<? extends Piece> generateClass(final String name) {
+        Class<? extends Piece> result = null;
+        switch(name) {
+            case "King":{
+                result = King.class;
+                break;  
+            } 
+            case "Queen":{
+                result = Queen.class;
+                break;  
+            } 
+            case "Bishop":{
+                result = Bishop.class;
+                break;  
+            } 
+            case "Knight":{
+                result = Knight.class;
+                break;  
+            } 
+            case "Rook":{
+                result = Rook.class;
+                break;  
+            } 
+            case "Pawn":{
+                result = Pawn.class;
+                break;  
+            }
+            default:{
+                Platform.exit();
+            }
+        }
+        return result;    
     }
 }

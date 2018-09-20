@@ -23,7 +23,12 @@ public class MainViewController {
     }
 
     public static void loadGame(File file) {
-       FileManagement.loadFromFile(file);
+        LocalPlayer white = new LocalPlayer(true);
+       LocalPlayer black = new LocalPlayer(false);
+       GameModel game = new GameModel(white, black);
+       //setup view
+       Controller ctrl = new Controller(white, black);
+       game.loadGame(file);
     }
 
 }       

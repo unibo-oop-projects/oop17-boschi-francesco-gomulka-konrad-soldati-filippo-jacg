@@ -17,6 +17,7 @@ public class LocalPlayer extends Player {
 	}
 	private Controller controller;
 	public void setController(Controller c) {
+	    System.out.println("set controller player");
 		controller = c;
 	}
 

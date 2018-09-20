@@ -47,6 +47,7 @@ public final class Controller {
 		defineStartPositions();
 		//Creates the proper gameView
 		GameView.creategameView(chessboard, this);
+		GameView.setController(this);
 	}
 
 	public void logClicked(final int index) {
@@ -81,12 +82,6 @@ public final class Controller {
         }
     }
     
-    //TODO: when is this thing used? as it takes pieces from somewhere, doesn't seem like a good idea tbh
-    public void loadPositions(final List<Piece>list, ChessboardView chessboard){
-        for(final Piece x : list) {
-            chessboard.addPiece(x.getX(), x.getY(), x);
-        }
-    }
     
     public void onSpaceClicked(int x, int y) {
     	final BoxView[][] boxes = chessboard.getTable();
@@ -210,6 +205,7 @@ public final class Controller {
     }
 
 	public void notifyMove(MoveInfo m) {
+	    System.out.println("adding log controller");
 		Point from = m.getFrom();
 		Piece p = chessboard.getTable()[from.getX()][from.getY()].getPiece();
 		GameView.addLog(p, m);

@@ -38,6 +38,7 @@ public class TakenListView {
     private ObservableList<listMove>logListComponents;
     
     public TakenListView(Controller controller) {
+        System.out.println("creating lists");
         logList = new ListView<listMove>(); 
         whiteList = new ListView<ChessPiece>();
         blackList = new ListView<ChessPiece>();
@@ -80,7 +81,7 @@ public class TakenListView {
                     double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * GameView.CHESSBOARD_PROPORTION / GameView.ROW_LENGTH;
                     img.setFitHeight(dim);
                     img.setFitWidth(dim);
-                    img.setPreserveRatio(true);                   
+                    img.setPreserveRatio(true);
                     String result = ":[" + Character.toString((char) (move.getStartPos().getX() + 65) ) + ";" + (move.getStartPos().getY() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getX() + 65) ) + ";" + (move.getFinalPos().getY() + 1) + "]";
                     setGraphic(img);
                     setText(result);
@@ -196,6 +197,7 @@ public class TakenListView {
     }
     
     public void addLog(Piece p, MoveInfo m) {
+        System.out.println("addlog liste" + logListComponents.size());
         logListComponents.add(0, new listMove(p, m));
         if(m.getPromotion() != null) {
             Piece newP = FileManagement.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
@@ -219,7 +221,7 @@ public class TakenListView {
 
 //TODO: FIND HOW TO GET NAME FROM PROMOTED
 class listMove{
-	private final Piece piece;
+    private final Piece piece;
     private final Point startPos;
     private final Point finalPos;
     
