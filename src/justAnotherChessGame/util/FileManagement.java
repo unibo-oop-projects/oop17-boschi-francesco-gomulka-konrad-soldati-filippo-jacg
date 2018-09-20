@@ -40,7 +40,7 @@ public class FileManagement {
             final Element child3 = new Element("FinalY");
             child3.addContent(Integer.toString(to.getY()));
             final Element child4 = new Element("Promotion");
-            child4.addContent(x.getPromotion() == null? "": x.getPromotion().getName());
+            child4.addContent(x.getPromotion() == null? "": x.getPromotion().getSimpleName());
             parent.addContent(child);
             parent.addContent(child1);
             parent.addContent(child2);

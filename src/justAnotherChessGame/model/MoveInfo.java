@@ -1,9 +1,6 @@
 package justAnotherChessGame.model;
 
 import java.io.Serializable;
-import java.lang.reflect.Constructor;
-
-import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.util.Point;
 
 public class MoveInfo implements Serializable
