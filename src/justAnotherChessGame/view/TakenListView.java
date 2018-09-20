@@ -16,12 +16,12 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
-import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
+import justAnotherChessGame.util.Point;
 
 public class TakenListView {
     
@@ -79,7 +79,7 @@ public class TakenListView {
                     img.setFitHeight(dim);
                     img.setFitWidth(dim);
                     img.setPreserveRatio(true);
-                    String result = ":[" + Character.toString((char) (move.getStartPos().getKey() + 65) ) + ";" + (move.getStartPos().getValue() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getKey() + 65) ) + ";" + (move.getFinalPos().getValue() + 1) + "]";
+                    String result = ":[" + Character.toString((char) (move.getStartPos().getX() + 65) ) + ";" + (move.getStartPos().getY() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getX() + 65) ) + ";" + (move.getFinalPos().getY() + 1) + "]";
                     setGraphic(img);
                     setText(result);
                 }
@@ -193,7 +193,7 @@ public class TakenListView {
         blackList.refresh();
     }
     
-    public void addLog(Piece p, Pair<Integer,Integer>start, Pair<Integer,Integer>end) {
+    public void addLog(Piece p, Point start, Point end) {
         logListComponents.add(new listMove(p, start, end));
         System.out.println(logListComponents.size());
         logList.refresh();
@@ -215,10 +215,10 @@ public class TakenListView {
 
 class listMove{
     private final Piece piece;
-    private final Pair<Integer, Integer> startPos;
-    private final Pair<Integer, Integer> finalPos;
+    private final Point startPos;
+    private final Point finalPos;
     
-    public listMove(Piece p, Pair<Integer, Integer> start, Pair<Integer, Integer> end ) {
+    public listMove(Piece p, Point start, Point end ) {
         piece = p;
         startPos = start;
         finalPos = end;
@@ -228,11 +228,11 @@ class listMove{
         return piece;
     }
     
-    public Pair<Integer, Integer> getStartPos() {
+    public Point getStartPos() {
         return startPos;
     }
     
-    public Pair<Integer, Integer> getFinalPos() {
+    public Point getFinalPos() {
         return finalPos;
     }
 }

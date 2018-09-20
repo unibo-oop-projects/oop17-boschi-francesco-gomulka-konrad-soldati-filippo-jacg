@@ -37,9 +37,6 @@ public final class BoardController {
     private static BoxView clickedSpace;
     private static List<BoxView> reachableSpaces = new ArrayList<BoxView>();
     
-    //for the piece promotion
-    private static MoveInfo m;
-    
     public static void logClicked(final int index) {
         GameView.createLogView();
     }
@@ -80,26 +77,18 @@ public final class BoardController {
     public static void onSpaceClicked(int x, int y, BoxView[][] chessboard) {
         final BoxView newSpace = chessboard[x][y];
         // if piece is selected
+        //TODO: calls to getters within the same class?
         if (getClickedSpace() != null && getClickedSpace().getPiece() != null) {
-        	MoveInfo move = new MoveInfo(new Point(getClickedSpace().getX(), getClickedSpace().getY()), new Point(x,y));
+        	Piece p = clickedSpace.getPiece();
+        	//is this a promotion move?
+        	Class<? extends Piece> promotion = MovesChecker.willPromote(p, new Point(x, y)) ? askForPromotion(p) : null;
+        	MoveInfo move = new MoveInfo(new Point(getClickedSpace().getX(), getClickedSpace().getY()), new Point(x,y), promotion);
         	//if selected space has a piece
         	if(newSpace.hasPiece()) {
         		//if its an enemy piece
-    	        if(!newSpace.getPiece().getColor().equals(BoardController.getClickedSpace().getPiece().getColor())){
-    	            //MoveInfo p = new MoveInfo(BoardController.getClickedSpace().getX(), BoardController.getClickedSpace().getY(), x, y);
-    	            
-    	            /* 
-    	            if (this.processMove(p) && !offlineMode) {
-    	                // send move to other player
-    	                if (this.sendMove(p)) {
-    	                    // lock board
-    	                    this.setDisable(true);
-    	                }
-    	            }
-    	            */
-    	        	
+    	        if(!newSpace.getPiece().getColor().equals(p.getColor())){    	        	
     	        	if(reachableSpaces.contains(newSpace)){
-    	        		Player owner = (clickedSpace.getPiece().isWhite()) ? whitePlayer : blackPlayer;
+    	        		Player owner = p.isWhite() ? whitePlayer : blackPlayer;
     	        		owner.requestMove(move);
         	        	BoardController.ClickedSpace(null);
         	        	for(BoxView res : reachableSpaces) {
@@ -119,9 +108,10 @@ public final class BoardController {
     	        	}
     	        }     		
         	}
-        	//TODO: else if are not handled in a very smart way, so the same code is repeated twice!
+        	//TODO: else ifs are not handled in a very smart way, so the same code is repeated twice!
         	//selected space is empty
 	        else if(reachableSpaces.contains(newSpace)){
+	        	//notifies the player about the move request
         		Player owner = (clickedSpace.getPiece().isWhite()) ? whitePlayer : blackPlayer;
         		owner.requestMove(move);
 	        	BoardController.ClickedSpace(null);
@@ -133,15 +123,13 @@ public final class BoardController {
         //no piece was selected
         else{
             //if there's a piece on the selected square when no active square, you can move it!
-        	System.out.println("ciao");
             if (chessboard[x][y].hasPiece()){
                 for(BoxView res : reachableSpaces) {
                     res.notReachableBox();
                 }
                 reachableSpaces.clear();
-                //TODO: ask Flavio about this part
                 Piece pi = chessboard[x][y].getPiece();
-                //TODO: make call to player
+                // ask the owner of the piece about the possible moves
                 Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
                 for(MoveInfo res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))){
                 	Point p = res.getTo();
@@ -151,7 +139,6 @@ public final class BoardController {
                 //make active square clicked square
                 BoardController.ClickedSpace(chessboard[x][y]);
             }
-            System.out.println("ciaociao");
         }
     }
     
@@ -160,34 +147,25 @@ public final class BoardController {
     }
     
     public static void drawMove(BoxView[][] chessboard,MoveInfo move) {
-    	//TODO: remove dbg prints
-    	System.out.println("drawing move");
     	Point from = move.getFrom();
     	Point to = move.getTo();
-    	System.out.println("still drawing");
     	chessboard[to.getX()][to.getY()].drawPiece(chessboard[from.getX()][from.getY()].getPiece());
     	chessboard[from.getX()][from.getY()].drawPiece(null);
-    	System.out.println("done drawing");
+    	// if that's a promotion
+    	Class<? extends Piece> promo = move.getPromotion();
+    	if(promo != null) {
+    		Piece oldP = chessboard[to.getX()][to.getY()].getPiece();
+    		try {
+    			Piece newP = promo.getConstructor(boolean.class).newInstance(oldP.getColor());
+    			chessboard[to.getX()][to.getY()].drawPiece(newP);
+    		} catch (Exception e) {
+    			System.out.println(e.getMessage());
+    		}
+    	}
     }
     
-    public static void promotePiece(Piece p) {
-    	//TODO: is this correct?
-    	p.setMoved(true);
-    	BoardController.m.promotePiece(new Point(p.getX(),p.getY()),p.isWhite(),p.getClass());
-        cb.getTable()[p.getX()][p.getY()].drawPiece(p);
-    }
-    
-    public static void askForPromotion(Point p) {
-    	PiecePromotionView.createPromotionView(cb.getTable()[p.x][p.y]);
-    }
-    
-    //for the piece promotion
-    public static void trackMove(MoveInfo move) {
-    	BoardController.m = move;
-    }
-    
-    public static void untrackMove() {
-    	BoardController.m = null;
+    public static Class<? extends Piece> askForPromotion(Piece p) {
+    	return PiecePromotionView.showPromotionView(p.isWhite());
     }
     
     public static void saveGame(File file) {
@@ -215,11 +193,6 @@ public final class BoardController {
         GameView.addTakenpiece(p);
     }
     
-    public static void addLog(Piece p, Pair<Integer, Integer> start) {
-        //Add log to the view
-        GameView.addLog(p, start);
-    }
-    
     public static BoxView getClickedSpace() {
         return BoardController.clickedSpace;
     }
@@ -229,7 +202,9 @@ public final class BoardController {
     }
 
 	public static void notifyMove(MoveInfo m) {
-		System.out.println(cb.getTable().length);
+		Point from = m.getFrom();
+		Piece p = cb.getTable()[from.getX()][from.getY()].getPiece();
+		GameView.addLog(p, m);
 		drawMove(cb.getTable(), m);
 	}
 }

@@ -296,4 +296,12 @@ public class MovesChecker {
 	        }
 			chessboard.getBoard()[p.x][p.y] = (Piece)newp;*/
 		}
+
+		public static boolean willPromote(Piece p, Point point) {
+			// Only pawns promote
+			if(p instanceof Pawn == false) {
+				return false;
+			}
+			return (p.isWhite() && point.getY() == 7) || (p.isWhite() == false && point.getY() == 0);
+		}
 }

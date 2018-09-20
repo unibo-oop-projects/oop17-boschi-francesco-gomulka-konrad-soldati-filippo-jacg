@@ -10,44 +10,27 @@ public class MoveInfo implements Serializable
 {
     private static final long serialVersionUID = 1L;
     private Point from, to;
-    private Piece piece;
-    
+    private Class<? extends Piece> promotedPiece = null;
     //TODO: embed moved Pieces. This is import for both Moves reversing and move displaying...
 
     public MoveInfo(Point from, Point to) {
     	this.from = from;
-    	this.to = to;    	
+    	this.to = to;
     }
     
-    public void setPiece(Piece piece){
-    	this.piece = piece;
-    	
-    	if(piece instanceof Pawn && to.getY() == (piece.isWhite() ? 7 : 0)) {
-    		BoardController.trackMove(this);
-    		BoardController.askForPromotion(from);
-        	BoardController.untrackMove();
-    	}
+    public Class<? extends Piece> getPromotion(){
+    	return promotedPiece;
+    }
+    
+    public MoveInfo(Point from, Point to, Class<? extends Piece> promotion) {
+    	this(from, to);
+    	promotedPiece = promotion;
     }
     
 	public String toString(){
-        return (getCharLabel(from.getX()+1) + (from.getX()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)); 
+        return (getCharLabel(from.getX()+1) + (from.getX()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 
     }
 	
-	public void promotePiece(Point p,Boolean color,Class<? extends Piece> newc){
-        Object newp = null;
-		try {
-			Constructor<? extends Piece> constr = newc.getConstructor(Boolean.TYPE, Integer.TYPE,Integer.TYPE);
-			newp = constr.newInstance(color,p.x,p.y);
-		} catch(Exception e) {
-	       	 System.out.println(e.getMessage());
-        }
-		piece = (Piece)newp;
-    }
-	
-	public final Piece getPiece(){
-        return piece;
-    }
-	 
     public final Point getFrom(){
         return from;
     }

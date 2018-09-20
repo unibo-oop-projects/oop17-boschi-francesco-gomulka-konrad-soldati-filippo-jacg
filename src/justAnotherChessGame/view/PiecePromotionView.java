@@ -31,18 +31,19 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.model.*;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.ImageGenerator;
 
 public class PiecePromotionView {
     private static boolean readyToClose = false;
-    private static int returnValue;
-    public static void createPromotionView(final BoxView box) {
+    private static Class<? extends Piece> returnValue;
+    public static Class<? extends Piece> showPromotionView(boolean color) {
         final List<String>staticList = Arrays.asList("Queen", "Bishop", "Knight", "Rook");
         final Stage stage = new Stage();
         final BorderPane root = new BorderPane();
         final Scene scene = new Scene(root);
-        boolean color;
         stage.setScene(scene);
         stage.sizeToScene();
         stage.setResizable(false);       
@@ -54,12 +55,12 @@ public class PiecePromotionView {
         final ListView<String> listview = new ListView<String>();
         root.setCenter(listview);
         listview.setOrientation(Orientation.HORIZONTAL);
-        if (!box.getPiece().isWhite()) {
-            color = false;
-            list = Arrays.asList("black_tQueen", "black_tBishop", "black_tKnight", "black_tRook");
+        if (color) {
+        	color = true;
+        	list = Arrays.asList("white_tQueen", "white_tRook", "white_tKnight", "white_tBishop");
         } else {
-            color = true;
-            list = Arrays.asList("white_tQueen", "white_tBishop", "white_tKnight", "white_tRook");
+            color = false;
+            list = Arrays.asList("black_tQueen", "black_tRook", "black_tKnight", "black_tBishop");
         }
         for (final String s : list) {
             listview.getItems().add(s);
@@ -89,7 +90,20 @@ public class PiecePromotionView {
             System.out.println("clicked on " + listview.getSelectionModel().getSelectedItem());
             if(listview.getSelectionModel().getSelectedItem() != null) {
                 //BoardController.promotePiece(FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
-                returnValue = listview.getSelectionModel().getSelectedIndex();
+                switch(listview.getSelectionModel().getSelectedIndex()) {
+	                case 0:{
+	                	returnValue = Queen.class;
+	                }
+	                case 1:{
+	                	returnValue = Rook.class;
+	                }
+	                case 2:{
+	                	returnValue = Bishop.class;
+	                }
+	                case 3:{
+	                	returnValue = Knight.class;
+	                }
+                }
                 root.getScene().getWindow().hide();
             }
         });
@@ -115,10 +129,6 @@ public class PiecePromotionView {
         });
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.showAndWait();
-
-    }
-    
-    public static int getChoice() {
         return returnValue;
     }
     

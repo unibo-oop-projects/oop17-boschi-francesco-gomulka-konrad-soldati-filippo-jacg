@@ -28,6 +28,7 @@ import javafx.util.Pair;
 import justAnotherChessGame.controller.BoardController;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Main;
+import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 
@@ -223,8 +224,8 @@ public class GameView {
         lists.addPiece(p);
     }
     
-    public static void addLog(Piece p, Pair<Integer, Integer> start) {
-        lists.addLog(p, start, new Pair<Integer, Integer>(p.getX(), p.getY()));
+    public static void addLog(Piece p, MoveInfo m) {
+        lists.addLog(p, m.getFrom(), m.getTo());
     }
     
     public static void createLogView() {
