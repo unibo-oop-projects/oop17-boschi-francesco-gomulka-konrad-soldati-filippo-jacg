@@ -30,27 +30,22 @@ public class GameModel {
 		board = new ChessboardModel(true);
 	}
 	public void requestMove(MoveInfo m) {
+		// If move is outside board
+		if(!m.getTo().onBoard() || !m.getFrom().onBoard())
+			return;
 		//Check turn validity
-		//TODO: avoid possible exceptions
 		if(board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
 			return;
 		}
 		//TODO: add security checks
 		if(board.move(m)) {
-			//TODO: remove dbg prints
-			System.out.println("check passed");
 			history.addMove(m);
 			//notifies white and black separately
-			new Thread(()->{
-				whitePlayer.notifyMove(m);
-			}).run();
-			new Thread(()->{
-				blackPlayer.notifyMove(m);				
-			}).run();
+			whitePlayer.notifyMove(m);
+			blackPlayer.notifyMove(m);				
 			//TODO: check for check/stale mate and notify it
 		}else {
 			//TODO: Shall we do anything when game gets a bad request?
-			System.out.println("Check not passed");			
 		}
 	}
 	public List<MoveInfo> getValidMoves(Point p){
