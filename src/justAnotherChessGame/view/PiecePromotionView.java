@@ -37,7 +37,6 @@ import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.ImageGenerator;
 
 public class PiecePromotionView {
-    private static boolean readyToClose = false;
     private static Class<? extends Piece> returnValue;
     public static Class<? extends Piece> showPromotionView(boolean color) {
         final List<String>staticList = Arrays.asList("Queen", "Bishop", "Knight", "Rook");
@@ -86,25 +85,34 @@ public class PiecePromotionView {
         listview.setOnMouseExited(event->{
             listview.getScene().setCursor(Cursor.DEFAULT);           
         });
+        returnValue = null;
         listview.setOnMouseClicked(event->{
             System.out.println("clicked on " + listview.getSelectionModel().getSelectedItem());
             if(listview.getSelectionModel().getSelectedItem() != null) {
                 //BoardController.promotePiece(FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
-                switch(listview.getSelectionModel().getSelectedIndex()) {
+            	switch(listview.getSelectionModel().getSelectedIndex()) {
 	                case 0:{
 	                	returnValue = Queen.class;
+	                	break;
 	                }
 	                case 1:{
 	                	returnValue = Rook.class;
+	                	break;
 	                }
 	                case 2:{
 	                	returnValue = Bishop.class;
+	                	break;
 	                }
 	                case 3:{
 	                	returnValue = Knight.class;
+	                	break;
+	                }
+	                default:{
+	                	returnValue = null;
+	                	break;
 	                }
                 }
-                root.getScene().getWindow().hide();
+            	root.getScene().getWindow().hide();
             }
         });
         Image img = ImageGenerator.generateImage("wood.jpg").getImage();
@@ -115,18 +123,6 @@ public class PiecePromotionView {
         root.getTop().prefWidth(370);
         root.setPrefSize(370, 210);
         //root.getChildren().add(listview);
-        stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
-            @Override
-            public void handle(WindowEvent event) {
-                // Consume the event a show a dialog
-                if (!readyToClose) {
-                    event.consume();             
-                    Alert alert = new Alert(AlertType.INFORMATION, "You must select a piece!");
-                    alert.setHeaderText("ERROR!");
-                    alert.showAndWait();
-                }
-            }
-        });
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.showAndWait();
         return returnValue;

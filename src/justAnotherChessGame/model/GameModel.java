@@ -30,6 +30,7 @@ public class GameModel {
 		board = new ChessboardModel(true);
 	}
 	public void requestMove(MoveInfo m) {
+		System.out.println("requested " + m);
 		// If move is outside board
 		if(!m.getTo().onBoard() || !m.getFrom().onBoard())
 			return;

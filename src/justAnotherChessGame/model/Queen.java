@@ -5,6 +5,10 @@ public class Queen extends Piece
     public Queen(final boolean color, final int x, final int y){
         super(color,x,y);
     }
+    public Queen(final boolean color) {
+    	super(color);
+    }
+
 
     protected Moves[] getMoves() {
     	final Moves[] m =

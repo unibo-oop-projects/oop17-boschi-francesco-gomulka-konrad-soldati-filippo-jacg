@@ -76,49 +76,27 @@ public final class BoardController {
     
     public static void onSpaceClicked(int x, int y, BoxView[][] chessboard) {
         final BoxView newSpace = chessboard[x][y];
-        // if piece is selected
+        // if there is already a selected piece
         //TODO: calls to getters within the same class?
         if (getClickedSpace() != null && getClickedSpace().getPiece() != null) {
         	Piece p = clickedSpace.getPiece();
-        	//is this a promotion move?
-        	Class<? extends Piece> promotion = MovesChecker.willPromote(p, new Point(x, y)) ? askForPromotion(p) : null;
-        	MoveInfo move = new MoveInfo(new Point(getClickedSpace().getX(), getClickedSpace().getY()), new Point(x,y), promotion);
-        	//if selected space has a piece
-        	if(newSpace.hasPiece()) {
-        		//if its an enemy piece
-    	        if(!newSpace.getPiece().getColor().equals(p.getColor())){    	        	
-    	        	if(reachableSpaces.contains(newSpace)){
-    	        		Player owner = p.isWhite() ? whitePlayer : blackPlayer;
-    	        		owner.requestMove(move);
-        	        	BoardController.ClickedSpace(null);
-        	        	for(BoxView res : reachableSpaces) {
-        	        		res.notReachableBox();
-                        }
-    	        	} else {
-    	        		BoardController.ClickedSpace(null);
-        	        	for(BoxView res : reachableSpaces) {
-                            res.notReachableBox();
-                        }
-    	        	}
-    	        } else {
-    	        	//if its an ally
-    	        	BoardController.ClickedSpace(null);
-    	        	for(BoxView res : reachableSpaces) {
-    	        		res.notReachableBox();
-    	        	}
-    	        }     		
-        	}
-        	//TODO: else ifs are not handled in a very smart way, so the same code is repeated twice!
-        	//selected space is empty
-	        else if(reachableSpaces.contains(newSpace)){
-	        	//notifies the player about the move request
-        		Player owner = (clickedSpace.getPiece().isWhite()) ? whitePlayer : blackPlayer;
+        	//Click on "apparently legal" position
+        	if(reachableSpaces.contains(newSpace)) {
+        		Point to = new Point(x, y);
+        		Point from = new Point(clickedSpace.getX(), clickedSpace.getY());
+        		Class<? extends Piece> promotion = null;
+        		if(MovesChecker.willPromote(p, to)) {
+        			promotion = askForPromotion(p);
+        			//If nothing was chosen, we just ignore this request
+        			if(promotion == null)
+        				return;
+        		}
+        		MoveInfo move = new MoveInfo(from, to, promotion);
+        		Player owner = p.isWhite() ? whitePlayer : blackPlayer;
         		owner.requestMove(move);
-	        	BoardController.ClickedSpace(null);
-	        	for(BoxView res : reachableSpaces) {
-                    res.notReachableBox();
-                }
         	}
+        	//Move's been requested / not valid
+        	deselect();
         }
         //no piece was selected
         else{
@@ -142,11 +120,19 @@ public final class BoardController {
         }
     }
     
+    public static void deselect() {
+    	for(BoxView b : reachableSpaces) {
+    		b.notReachableBox();
+    	}
+    	ClickedSpace(null);
+    }
+    
     public static void callCheckMate(boolean color) {
         CheckMateView.showCheckMateView(color);
     }
     
     public static void drawMove(BoxView[][] chessboard,MoveInfo move) {
+    	System.out.println("drawing " + move);
     	Point from = move.getFrom();
     	Point to = move.getTo();
     	chessboard[to.getX()][to.getY()].drawPiece(chessboard[from.getX()][from.getY()].getPiece());
@@ -154,18 +140,21 @@ public final class BoardController {
     	// if that's a promotion
     	Class<? extends Piece> promo = move.getPromotion();
     	if(promo != null) {
+    		System.out.println("promo");
     		Piece oldP = chessboard[to.getX()][to.getY()].getPiece();
     		try {
-    			Piece newP = promo.getConstructor(boolean.class).newInstance(oldP.getColor());
+    			Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
     			chessboard[to.getX()][to.getY()].drawPiece(newP);
     		} catch (Exception e) {
-    			System.out.println(e.getMessage());
+    			System.out.println("exc: " + e.getMessage());
     		}
     	}
     }
     
     public static Class<? extends Piece> askForPromotion(Piece p) {
-    	return PiecePromotionView.showPromotionView(p.isWhite());
+    	Class<? extends Piece> x = PiecePromotionView.showPromotionView(p.isWhite());
+    	System.out.println("class is " + x);
+    	return x;
     }
     
     public static void saveGame(File file) {

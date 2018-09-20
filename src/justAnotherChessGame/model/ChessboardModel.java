@@ -110,6 +110,17 @@ public class ChessboardModel {
     	p.setMoved(true);
     	//untrack + track
     	p.setPoint(to);
+    	//promotion
+    	if(move.getPromotion() != null) {
+    		try {
+    			//untrack p
+    			p = move.getPromotion().getConstructor(boolean.class, int.class, int.class).newInstance(p.isWhite(), p.getX(), p.getY());
+    			//track p
+    			System.out.println("Model promoted to " + p.getClass());
+    		} catch (Exception ex) {
+    			System.out.println("There is a issue with this promotion!");
+    		}
+    	}
     	board[to.getX()][to.getY()] = p;
     	//untrack
     	board[from.getX()][from.getY()] = null;
