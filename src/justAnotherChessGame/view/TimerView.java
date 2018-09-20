@@ -41,7 +41,8 @@ public class TimerView extends Label {
         //loading the font used for the timer
         Font.loadFont(getClass().getResourceAsStream("digital-7.ttf"), 10);
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), evt -> updateTime())); 
-        timeline.setCycleCount(Animation.INDEFINITE); // repeat over and over again
+        // repeat over and over again
+        timeline.setCycleCount(Animation.INDEFINITE); 
         timeSeconds.set(limit);
         startTimer();
     }
@@ -53,4 +54,5 @@ public class TimerView extends Label {
     public void stopTimer() {
         timeline.stop();
     }
+    
 }

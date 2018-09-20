@@ -33,13 +33,13 @@ import justAnotherChessGame.util.ImageGenerator;
 
 public class GameView {
     
+    //Constants
     public static final double CHESSBOARD_PROPORTION = 0.5;
     public static final double MARGIN_PROPORTION = 0.25;
     public static final int ROW_LENGTH = 8;
-    
+   //Vars
     private static double stageHeight = Main.getStageHeight();
-    private static double stageWidth = Main.getStageWidth();
-    
+    private static double stageWidth = Main.getStageWidth();    
     //All graphichs component needed to resize the view
     private static MenuContainer menu;
     private static MenuLine save;
@@ -50,13 +50,12 @@ public class GameView {
     private static SplitPane right = null;
     private static BorderPane chess = null;
     private static ChessboardView Chessboard = null;
-    private static StackPane center = null;
-    
+    private static StackPane center = null;   
     private static MediaPlayer player;
-       
+
+    
     public static void creategameView(final ChessboardView chessboard) {
-    	Chessboard = chessboard;
-    	
+    	Chessboard = chessboard;    	
     	//creating audioplayer
         final String musicFile = "res/audio/GameAudio.wav";
         final Media song = new Media(new File(musicFile).toURI().toString());        
@@ -66,18 +65,15 @@ public class GameView {
             public void run() {
                 player.seek(Duration.ZERO);
             }
-        });
-        
+        });      
         //creating the main container        
         chess = new BorderPane();
         chess.setStyle("-fx-background-color: blue;");
-        chess.setPrefSize(stageWidth, stageHeight);
-        
+        chess.setPrefSize(stageWidth, stageHeight);       
         //CENTER OF THE VIEW      
         center = new StackPane(chessboard);
         chessboard.setAlignment(Pos.CENTER);
-        chess.setCenter(center);
-        
+        chess.setCenter(center);       
         //LEFT COLUMN OF THE VIEW
         leftPane = new SplitPane();
         leftPane.setMinSize(100, 100);
@@ -93,8 +89,7 @@ public class GameView {
         leftPane.getItems().addAll(s1, s2, s3);
         leftPane.setDividerPositions(0.3f, 0.6f, 0.9f);
         leftPane.setOrientation(Orientation.VERTICAL);
-        chess.setLeft(leftPane);
-        
+        chess.setLeft(leftPane);      
         //RIGHT COLUMN OF THE VIEW
         right = new SplitPane();
         right.setMinSize(100, 100);
@@ -147,13 +142,10 @@ public class GameView {
             }
         });
         menu = new GameMenuContainer(save, sound, back);
-        s5.getChildren().add(menu);
-        
-        
+        s5.getChildren().add(menu);            
         //adding the scene to the controller and switching to it
         ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
-        ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");
-        
+        ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");       
         //Manage the window closing event to save the game state
         chess.getScene().getWindow().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, e->{
             e.consume();
@@ -175,7 +167,6 @@ public class GameView {
             } else {
                 Platform.exit();
             }
-
         });
         resize();
     }
@@ -251,6 +242,7 @@ public class GameView {
         stage.show();         
     }
     
+    /*
     private static ListView<String> createBorders(boolean flag){
         ListView<String> border = new ListView<String>();
         border.setCellFactory(lv -> new ListCell<String>() {
@@ -282,6 +274,8 @@ public class GameView {
         return border;
     }
     
+    */
+    
     
     private static BorderPane createLogChess() {
         final BorderPane chess = new BorderPane();
@@ -292,8 +286,7 @@ public class GameView {
         //TODO: Call get history from the game
         //BoardController.loadPositions(Game.getIstance().saveChessboardState(), chessboard);
         chess.setCenter(center);
-        chess.setMaxHeight(768);
-        chess.setMaxWidth(768);
+        chess.setPrefSize(Main.getStageWidth() * CHESSBOARD_PROPORTION, Main.getStageHeight() * CHESSBOARD_PROPORTION);
         return chess;
     }
     

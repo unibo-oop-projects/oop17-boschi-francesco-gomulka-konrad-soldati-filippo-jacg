@@ -1,10 +1,12 @@
 
+
 .Timer{
 	-fx-background-color: rgb(0, 0, 26);
 	-fx-font-family: 'digital-7';
 	-fx-font-size: 500%;
 	-fx-text-alignment: center;
 }
+
 
 .gameMenu{
 	-fx-background-color : brown;

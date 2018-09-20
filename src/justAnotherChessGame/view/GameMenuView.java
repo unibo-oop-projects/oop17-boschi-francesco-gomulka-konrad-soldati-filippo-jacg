@@ -26,7 +26,6 @@ public class GameMenuView extends ListView<String>{
                 if (empty) {
                     setText(null);
                 } else {                  
-                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * 0.4 / GameView.ROW_LENGTH;
                     setText(name);
                 }
             }
