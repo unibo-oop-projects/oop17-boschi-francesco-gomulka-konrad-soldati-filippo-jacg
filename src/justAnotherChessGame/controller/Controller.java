@@ -47,7 +47,6 @@ public final class Controller {
 		defineStartPositions();
 		//Creates the proper gameView
 		GameView.creategameView(chessboard, this);
-		GameView.setController(this);
 	}
 
 	public void logClicked(final int index) {

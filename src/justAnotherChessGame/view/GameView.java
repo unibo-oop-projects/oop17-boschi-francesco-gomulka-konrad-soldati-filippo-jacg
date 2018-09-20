@@ -66,6 +66,7 @@ public class GameView {
 
     
     public static void creategameView(final ChessboardView chessboard, final Controller controller) {
+        setController(controller);
     	Chessboard = chessboard;
     	//TODO: ...
     	lists = new TakenListView(controller);

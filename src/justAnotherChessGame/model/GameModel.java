@@ -64,6 +64,7 @@ public class GameModel {
 		FileManagement.saveOnFile(file, history.getMoves());
 	}
 	
+
 	public void loadGame(File file) {
 	    List<MoveInfo> moves = FileManagement.loadFromFile(file);
 	    for(MoveInfo m : moves) {
