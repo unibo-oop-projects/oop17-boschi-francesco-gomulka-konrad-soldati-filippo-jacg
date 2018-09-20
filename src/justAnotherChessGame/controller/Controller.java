@@ -34,6 +34,7 @@ public final class Controller {
 	//TODO: make non static reference
 	private ChessboardView chessboard;
 	
+	private boolean saved = false;
     private BoxView clickedSpace;
     private List<BoxView> reachableSpaces = new ArrayList<BoxView>();
     
@@ -146,6 +147,10 @@ public final class Controller {
     	System.out.println("drawing " + move);
     	Point from = move.getFrom();
     	Point to = move.getTo();
+    	//check is a piece is eaten while performing this move
+    	if(boxes[to.getX()][to.getY()].hasPiece()) {
+    	    GameView.addTakenpiece(boxes[to.getX()][to.getY()].getPiece());
+    	}
     	boxes[to.getX()][to.getY()].drawPiece(boxes[from.getX()][from.getY()].getPiece());
     	boxes[from.getX()][from.getY()].drawPiece(null);
     	// if that's a promotion
@@ -160,6 +165,7 @@ public final class Controller {
     			System.out.println("excecption: " + e.getMessage());
     		}
     	}
+    	
     }
     
     public Class<? extends Piece> askForPromotion(Piece p) {
@@ -204,10 +210,18 @@ public final class Controller {
     }
 
 	public void notifyMove(MoveInfo m) {
-	    System.out.println("adding log controller");
+	        this.saved = false;
 		Point from = m.getFrom();
 		Piece p = chessboard.getTable()[from.getX()][from.getY()].getPiece();
 		GameView.addLog(p, m);
 		drawMove(m);
+	}
+	
+	public boolean getSaved() {
+	    return this.saved;
+	}
+	
+	public void setSaved() {
+	    this.saved = true;
 	}
 }

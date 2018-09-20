@@ -140,11 +140,15 @@ public class GameView {
         //TODO: DISABLE WHEN IS CLICKED AND NO MOVE IS MADE (DECIDE WHICH FLAG USE)
         save = new GameMenuLine("Save");
         save.setOnMouseClicked(e->{
-            saveView();
-            player.play();
+            //save the game only if it's not already saved
+            if(!controller.getSaved()) {
+                saveView();
+                player.play();
+            }
         });
         back = new GameMenuLine("Back");
         back.setOnMouseClicked(e->{
+            player.stop();
             ScreenController.getIstance().activate("MainMenu");
         });
         sound = new GameMenuLine("Sound");
@@ -197,6 +201,7 @@ public class GameView {
             if(!file.getName().contains(".")){
                 file = new File(file.getAbsolutePath() + ".xml");
             }
+            controller.setSaved();
             controller.saveGame(file);
             return 1;
         }
@@ -238,7 +243,6 @@ public class GameView {
     }
     
     public static void addLog(Piece p, MoveInfo m) {
-        System.out.println("adding log gameview");
         lists.addLog(p, m);
     }
     
@@ -256,40 +260,6 @@ public class GameView {
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.show();         
     }
-    
-    /*
-    private static ListView<String> createBorders(boolean flag){
-        ListView<String> border = new ListView<String>();
-        border.setCellFactory(lv -> new ListCell<String>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-                setText(empty ? null : item);
-            }
-        });
-        for(int i = 1 ; i < 9 ; i++) {
-            if(!flag) {
-                border.getItems().add(Integer.toString(9-i));
-            } else {
-                border.getItems().add(Character.toString((char) (i+64)));
-            }
-            
-        }       
-        if(flag) {
-            border.setTranslateY(370);
-            border.setPrefSize(768, 30);
-            border.setMaxSize(768, 30);
-        } else {
-            border.setPrefSize(30, 738);
-            border.setMaxSize(30, 738);
-        }  
-        border.getStyleClass().add(flag == true ? "oBorderList" : "vBorderList");
-        border.setStyle("-fx-background-color: rgb(153, 102, 0)");
-        border.setOrientation(flag == true ? Orientation.HORIZONTAL : Orientation.VERTICAL);
-        return border;
-    }
-    
-    */
     
     
     private static BorderPane createLogChess() {

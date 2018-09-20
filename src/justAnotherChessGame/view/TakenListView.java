@@ -186,7 +186,7 @@ public class TakenListView {
     
     public void addPiece(Piece p) {
         ChessPiece piece;
-        if(p.getColor().equals("white")) {
+        if(!p.getColor().equals("white")) {
             piece = blackPieces.get(findInList(p));
         } else {
             piece = whitePieces.get(findInList(p));
@@ -197,7 +197,6 @@ public class TakenListView {
     }
     
     public void addLog(Piece p, MoveInfo m) {
-        System.out.println("addlog liste" + logListComponents.size());
         logListComponents.add(0, new listMove(p, m));
         if(m.getPromotion() != null) {
             Piece newP = FileManagement.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
