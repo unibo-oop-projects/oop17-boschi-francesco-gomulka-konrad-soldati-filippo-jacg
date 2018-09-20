@@ -57,6 +57,11 @@ public class GameModel {
 		}
 	}
 	public List<MoveInfo> getValidMoves(Point p){
+		//Only if proper turn
+		Piece pi = board.getSquare(p);
+		if(pi == null || pi.color != history.nextColor()) {
+			return new ArrayList<MoveInfo>();
+		}
 		return MovesChecker.possibleMoves(board, p);
 	}
 	
