@@ -13,22 +13,13 @@ import justAnotherChessGame.model.GameModel;
 public class MainViewController {
       
     public static void createNewGame() {
-    	//TODO: Game is deprecated, shouldn't be used at all
-        //Game.getIstance().newGame();
-    	GameModel game = new GameModel();
-    	Player white = new LocalPlayer(game, true, true);
-    	Player black = new LocalPlayer(game, false, false);
-    	//TODO: is it possible to use constructors instead of setter?
-    	game.whitePlayer = white;
-    	game.blackPlayer = black;
+    	LocalPlayer white = new LocalPlayer(true);
+    	LocalPlayer black = new LocalPlayer(false);
+    	GameModel game = new GameModel(white, black);
     	//setup view
-    	//TODO: check everything is created correctly
-    	ChessboardView cv = BoardController.cb = new ChessboardView(true);
-    	//TODO: read above
-    	BoardController.defineStartPositions();
-    	GameView.creategameView(cv);
-    	BoardController.whitePlayer = white;
-    	BoardController.blackPlayer = black;
+    	Controller ctrl = new Controller(white, black);
+    	//TODO: actually , the controller creates the gameView by himself.
+    	//not sure it's the right approach but other stuff was uglier otherwise...
     }
 
     public static void loadGame(File file) {

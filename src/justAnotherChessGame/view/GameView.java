@@ -25,7 +25,7 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import javafx.util.Duration;
 import javafx.util.Pair;
-import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
@@ -46,17 +46,28 @@ public class GameView {
     private static MenuLine save;
     private static MenuLine sound;
     private static MenuLine back;
-    private static TakenListView lists = new TakenListView();
+    private static TakenListView lists;
+    //Taken list view was changed so to be initialized everytime a controller is set
     private static SplitPane leftPane = null;
     private static SplitPane right = null;
     private static BorderPane chess = null;
     private static ChessboardView Chessboard = null;
     private static StackPane center = null;   
     private static MediaPlayer player;
+    
+    //Controller
+    //TODO: Make non static
+    private static Controller controller;
+    public static void setController(Controller controller) {
+    	GameView.controller = controller;
+    	lists = new TakenListView(controller);
+    }
 
     
-    public static void creategameView(final ChessboardView chessboard) {
-    	Chessboard = chessboard;    	
+    public static void creategameView(final ChessboardView chessboard, final Controller controller) {
+    	Chessboard = chessboard;
+    	//TODO: ...
+    	lists = new TakenListView(controller);
     	//creating audioplayer
         final String musicFile = "res/audio/GameAudio.wav";
         final Media song = new Media(new File(musicFile).toURI().toString());        
@@ -184,7 +195,7 @@ public class GameView {
             if(!file.getName().contains(".")){
                 file = new File(file.getAbsolutePath() + ".xml");
             }
-            BoardController.saveGame(file);
+            controller.saveGame(file);
             return 1;
         }
         return 0;
@@ -281,7 +292,7 @@ public class GameView {
     private static BorderPane createLogChess() {
         final BorderPane chess = new BorderPane();
         //center of the view: the chessboard
-        final ChessboardView chessboard = new ChessboardView(true);
+        final ChessboardView chessboard = new ChessboardView(true, null);
         chessboard.disabelAllSpaces();
         final StackPane center = new StackPane(chessboard);
         //TODO: Call get history from the game

@@ -23,14 +23,18 @@ import java.util.*;
 
 public class GameModel {
 	//TODO: make private and add setter/getter
-	public Player whitePlayer;
-	public Player blackPlayer;
+	private Player whitePlayer;
+	private Player blackPlayer;
 	private ChessboardModel board;
 	private MovesHistory history;
-	public GameModel() {
+	public GameModel(Player white, Player black) {
 		history = new MovesHistory();
 		// Builds chessboard as default one
 		board = new ChessboardModel(true);
+		whitePlayer = white;
+		blackPlayer = black;
+		whitePlayer.setGame(this);
+		blackPlayer.setGame(this);
 	}
 	public void requestMove(MoveInfo m) {
 		System.out.println("requested " + m);

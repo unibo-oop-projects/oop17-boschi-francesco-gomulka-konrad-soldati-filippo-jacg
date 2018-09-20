@@ -30,7 +30,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
-import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.*;
 import justAnotherChessGame.util.FileManagement;

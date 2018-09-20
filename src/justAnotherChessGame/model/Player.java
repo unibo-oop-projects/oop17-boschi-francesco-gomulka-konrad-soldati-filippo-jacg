@@ -10,12 +10,14 @@ public abstract class Player {
 	public boolean getColor() {
 		return this.color;
 	}
-	protected Player(GameModel game, boolean color) {
-		this.game = game;
+	protected Player(boolean color) {
 		this.color = color;
 	}
 	public abstract void notifyMove(MoveInfo m);
 	public abstract void requestMove(MoveInfo m);
 	public abstract List<MoveInfo> possibleMoves(Point p);
 	public abstract void saveGame(File file);
+	public void setGame(GameModel gameModel) {
+		game = gameModel;
+	}
 }

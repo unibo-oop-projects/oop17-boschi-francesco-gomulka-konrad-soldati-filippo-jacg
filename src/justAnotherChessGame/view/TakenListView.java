@@ -16,7 +16,7 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
-import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
@@ -30,24 +30,24 @@ public class TakenListView {
     private static final String FORMAT = ".png";
     private static final double LIST_PIECE_PROP = 0.4;
     
-    private  ListView<listMove> logList;    
-    private  ListView<ChessPiece> whiteList;
-    private  ListView<ChessPiece> blackList;
+    private ListView<listMove> logList;    
+    private ListView<ChessPiece> whiteList;
+    private ListView<ChessPiece> blackList;
     private ObservableList<ChessPiece>blackPieces;
     private ObservableList<ChessPiece>whitePieces;
     private ObservableList<listMove>logListComponents;
     
-    public TakenListView() {
+    public TakenListView(Controller controller) {
         logList = new ListView<listMove>(); 
         whiteList = new ListView<ChessPiece>();
         blackList = new ListView<ChessPiece>();
         blackPieces = FXCollections.observableArrayList();
         whitePieces = FXCollections.observableArrayList();   
         logListComponents = FXCollections.observableArrayList();
-        initializeLists();
+        initializeLists(controller);
     }
     
-    private void initializeLists() {
+    private void initializeLists(Controller controller) {
         logList.getStyleClass().add("transpList");
         whiteList.getStyleClass().add("transpList");
         blackList.getStyleClass().add("transpList");
@@ -94,7 +94,7 @@ public class TakenListView {
             public void handle(final MouseEvent event) {
                 System.out.println("clicked on " + logList.getSelectionModel().getSelectedItem());
                 if(logList.getSelectionModel().getSelectedItem() != null) {
-                    BoardController.logClicked(logList.getSelectionModel().getSelectedIndex());
+                    controller.logClicked(logList.getSelectionModel().getSelectedIndex());
                 }
             }
         });
@@ -219,16 +219,15 @@ public class TakenListView {
 
 //TODO: FIND HOW TO GET NAME FROM PROMOTED
 class listMove{
-    private final Piece piece;
+	private final Piece piece;
     private final Point startPos;
     private final Point finalPos;
     
     public listMove(Piece p, MoveInfo m) {
-        piece = p;
+    	piece = p;
         startPos = m.getFrom();
         finalPos = m.getTo();
     }
-    
     
     public Piece getPiece() {
         return piece;

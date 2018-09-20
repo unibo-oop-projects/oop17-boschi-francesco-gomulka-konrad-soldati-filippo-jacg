@@ -1,19 +1,19 @@
 package justAnotherChessGame.view;
 
 import javafx.scene.layout.GridPane;
-import justAnotherChessGame.controller.BoardController;
+import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.model.Piece;
 
 public class ChessboardView extends GridPane {
 	
 	private BoxView[][] table = new BoxView[8][8];
 	
-	public ChessboardView(boolean color) {
-        super();	
-        initialize(color);
+	public ChessboardView(boolean color, Controller controller) {
+        super();
+        initialize(color, controller);
     }
 	
-	private void initialize(boolean color) {
+	private void initialize(boolean color, Controller controller) {
 	    //TODO: user proper length
         for (int x = 0; x < table[0].length; x++){
             for (int y = 0; y < table[1].length; y++) {
@@ -33,7 +33,9 @@ public class ChessboardView extends GridPane {
                 //just to try methods
                 //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
                 //runs things that happen when a space is clicked
-                table[x][y].setOnAction( e -> BoardController.onSpaceClicked(xVal, yVal, this.table) );
+                if(controller != null){
+                	table[x][y].setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
+                }
                 //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
             }
         }
