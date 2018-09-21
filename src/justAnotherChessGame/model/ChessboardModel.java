@@ -44,6 +44,11 @@ public class ChessboardModel {
         }
     }
 
+    public ChessboardModel(List<MoveInfo> lm) {
+    	this(true);
+    	lm.stream().forEach(m -> move(m));
+    }
+    
     public Piece[][] getBoard() {
         return board;
     }
@@ -61,7 +66,6 @@ public class ChessboardModel {
         if(board[x][y] != null) {
             return false;
         }
-
         p.setX(x);
         p.setY(y);
         board[x][y] = p;
