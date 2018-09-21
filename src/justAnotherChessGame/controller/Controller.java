@@ -27,6 +27,9 @@ import justAnotherChessGame.view.PiecePromotionView;
 import justAnotherChessGame.model.Player;
 import justAnotherChessGame.model.LocalPlayer;
 
+/**
+ * Class used as interfac between LocalPlayer and View.
+ */
 public final class Controller {
 	private LocalPlayer whitePlayer;
 	private LocalPlayer blackPlayer;
@@ -50,11 +53,17 @@ public final class Controller {
 		GameView.creategameView(chessboard, this);
 	}
 
+    /**
+     * Function used to create the view of the chessboard when the user click on a log.
+     * @param index: the index used to identify the log.
+     */
 	public void logClicked(final int index) {
         GameView.createLogView();
     }
     
-    //TODO: seems a little bit too much hardcoded
+    /**
+     * Function used to define the typical start position of all the pieces in a chessboard.
+     */
     public void defineStartPositions() {
         // white pieces
         chessboard.addPiece( 0, 0, new Rook(true, 0, 0) );
@@ -82,7 +91,11 @@ public final class Controller {
         }
     }
     
-    
+    /**
+     * Function used to manage the click on a cell of the chessboard.
+     * @param x: The first coordinate of the cell clicked.
+     * @param y: The second coordinate of the cell clicked.
+     */
     public void onSpaceClicked(int x, int y) {
     	final BoxView[][] boxes = chessboard.getTable();
         final BoxView newSpace = boxes[x][y];
@@ -130,6 +143,9 @@ public final class Controller {
         }
     }
     
+    /**
+     * Function used to set all the reachable boxes as unreachable, updating the list and their Css.
+     */
     public void deselect() {
     	for(BoxView b : reachableSpaces) {
     		b.notReachableBox();
@@ -142,6 +158,10 @@ public final class Controller {
         CheckMateView.showCheckMateView(color);
     }
     
+    /**
+     * Function used to perform a move on the chessboard.
+     * @param move: The move that is performed.
+     */
     public void drawMove(MoveInfo move) {
     	BoxView[][] boxes = chessboard.getTable();
     	System.out.println("drawing " + move);
@@ -168,6 +188,11 @@ public final class Controller {
     	
     }
     
+    /**
+     * Function used when a Pawn reaches the end of the chessboard and must be promoted.
+     * @param p: The pawn that will be promoted.
+     * @return> The piece chosen by the user.
+     */
     public Class<? extends Piece> askForPromotion(Piece p) {
     	Class<? extends Piece> x = PiecePromotionView.showPromotionView(p.isWhite());
     	System.out.println("class is " + x);
@@ -182,45 +207,69 @@ public final class Controller {
     	}
     }
     
-    private void ClickedSpace(final BoxView s){
-       
+    /**
+     * Function used after a chessboard box is clicked to keep track of the last space clicked and to add CSS.
+     * @param s: The clicked cell.
+     */
+    private void ClickedSpace(final BoxView s){     
         // Remove style from old active space
         if (getClickedSpace() != null) {
         	getClickedSpace().deselectBox();
         }
-
         setClickedSpace(s);
-
         // Add style to new active space
         if (getClickedSpace() != null) {
             getClickedSpace().selectBox();
         }
     }
     
+    /**
+     * Function used to update the view when a piece is taken.
+     * @param p: The piece taken.
+     */
     public void addTakenpiece(Piece p) {
         GameView.addTakenpiece(p);
     }
     
+    /**
+     * Function used to get the clicked space
+     * @return: The last clicked space.
+     */
     public BoxView getClickedSpace() {
         return clickedSpace;
     }
     
+    /**
+     * Function used to set the last clicked space.
+     * @param b: The new space.
+     */
     private void setClickedSpace(BoxView b) {
         clickedSpace = b;
     }
 
+    /**
+     * Function used to notify a move when is performed to the view.
+     * @param m: The move performed.
+     */
 	public void notifyMove(MoveInfo m) {
-	        this.saved = false;
+	    this.saved = false;
 		Point from = m.getFrom();
 		Piece p = chessboard.getTable()[from.getX()][from.getY()].getPiece();
 		GameView.addLog(p, m);
 		drawMove(m);
 	}
 	
+	/**
+	 * Function used to know if the game has been saved  afer the last move performed.
+	 * @return: A boolean indicating if is already saved.
+	 */
 	public boolean getSaved() {
 	    return this.saved;
 	}
 	
+	/**
+	 * Function used to set the game as saved.
+	 */
 	public void setSaved() {
 	    this.saved = true;
 	}
