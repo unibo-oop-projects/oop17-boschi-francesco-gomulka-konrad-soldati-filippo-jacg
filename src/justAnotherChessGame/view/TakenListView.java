@@ -93,7 +93,6 @@ public class TakenListView {
         logList.setOnMouseClicked(new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent event) {
-                System.out.println("clicked on " + logList.getSelectionModel().getSelectedItem());
                 if(logList.getSelectionModel().getSelectedItem() != null) {
                    controller.logClicked(logList.getSelectionModel().getSelectedIndex());
                 }

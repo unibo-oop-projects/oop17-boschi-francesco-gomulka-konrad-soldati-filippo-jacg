@@ -1,9 +1,12 @@
 package justAnotherChessGame.view;
 
 
+
+
 import java.io.File;
 import java.util.Optional;
 import javafx.application.Platform;
+import javafx.event.EventHandler;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -13,6 +16,8 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SplitPane;
+import javafx.scene.input.InputEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
@@ -32,8 +37,7 @@ import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 
-public class GameView {
-    
+public class GameView {   
     //Constants
     public static final double CHESSBOARD_PROPORTION = 0.5;
     public static final double MARGIN_PROPORTION = 0.25;
@@ -47,7 +51,8 @@ public class GameView {
     private static MenuLine sound;
     private static MenuLine back;
     private static TakenListView lists;
-    //Taken list view was changed so to be initialized everytime a controller is set
+    static //Taken list view was changed so to be initialized everytime a controller is set
+    EventHandler<WindowEvent> saveGameEvent;
     private static SplitPane leftPane = null;
     private static SplitPane right = null;
     private static BorderPane chess = null;
@@ -64,7 +69,11 @@ public class GameView {
     	lists = new TakenListView(controller);
     }
 
-    
+    /**
+     * Function used to create the game view.
+     * @param chessboard: The chessboard used in the view.
+     * @param controller: The controller used by the chessboard for interactions.
+     */
     public static void creategameView(final ChessboardView chessboard, final Controller controller) {
         setController(controller);
     	Chessboard = chessboard;
@@ -119,7 +128,31 @@ public class GameView {
         right.setDividerPositions(0.3f, 0.6f, 0.9f);
         right.setOrientation(Orientation.VERTICAL);
         chess.setRight(right);
-       
+        //The event needs to be saved because the stage is the same in both Main and Game view but only the second one has this event, so it must be removed
+        saveGameEvent = new EventHandler<WindowEvent>() {
+            public void handle(WindowEvent event) {           
+                event.consume();
+                Alert alert = new Alert(AlertType.CONFIRMATION);
+                alert.setTitle("Program closing");
+                alert.setHeaderText("You are closing the program.");
+                alert.setContentText("Do you want to save the game state?");
+                ButtonType buttonSave = new ButtonType("Save");
+                ButtonType buttonNo = new ButtonType("Don't save");         
+                alert.getButtonTypes().setAll(buttonSave, buttonNo);
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.get() == buttonSave){
+                    if(saveView() == 1) {
+                        player.stop();
+                        Platform.exit();
+                    } else {
+                        player.play();
+                    }
+                } else {
+                    Platform.exit();
+                }
+            }
+        };            
+        Main.getStage().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
         //timers
         //TODO: MAKE TIMERS WORKING WITH MODEL TIME
         TimerView t1 = new TimerView(true, 0);
@@ -137,7 +170,6 @@ public class GameView {
         s6.getChildren().add(t2);
         
         //initialize menu
-        //TODO: DISABLE WHEN IS CLICKED AND NO MOVE IS MADE (DECIDE WHICH FLAG USE)
         save = new GameMenuLine("Save");
         save.setOnMouseClicked(e->{
             //save the game only if it's not already saved
@@ -148,7 +180,8 @@ public class GameView {
         });
         back = new GameMenuLine("Back");
         back.setOnMouseClicked(e->{
-            player.stop();
+            player.stop();           
+            Main.getStage().removeEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
             ScreenController.getIstance().activate("MainMenu");
         });
         sound = new GameMenuLine("Sound");
@@ -165,26 +198,8 @@ public class GameView {
         ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
         ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");       
         //Manage the window closing event to save the game state
-        chess.getScene().getWindow().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, e->{
-            e.consume();
-            Alert alert = new Alert(AlertType.CONFIRMATION);
-            alert.setTitle("Program closing");
-            alert.setHeaderText("You are closing the program.");
-            alert.setContentText("Do you want to save the game state?");
-            ButtonType buttonSave = new ButtonType("Save");
-            ButtonType buttonNo = new ButtonType("Don't save");         
-            alert.getButtonTypes().setAll(buttonSave, buttonNo);
-            Optional<ButtonType> result = alert.showAndWait();
-            if (result.get() == buttonSave){
-                if(saveView() == 1) {
-                    player.stop();
-                    Platform.exit();
-                } else {
-                    player.play();
-                }
-            } else {
-                Platform.exit();
-            }
+        Main.getStage().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, e->{
+
         });
         resize();
     }
