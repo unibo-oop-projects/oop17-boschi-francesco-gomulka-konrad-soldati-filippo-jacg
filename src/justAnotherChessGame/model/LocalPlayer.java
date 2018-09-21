@@ -45,5 +45,9 @@ public class LocalPlayer extends Player {
 	public void saveGame(File file) {
 		this.game.saveGame(file);
 	}
+	
+	public List<MoveInfo> getList(int index){
+		return this.game.getHistoryTill(index);
+	}
 
 }

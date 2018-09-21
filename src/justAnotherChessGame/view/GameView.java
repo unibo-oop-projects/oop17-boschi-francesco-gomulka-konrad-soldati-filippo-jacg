@@ -246,14 +246,14 @@ public class GameView {
         lists.addLog(p, m);
     }
     
-    public static void createLogView() {
+    public static void createLogView(ChessboardView cb) {
         final AnchorPane pane = new AnchorPane();
         pane.setPrefSize(768, 768);
         final Scene scene = new Scene(pane);
         final Stage stage = new Stage();
         ImageGenerator.IconGenerator(stage, "Icon.png");
         stage.setTitle("Review");    
-        pane.getChildren().add(GameView.createLogChess());
+        pane.getChildren().add(GameView.createLogChess(cb));
         scene.getStylesheets().add("justAnotherChessGame/view/style.css");
         stage.setScene(scene);
         stage.setResizable(false);
@@ -262,14 +262,11 @@ public class GameView {
     }
     
     
-    private static BorderPane createLogChess() {
+    private static BorderPane createLogChess(ChessboardView cb) {
         final BorderPane chess = new BorderPane();
         //center of the view: the chessboard
-        final ChessboardView chessboard = new ChessboardView(true, null);
-        chessboard.disabelAllSpaces();
-        final StackPane center = new StackPane(chessboard);
-        //TODO: Call get history from the game
-        //BoardController.loadPositions(Game.getIstance().saveChessboardState(), chessboard);
+        cb.disabelAllSpaces();
+        final StackPane center = new StackPane(cb);
         chess.setCenter(center);
         chess.setPrefSize(Main.getStageWidth() * CHESSBOARD_PROPORTION, Main.getStageHeight() * CHESSBOARD_PROPORTION);
         return chess;

@@ -95,7 +95,7 @@ public class TakenListView {
             public void handle(final MouseEvent event) {
                 System.out.println("clicked on " + logList.getSelectionModel().getSelectedItem());
                 if(logList.getSelectionModel().getSelectedItem() != null) {
-                    controller.logClicked(logList.getSelectionModel().getSelectedIndex());
+                   // controller.logClicked(logList.getSelectionModel().getSelectedIndex());
                 }
             }
         });

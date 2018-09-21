@@ -76,4 +76,8 @@ public class GameModel {
 	        requestMove(m);
 	    }
 	}
+	
+	public List<MoveInfo> getHistoryTill(int index){
+		return history.getMovesTill(index);
+	}
 }

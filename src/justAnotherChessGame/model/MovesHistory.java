@@ -22,4 +22,8 @@ public class MovesHistory {
 	public List<MoveInfo> getMoves(){
 	    return moves;
 	}
+	
+	public List<MoveInfo> getMovesTill(int index){
+		return moves.subList(0, index);
+	}
 }

@@ -28,7 +28,7 @@ import justAnotherChessGame.model.Player;
 import justAnotherChessGame.model.LocalPlayer;
 
 /**
- * Class used as interfac between LocalPlayer and View.
+ * Class used as interface between LocalPlayer and View.
  */
 public final class Controller {
 	private LocalPlayer whitePlayer;
@@ -57,9 +57,26 @@ public final class Controller {
      * Function used to create the view of the chessboard when the user click on a log.
      * @param index: the index used to identify the log.
      */
+    /*
 	public void logClicked(final int index) {
-        GameView.createLogView();
+		Controller ctrl = new Controller(new LocalPlayer(true), new LocalPlayer(false));
+		ChessboardView cb = new ChessboardView(true, ctrl);
+		ctrl.defineStartPositions();
+		List<MoveInfo> list = null;
+		if(whitePlayer != null) {
+			list = whitePlayer.getList(index);
+			//GameView.createLogView(whitePlayer.);
+		} else if(blackPlayer != null) {
+			list = blackPlayer.getList(index);
+		}
+		System.out.println(list.size());
+		for(MoveInfo m : list) {
+			System.out.println("Executin move");
+			ctrl.drawMove(m, cb);
+		}
+		GameView.createLogView(cb);
     }
+    */
     
     /**
      * Function used to define the typical start position of all the pieces in a chessboard.
@@ -163,7 +180,7 @@ public final class Controller {
      * @param move: The move that is performed.
      */
     public void drawMove(MoveInfo move) {
-    	BoxView[][] boxes = chessboard.getTable();
+    	BoxView[][]	boxes = chessboard.getTable();
     	System.out.println("drawing " + move);
     	Point from = move.getFrom();
     	Point to = move.getTo();
@@ -199,6 +216,10 @@ public final class Controller {
     	return x;
     }
     
+    /**
+     * Function used to save the game.
+     * @param file: The output file.
+     */
     public void saveGame(File file) {
     	if(whitePlayer != null) {
     		whitePlayer.saveGame(file);
