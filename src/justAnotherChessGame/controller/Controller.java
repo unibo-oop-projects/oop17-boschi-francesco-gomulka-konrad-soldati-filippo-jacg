@@ -3,26 +3,14 @@ package justAnotherChessGame.controller;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-
-import javafx.util.Pair;
-import justAnotherChessGame.model.Bishop;
-import justAnotherChessGame.model.ChessboardModel;
-import justAnotherChessGame.model.GameModel;
-import justAnotherChessGame.model.King;
-import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;
-import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.model.Queen;
-import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.model.MovesChecker;
-import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.CheckMateView;
 import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
-import justAnotherChessGame.view.MainView;
 import justAnotherChessGame.view.PiecePromotionView;
 import justAnotherChessGame.model.Player;
 import justAnotherChessGame.model.LocalPlayer;
@@ -48,7 +36,7 @@ public final class Controller {
 		whitePlayer.setController(this);
 		//Creates and sets the initial chessboard
 		chessboard = new ChessboardView(true, this);
-		defineStartPositions();
+		chessboard.defineStartPositions();
 		//Creates the proper gameView
 		GameView.creategameView(chessboard, this);
 	}
@@ -57,57 +45,21 @@ public final class Controller {
      * Function used to create the view of the chessboard when the user click on a log.
      * @param index: the index used to identify the log.
      */
-    /*
-	public void logClicked(final int index) {
-		Controller ctrl = new Controller(new LocalPlayer(true), new LocalPlayer(false));
-		ChessboardView cb = new ChessboardView(true, ctrl);
-		ctrl.defineStartPositions();
+
+	public void logClicked(int index) {
+		ChessboardView cb = null;
 		List<MoveInfo> list = null;
 		if(whitePlayer != null) {
-			list = whitePlayer.getList(index);
-			//GameView.createLogView(whitePlayer.);
+			//since the move log is shown on the opposite direction, we need to start counting from the last
+			list = whitePlayer.getList(whitePlayer.getMoveCount() - index);
 		} else if(blackPlayer != null) {
-			list = blackPlayer.getList(index);
+			list = blackPlayer.getList(blackPlayer.getMoveCount() - index);
 		}
+		cb = new ChessboardView(true, list);
 		System.out.println(list.size());
-		for(MoveInfo m : list) {
-			System.out.println("Executin move");
-			ctrl.drawMove(m, cb);
-		}
 		GameView.createLogView(cb);
     }
-    */
-    
-    /**
-     * Function used to define the typical start position of all the pieces in a chessboard.
-     */
-    public void defineStartPositions() {
-        // white pieces
-        chessboard.addPiece( 0, 0, new Rook(true, 0, 0) );
-        chessboard.addPiece( 1, 0, new Knight(true, 1, 0) );
-        chessboard.addPiece( 2, 0, new Bishop(true, 2, 0) );
-        chessboard.addPiece( 3, 0, new Queen(true, 3, 0) );
-        chessboard.addPiece( 4, 0, new King(true, 4, 0) );
-        chessboard.addPiece( 5, 0, new Bishop(true, 5, 0) );
-        chessboard.addPiece( 6, 0, new Knight(true, 6, 0) );
-        chessboard.addPiece( 7, 0, new Rook(true, 7, 0) );
-        for (int i = 0; i < 8; i++) {
-            chessboard.addPiece(i, 1, new Pawn(true, i, 1) );
-        }
-        // black pieces
-        chessboard.addPiece( 0, 7, new Rook(false, 0, 7) );
-        chessboard.addPiece( 1, 7, new Knight(false, 1, 7) );
-        chessboard.addPiece( 2, 7, new Bishop(false, 2, 7) );
-        chessboard.addPiece( 3, 7, new Queen(false, 3, 7) );
-        chessboard.addPiece( 4, 7, new King(false, 4, 7) );
-        chessboard.addPiece( 5, 7, new Bishop(false, 5, 7) );
-        chessboard.addPiece( 6, 7, new Knight(false, 6, 7) );
-        chessboard.addPiece( 7, 7, new Rook(false, 7, 7) );
-        for (int i = 0; i < 8; i++) {
-            chessboard.addPiece( i, 6, new Pawn(false, i, 6));
-        }
-    }
-    
+   
     /**
      * Function used to manage the click on a cell of the chessboard.
      * @param x: The first coordinate of the cell clicked.
@@ -175,35 +127,6 @@ public final class Controller {
         CheckMateView.showCheckMateView(color);
     }
     
-    /**
-     * Function used to perform a move on the chessboard.
-     * @param move: The move that is performed.
-     */
-    public void drawMove(MoveInfo move) {
-    	BoxView[][]	boxes = chessboard.getTable();
-    	System.out.println("drawing " + move);
-    	Point from = move.getFrom();
-    	Point to = move.getTo();
-    	//check is a piece is eaten while performing this move
-    	if(boxes[to.getX()][to.getY()].hasPiece()) {
-    	    GameView.addTakenpiece(boxes[to.getX()][to.getY()].getPiece());
-    	}
-    	boxes[to.getX()][to.getY()].drawPiece(boxes[from.getX()][from.getY()].getPiece());
-    	boxes[from.getX()][from.getY()].drawPiece(null);
-    	// if that's a promotion
-    	Class<? extends Piece> promo = move.getPromotion();
-    	if(promo != null) {
-    		System.out.println("promo");
-    		Piece oldP = boxes[to.getX()][to.getY()].getPiece();
-    		try {
-    			Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
-    			boxes[to.getX()][to.getY()].drawPiece(newP);
-    		} catch (Exception e) {
-    			System.out.println("excecption: " + e.getMessage());
-    		}
-    	}
-    	
-    }
     
     /**
      * Function used when a Pawn reaches the end of the chessboard and must be promoted.
@@ -275,9 +198,13 @@ public final class Controller {
 	public void notifyMove(MoveInfo m) {
 	    this.saved = false;
 		Point from = m.getFrom();
+		Point to = m.getTo();
+    	if(chessboard.getTable()[to.getX()][to.getY()].hasPiece()) {
+    	    GameView.addTakenpiece(chessboard.getTable()[to.getX()][to.getY()].getPiece());
+    	}
 		Piece p = chessboard.getTable()[from.getX()][from.getY()].getPiece();
 		GameView.addLog(p, m);
-		drawMove(m);
+		chessboard.drawMove(m);
 	}
 	
 	/**

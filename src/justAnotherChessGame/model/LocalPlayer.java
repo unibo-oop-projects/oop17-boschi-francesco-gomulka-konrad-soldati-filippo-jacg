@@ -49,5 +49,9 @@ public class LocalPlayer extends Player {
 	public List<MoveInfo> getList(int index){
 		return this.game.getHistoryTill(index);
 	}
+	
+	public int getMoveCount(){
+		return this.game.getMovesCount();
+	}
 
 }

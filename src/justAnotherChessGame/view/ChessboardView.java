@@ -4,8 +4,15 @@ import java.util.List;
 
 import javafx.scene.layout.GridPane;
 import justAnotherChessGame.controller.Controller;
+import justAnotherChessGame.model.Bishop;
+import justAnotherChessGame.model.King;
+import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.model.Queen;
+import justAnotherChessGame.model.Rook;
+import justAnotherChessGame.util.Point;
 
 public class ChessboardView extends GridPane {
 	
@@ -15,6 +22,15 @@ public class ChessboardView extends GridPane {
         super();
         initialize(color, controller);
     }
+	
+	public ChessboardView(boolean color, List<MoveInfo>moves) {
+		super();
+		initialize(color, null);
+		defineStartPositions();
+		for(MoveInfo m : moves) {
+			this.drawMove(m);
+		}
+	}
 	
 	private void initialize(boolean color, Controller controller) {
 	    //TODO: user proper length
@@ -44,6 +60,36 @@ public class ChessboardView extends GridPane {
             }
 	}
 	
+    /**
+     * Function used to define the typical start position of all the pieces in a chessboard.
+     */
+    public void defineStartPositions() {
+        // white pieces
+        this.addPiece( 0, 0, new Rook(true, 0, 0) );
+        this.addPiece( 1, 0, new Knight(true, 1, 0) );
+        this.addPiece( 2, 0, new Bishop(true, 2, 0) );
+        this.addPiece( 3, 0, new Queen(true, 3, 0) );
+        this.addPiece( 4, 0, new King(true, 4, 0) );
+        this.addPiece( 5, 0, new Bishop(true, 5, 0) );
+        this.addPiece( 6, 0, new Knight(true, 6, 0) );
+        this.addPiece( 7, 0, new Rook(true, 7, 0) );
+        for (int i = 0; i < 8; i++) {
+            this.addPiece(i, 1, new Pawn(true, i, 1) );
+        }
+        // black pieces
+        this.addPiece( 0, 7, new Rook(false, 0, 7) );
+        this.addPiece( 1, 7, new Knight(false, 1, 7) );
+        this.addPiece( 2, 7, new Bishop(false, 2, 7) );
+        this.addPiece( 3, 7, new Queen(false, 3, 7) );
+        this.addPiece( 4, 7, new King(false, 4, 7) );
+        this.addPiece( 5, 7, new Bishop(false, 5, 7) );
+        this.addPiece( 6, 7, new Knight(false, 6, 7) );
+        this.addPiece( 7, 7, new Rook(false, 7, 7) );
+        for (int i = 0; i < 8; i++) {
+            this.addPiece( i, 6, new Pawn(false, i, 6));
+        }
+    }
+	
 	public void disabelAllSpaces() {
 	    for (int x = 0; x < table[0].length; x++){
                 for (int y = 0; y < table[1].length; y++) {
@@ -51,6 +97,31 @@ public class ChessboardView extends GridPane {
                 }
             }
 	}
+	
+    /**
+     * Function used to perform a move on the chessboard.
+     * @param move: The move that is performed.
+     */
+    public void drawMove(MoveInfo move) {
+    	System.out.println("drawing " + move);
+    	Point from = move.getFrom();
+    	Point to = move.getTo();
+    	//check is a piece is eaten while performing this move
+    	table[to.getX()][to.getY()].drawPiece(table[from.getX()][from.getY()].getPiece());
+    	table[from.getX()][from.getY()].drawPiece(null);
+    	// if that's a promotion
+    	Class<? extends Piece> promo = move.getPromotion();
+    	if(promo != null) {
+    		System.out.println("promo");
+    		Piece oldP = table[to.getX()][to.getY()].getPiece();
+    		try {
+    			Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
+    			table[to.getX()][to.getY()].drawPiece(newP);
+    		} catch (Exception e) {
+    			System.out.println("excecption: " + e.getMessage());
+    		}
+    	}  	
+    }
 	
 	public void addPiece(int x, int y, Piece p) {
 		this.table[x][y].drawPiece(p);

@@ -258,14 +258,12 @@ public class GameView {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.initModality(Modality.APPLICATION_MODAL);
-        stage.show();         
+        stage.showAndWait();         
     }
     
     
     private static BorderPane createLogChess(ChessboardView cb) {
         final BorderPane chess = new BorderPane();
-        //center of the view: the chessboard
-        cb.disabelAllSpaces();
         final StackPane center = new StackPane(cb);
         chess.setCenter(center);
         chess.setPrefSize(Main.getStageWidth() * CHESSBOARD_PROPORTION, Main.getStageHeight() * CHESSBOARD_PROPORTION);

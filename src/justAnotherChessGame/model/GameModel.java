@@ -80,4 +80,8 @@ public class GameModel {
 	public List<MoveInfo> getHistoryTill(int index){
 		return history.getMovesTill(index);
 	}
+	
+	public int getMovesCount() {
+		return this.history.getMoves().size();
+	}
 }
