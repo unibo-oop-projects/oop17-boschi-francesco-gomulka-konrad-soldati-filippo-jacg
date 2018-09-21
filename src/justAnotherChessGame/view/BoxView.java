@@ -7,6 +7,7 @@ import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
+import justAnotherChessGame.util.Point;
 
 public class BoxView extends Button {
     private Piece piece;
@@ -61,8 +62,7 @@ public class BoxView extends Button {
             img = ImageGenerator.generateImage(PieceImgController.getImage(piece));
             img.setPreserveRatio(true);
             this.setGraphic(img);
-            this.piece.setX(x);
-            this.piece.setY(y);
+            this.piece.setPoint(new Point(x, y));
         }
         else {
             img = new ImageView();

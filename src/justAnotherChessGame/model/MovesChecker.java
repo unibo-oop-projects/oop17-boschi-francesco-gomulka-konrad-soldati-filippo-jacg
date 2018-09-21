@@ -13,23 +13,27 @@ public class MovesChecker {
      * TODO: check for code quality
      */
     public static List<MoveInfo> possibleMoves(ChessboardModel chessboard, Point p) {
-        List<MoveInfo> result = new ArrayList<>();
-        Piece piece;
 
-        //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
+    	List<MoveInfo> result = new ArrayList<>();
+    	Piece piece;
+    	System.out.println("MovesChecker: richieste mosse di " + p);
+    	 //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
         int multiMoveCount;
         Point stretchedMove;
         boolean hasCollided;
         Piece temp;
         MoveInfo possiblemove;
-
-        if(!p.onBoard()) {
-            return null;
-        }
-
-        try { 
+        
+    	if(!p.onBoard()) {
+        	System.out.println("MovesChecker: il punto non è sulla board");
+    		return null;
+    	}
+    	
+    	try { 
             piece = chessboard.getSquare(p);
-        } catch (NullPointerException e) { 
+        	System.out.println("MovesChecker: trovato un " + piece);
+        } catch (NullPointerException e) {
+        	System.out.println("MovesChecker: non ci sono pezzi in " + p);
             return null; 
         }
 
@@ -40,80 +44,121 @@ public class MovesChecker {
 
         //runs all the possible moves of the piece
         MoveLoop: //TODO: check if this is a proper coding style
-            for(final Moves m : piece.getMoves()){
-                hasCollided = false;
+    	for(final Moves m : piece.getMoves()){
+    		hasCollided = false;
+        	System.out.println("MovesChecker: proviamo la mossa " + m);
 
-                for(int i = 1; i <= multiMoveCount; i++){
-                    if(hasCollided) {
-                        break;
-                    }
+            
+             for(int i = 1; i <= multiMoveCount; i++){
+                     if(hasCollided) {
+                     	System.out.println("MovesChecker: fine per collisione");
+                    	 break;
+                     }
+                     
+                     //calculate the move length
+                     stretchedMove = Point.mul(new Point(m.getX(), m.getY()), i);
+                 	System.out.println("MovesChecker: lunghezza " + stretchedMove);
 
-                    //calculate the move length
-                    stretchedMove = Point.mul(new Point(m.getX(), m.getY()), i);
+                     //try to get the space
+                     try {
+                    	 Point reach = Point.sum(stretchedMove, p);
+                     	 System.out.println("MovesChecker: il pezzo finirebbe in " + reach);
 
-                    //try to get the space
-                    try {
-                        Point reach = Point.sum(stretchedMove, p);
-                        if(!reach.onBoard()) {
-                            break;
-                        }
+                    	 if(!reach.onBoard()) {
+                    		 System.out.println("MovesChecker: reach fuori dalla board");
+                    		 break;
+                    	 }
+                    	 
+                    	 temp = chessboard.getSquare(reach);
+                     	System.out.println("MovesChecker: in reach c'era " + temp);
 
-                        temp = chessboard.getSquare(reach);
+                    	 //if in the new space there's a piece
+                    	 if(temp != null) {
 
-                        //if in the new space there's a piece
-                        if(temp != null) {
-                            hasCollided = true;
-                            //and its of the same color break
-                            if(temp.getColor().equals(piece.getColor())) {
-                                break;
-                            } else {
-                                //otherwise check if the pawn can eat it or directly add to the possible moves
-                                if(piece instanceof Pawn){
-                                    possiblemove = new MoveInfo(p, temp.getPoint());
-                                    if(piece.canEatTo(temp.getX(), temp.getY())) {
-                                        if(isLegal(chessboard, possiblemove)) {
-                                            result.add(possiblemove);
-                                        }
-                                    } else {
-                                        if(piece.getMoved()) {
-                                            break;
-                                        } else {
-                                            break MoveLoop;
-                                        }
-                                    }
-                                } else {
-                                    // if there's not, it's reachable
-                                    possiblemove = new MoveInfo(p, temp.getPoint());
-                                    if(isLegal(chessboard, possiblemove)) {
-                                        result.add(possiblemove);
-                                    }
-                                }
-                            }
-                        }  else {
-                            //there isn't any piece in new square
-                            possiblemove = new MoveInfo(p, reach);
+                    		 hasCollided = true;
+                	    	System.out.println("MovesChecker: collisione!");
 
-                            if(piece instanceof Pawn){
-                                //since the pawn can't eat it can't move diagonally
-                                if(!piece.canEatTo(reach.getX(),reach.getY())){
-                                    if(isLegal(chessboard, possiblemove)) {
-                                        result.add(possiblemove);
-                                    }
-                                }
-                            } else {
-                                if(isLegal(chessboard, possiblemove)) {
-                                    result.add(possiblemove);
-                                }
-                            }   
-                        }
-                    }
-                    catch(Exception e) {
-                        System.out.println(e.getMessage());
-                        break;
-                    }
-                }
-            }
+                    		 //and its of the same color break
+                    		 if(temp.getColor() == piece.getColor()) {
+                		    	System.out.println("MovesChecker: collisione con amico, niente da fare");
+                    			 break;
+                    		 } else {
+                		    	System.out.println("MovesChecker: collisione con nemico!");
 
+                    			 //otherwise check if the pawn can eat it or directly add to the possible moves
+                    			 if(piece instanceof Pawn){
+                    				 System.out.println("MovesChecker: sono un pedone");
+                    				 possiblemove = new MoveInfo(p, temp.getPoint());
+                        			 if(piece.canEatTo(reach)) {
+                    			    	System.out.println("MovesChecker: posso mangiare qui");
+                        				 if(isLegal(chessboard, possiblemove)) {
+                    				    	System.out.println("MovesChecker: mangiare è legale");
+                        					 result.add(possiblemove);
+                        				 }
+                        				 else {
+                    				    	System.out.println("MovesChecker: mangiare è illegale");
+                        				 }
+                        			 } else {
+                    			    	System.out.println("MovesChecker: non posso mangiare qui");
+                        				 if(piece.getMoved()) {
+                    				    	System.out.println("MovesChecker: mi ero già mosso, minibreak");
+                        					 break;
+                        				 } else {
+                    				    	System.out.println("MovesChecker: non mi sono mai mosso, superbreak");
+                        					 break MoveLoop;
+                        				 }
+                        			 }
+                    			 } else {
+                    				 // if there's not, it's reachable
+                    				 possiblemove = new MoveInfo(p, temp.getPoint());
+                			    	System.out.println("MovesChecker: non sono un pedone");
+                			    	
+                    				 if(isLegal(chessboard, possiblemove)) {
+                    					 result.add(possiblemove);
+                    					 System.out.println("MovesChecker: mossa legale");
+                    				 }
+                    				 else {
+                    					 System.out.println("MovesChecker: mossa illegale");
+                    				 }
+                    			 }
+                    		 }
+                    	 }  else {
+                    		 //there isn't any piece in new square
+                    		 possiblemove = new MoveInfo(p, reach);
+                	    	System.out.println("MovesChecker: cella libera");
+
+                        	 if(piece instanceof Pawn){
+                    	    	System.out.println("MovesChecker: sono un pedone");
+
+                                 //since the pawn can't eat it can't move diagonally
+                                  if(!piece.canEatTo(reach)){
+                                  	System.out.println("MovesChecker: non posso mangiare, quindi ok");
+                                	 if(isLegal(chessboard, possiblemove)) {
+                            	    	System.out.println("MovesChecker: legale");
+                    					 result.add(possiblemove);
+                    				 }
+                                	 else {
+                            	    	System.out.println("MovesChecker: illegale");
+                                	 }
+                                 }
+                                  else {
+                                  	System.out.println("MovesChecker: diagonale, no bono");
+                                  }
+                             } else {
+                             	System.out.println("MovesChecker: pezzo qualsiasi, check legale/illegale = boring");
+                            	 if(isLegal(chessboard, possiblemove)) {
+                					 result.add(possiblemove);
+                				 }
+                             }   
+                    	 }
+                     }
+                     catch(Exception e) {
+                    	 System.out.println(e.getMessage());
+                    	 break;
+                     }
+             }
+    	}
+    	
         if(piece instanceof King){
             List<MoveInfo> castling = checkCastling(chessboard, (King)piece);
             if(castling != null) {
@@ -157,81 +202,81 @@ public class MovesChecker {
         if(eaten != null && eaten instanceof King && !eaten.getColor().equals(localBoard[from.getX()][from.getY()].getColor())) {
             return true;
         }
-
-
+        
+        Piece p = localBoard[from.getX()][from.getY()];
         //TODO: codice veramente brutto, almeno da commentare :(
-        localBoard[to.getX()][to.getY()] = localBoard[from.getX()][from.getY()];
-        localBoard[to.getX()][to.getY()].setX(to.getX());
-        localBoard[to.getX()][to.getY()].setY(to.getY());
+        System.out.println("move da " + from + " a " + to);
+        localBoard[to.getX()][to.getY()] = p;
+        p.setPoint(to);
         localBoard[from.getX()][from.getY()] = null;
 
+        System.out.println("ora in to si trova " + localBoard[to.getX()][to.getY()]);
+        
         if(kingCheck(chessboard, localBoard[to.getX()][to.getY()].isWhite() ? chessboard.getKing(true).getPoint() : chessboard.getKing(false).getPoint(), localBoard[to.getX()][to.getY()].isWhite())){
-            localBoard[from.getX()][from.getY()] = localBoard[to.getX()][to.getY()];
-            localBoard[from.getX()][from.getY()].setX(from.getX());
-            localBoard[from.getX()][from.getY()].setY(from.getY());
-            localBoard[to.getX()][to.getY()] = eaten;
-            return true;
+        	//revert move
+        	localBoard[from.getX()][from.getY()] = p;
+        	p.setPoint(from);
+        	localBoard[to.getX()][to.getY()] = eaten;
+        	return true;
         }
-
-        localBoard[from.getX()][from.getY()] = localBoard[to.getX()][to.getY()];
-        localBoard[from.getX()][from.getY()].setX(from.getX());
-        localBoard[from.getX()][from.getY()].setY(from.getY());
-        localBoard[to.getX()][to.getY()] = eaten;         
+        
+    	localBoard[from.getX()][from.getY()] = p;
+    	p.setPoint(from);
+    	localBoard[to.getX()][to.getY()] = eaten;         
         return false;
 
     }    
 
-    public static boolean kingCheck(ChessboardModel cb, Point check, boolean color){
-        //check the king
-        ArrayList<Moves> mosse = new ArrayList<Moves>();
-        Point p;
-        //normal pieces
-        mosse.add(Moves.UP);
-        mosse.add(Moves.DOWN);
-        mosse.add(Moves.LEFT);
-        mosse.add(Moves.RIGHT);
-        mosse.add(Moves.UP_LEFT);
-        mosse.add(Moves.UP_RIGHT);
-        mosse.add(Moves.DOWN_LEFT);
-        mosse.add(Moves.DOWN_RIGHT);
-
-        //for each move in the moves list
-        for(final Moves m : mosse){
-            p = new Point(check.getX()+m.getX(),check.getY()+m.getY());
-
-            //if its on board and the space is free
-            while(p.onBoard() && (cb.getSquare(p) == null || p.equals(cb.getKing(color).getPoint()))){
-                p.x+=m.getX();
-                p.y+=m.getY();
-            }
-
-            if(p.onBoard()){
-                //if the piece in next position can eat the king false
-                if(cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p).canEatTo(check.getX(),check.getY())) {
-                    return false;
-                }
-            } 		
-        }
-        //knight
-        mosse.clear();
-        mosse.add(Moves.KNIGHT_UPL);
-        mosse.add(Moves.KNIGHT_UPR);
-        mosse.add(Moves.KNIGHT_LEFTU);
-        mosse.add(Moves.KNIGHT_LEFTD);
-        mosse.add(Moves.KNIGHT_RIGHTU);
-        mosse.add(Moves.KNIGHT_RIGHTD);
-        mosse.add(Moves.KNIGHT_DOWNL);
-        mosse.add(Moves.KNIGHT_DOWNR);
-
-        for(final Moves m : mosse){
-            p = new Point(check.getX()+m.getX(),check.getY()+m.getY());
-            if(p.onBoard()){
-                if(cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p) instanceof Knight) {
-                    return false;
-                }
-            }	
-        }
-        return true;
+	public static boolean kingCheck(ChessboardModel cb, Point check, boolean color){
+    	//check the king
+    	ArrayList<Moves> mosse = new ArrayList<Moves>();
+    	Point p;
+    	//normal pieces
+    	mosse.add(Moves.UP);
+    	mosse.add(Moves.DOWN);
+    	mosse.add(Moves.LEFT);
+    	mosse.add(Moves.RIGHT);
+    	mosse.add(Moves.UP_LEFT);
+    	mosse.add(Moves.UP_RIGHT);
+    	mosse.add(Moves.DOWN_LEFT);
+    	mosse.add(Moves.DOWN_RIGHT);
+    	
+    	//for each move in the moves list
+    	for(final Moves m : mosse){
+    		p = Point.sum(check, new Point(m.getX(), m.getY()));
+    		
+    		//if its on board and the space is free
+    		while(p.onBoard() && (cb.getSquare(p) == null || p.equals(cb.getKing(color).getPoint()))){
+    			p = Point.sum(p, new Point(m.getX(), m.getY()));
+    		}
+    		
+			if(p.onBoard()){
+				//if the piece in next position can eat the king false
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p).canEatTo(check)) {
+					return false;
+				}
+			} 		
+    	}
+    	//knight
+    	mosse.clear();
+    	mosse.add(Moves.KNIGHT_UPL);
+    	mosse.add(Moves.KNIGHT_UPR);
+    	mosse.add(Moves.KNIGHT_LEFTU);
+    	mosse.add(Moves.KNIGHT_LEFTD);
+    	mosse.add(Moves.KNIGHT_RIGHTU);
+    	mosse.add(Moves.KNIGHT_RIGHTD);
+    	mosse.add(Moves.KNIGHT_DOWNL);
+    	mosse.add(Moves.KNIGHT_DOWNR);
+    	
+    	for(final Moves m : mosse){
+    		p = Point.sum(check, new Point(m.getX(), m.getY()));
+			if(p.onBoard()){
+				if(cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p) instanceof Knight) {
+					return false;
+				}
+			}	
+    	}
+    	return true;
     }
 
     //TODO: fix the use of coordinates

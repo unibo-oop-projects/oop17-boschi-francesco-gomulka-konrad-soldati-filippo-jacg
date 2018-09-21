@@ -2,8 +2,11 @@ package justAnotherChessGame.controller;
 
 import java.io.File;
 
-
-
+import justAnotherChessGame.util.FileManagement;
+import justAnotherChessGame.view.ChessboardView;
+import justAnotherChessGame.view.GameView;
+import justAnotherChessGame.model.Player;
+import justAnotherChessGame.model.SimpleAIPlayer;
 import justAnotherChessGame.model.LocalPlayer;
 import justAnotherChessGame.model.GameModel;
 
@@ -17,6 +20,13 @@ public class MainViewController {
         Controller ctrl = new Controller(white, black);
         //TODO: actually , the controller creates the gameView by himself.
         //not sure it's the right approach but other stuff was uglier otherwise...
+    }
+    
+    public static void createNewAIGame() {
+    	LocalPlayer white = new LocalPlayer(true);
+    	SimpleAIPlayer black = new SimpleAIPlayer(false);
+    	GameModel game = new GameModel(white, black);
+    	Controller ctrl = new Controller(white, null);
     }
 
     public static void loadGame(File file) {

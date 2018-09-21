@@ -2,6 +2,8 @@ package justAnotherChessGame.model;
 
 import java.util.ArrayList;
 
+import justAnotherChessGame.util.Point;
+
 public class Pawn extends Piece
 {
     public Pawn(final boolean color, final int x, final int y){
@@ -49,30 +51,16 @@ public class Pawn extends Piece
         pawnm = temp.toArray(pawnm);
         return pawnm;
     }
-
-    public boolean canEatTo(int finalx,int finaly){    	
-        final ArrayList<Moves> temp = new ArrayList<Moves>();
-        int x,y;
-
-        if(this.color){
-            temp.add(Moves.UP_RIGHT);
-            temp.add(Moves.UP_LEFT);
-        } else{
-            temp.add(Moves.DOWN_RIGHT);
-            temp.add(Moves.DOWN_LEFT);
-        }
-
-        for(final Moves m : temp){
-            x=this.getX()+m.getX();
-            y=this.getY()+m.getY();
-
-            if(onBoard(x,y)) {
-                if(x == finalx && y == finaly) {
-                    return true;
-                }
-            }
-        }		
-        return false;
+    
+    @Override
+    public boolean canEatTo(Point to){
+    	System.out.println(point + ", " + to);
+    	int deltaY = color ? 1 : -1;
+    	System.out.println("delta richiesto: " + deltaY + ", +- 1");
+    	Point delta = Point.subtract(to, point);
+    	System.out.println("vero delta: " + delta);
+    	//diff(Y) = deltaY, diff(X) = +-1
+    	return delta.getY() == deltaY && (delta.getX() == 1 || delta.getX() == -1);
     }
 
     protected boolean usesSingleMove(){

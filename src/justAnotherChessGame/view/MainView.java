@@ -68,7 +68,10 @@ public class MainView {
         challengeMode = new MainMenuLine("CHALL", false);     
         duoLocal = new MainMenuLine("DUO LOCAL", false);
         duoLocal.setOnMousePressed(e->{
-            //TODO: CREATE A NEW GAME WITH TWO LOCAL PLAYER
+        	player.stop();
+        	removeMenu(root.getChildren(), true);
+        	removeMenu(root.getChildren(), false);        	
+        	MainViewController.createNewGame();
         });
         online = new MainMenuLine("ONLINE", false);
         online.setOnMousePressed(e->{
@@ -76,10 +79,10 @@ public class MainView {
         });
         singlePlayer = new MainMenuLine("SOLO", false);
         singlePlayer.setOnMousePressed(e->{
-            player.stop();
-            removeMenu(root.getChildren(), true);
-            removeMenu(root.getChildren(), false);
-            MainViewController.createNewGame();
+        	player.stop();
+        	removeMenu(root.getChildren(), true);
+        	removeMenu(root.getChildren(), false);        	
+        	MainViewController.createNewAIGame();
         });
         ////END MENU LINES OF HIDDEN MENUS
         

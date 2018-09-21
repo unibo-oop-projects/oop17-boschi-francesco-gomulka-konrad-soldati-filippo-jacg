@@ -26,27 +26,16 @@ public abstract class Piece {
     public int getX(){ 
         return point.getX();
     }
-
-    public void setX(final int x){ 
-        point.setX(x);
-    }
-
     public int getY(){ 
         return point.getY();
     }
-
-    public void setY(final int y){ 
-        point.setY(y);
-    }
-
+	
     public void setPoint(Point p) {
-        point.setX(p.getX());
-        point.setY(p.getY());
+    	point = new Point(p.getX(), p.getY());
     }
-
-
+    
     public Point getPoint() {
-        return point;
+    	return new Point(point.getX(), point.getY());
     }
 
     public boolean getMoved() {
@@ -83,35 +72,36 @@ public abstract class Piece {
     } 
 
     //check if the piece can move to the target x and y
-    public boolean canEatTo(int finalx,int finaly) {    	
-        int x,y;
-        for(final Moves m : this.getMoves()){
-            x=this.getX();
-            y=this.getY();
 
-            if(this.usesSingleMove()) {
-                x+=m.getX();
-                y+=m.getY();
-                if(onBoard(x,y)) {    			
-                    if(x == finalx && y == finaly) {
-                        return true;
-                    }
-                }
-            } else { 			
-                while(onBoard(x,y)){
-                    x+=m.getX();
-                    y+=m.getY();
-                    if(onBoard(x,y)) {  
-                        if(x == finalx && y == finaly) {
-                            return true;
-                        }
-                    }
-                }	    		
-            }
-        }		
-        return false;
+    public boolean canEatTo(Point to) {
+    	int x,y;
+    	for(final Moves m : this.getMoves()){
+    		x=this.getX();
+    		y=this.getY();
+    		
+    		if(this.usesSingleMove()) {
+    			x+=m.getX();
+    			y+=m.getY();
+    			if(onBoard(x,y)) {    			
+	    			if(x == to.getX() && y == to.getY()) {
+	    				return true;
+	    			}
+    			}
+    		} else { 			
+	    		while(onBoard(x,y)){
+	    			x+=m.getX();
+	    			y+=m.getY();
+	    			if(onBoard(x,y)) {  
+		    			if(x == to.getX() && y == to.getY()) {
+		    				return true;
+		    			}
+	    			}
+	    		}	    		
+    		}
+    	}		
+		return false;
     }
-
+    
     @Override
     public int hashCode() {
         int result = 0;

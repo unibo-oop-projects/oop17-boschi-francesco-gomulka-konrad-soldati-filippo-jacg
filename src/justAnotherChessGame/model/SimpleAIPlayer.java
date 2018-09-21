@@ -15,9 +15,7 @@ public class SimpleAIPlayer extends Player {
 	}
 
 	public void notifyMove(MoveInfo m) {
-		if(!cb.move(m)) {
-			cb = game.getCurrentBoard();
-		}
+		cb = game.getCurrentBoard();
 		if(game.nextColor() == color) {
 			game.requestMove(DumbAI.getMove(cb, color));
 		}
