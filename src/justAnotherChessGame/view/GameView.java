@@ -13,6 +13,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SplitPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -22,13 +23,14 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import javafx.util.Duration;
-import justAnotherChessGame.controller.Controller;
+import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 
 public class GameView {   
+    
     //Constants
     public static final double CHESSBOARD_PROPORTION = 0.5;
     public static final double MARGIN_PROPORTION = 0.25;
@@ -50,11 +52,13 @@ public class GameView {
     private static ChessboardViewImpl Chessboard = null;
     private static StackPane center = null;   
     private static MediaPlayer player;
+    private static TimerViewImpl t1;
+    private static TimerViewImpl t2;
     //Controller
     //TODO: Make non static
-    private static Controller controller;
+    private static ControllerImpl controller;
     
-    public static void setController(Controller controller) {
+    public static void setController(ControllerImpl controller) {
         GameView.controller = controller;
         lists = new TakenListViewImpl(controller);
     }
@@ -64,7 +68,7 @@ public class GameView {
      * @param chessboard: The chessboard used in the view.
      * @param controller: The controller used by the chessboard for interactions.
      */
-    public static void creategameView(final ChessboardViewImpl chessboard, final Controller controller) {
+    public static void creategameView(final ChessboardViewImpl chessboard, final ControllerImpl controller) {
         setController(controller);
         Chessboard = chessboard;
         //TODO: ...
@@ -91,14 +95,11 @@ public class GameView {
         leftPane = new SplitPane();
         leftPane.setMinSize(100, 100);
         //listviews creation. They will be the left panel               
-        final StackPane s1 = new StackPane(lists.getLista2());
-        final StackPane s2 = new StackPane(lists.getLista());
-        final StackPane s3 = new StackPane(lists.getLista3());
+        final StackPane s1 = new StackPane(lists.getWhiteList());
+        final StackPane s2 = new StackPane(lists.getLogList());
+        final StackPane s3 = new StackPane(lists.getBlackList());
         //set the height and width of the left containers
-        s1.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
-        s1.minHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
-        s3.minHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
-        s3.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
+
         leftPane.getItems().addAll(s1, s2, s3);
         leftPane.setDividerPositions(0.3f, 0.6f, 0.9f);
         leftPane.setOrientation(Orientation.VERTICAL);
@@ -110,10 +111,8 @@ public class GameView {
         final StackPane s5 = new StackPane(new ListView<String>());
         final StackPane s6 = new StackPane();
         //set the height and width of the left containers
-        s4.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
-        s4.minHeightProperty().bind(right.widthProperty().multiply(0.53));
-        s6.minHeightProperty().bind(right.widthProperty().multiply(0.53));
-        s6.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
+        setSideElemLimits(s4);
+        setSideElemLimits(s6);
         right.getItems().addAll(s4, s5, s6);
         right.setDividerPositions(0.3f, 0.6f, 0.9f);
         right.setOrientation(Orientation.VERTICAL);
@@ -145,14 +144,12 @@ public class GameView {
         Main.getStage().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
         //timers
         //TODO: MAKE TIMERS WORKING WITH MODEL TIME
-        TimerViewImpl t1 = new TimerViewImpl(true, 0);
-        t1.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
-        t1.minHeightProperty().bind(right.widthProperty().multiply(0.53));
+        t1 = new TimerViewImpl(true, 0);
+        setSideElemLimits(t1);
         t1.maxWidthProperty().bind(right.widthProperty());
         t1.minWidthProperty().bind(right.widthProperty());
-        TimerViewImpl t2 = new TimerViewImpl(false, 3789);
-        t2.minHeightProperty().bind(right.widthProperty().multiply(0.53));
-        t2.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
+        t2 = new TimerViewImpl(true, 0);
+        setSideElemLimits(t2);
         t2.maxWidthProperty().bind(right.widthProperty());
         t2.minWidthProperty().bind(right.widthProperty());
         t2.setPrefWidth(right.getWidth());
@@ -187,11 +184,35 @@ public class GameView {
         //adding the scene to the controller and switching to it
         ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
         ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");       
-        //Manage the window closing event to save the game state
-        Main.getStage().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, e->{
-
-        });
         resize();
+        changeTimerState();
+    }
+    
+    /**
+     * Function used to start and stop timers.
+     */
+    public static void changeTimerState() {
+        //t1 is runnig, stop it and start t2
+        if(t1.getState()) {
+            t1.stopTimer();
+            t2.startTimer();
+            //t2 is running: stop it and run t1
+        } else if (t2.getState()) {
+            t2.stopTimer();
+            t1.startTimer();
+        } else {
+            //both timer are stopped: is the first time and so the timer t1 must start
+            t2.startTimer();
+        }
+    }
+    
+    /**
+     * Function used to set height limits for left and right column of the view.
+     * @param reg: The region we want to set the limits.
+     */
+    private static void setSideElemLimits(Region reg) {
+            reg.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
+            reg.minHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
     }
 
     /**

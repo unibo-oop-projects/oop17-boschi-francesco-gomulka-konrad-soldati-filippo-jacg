@@ -1,0 +1,184 @@
+package justAnotherChessGame.controller;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.model.MovesChecker;
+import justAnotherChessGame.util.Point;
+import justAnotherChessGame.view.BoxView;
+import justAnotherChessGame.view.CheckMateViewImpl;
+import justAnotherChessGame.view.ChessboardViewImpl;
+import justAnotherChessGame.view.GameView;
+import justAnotherChessGame.view.PiecePromotionView;
+import justAnotherChessGame.model.Player;
+import justAnotherChessGame.model.LocalPlayer;
+
+/**
+ * Class used as interface between LocalPlayer and View.
+ */
+public final class ControllerImpl implements Controller {
+
+    private LocalPlayer whitePlayer;
+    private LocalPlayer blackPlayer;
+    //TODO: make non static reference
+    private ChessboardViewImpl chessboard;
+    private boolean saved = false;
+    private BoxView clickedSpace;
+    private List<BoxView> reachableSpaces = new ArrayList<BoxView>();
+
+    /**
+     * Class constructor.
+     * @param white: White player of the game.
+     * @param black: Black player of the game.
+     */
+    public ControllerImpl(LocalPlayer white, LocalPlayer black) {
+        // Assigns board control to one of the players
+        whitePlayer = white;
+        blackPlayer = black;
+        whitePlayer.setController(this);
+        //Creates and sets the initial chessboard
+        chessboard = new ChessboardViewImpl(true, this);
+        chessboard.defineStartPositions();
+        //Creates the proper gameView
+        GameView.creategameView(chessboard, this);
+    }
+    
+    public void logClicked(int index) {
+        ChessboardViewImpl cb = null;
+        List<MoveInfo> list = null;
+        if(whitePlayer != null) {
+            //since the move log is shown on the opposite direction, we need to start counting from the last
+            list = whitePlayer.getList(whitePlayer.getMoveCount() - index);
+        } else if(blackPlayer != null) {
+            list = blackPlayer.getList(blackPlayer.getMoveCount() - index);
+        }
+        cb = new ChessboardViewImpl(true, list);
+        GameView.createLogView(cb);
+    }
+
+    public void onSpaceClicked(int x, int y) {
+        final BoxView[][] boxes = chessboard.getTable();
+        final BoxView newSpace = boxes[x][y];
+        // if there is already a selected piece
+        //TODO: calls to getters within the same class?
+        if (getClickedSpace() != null && getClickedSpace().getPiece() != null) {
+            Piece p = clickedSpace.getPiece();
+            //Click on "apparently legal" position
+            if(reachableSpaces.contains(newSpace)) {
+                Point to = new Point(x, y);
+                Point from = new Point(clickedSpace.getX(), clickedSpace.getY());
+                Class<? extends Piece> promotion = null;
+                if(MovesChecker.willPromote(p, to)) {
+                    promotion = askForPromotion(p);
+                    //If nothing was chosen, we just ignore this request
+                    if(promotion == null)
+                        return;
+                }
+                MoveInfo move = new MoveInfo(from, to, promotion);
+                Player owner = p.isWhite() ? whitePlayer : blackPlayer;
+                owner.requestMove(move);
+            }
+            //Move's been requested / not valid
+            deselect();
+        }
+        //no piece was selected
+        else{
+            //if there's a piece on the selected square when no active square, you can move it!
+            if (boxes[x][y].hasPiece()){
+                for(BoxView res : reachableSpaces) {
+                    res.notReachableBox();
+                }
+                reachableSpaces.clear();
+                Piece pi = boxes[x][y].getPiece();
+                // ask the owner of the piece about the possible moves
+                Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
+                for(MoveInfo res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))){
+                    Point p = res.getTo();
+                    boxes[p.getX()][p.getY()].reachableBox();
+                    reachableSpaces.add(boxes[p.getX()][p.getY()]);
+                }
+                //make active square clicked square
+                ClickedSpace(boxes[x][y]);
+            }
+        }
+    }
+
+    public void deselect() {
+        for(BoxView b : reachableSpaces) {
+            b.notReachableBox();
+        }
+        ClickedSpace(null);
+    }
+
+    //TODO: define how to implement
+    public void callCheckMate(boolean color) {
+        CheckMateViewImpl.showCheckMateView(color);
+    }
+
+    public Class<? extends Piece> askForPromotion(Piece p) {
+        return PiecePromotionView.showPromotionView(p.isWhite());
+    }
+
+    public void saveGame(File file) {
+        if(whitePlayer != null) {
+            whitePlayer.saveGame(file);
+        } else if(blackPlayer != null) {
+            blackPlayer.saveGame(file);
+        }
+    }
+
+    public void addTakenpiece(Piece p) {
+        GameView.addTakenpiece(p);
+    }
+
+    public BoxView getClickedSpace() {
+        return clickedSpace;
+    }
+
+    public void notifyMove(MoveInfo m) {
+        this.saved = false;
+        Point from = m.getFrom();
+        Point to = m.getTo();
+        if(chessboard.getTable()[to.getX()][to.getY()].hasPiece()) {
+            GameView.addTakenpiece(chessboard.getTable()[to.getX()][to.getY()].getPiece());
+        }
+        Piece p = chessboard.getTable()[from.getX()][from.getY()].getPiece();
+        GameView.addLog(p, m);
+        GameView.changeTimerState();
+        chessboard.drawMove(m);
+    }
+
+    public boolean getSaved() {
+        return this.saved;
+    }
+
+    public void setSaved() {
+        this.saved = true;
+    }
+    
+    /**
+     * Function used to set the last clicked space.
+     * @param b: The new space.
+     */
+    private void setClickedSpace(BoxView b) {
+        clickedSpace = b;
+    }
+    
+    /**
+     * Function used after a chessboard box is clicked to keep track of the last space clicked and to add CSS.
+     * @param s: The clicked cell.
+     */
+    private void ClickedSpace(final BoxView s) {     
+        // Remove style from old active space
+        if (getClickedSpace() != null) {
+            getClickedSpace().deselectBox();
+        }
+        setClickedSpace(s);
+        // Add style to new active space
+        if (getClickedSpace() != null) {
+            getClickedSpace().selectBox();
+        }
+    }
+}

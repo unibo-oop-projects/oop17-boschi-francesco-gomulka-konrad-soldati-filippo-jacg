@@ -3,7 +3,7 @@ package justAnotherChessGame.view;
 import java.util.List;
 
 import javafx.scene.layout.GridPane;
-import justAnotherChessGame.controller.Controller;
+import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.model.Bishop;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
@@ -26,7 +26,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      * @param color: The chessboard color.
      * @param controller: The chessboard controller.
      */
-    public ChessboardViewImpl(boolean color, Controller controller) {
+    public ChessboardViewImpl(boolean color, ControllerImpl controller) {
         super();
         initialize(color, controller);
     }
@@ -44,41 +44,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
             this.drawMove(m);
         }
     }
-
-    /**
-     * Function used to inizialize the chessboard.
-     * @param color: A boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
-     * @param controller: The controller of the chessboard.
-     */
-    private void initialize(boolean color, Controller controller) {
-        //TODO: user proper length
-        for (int x = 0; x < table[0].length; x++){
-            for (int y = 0; y < table[1].length; y++) {
-                final boolean light = ((x + y) % 2 != 0 ); 
-                table[x][y] = new BoxView(light, x, y);
-
-                //if white, add Spaces so ensured bottom left is 0,0
-                //if Black, add Spaces so ensured bottom left is 7,7
-                if (color) { 
-                    this.add(table[x][y], x, 7 - y); 
-                } else { 
-                    this.add(table[x][y], 7 - x, y); 
-                }   
-                // Gets values into event handler
-                final int xVal = x;
-                final int yVal = y;
-                //just to try methods
-                //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
-                //runs things that happen when a space is clicked
-                if(controller != null){
-                    table[x][y].setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
-                }
-                //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
-            }
-        }
-    }
-
-
+    
     public void defineStartPositions() {
         // white pieces
         this.addPiece( 0, 0, new Rook(true, 0, 0) );
@@ -139,5 +105,38 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
 
     public BoxView[][] getTable(){
         return table;
+    }
+    
+    /**
+     * Function used to inizialize the chessboard.
+     * @param color: A boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
+     * @param controller: The controller of the chessboard.
+     */
+    private void initialize(boolean color, ControllerImpl controller) {
+        //TODO: user proper length
+        for (int x = 0; x < table[0].length; x++){
+            for (int y = 0; y < table[1].length; y++) {
+                final boolean light = ((x + y) % 2 != 0 ); 
+                table[x][y] = new BoxView(light, x, y);
+
+                //if white, add Spaces so ensured bottom left is 0,0
+                //if Black, add Spaces so ensured bottom left is 7,7
+                if (color) { 
+                    this.add(table[x][y], x, 7 - y); 
+                } else { 
+                    this.add(table[x][y], 7 - x, y); 
+                }   
+                // Gets values into event handler
+                final int xVal = x;
+                final int yVal = y;
+                //just to try methods
+                //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
+                //runs things that happen when a space is clicked
+                if(controller != null){
+                    table[x][y].setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
+                }
+                //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
+            }
+        }
     }
 }

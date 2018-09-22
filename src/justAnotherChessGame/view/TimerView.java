@@ -19,4 +19,10 @@ public interface TimerView {
      * Function used to stop the timer.
      */
     public void stopTimer();
+    
+    /**
+     * Function used to get the state of the timer: if it is running or not.
+     * @return: The timer state: true is running, false is not.
+     */
+    public boolean getState();
 }

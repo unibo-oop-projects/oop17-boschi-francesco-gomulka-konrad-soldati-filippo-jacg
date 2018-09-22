@@ -13,19 +13,19 @@ public interface TakenListView {
      * Function used to get the list containing the game log.
      * @return: The log list.
      */
-    public ListView<listMove> getLista();
+    public ListView<listMove> getLogList();
     
     /**
      * Function used to get the list of the white taken pieces.
      * @return: The white piece taken list.
      */
-    public ListView<ChessPiece> getLista2();
+    public ListView<ChessPiece> getWhiteList();
     
     /**
      * Function used to get the list of the black taken pieces.
      * @return: The black piece taken list.
      */
-    public ListView<ChessPiece> getLista3();
+    public ListView<ChessPiece> getBlackList();
     
     /**
      * Function used to add a piece to one of the two taken pieces list. The color is determined by the piece.

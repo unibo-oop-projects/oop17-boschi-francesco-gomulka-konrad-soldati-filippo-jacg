@@ -15,7 +15,7 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
-import justAnotherChessGame.controller.Controller;
+import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
@@ -42,7 +42,7 @@ public class TakenListViewImpl implements TakenListView {
      * Class constructor.
      * @param controller: The controller of the list.
      */
-    public TakenListViewImpl(Controller controller) {
+    public TakenListViewImpl(ControllerImpl controller) {
         System.out.println("creating lists");
         logList = new ListView<listMove>(); 
         whiteList = new ListView<ChessPiece>();
@@ -52,12 +52,45 @@ public class TakenListViewImpl implements TakenListView {
         logListComponents = FXCollections.observableArrayList();
         initializeLists(controller);
     }
+    
+    public ListView<listMove> getLogList() {
+        return logList;
+    }
+
+    public ListView<ChessPiece> getWhiteList() {
+        return whiteList;
+    }
+
+    public ListView<ChessPiece> getBlackList() {
+        return blackList;
+    }
+
+    public void addPiece(Piece p) {
+        ChessPiece piece;
+        if(!p.getColor().equals("white")) {
+            piece = blackPieces.get(findInList(p));
+        } else {
+            piece = whitePieces.get(findInList(p));
+        }
+        piece.setCount(piece.getCount() + 1);
+        whiteList.refresh();
+        blackList.refresh();
+    }
+    
+    public void addLog(Piece p, MoveInfo m) {
+        logListComponents.add(0, new listMove(p, m));
+        if(m.getPromotion() != null) {
+            Piece newP = FileManagement.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
+            logListComponents.add(0, new listMove(newP, m));
+        }
+        logList.refresh();
+    }
 
     /**
      * Function used to initialize all the lists.
      * @param controller: The controlle of the lists.
      */
-    private void initializeLists(Controller controller) {
+    private void initializeLists(ControllerImpl controller) {
         
         //adding the css to the lists.
         logList.getStyleClass().add("transpList");
@@ -127,33 +160,37 @@ public class TakenListViewImpl implements TakenListView {
         });
         //binding the list to the listview
         logList.setItems(logListComponents);
-        
-        //SET UP THE WHITE LIST
-        //setting the type of each cell to display the counter and the image of each piece
-        whiteList.setCellFactory(listview -> new ListCell<ChessPiece>() {
-            @Override
-            protected void updateItem(ChessPiece piece, boolean empty) {
-                ImageView imageView;
-                super.updateItem(piece, empty);
-                if (empty) {
-                    setGraphic(null);
-                } else {
-                    imageView = ImageGenerator.generateImage(piece.getImage() + TakenListViewImpl.FORMAT);
-                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * TakenListViewImpl.LIST_PIECE_PROP / GameView.ROW_LENGTH;
-                    imageView.setFitHeight(dim);
-                    imageView.setFitWidth(dim);
-                    imageView.setPreserveRatio(true);
-                    setGraphic(imageView);
-                    setText("x" + piece.getCount());
-                }
-            }
-        });
-        //binding the list to the listview
+ 
+        //setting the type of each cell to display the counter and the image of each piece and binding to the observable list
+        setListCell(whiteList);  
         whiteList.setItems(whitePieces);
         
-        //SET UP THE BLACK LIST
-        //setting the type of each cell to display the counter and the image of each piece
-        blackList.setCellFactory(listview -> new ListCell<ChessPiece>() {
+        //setting the type of each cell to display the counter and the image of each piece and binding to the observable list
+        setListCell(blackList);
+        blackList.setItems(blackPieces);    
+        
+        //setting the background of the left pane by setting the background of each list
+        setListBackground(logList);
+        setListBackground(whiteList);
+        setListBackground(blackList);
+    }
+    
+    /**
+     * Function used set the background of a given list.
+     * @param list: The list we want to set the background.
+     */
+    private static <T> void setListBackground(ListView<T> list) {
+        Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
+        list.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,
+                BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
+    }
+    
+    /**
+     * Function used to set the cell factory of the taken pieces lists.
+     * @param list
+     */
+    private static void setListCell(ListView<ChessPiece> list) {
+        list.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
             protected void updateItem(ChessPiece piece, boolean empty) {
                 ImageView imageView = new ImageView();
@@ -172,50 +209,6 @@ public class TakenListViewImpl implements TakenListView {
                 }
             }
         });
-        //binding the list to the listview
-        blackList.setItems(blackPieces);       
-        //setting the background of the left pane by setting the background of each list
-        Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
-        logList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,
-                BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-        whiteList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,
-                BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-        blackList.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,
-                BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
-    }
-
-    public ListView<listMove> getLista() {
-        return logList;
-    }
-
-    public ListView<ChessPiece> getLista2() {
-        return whiteList;
-    }
-
-    public ListView<ChessPiece> getLista3() {
-        return blackList;
-    }
-
-
-    public void addPiece(Piece p) {
-        ChessPiece piece;
-        if(!p.getColor().equals("white")) {
-            piece = blackPieces.get(findInList(p));
-        } else {
-            piece = whitePieces.get(findInList(p));
-        }
-        piece.setCount(piece.getCount() + 1);
-        whiteList.refresh();
-        blackList.refresh();
-    }
-
-    public void addLog(Piece p, MoveInfo m) {
-        logListComponents.add(0, new listMove(p, m));
-        if(m.getPromotion() != null) {
-            Piece newP = FileManagement.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
-            logListComponents.add(0, new listMove(newP, m));
-        }
-        logList.refresh();
     }
 
     /**
@@ -234,7 +227,6 @@ public class TakenListViewImpl implements TakenListView {
         return -1;
     }
 }
-
 
 /**
  * This class is used inside the log list to represent each move in a easier way.

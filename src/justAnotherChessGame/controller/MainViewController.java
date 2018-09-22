@@ -18,7 +18,7 @@ public class MainViewController {
         LocalPlayer black = new LocalPlayer(false);
         GameModel game = new GameModel(white, black);
         //setup view
-        Controller ctrl = new Controller(white, black);
+        ControllerImpl ctrl = new ControllerImpl(white, black);
         //TODO: actually , the controller creates the gameView by himself.
         //not sure it's the right approach but other stuff was uglier otherwise...
     }
@@ -27,7 +27,7 @@ public class MainViewController {
     	LocalPlayer white = new LocalPlayer(true);
     	MinMaxAIPlayer black = new MinMaxAIPlayer(false);
     	GameModel game = new GameModel(white, black);
-    	Controller ctrl = new Controller(white, null);
+    	ControllerImpl ctrl = new ControllerImpl(white, null);
     }
 
     public static void loadGame(File file) {
@@ -35,7 +35,7 @@ public class MainViewController {
         LocalPlayer black = new LocalPlayer(false);
         GameModel game = new GameModel(white, black);
         //setup view
-        Controller ctrl = new Controller(white, black);
+        ControllerImpl ctrl = new ControllerImpl(white, black);
         game.loadGame(file);
     }
 

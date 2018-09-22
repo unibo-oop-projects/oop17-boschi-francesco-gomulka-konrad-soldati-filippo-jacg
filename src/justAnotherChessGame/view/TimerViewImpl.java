@@ -1,6 +1,7 @@
 package justAnotherChessGame.view;
 
 import javafx.animation.Animation;
+import javafx.animation.Animation.Status;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.beans.property.IntegerProperty;
@@ -54,7 +55,6 @@ public class TimerViewImpl extends Label implements TimerView {
         // repeat over and over again
         timeline.setCycleCount(Animation.INDEFINITE); 
         timeSeconds.set(limit);
-        startTimer();
     }
 
     public void startTimer() {
@@ -63,6 +63,10 @@ public class TimerViewImpl extends Label implements TimerView {
 
     public void stopTimer() {
         timeline.stop();
+    }
+
+    public boolean getState() {
+        return this.timeline.getStatus() == Status.RUNNING;
     }
 
 }
