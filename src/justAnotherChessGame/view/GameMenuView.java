@@ -8,17 +8,17 @@ import justAnotherChessGame.model.Main;
 
 public class GameMenuView extends ListView<String>{
     private ObservableList<String> menuItems;
-    
+
     public GameMenuView() {
         menuItems = FXCollections.observableArrayList();
         initializeList();
     }
-    
+
     private void initializeList() {
         menuItems.add("Save");
         menuItems.add("Remove Sound");
         menuItems.add("Back");
-        
+
         this.setCellFactory(listview -> new ListCell<String>() {
             @Override
             protected void updateItem(String name, boolean empty) {
@@ -30,9 +30,9 @@ public class GameMenuView extends ListView<String>{
                 }
             }
         });
-        
+
         //binding listview to its elements
         this.setItems(menuItems);
-        
+
     }
 }

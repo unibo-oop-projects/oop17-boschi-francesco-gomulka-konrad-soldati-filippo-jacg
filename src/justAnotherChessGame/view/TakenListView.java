@@ -26,17 +26,17 @@ import justAnotherChessGame.util.ImageGenerator;
 import justAnotherChessGame.util.Point;
 
 public class TakenListView {
-    
+
     private static final String FORMAT = ".png";
     private static final double LIST_PIECE_PROP = 0.4;
-    
+
     private ListView<listMove> logList;    
     private ListView<ChessPiece> whiteList;
     private ListView<ChessPiece> blackList;
     private ObservableList<ChessPiece>blackPieces;
     private ObservableList<ChessPiece>whitePieces;
     private ObservableList<listMove>logListComponents;
-    
+
     public TakenListView(Controller controller) {
         System.out.println("creating lists");
         logList = new ListView<listMove>(); 
@@ -47,12 +47,12 @@ public class TakenListView {
         logListComponents = FXCollections.observableArrayList();
         initializeLists(controller);
     }
-    
+
     private void initializeLists(Controller controller) {
         logList.getStyleClass().add("transpList");
         whiteList.getStyleClass().add("transpList");
         blackList.getStyleClass().add("transpList");
-      //adding the pieces to black listview
+        //adding the pieces to black listview
         blackPieces.add(new ChessPiece("King", "black_tKing", 0));
         blackPieces.add(new ChessPiece("Queen", "black_tQueen", 0));
         blackPieces.add(new ChessPiece("Bishop", "black_tBishop", 0));
@@ -88,13 +88,13 @@ public class TakenListView {
                 }
             }
         });
-       
-        
+
+
         logList.setOnMouseClicked(new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent event) {
                 if(logList.getSelectionModel().getSelectedItem() != null) {
-                   controller.logClicked(logList.getSelectionModel().getSelectedIndex());
+                    controller.logClicked(logList.getSelectionModel().getSelectedIndex());
                 }
             }
         });
@@ -102,14 +102,14 @@ public class TakenListView {
         logList.setOnMouseEntered(e->{
             logList.getScene().setCursor(Cursor.HAND);         
         });
-        
+
         logList.setOnMouseReleased(e->{
             logList.getScene().setCursor(Cursor.DEFAULT);         
         });
         logList.setOnMouseExited(event -> {         
-                if(logList.getScene() != null){
-                    logList.getScene().setCursor(Cursor.DEFAULT);
-                }
+            if(logList.getScene() != null){
+                logList.getScene().setCursor(Cursor.DEFAULT);
+            }
         });      
         logList.setOnMousePressed(event -> {
             logList.getScene().setCursor(Cursor.HAND);                  
@@ -137,7 +137,7 @@ public class TakenListView {
         });
         //binding the list to the listview
         whiteList.setItems(whitePieces);
-        
+
         //setting the type of each cell to display the counter and the image of each piece
         blackList.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
@@ -181,8 +181,8 @@ public class TakenListView {
     public ListView<ChessPiece> getLista3() {
         return blackList;
     }
-    
-    
+
+
     public void addPiece(Piece p) {
         ChessPiece piece;
         if(!p.getColor().equals("white")) {
@@ -194,7 +194,7 @@ public class TakenListView {
         whiteList.refresh();
         blackList.refresh();
     }
-    
+
     public void addLog(Piece p, MoveInfo m) {
         logListComponents.add(0, new listMove(p, m));
         if(m.getPromotion() != null) {
@@ -203,7 +203,7 @@ public class TakenListView {
         }
         logList.refresh();
     }
-    
+
     private int findInList(Piece p) {
         int pos = 0;
         for(ChessPiece look : blackPieces) {
@@ -222,25 +222,25 @@ class listMove{
     private final Piece piece;
     private final Point startPos;
     private final Point finalPos;
-    
+
     public listMove(Piece p, MoveInfo m) {
-    	piece = p;
+        piece = p;
         startPos = m.getFrom();
         finalPos = m.getTo();
     }
-    
+
     public Piece getPiece() {
         return piece;
     }
-    
+
     public Point getStartPos() {
         return startPos;
     }
-    
+
     public Point getFinalPos() {
         return finalPos;
     }
-    
+
 }
 
 class ChessPiece{

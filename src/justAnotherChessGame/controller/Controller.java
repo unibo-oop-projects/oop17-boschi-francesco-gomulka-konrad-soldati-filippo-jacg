@@ -55,7 +55,6 @@ public final class Controller {
             list = blackPlayer.getList(blackPlayer.getMoveCount() - index);
         }
         cb = new ChessboardView(true, list);
-        System.out.println(list.size());
         GameView.createLogView(cb);
     }
 

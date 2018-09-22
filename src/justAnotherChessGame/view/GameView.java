@@ -33,7 +33,7 @@ public class GameView {
     public static final double CHESSBOARD_PROPORTION = 0.5;
     public static final double MARGIN_PROPORTION = 0.25;
     public static final int ROW_LENGTH = 8;
-   //Vars
+    //Vars
     private static double stageHeight = Main.getStageHeight();
     private static double stageWidth = Main.getStageWidth();    
     //All graphichs component needed to resize the view
@@ -50,13 +50,13 @@ public class GameView {
     private static ChessboardView Chessboard = null;
     private static StackPane center = null;   
     private static MediaPlayer player;
-    
+
     //Controller
     //TODO: Make non static
     private static Controller controller;
     public static void setController(Controller controller) {
-    	GameView.controller = controller;
-    	lists = new TakenListView(controller);
+        GameView.controller = controller;
+        lists = new TakenListView(controller);
     }
 
     /**
@@ -66,10 +66,10 @@ public class GameView {
      */
     public static void creategameView(final ChessboardView chessboard, final Controller controller) {
         setController(controller);
-    	Chessboard = chessboard;
-    	//TODO: ...
-    	lists = new TakenListView(controller);
-    	//creating audioplayer
+        Chessboard = chessboard;
+        //TODO: ...
+        lists = new TakenListView(controller);
+        //creating audioplayer
         final String musicFile = "res/audio/GameAudio.wav";
         final Media song = new Media(new File(musicFile).toURI().toString());        
         player = new MediaPlayer(song);
@@ -158,7 +158,7 @@ public class GameView {
         t2.setPrefWidth(right.getWidth());
         s4.getChildren().add(t1);
         s6.getChildren().add(t2);
-        
+
         //initialize menu
         save = new GameMenuLine("Save");
         save.setOnMouseClicked(e->{
@@ -193,7 +193,7 @@ public class GameView {
         });
         resize();
     }
-    
+
     private static int saveView() {
         player.pause();
         FileChooser fileChooser = new FileChooser();                
@@ -212,39 +212,39 @@ public class GameView {
         }
         return 0;
     }
-    
+
     /**
      * Function used to resize all the graphic components of the game view.
      */
     public static void resize() {
-    	stageWidth = Main.getStageWidth();
-    	stageHeight = Main.getStageHeight();
-    	if(right != null && leftPane != null && center != null && Chessboard != null) {
-	    	right.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
-	    	leftPane.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
-	        if(stageHeight > stageWidth) {
-	        	center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
-	        	Chessboard.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
-	        } else {
-	        	center.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
-	        	Chessboard.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
-	        }
-	        
-	        for(int i = 0; i < ROW_LENGTH; i++) {
-	        	for(int j = 0; j < ROW_LENGTH; j++) {
-	        		double size = Math.min(stageWidth * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
-	        		Chessboard.getTable()[i][j].setPrefSize(size, size);
-	        		Chessboard.getTable()[i][j].resize();
-	        	}
-	        }
-	        save.resize();
-	        back.resize();
-	        sound.resize();
-	        menu.resize();
-    	}
+        stageWidth = Main.getStageWidth();
+        stageHeight = Main.getStageHeight();
+        if(right != null && leftPane != null && center != null && Chessboard != null) {
+            right.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
+            leftPane.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
+            if(stageHeight > stageWidth) {
+                center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+                Chessboard.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+            } else {
+                center.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
+                Chessboard.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
+            }
+
+            for(int i = 0; i < ROW_LENGTH; i++) {
+                for(int j = 0; j < ROW_LENGTH; j++) {
+                    double size = Math.min(stageWidth * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
+                    Chessboard.getTable()[i][j].setPrefSize(size, size);
+                    Chessboard.getTable()[i][j].resize();
+                }
+            }
+            save.resize();
+            back.resize();
+            sound.resize();
+            menu.resize();
+        }
 
     }
-    
+
     /**
      * Function used to increment the counter of a piece when taken.
      * @param p
@@ -252,7 +252,7 @@ public class GameView {
     public static void addTakenpiece(Piece p) {
         lists.addPiece(p);
     }
-    
+
     /**
      * Function used to add a move to the log on the left part of the game view.
      * @param p: Piece moved.
@@ -261,7 +261,7 @@ public class GameView {
     public static void addLog(Piece p, MoveInfo m) {
         lists.addLog(p, m);
     }
-    
+
     /**
      * Function used to create the view when a user click on a log.
      * @param cb: The loaded chessboard.
@@ -278,8 +278,8 @@ public class GameView {
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.showAndWait();         
     }
-    
-    
+
+
     private static BorderPane createLogChess(ChessboardView cb) {
         final BorderPane chess = new BorderPane();
         final StackPane center = new StackPane(cb);
@@ -304,5 +304,5 @@ public class GameView {
         }
         return chess;
     }
-    
+
 }

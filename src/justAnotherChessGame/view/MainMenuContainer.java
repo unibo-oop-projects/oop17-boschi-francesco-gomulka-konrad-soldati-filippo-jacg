@@ -4,12 +4,12 @@ import justAnotherChessGame.model.Main;
 
 public class MainMenuContainer extends MenuContainer {
     private int marker;
-    
+
     public MainMenuContainer(int marker, final MenuLine... items) {
         super(items);
         this.marker = marker;
     }
-      
+
     @Override
     public void resize() {
         this.list.forEach(e->{

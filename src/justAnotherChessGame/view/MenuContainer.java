@@ -9,7 +9,7 @@ import javafx.scene.shape.Line;
 
 public abstract class MenuContainer extends VBox {
     protected List<Line> list;
-    
+
     public MenuContainer(final MenuLine... items) {
         int number = items.length;           
         list = new ArrayList<Line>();          
@@ -26,13 +26,13 @@ public abstract class MenuContainer extends VBox {
             getChildren().addAll(item, list.get(index++));
         }
     }
-    
+
     private Line createSeperator() {
         final Line sep = new Line();
         sep.setStroke(Color.rgb(188, 202, 224));
         sep.setStrokeWidth(2);
         return sep;
     }
-    
+
     public abstract void resize();
 }

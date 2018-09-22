@@ -9,13 +9,13 @@ import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 
 public class BoxView extends Button {
-	private Piece piece;
-	private int x;
-	private int y;
-	private ImageView img = null;
-	private static double size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
-	
-	public BoxView(final boolean color, final int x, final int y){
+    private Piece piece;
+    private int x;
+    private int y;
+    private ImageView img = null;
+    private static double size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
+
+    public BoxView(final boolean color, final int x, final int y){
         super();
         this.x = x;
         this.y = y;
@@ -29,32 +29,32 @@ public class BoxView extends Button {
             this.getStyleClass().add("blackButton");
         }   
     }
-	
-		
+
+
     public boolean hasPiece() {
         return this.piece!=null;
     }
-    
+
     public Piece getPiece(){
         return this.piece;
     }
-    
+
     public void reachableBox() {
         this.getStyleClass().add("reachableSpace");
     }
-    
+
     public void notReachableBox() {
         this.getStyleClass().remove("reachableSpace");
     }
-    
+
     public void selectBox() {
         this.getStyleClass().add("selectedSpace");
     }
-    
+
     public void deselectBox() {
         this.getStyleClass().remove("selectedSpace");
     }
-    
+
     public void drawPiece(final Piece piece) {
         this.piece = piece;
         if (this.piece != null) {
@@ -70,7 +70,7 @@ public class BoxView extends Button {
         }
         resize();
     }
-    
+
     public  void resize() {
         size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
         if(img != null) {
@@ -86,6 +86,6 @@ public class BoxView extends Button {
     public int getY() {
         return y;
     }
-    
-    
+
+
 }

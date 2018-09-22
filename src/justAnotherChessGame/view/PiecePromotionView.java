@@ -3,14 +3,10 @@ package justAnotherChessGame.view;
 
 import java.util.Arrays;
 import java.util.List;
-
-import javafx.event.EventHandler;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
@@ -36,7 +32,6 @@ import justAnotherChessGame.util.ImageGenerator;
 public class PiecePromotionView {
     private static Class<? extends Piece> returnValue;
     public static Class<? extends Piece> showPromotionView(boolean color) {
-        final List<String>staticList = Arrays.asList("Queen", "Bishop", "Knight", "Rook");
         final Stage stage = new Stage();
         final BorderPane root = new BorderPane();
         final Scene scene = new Scene(root);
@@ -52,8 +47,8 @@ public class PiecePromotionView {
         root.setCenter(listview);
         listview.setOrientation(Orientation.HORIZONTAL);
         if (color) {
-        	color = true;
-        	list = Arrays.asList("white_tQueen", "white_tRook", "white_tKnight", "white_tBishop");
+            color = true;
+            list = Arrays.asList("white_tQueen", "white_tRook", "white_tKnight", "white_tBishop");
         } else {
             color = false;
             list = Arrays.asList("black_tQueen", "black_tRook", "black_tKnight", "black_tBishop");
@@ -87,29 +82,29 @@ public class PiecePromotionView {
             System.out.println("clicked on " + listview.getSelectionModel().getSelectedItem());
             if(listview.getSelectionModel().getSelectedItem() != null) {
                 //BoardController.promotePiece(FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
-            	switch(listview.getSelectionModel().getSelectedIndex()) {
-	                case 0:{
-	                	returnValue = Queen.class;
-	                	break;
-	                }
-	                case 1:{
-	                	returnValue = Rook.class;
-	                	break;
-	                }
-	                case 2:{
-	                	returnValue = Knight.class;
-	                	break;
-	                }
-	                case 3:{
-	                	returnValue = Bishop.class;
-	                	break;
-	                }
-	                default:{
-	                	returnValue = null;
-	                	break;
-	                }
+                switch(listview.getSelectionModel().getSelectedIndex()) {
+                case 0:{
+                    returnValue = Queen.class;
+                    break;
                 }
-            	root.getScene().getWindow().hide();
+                case 1:{
+                    returnValue = Rook.class;
+                    break;
+                }
+                case 2:{
+                    returnValue = Knight.class;
+                    break;
+                }
+                case 3:{
+                    returnValue = Bishop.class;
+                    break;
+                }
+                default:{
+                    returnValue = null;
+                    break;
+                }
+                }
+                root.getScene().getWindow().hide();
             }
         });
         Image img = ImageGenerator.generateImage("wood.jpg").getImage();
@@ -124,7 +119,7 @@ public class PiecePromotionView {
         stage.showAndWait();
         return returnValue;
     }
-    
+
     private static class Title extends StackPane {
         public Title(final String name) {
             final Rectangle bg = new Rectangle(370, 60);

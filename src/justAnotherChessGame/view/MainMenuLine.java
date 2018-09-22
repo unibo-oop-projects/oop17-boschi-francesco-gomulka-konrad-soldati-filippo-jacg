@@ -7,12 +7,12 @@ import justAnotherChessGame.model.Main;
 public class MainMenuLine extends MenuLine {
 
     private boolean flag;
-    
+
     public MainMenuLine(String name, boolean flag) {
         super(name);
         this.flag = flag;
     }
-    
+
     @Override
     public void resize() {
         if(this.flag) {

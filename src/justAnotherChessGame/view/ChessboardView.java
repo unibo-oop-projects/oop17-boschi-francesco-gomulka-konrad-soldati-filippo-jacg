@@ -15,51 +15,51 @@ import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.util.Point;
 
 public class ChessboardView extends GridPane {
-	
-	private BoxView[][] table = new BoxView[8][8];
-	
-	public ChessboardView(boolean color, Controller controller) {
+
+    private BoxView[][] table = new BoxView[8][8];
+
+    public ChessboardView(boolean color, Controller controller) {
         super();
         initialize(color, controller);
     }
-	
-	public ChessboardView(boolean color, List<MoveInfo>moves) {
-		super();
-		initialize(color, null);
-		defineStartPositions();
-		for(MoveInfo m : moves) {
-			this.drawMove(m);
-		}
-	}
-	
-	private void initialize(boolean color, Controller controller) {
-	    //TODO: user proper length
-            for (int x = 0; x < table[0].length; x++){
-                for (int y = 0; y < table[1].length; y++) {
-                    final boolean light = ((x + y) % 2 != 0 ); 
-                    table[x][y] = new BoxView(light, x, y);
-    
-                    //if white, add Spaces so ensured bottom left is 0,0
-                    //if Black, add Spaces so ensured bottom left is 7,7
-                    if (color) { 
-                       this.add(table[x][y], x, 7 - y); 
-                    } else { 
-                       this.add(table[x][y], 7 - x, y); 
-                    }   
-                    // Gets values into event handler
-                    final int xVal = x;
-                    final int yVal = y;
-                    //just to try methods
-                    //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
-                    //runs things that happen when a space is clicked
-                    if(controller != null){
-                    	table[x][y].setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
-                    }
-                    //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
+
+    public ChessboardView(boolean color, List<MoveInfo>moves) {
+        super();
+        initialize(color, null);
+        defineStartPositions();
+        for(MoveInfo m : moves) {
+            this.drawMove(m);
+        }
+    }
+
+    private void initialize(boolean color, Controller controller) {
+        //TODO: user proper length
+        for (int x = 0; x < table[0].length; x++){
+            for (int y = 0; y < table[1].length; y++) {
+                final boolean light = ((x + y) % 2 != 0 ); 
+                table[x][y] = new BoxView(light, x, y);
+
+                //if white, add Spaces so ensured bottom left is 0,0
+                //if Black, add Spaces so ensured bottom left is 7,7
+                if (color) { 
+                    this.add(table[x][y], x, 7 - y); 
+                } else { 
+                    this.add(table[x][y], 7 - x, y); 
+                }   
+                // Gets values into event handler
+                final int xVal = x;
+                final int yVal = y;
+                //just to try methods
+                //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
+                //runs things that happen when a space is clicked
+                if(controller != null){
+                    table[x][y].setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
                 }
+                //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
             }
-	}
-	
+        }
+    }
+
     /**
      * Function used to define the typical start position of all the pieces in a chessboard.
      */
@@ -89,45 +89,45 @@ public class ChessboardView extends GridPane {
             this.addPiece( i, 6, new Pawn(false, i, 6));
         }
     }
-	
-	public void disabelAllSpaces() {
-	    for (int x = 0; x < table[0].length; x++){
-                for (int y = 0; y < table[1].length; y++) {
-                    table[x][y].setDisable(true);
-                }
+
+    public void disabelAllSpaces() {
+        for (int x = 0; x < table[0].length; x++){
+            for (int y = 0; y < table[1].length; y++) {
+                table[x][y].setDisable(true);
             }
-	}
-	
+        }
+    }
+
     /**
      * Function used to perform a move on the chessboard.
      * @param move: The move that is performed.
      */
     public void drawMove(MoveInfo move) {
-    	System.out.println("drawing " + move);
-    	Point from = move.getFrom();
-    	Point to = move.getTo();
-    	//check is a piece is eaten while performing this move
-    	table[to.getX()][to.getY()].drawPiece(table[from.getX()][from.getY()].getPiece());
-    	table[from.getX()][from.getY()].drawPiece(null);
-    	// if that's a promotion
-    	Class<? extends Piece> promo = move.getPromotion();
-    	if(promo != null) {
-    		System.out.println("promo");
-    		Piece oldP = table[to.getX()][to.getY()].getPiece();
-    		try {
-    			Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
-    			table[to.getX()][to.getY()].drawPiece(newP);
-    		} catch (Exception e) {
-    			System.out.println("excecption: " + e.getMessage());
-    		}
-    	}  	
+        System.out.println("drawing " + move);
+        Point from = move.getFrom();
+        Point to = move.getTo();
+        //check is a piece is eaten while performing this move
+        table[to.getX()][to.getY()].drawPiece(table[from.getX()][from.getY()].getPiece());
+        table[from.getX()][from.getY()].drawPiece(null);
+        // if that's a promotion
+        Class<? extends Piece> promo = move.getPromotion();
+        if(promo != null) {
+            System.out.println("promo");
+            Piece oldP = table[to.getX()][to.getY()].getPiece();
+            try {
+                Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
+                table[to.getX()][to.getY()].drawPiece(newP);
+            } catch (Exception e) {
+                System.out.println("excecption: " + e.getMessage());
+            }
+        }  	
     }
-	
-	public void addPiece(int x, int y, Piece p) {
-		this.table[x][y].drawPiece(p);
-	}
-	
-	public BoxView[][] getTable(){
-	    return table;
-	}
+
+    public void addPiece(int x, int y, Piece p) {
+        this.table[x][y].drawPiece(p);
+    }
+
+    public BoxView[][] getTable(){
+        return table;
+    }
 }

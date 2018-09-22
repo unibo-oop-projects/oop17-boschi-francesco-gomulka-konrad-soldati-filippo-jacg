@@ -25,8 +25,6 @@ public class MainView {
 
     private static Pane root = null;
     private static Title title = new Title("J-A-C-G");
-    
-    //TODO:CREATE AN ARRAY INSTEAD OF A LIST and use variable instead of magic numbers
     private static MainMenuLine normalMode;
     private static MainMenuLine newGame;
     private static MainMenuLine blitzMode;
@@ -36,16 +34,15 @@ public class MainView {
     private static MainMenuLine duoLocal;
     private static MainMenuLine online;
     private static MainMenuLine singlePlayer;
-    
     private static MainMenuContainer hiddenBox;
     private static MainMenuContainer hiddenBox2;
     private static MainMenuContainer vbox;
     private static ImageView img;
-    
+
     private static MediaPlayer player;
-    
+
     public static Parent createContent() {
-    	//creating audioPlayer
+        //creating audioPlayer
         final String musicFile = "res/audio/MenuAudio.wav";
         final Media sound = new Media(new File(musicFile).toURI().toString());        
         player = new MediaPlayer(sound);
@@ -63,7 +60,7 @@ public class MainView {
         img = ImageGenerator.generateImage("bg.jpg");     
         root.getChildren().add(img);
 
-        
+
         //menu lines of the first hidden menu
         // creating the popup menu shown after clicking new game     
         normalMode = new MainMenuLine("NORMAL", false);
@@ -71,10 +68,10 @@ public class MainView {
             if (!root.getChildren().contains(hiddenBox2) && root.getScene() != null) {
                 root.getChildren().add(hiddenBox2);
             }
-       });
+        });
         blitzMode = new MainMenuLine("BLITZ", false);
         challengeMode = new MainMenuLine("CHALL", false);
-        
+
         //menu lines of the second hidden menu
         duoLocal = new MainMenuLine("DUO LOCAL", false);
         duoLocal.setOnMousePressed(e->{
@@ -114,10 +111,10 @@ public class MainView {
         root.getChildren().addAll(title, vbox);
         return root;
     }
-    
-    
+
+
     public static void resize() {
-    	//resizing and moving title
+        //resizing and moving title
         title.resize();
         //resizing background
         img.setFitHeight(Main.getStageHeight());
@@ -141,9 +138,9 @@ public class MainView {
         singlePlayer.resize();
         online.resize();
 
-    	
+
     }
-    
+
     private static void removeMenu(ObservableList<Node>lista, boolean choice) {
         if(choice == true) {
             lista.remove(hiddenBox);
@@ -151,17 +148,17 @@ public class MainView {
             lista.remove(hiddenBox2);
         }
     }
-    
+
     private static void generateFileChooser(Stage stage) {
         FileChooser fileChooser = new FileChooser();
-        
+
         //Set extension filter
         FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
         fileChooser.getExtensionFilters().add(extFilter);
-        
+
         //Show save file dialog
         File file = fileChooser.showOpenDialog(stage);
-        
+
         if(file != null){
             player.stop();
             MainViewController.loadGame(file);
@@ -171,8 +168,8 @@ public class MainView {
     }
 
     private static class Title extends StackPane {
-    	private Rectangle bg;
-    	private Text text;
+        private Rectangle bg;
+        private Text text;
         public Title(final String name) {
             bg = new Rectangle();
             bg.setStroke(Color.rgb(201, 222, 255));
@@ -184,7 +181,7 @@ public class MainView {
             setAlignment(Pos.CENTER);
             getChildren().addAll(bg, text);
         }
-        
+
         public void resize( ) {
             double width = Main.getStageWidth();
             this.setTranslateX(Main.getStageWidth() * 0.10);

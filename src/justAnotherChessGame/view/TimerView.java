@@ -17,7 +17,7 @@ public class TimerView extends Label {
     private int limit;
     private Timeline timeline;
     private IntegerProperty timeSeconds = null;
-    
+
     public TimerView(boolean way, int limit) {
         this.limit = limit;
         this.way = way;
@@ -28,7 +28,7 @@ public class TimerView extends Label {
         this.getStyleClass().add("Timer");
         initializeTimer();
     }
-    
+
 
     private void updateTime() {
         // increment seconds
@@ -36,7 +36,7 @@ public class TimerView extends Label {
         timeSeconds.set(way ? seconds + 1 : seconds - 1);
         this.setText(Integer.toString(timeSeconds.get() / 3600) + ": " + Integer.toString(timeSeconds.get() / 60) + " : " + Integer.toString(timeSeconds.get() % 60) );
     }
-    
+
     public void initializeTimer() {
         //loading the font used for the timer
         Font.loadFont(getClass().getResourceAsStream("digital-7.ttf"), 10);
@@ -46,13 +46,13 @@ public class TimerView extends Label {
         timeSeconds.set(limit);
         startTimer();
     }
-    
+
     public void startTimer() {
         timeline.play();
     }
-    
+
     public void stopTimer() {
         timeline.stop();
     }
-    
+
 }

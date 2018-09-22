@@ -57,14 +57,14 @@ public class CheckMateView {
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.show();
     }
-    
+
     private static class Title extends StackPane {
         public Title(final String name) {
             final Rectangle bg = new Rectangle(133, 80);
             //bg.setStroke(Color.LIGHTCYAN);
             //bg.setStrokeWidth(0);
             bg.setFill(Color.rgb(230, 255, 255));
-            
+
             final Text text = new Text(name);
             text.setFill(Color.BLACK);
             text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 20));
@@ -73,5 +73,5 @@ public class CheckMateView {
             getChildren().addAll(bg, text);
         }
     }
-    
+
 }
