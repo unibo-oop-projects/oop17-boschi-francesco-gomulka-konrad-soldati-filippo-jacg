@@ -29,9 +29,9 @@ public class MoveInfo implements Serializable
         this(from, to);
         promotedPiece = promotion;
     }
-
-    public String toString(){
-        return (getCharLabel(from.getX()+1) + (from.getX()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 
+    
+	public String toString(){
+        return (getCharLabel(from.getX()+1) + (from.getY()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 
     }
 
     public final Point getFrom(){
