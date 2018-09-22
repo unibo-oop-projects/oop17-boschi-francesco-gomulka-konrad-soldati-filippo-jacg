@@ -4,10 +4,18 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import justAnotherChessGame.model.Main;
 
+/**
+ * Class used to create a menu element in the main view.
+ */
 public class MainMenuLine extends MenuLine {
 
     private boolean flag;
 
+    /**
+     * Class constructor.
+     * @param name: The displayed name of the element.
+     * @param flag: A flag used to set different resize values depending on what kind of element is created.
+     */
     public MainMenuLine(String name, boolean flag) {
         super(name);
         this.flag = flag;
