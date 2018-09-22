@@ -1,15 +1,21 @@
 package justAnotherChessGame.util;
 
 public class Point {
-    public int x;
-    public int y;
+	public int x;
+	public int y;
+	
+	public Point(final int x,final int y){
+		this.x=x;
+		this.y=y;
+	}
+	
+	//Creates a copy of a given point
+	public Point(Point point) {
+		x = point.getX();
+		y = point.getY();
+	}
 
-    public Point(final int x,final int y){
-        this.x=x;
-        this.y=y;
-    }
-
-    public int getX(){ 
+	public int getX(){ 
         return x; 
     }
 

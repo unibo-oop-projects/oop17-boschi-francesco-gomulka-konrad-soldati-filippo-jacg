@@ -23,7 +23,7 @@ public abstract class Piece {
     }
 	
     public void setPoint(Point p) {
-    	point = new Point(p.getX(), p.getY());
+    	point = new Point(p);
     }
     
     public Point getPoint() {
@@ -31,16 +31,17 @@ public abstract class Piece {
     }
 
     public boolean getMoved() {
-        return this.moved;
+        return moved;
     }
 
-    public void setMoved(final boolean firstmove) {
-        this.moved = firstmove;
+    public void setMoved(final boolean firstMove) {
+        moved = firstMove;
     }
 
+    //TODO: Color's always been a boolean, so maybe refer to this with a different method name
     // Get piece color as string
     public String getColor() {
-        if (this.color) {
+        if (color) {
             return "white";
         }
         else {
@@ -50,47 +51,45 @@ public abstract class Piece {
 
     // returns true if color is white
     public boolean isWhite() {
-        return this.color;
+        return color;
     }
 
     public String toString(){
-        return (this.getName() + " " + this.getColor());
+        return (getName() + " " + getColor());
     }
-
-    protected static boolean onBoard(int x,int y){
-        if(x<8 && x>=0 && y<8 && y>=0)
-            return true;
-        return false;
-    } 
-
-    //check if the piece can move to the target x and y
-
+   
+    protected boolean onBoard(){
+    	return point.onBoard();
+    }
+    
+    // Check if the piece can move to the target x and y
     public boolean canEatTo(Point to) {
-    	int x,y;
+    	// Copies current point
     	for(final Moves m : this.getMoves()){
-    		x=this.getX();
-    		y=this.getY();
-    		
-    		if(this.usesSingleMove()) {
-    			x+=m.getX();
-    			y+=m.getY();
-    			if(onBoard(x,y)) {    			
-	    			if(x == to.getX() && y == to.getY()) {
+    		Point current = new Point(point);
+    		System.out.println("considering move " + m);
+    		if(usesSingleMove()) {
+    			current = Point.sum(current, new Point(m.getX(), m.getY()));
+    			if(current.onBoard()) {    			
+	    			if(current.equals(to)) {
+	    		    	System.out.println(this + " in " + point + " can eat " + to);
 	    				return true;
 	    			}
     			}
     		} else { 			
-	    		while(onBoard(x,y)){
-	    			x+=m.getX();
-	    			y+=m.getY();
-	    			if(onBoard(x,y)) {  
-		    			if(x == to.getX() && y == to.getY()) {
+	    		while(current.onBoard()){
+	    			current = Point.sum(current, new Point(m.getX(), m.getY()));
+	    			System.out.println("move " + this + " in " + current);
+	    			if(current.onBoard()) {  
+		    			if(current.equals(to)) {
+		    		    	System.out.println(this + " in " + point + " can eat " + to);
 		    				return true;
 		    			}
 	    			}
 	    		}	    		
     		}
-    	}		
+    	}
+    	System.out.println(this + " in " + point + " cannot eat " + to);
 		return false;
     }
     

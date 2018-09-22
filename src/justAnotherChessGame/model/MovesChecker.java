@@ -16,28 +16,22 @@ public class MovesChecker {
 
     	List<MoveInfo> result = new ArrayList<>();
     	Piece piece;
-    	System.out.println("MovesChecker: richieste mosse di " + p);
     	 //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
         int multiMoveCount;
         Point stretchedMove;
-        boolean hasCollided;
         Piece temp;
-        MoveInfo possiblemove;
+        MoveInfo move;
         
-    	if(!p.onBoard()) {
-        	System.out.println("MovesChecker: il punto non è sulla board");
+        // Check for empty arguments and invalid Point
+    	if(chessboard == null || p == null || !p.onBoard()) {
     		return null;
     	}
-    	
-    	try { 
-            piece = chessboard.getSquare(p);
-        	System.out.println("MovesChecker: trovato un " + piece);
-        } catch (NullPointerException e) {
-        	System.out.println("MovesChecker: non ci sono pezzi in " + p);
-            return null; 
-        }
-
-        multiMoveCount = 1;
+    	piece = chessboard.getSquare(p);
+    	// Check for empty square
+    	if(piece == null) {
+    		return null;
+    	}
+    	multiMoveCount = 1;
         if(piece.usesSingleMove() == false) {
             multiMoveCount = 8;
         }
@@ -45,117 +39,49 @@ public class MovesChecker {
         //runs all the possible moves of the piece
         MoveLoop: //TODO: check if this is a proper coding style
     	for(final Moves m : piece.getMoves()){
-    		hasCollided = false;
-        	System.out.println("MovesChecker: proviamo la mossa " + m);
-
-            
-             for(int i = 1; i <= multiMoveCount; i++){
-                     if(hasCollided) {
-                     	System.out.println("MovesChecker: fine per collisione");
-                    	 break;
-                     }
-                     
-                     //calculate the move length
-                     stretchedMove = Point.mul(new Point(m.getX(), m.getY()), i);
-                 	System.out.println("MovesChecker: lunghezza " + stretchedMove);
-
-                     //try to get the space
-                     try {
-                    	 Point reach = Point.sum(stretchedMove, p);
-                     	 System.out.println("MovesChecker: il pezzo finirebbe in " + reach);
-
-                    	 if(!reach.onBoard()) {
-                    		 System.out.println("MovesChecker: reach fuori dalla board");
-                    		 break;
-                    	 }
-                    	 
-                    	 temp = chessboard.getSquare(reach);
-                     	System.out.println("MovesChecker: in reach c'era " + temp);
-
-                    	 //if in the new space there's a piece
-                    	 if(temp != null) {
-
-                    		 hasCollided = true;
-                	    	System.out.println("MovesChecker: collisione!");
-
-                    		 //and its of the same color break
-                    		 if(temp.getColor() == piece.getColor()) {
-                		    	System.out.println("MovesChecker: collisione con amico, niente da fare");
-                    			 break;
-                    		 } else {
-                		    	System.out.println("MovesChecker: collisione con nemico!");
-
-                    			 //otherwise check if the pawn can eat it or directly add to the possible moves
-                    			 if(piece instanceof Pawn){
-                    				 System.out.println("MovesChecker: sono un pedone");
-                    				 possiblemove = new MoveInfo(p, temp.getPoint());
-                        			 if(piece.canEatTo(reach)) {
-                    			    	System.out.println("MovesChecker: posso mangiare qui");
-                        				 if(isLegal(chessboard, possiblemove)) {
-                    				    	System.out.println("MovesChecker: mangiare è legale");
-                        					 result.add(possiblemove);
-                        				 }
-                        				 else {
-                    				    	System.out.println("MovesChecker: mangiare è illegale");
-                        				 }
-                        			 } else {
-                    			    	System.out.println("MovesChecker: non posso mangiare qui");
-                        				 if(piece.getMoved()) {
-                    				    	System.out.println("MovesChecker: mi ero già mosso, minibreak");
-                        					 break;
-                        				 } else {
-                    				    	System.out.println("MovesChecker: non mi sono mai mosso, superbreak");
-                        					 break MoveLoop;
-                        				 }
-                        			 }
-                    			 } else {
-                    				 // if there's not, it's reachable
-                    				 possiblemove = new MoveInfo(p, temp.getPoint());
-                			    	System.out.println("MovesChecker: non sono un pedone");
-                			    	
-                    				 if(isLegal(chessboard, possiblemove)) {
-                    					 result.add(possiblemove);
-                    					 System.out.println("MovesChecker: mossa legale");
-                    				 }
-                    				 else {
-                    					 System.out.println("MovesChecker: mossa illegale");
-                    				 }
-                    			 }
-                    		 }
-                    	 }  else {
-                    		 //there isn't any piece in new square
-                    		 possiblemove = new MoveInfo(p, reach);
-                	    	System.out.println("MovesChecker: cella libera");
-
-                        	 if(piece instanceof Pawn){
-                    	    	System.out.println("MovesChecker: sono un pedone");
-
-                                 //since the pawn can't eat it can't move diagonally
-                                  if(!piece.canEatTo(reach)){
-                                  	System.out.println("MovesChecker: non posso mangiare, quindi ok");
-                                	 if(isLegal(chessboard, possiblemove)) {
-                            	    	System.out.println("MovesChecker: legale");
-                    					 result.add(possiblemove);
-                    				 }
-                                	 else {
-                            	    	System.out.println("MovesChecker: illegale");
-                                	 }
-                                 }
-                                  else {
-                                  	System.out.println("MovesChecker: diagonale, no bono");
-                                  }
-                             } else {
-                             	System.out.println("MovesChecker: pezzo qualsiasi, check legale/illegale = boring");
-                            	 if(isLegal(chessboard, possiblemove)) {
-                					 result.add(possiblemove);
-                				 }
-                             }   
-                    	 }
-                     }
-                     catch(Exception e) {
-                    	 System.out.println(e.getMessage());
-                    	 break;
-                     }
+            for(int i = 1; i <= multiMoveCount; i++){
+            	// Calculate the move offset
+                stretchedMove = Point.mul(new Point(m.getX(), m.getY()), i);
+                // Apply move to current point
+            	Point reach = Point.sum(stretchedMove, p);
+            	// If reach is outside boundaries, no need to check this move further
+            	if(!reach.onBoard()) {
+            	    break;
+            	}
+            	move = new MoveInfo(p, reach);
+            	// The piece occupying reach, if any
+            	temp = chessboard.getSquare(reach);
+            	// If we meet a Piece a collision
+            	if(temp != null) {
+            		// If we meet a piece of the same color, we just stop
+            		if(temp.getColor() == piece.getColor()) {
+            			break;
+            		}
+                    // If it's a pawn and we are not moving diagonally, we stop
+                    if(piece instanceof Pawn && piece.canEatTo(reach) == false) {
+                    	// TODO: why just don't stretch move_up/down by a factor of 2?
+                    	// WHen moving vertically and we have a collision, we need to avoid the next check
+                    	if(m.getX() == 0) {
+                    		break MoveLoop;
+                    	}
+                    	break;
+                    }
+                    // We add the move only if legal
+                    if(isLegal(chessboard, move)) {
+                        result.add(move);
+                    }
+                    // As we had a collision, we break
+                    break;
+            	} else {
+            		// If we're moving a Pawn, we need to make sure it's allowed not to eat there
+            		if(piece instanceof Pawn && piece.canEatTo(reach)){
+            			break;
+            		}
+            		// We add move if legal
+            		if(isLegal(chessboard, move)) {
+            		    result.add(move);
+            		}
+            	}
              }
     	}
     	
