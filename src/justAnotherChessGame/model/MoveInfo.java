@@ -11,35 +11,35 @@ public class MoveInfo implements Serializable
     //TODO: embed moved Pieces. This is import for both Moves reversing and move displaying...
 
     public MoveInfo(Point from, Point to) {
-    	this.from = from;
-    	this.to = to;
+        this.from = from;
+        this.to = to;
     }
-    
+
     public Class<? extends Piece> getPromotion(){
-    	return promotedPiece;
+        return promotedPiece;
     }
-    
+
     public MoveInfo(Point from, Point to, Class<? extends Piece> promotion) {
-    	this(from, to);
-    	promotedPiece = promotion;
+        this(from, to);
+        promotedPiece = promotion;
     }
-    
-	public String toString(){
+
+    public String toString(){
         return (getCharLabel(from.getX()+1) + (from.getX()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 
     }
-	
+
     public final Point getFrom(){
         return from;
     }
-    
+
     public final Point getTo(){
         return to;
     }
-    
+
     // Convert x position into letter
     private String getCharLabel(final int i) {
         return i > 0 && i < 27 ? String.valueOf((char)(i + 64)) : null;
     }
-    
+
     //TODO: convert to some standard formats
 }

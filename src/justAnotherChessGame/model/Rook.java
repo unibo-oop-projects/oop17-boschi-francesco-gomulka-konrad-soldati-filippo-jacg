@@ -7,12 +7,12 @@ public class Rook extends Piece
     }
 
     protected Moves[] getMoves(){
-    	final Moves[] m =
+        final Moves[] m =
             {
-        		Moves.UP,
-        		Moves.DOWN,
-        		Moves.LEFT,
-        		Moves.RIGHT
+                    Moves.UP,
+                    Moves.DOWN,
+                    Moves.LEFT,
+                    Moves.RIGHT
             };
         return m;
     }
@@ -20,7 +20,7 @@ public class Rook extends Piece
     protected boolean usesSingleMove(){
         return false;
     }
-    
+
     public String getName(){
         return "Rook";
     }

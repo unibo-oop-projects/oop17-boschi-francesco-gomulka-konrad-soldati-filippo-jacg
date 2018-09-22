@@ -43,7 +43,7 @@ public class PiecePromotionView {
         stage.setScene(scene);
         stage.sizeToScene();
         stage.setResizable(false);       
-        ImageGenerator.IconGenerator(stage, "Icon.png");
+        ImageGenerator.iconGenerator(stage, "Icon.png");
         stage.setTitle("PAWN PROMOTION");
         root.getStylesheets().add("justAnotherChessGame/view/style.css");
         root.setTop(new Title("Promote your pawn"));

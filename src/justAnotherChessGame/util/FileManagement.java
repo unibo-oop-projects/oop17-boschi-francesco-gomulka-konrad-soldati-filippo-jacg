@@ -23,14 +23,13 @@ import justAnotherChessGame.util.Point;
 
 public class FileManagement {
 
-	//TODO: GET NAME FROM PROMOTED
     public static void saveOnFile(File file, List<MoveInfo> moves){
-    	//TODO: uncomment and fix
-    	final Element root = new Element("Moves");
+        //TODO: uncomment and fix
+        final Element root = new Element("Moves");
         final Document doc = new Document();
         for(final MoveInfo x : moves) {
-        	Point from = x.getFrom();
-        	Point to = x.getTo();
+            Point from = x.getFrom();
+            Point to = x.getTo();
             final Element parent = new Element("Move");
             final Element child = new Element("StartX");
             child.addContent(Integer.toString(from.getX()));
@@ -55,106 +54,105 @@ public class FileManagement {
         try {
             out.output(doc, new FileWriter(file));
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
     }
-    
-    
+
+
     public static List<MoveInfo> loadFromFile(File xmlFile) {
-	final SAXBuilder builder = new SAXBuilder();
-	List<MoveInfo> result = new ArrayList<MoveInfo>();
+        final SAXBuilder builder = new SAXBuilder();
+        List<MoveInfo> result = new ArrayList<MoveInfo>();
         try {
             final Document document = (Document) builder.build(xmlFile);
             final Element rootNode = document.getRootElement();
             final List<Element> list = rootNode.getChildren("Move");
             int oldX, oldY, newX, newY;
-            String promotion = null;
+            String promotion;
             for (int i = 0; i < list.size(); i++) {
-               final Element node = (Element) list.get(i);
-               oldX = Integer.parseInt(node.getChildText("StartX"));
-               oldY = Integer.parseInt(node.getChildText("StartY"));
-               newX = Integer.parseInt(node.getChildText("FinalX"));
-               newY = Integer.parseInt(node.getChildText("FinalY"));
-               promotion = node.getChildText("Promotion");
-               MoveInfo move = null;
-               if(promotion.isEmpty() || promotion == null) {
-                   move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY));
-               } else {
-                   move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY), generateClass(promotion));
-               }
-               result.add(move);
+                final Element node = (Element) list.get(i);
+                oldX = Integer.parseInt(node.getChildText("StartX"));
+                oldY = Integer.parseInt(node.getChildText("StartY"));
+                newX = Integer.parseInt(node.getChildText("FinalX"));
+                newY = Integer.parseInt(node.getChildText("FinalY"));
+                promotion = node.getChildText("Promotion");
+                MoveInfo move = null;
+                if(promotion.isEmpty()) {
+                    move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY));
+                } else {
+                    move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY), generateClass(promotion));
+                }
+                result.add(move);
             }
         } catch (Exception io) {
             System.out.println("Exception" + io.getMessage());
         }
         return result;
     }
-    
+
     public static Piece generatePiece(final String name, final boolean color, final int x, final int y) {
         Piece result = null;
         switch(name) {
-            case "King":{
-                result = new King(color, x, y);
-                break;  
-            } 
-            case "Queen":{
-                result = new Queen(color, x, y);
-                break;  
-            } 
-            case "Bishop":{
-                result = new Bishop(color, x, y);
-                break;  
-            } 
-            case "Knight":{
-                result = new Knight(color, x, y);
-                break;  
-            } 
-            case "Rook":{
-                result = new Rook(color, x, y);
-                break;  
-            } 
-            case "Pawn":{
-                result = new Pawn(color, x, y);
-                break;  
-            }
-            default:{
-                Platform.exit();
-            }
+        case "King":{
+            result = new King(color, x, y);
+            break;  
+        } 
+        case "Queen":{
+            result = new Queen(color, x, y);
+            break;  
+        } 
+        case "Bishop":{
+            result = new Bishop(color, x, y);
+            break;  
+        } 
+        case "Knight":{
+            result = new Knight(color, x, y);
+            break;  
+        } 
+        case "Rook":{
+            result = new Rook(color, x, y);
+            break;  
+        } 
+        case "Pawn":{
+            result = new Pawn(color, x, y);
+            break;  
+        }
+        default:{
+            Platform.exit();
+        }
         }
         return result;    
     }
-    
+
     public static Class<? extends Piece> generateClass(final String name) {
         Class<? extends Piece> result = null;
         switch(name) {
-            case "King":{
-                result = King.class;
-                break;  
-            } 
-            case "Queen":{
-                result = Queen.class;
-                break;  
-            } 
-            case "Bishop":{
-                result = Bishop.class;
-                break;  
-            } 
-            case "Knight":{
-                result = Knight.class;
-                break;  
-            } 
-            case "Rook":{
-                result = Rook.class;
-                break;  
-            } 
-            case "Pawn":{
-                result = Pawn.class;
-                break;  
-            }
-            default:{
-                Platform.exit();
-            }
+        case "King":{
+            result = King.class;
+            break;  
+        } 
+        case "Queen":{
+            result = Queen.class;
+            break;  
+        } 
+        case "Bishop":{
+            result = Bishop.class;
+            break;  
+        } 
+        case "Knight":{
+            result = Knight.class;
+            break;  
+        } 
+        case "Rook":{
+            result = Rook.class;
+            break;  
+        } 
+        case "Pawn":{
+            result = Pawn.class;
+            break;  
+        }
+        default:{
+            Platform.exit();
+        }
         }
         return result;    
     }

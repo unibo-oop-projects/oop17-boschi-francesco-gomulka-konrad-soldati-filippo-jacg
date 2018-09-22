@@ -7,16 +7,16 @@ public class King extends Piece
     }
 
     protected Moves[] getMoves(){
-    	final Moves[] m =
+        final Moves[] m =
             {
-        		Moves.UP,
-        		Moves.DOWN,
-        		Moves.LEFT,
-        		Moves.RIGHT,
-        		Moves.UP_LEFT,
-        		Moves.UP_RIGHT,
-        		Moves.DOWN_LEFT,
-        		Moves.DOWN_RIGHT
+                    Moves.UP,
+                    Moves.DOWN,
+                    Moves.LEFT,
+                    Moves.RIGHT,
+                    Moves.UP_LEFT,
+                    Moves.UP_RIGHT,
+                    Moves.DOWN_LEFT,
+                    Moves.DOWN_RIGHT
             };
         return m;
     }
@@ -24,7 +24,7 @@ public class King extends Piece
     protected boolean usesSingleMove(){
         return true;
     }
-    
+
     public String getName(){
         return "King";
     }

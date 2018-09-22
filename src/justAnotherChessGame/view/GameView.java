@@ -1,8 +1,5 @@
 package justAnotherChessGame.view;
 
-
-
-
 import java.io.File;
 import java.util.Optional;
 import javafx.application.Platform;
@@ -13,12 +10,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SplitPane;
-import javafx.scene.input.InputEvent;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
@@ -29,9 +22,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import javafx.util.Duration;
-import javafx.util.Pair;
 import justAnotherChessGame.controller.Controller;
-import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
@@ -64,7 +55,6 @@ public class GameView {
     //TODO: Make non static
     private static Controller controller;
     public static void setController(Controller controller) {
-        System.out.println("sett controller");
     	GameView.controller = controller;
     	lists = new TakenListView(controller);
     }
@@ -223,7 +213,9 @@ public class GameView {
         return 0;
     }
     
-    
+    /**
+     * Function used to resize all the graphic components of the game view.
+     */
     public static void resize() {
     	stageWidth = Main.getStageWidth();
     	stageHeight = Main.getStageHeight();
@@ -240,7 +232,7 @@ public class GameView {
 	        
 	        for(int i = 0; i < ROW_LENGTH; i++) {
 	        	for(int j = 0; j < ROW_LENGTH; j++) {
-	        		double size = Math.min(Main.getStageWidth() * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
+	        		double size = Math.min(stageWidth * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
 	        		Chessboard.getTable()[i][j].setPrefSize(size, size);
 	        		Chessboard.getTable()[i][j].resize();
 	        	}
@@ -253,24 +245,35 @@ public class GameView {
 
     }
     
+    /**
+     * Function used to increment the counter of a piece when taken.
+     * @param p
+     */
     public static void addTakenpiece(Piece p) {
         lists.addPiece(p);
     }
     
+    /**
+     * Function used to add a move to the log on the left part of the game view.
+     * @param p: Piece moved.
+     * @param m: Move performed.
+     */
     public static void addLog(Piece p, MoveInfo m) {
         lists.addLog(p, m);
     }
     
+    /**
+     * Function used to create the view when a user click on a log.
+     * @param cb: The loaded chessboard.
+     */
     public static void createLogView(ChessboardView cb) {
-        final AnchorPane pane = new AnchorPane();
-        pane.setPrefSize(768, 768);
-        final Scene scene = new Scene(pane);
+        final Scene scene = new Scene(GameView.createLogChess(cb));
         final Stage stage = new Stage();
-        ImageGenerator.IconGenerator(stage, "Icon.png");
+        ImageGenerator.iconGenerator(stage, "Icon.png");
         stage.setTitle("Review");    
-        pane.getChildren().add(GameView.createLogChess(cb));
         scene.getStylesheets().add("justAnotherChessGame/view/style.css");
         stage.setScene(scene);
+        stage.sizeToScene();
         stage.setResizable(false);
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.showAndWait();         
@@ -281,7 +284,24 @@ public class GameView {
         final BorderPane chess = new BorderPane();
         final StackPane center = new StackPane(cb);
         chess.setCenter(center);
-        chess.setPrefSize(Main.getStageWidth() * CHESSBOARD_PROPORTION, Main.getStageHeight() * CHESSBOARD_PROPORTION);
+        stageWidth = Main.getStageWidth();
+        stageHeight = Main.getStageHeight();    
+        if(stageHeight > stageWidth) {
+            center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+            cb.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+            chess.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+        } else {
+            center.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
+            cb.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
+            chess.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+        }                
+        for(int i = 0; i < ROW_LENGTH; i++) {
+            for(int j = 0; j < ROW_LENGTH; j++) {
+                double size = Math.min(stageWidth * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
+                cb.getTable()[i][j].setPrefSize(size, size);
+                cb.getTable()[i][j].resize();
+            }
+        }
         return chess;
     }
     

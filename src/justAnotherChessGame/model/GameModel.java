@@ -22,66 +22,66 @@ import java.util.*;
  */
 
 public class GameModel {
-	//TODO: make private and add setter/getter
-	private Player whitePlayer;
-	private Player blackPlayer;
-	private ChessboardModel board;
-	private MovesHistory history;
-	public GameModel(Player white, Player black) {
-		history = new MovesHistory();
-		// Builds chessboard as default one
-		board = new ChessboardModel(true);
-		whitePlayer = white;
-		blackPlayer = black;
-		whitePlayer.setGame(this);
-		blackPlayer.setGame(this);
-	}
-	public void requestMove(MoveInfo m) {
-		System.out.println("requested " + m);
-		// If move is outside board
-		if(!m.getTo().onBoard() || !m.getFrom().onBoard())
-			return;
-		//Check turn validity
-		if(board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
-			return;
-		}
-		//TODO: add security checks
-		if(board.move(m)) {
-			history.addMove(m);
-			//notifies white and black separately
-			whitePlayer.notifyMove(m);
-			blackPlayer.notifyMove(m);				
-			//TODO: check for check/stale mate and notify it
-		}else {
-			//TODO: Shall we do anything when game gets a bad request?
-		}
-	}
-	public List<MoveInfo> getValidMoves(Point p){
-		//Only if proper turn
-		Piece pi = board.getSquare(p);
-		if(pi == null || pi.color != history.nextColor()) {
-			return new ArrayList<MoveInfo>();
-		}
-		return MovesChecker.possibleMoves(board, p);
-	}
-	
-	public void saveGame(File file) {
-		FileManagement.saveOnFile(file, history.getMoves());
-	}
-	
+    //TODO: make private and add setter/getter
+    private Player whitePlayer;
+    private Player blackPlayer;
+    private ChessboardModel board;
+    private MovesHistory history;
+    public GameModel(Player white, Player black) {
+        history = new MovesHistory();
+        // Builds chessboard as default one
+        board = new ChessboardModel(true);
+        whitePlayer = white;
+        blackPlayer = black;
+        whitePlayer.setGame(this);
+        blackPlayer.setGame(this);
+    }
+    public void requestMove(MoveInfo m) {
+        System.out.println("requested " + m);
+        // If move is outside board
+        if(!m.getTo().onBoard() || !m.getFrom().onBoard())
+            return;
+        //Check turn validity
+        if(board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
+            return;
+        }
+        //TODO: add security checks
+        if(board.move(m)) {
+            history.addMove(m);
+            //notifies white and black separately
+            whitePlayer.notifyMove(m);
+            blackPlayer.notifyMove(m);				
+            //TODO: check for check/stale mate and notify it
+        }else {
+            //TODO: Shall we do anything when game gets a bad request?
+        }
+    }
+    public List<MoveInfo> getValidMoves(Point p){
+        //Only if proper turn
+        Piece pi = board.getSquare(p);
+        if(pi == null || pi.color != history.nextColor()) {
+            return new ArrayList<MoveInfo>();
+        }
+        return MovesChecker.possibleMoves(board, p);
+    }
 
-	public void loadGame(File file) {
-	    List<MoveInfo> moves = FileManagement.loadFromFile(file);
-	    for(MoveInfo m : moves) {
-	        requestMove(m);
-	    }
-	}
-	
-	public List<MoveInfo> getHistoryTill(int index){
-		return history.getMovesTill(index);
-	}
-	
-	public int getMovesCount() {
-		return this.history.getMoves().size();
-	}
+    public void saveGame(File file) {
+        FileManagement.saveOnFile(file, history.getMoves());
+    }
+
+
+    public void loadGame(File file) {
+        List<MoveInfo> moves = FileManagement.loadFromFile(file);
+        for(MoveInfo m : moves) {
+            requestMove(m);
+        }
+    }
+
+    public List<MoveInfo> getHistoryTill(int index){
+        return history.getMovesTill(index);
+    }
+
+    public int getMovesCount() {
+        return this.history.getMoves().size();
+    }
 }

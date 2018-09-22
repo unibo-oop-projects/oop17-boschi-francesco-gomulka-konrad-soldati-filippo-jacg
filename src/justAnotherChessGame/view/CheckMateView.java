@@ -15,7 +15,6 @@ import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
-import justAnotherChessGame.controller.ScreenController;
 import justAnotherChessGame.util.ImageGenerator;
 
 public class CheckMateView {
@@ -46,7 +45,7 @@ public class CheckMateView {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.setTitle("CHECKMATE!");
-        ImageGenerator.IconGenerator(stage, "Icon.png");
+        ImageGenerator.iconGenerator(stage, "Icon.png");
         stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
             @Override
             public void handle(WindowEvent event) {

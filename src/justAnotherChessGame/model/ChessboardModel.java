@@ -3,9 +3,6 @@ package justAnotherChessGame.model;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import javafx.util.Pair;
-import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.util.Point;
 
 public class ChessboardModel {
@@ -14,64 +11,64 @@ public class ChessboardModel {
     private King wking;
     private King bking;
     private MoveInfo lastMove;
-    
+
     //TODO: are other constructors appropriate?
     public ChessboardModel(boolean standardBoard){
         board = new Piece[BOARD_SIZE][BOARD_SIZE];
         if(standardBoard) {
-        	//TODO: either generalize everything or leave this as is
-        	//For each color
-        	for(int player = 0; player < 2; player++) {
-        		boolean color = player == 0 ? true : false;
-        		//Insert pawns
-        		for(int c = 0; c < BOARD_SIZE; c++) {
-        			addPiece(new Pawn(color, -1, -1), c, color ? 1 : 6);
-        		}
-        		//Insert rooks
-        		addPiece(new Rook(color, -1, -1), 0, color ? 0 : 7);
-        		addPiece(new Rook(color, -1, -1), 7, color ? 0 : 7);
-        		//Insert knights
-        		addPiece(new Knight(color, -1, -1), 1, color ? 0 : 7);
-        		addPiece(new Knight(color, -1, -1), 6, color ? 0 : 7);
-        		//Insert bishop
-        		addPiece(new Bishop(color, -1, -1), 2, color ? 0 : 7);
-        		addPiece(new Bishop(color, -1, -1), 5, color ? 0 : 7);
-        		//Insert queen and king
-        		addPiece(new Queen(color, -1, -1), 3, color ? 0 : 7);
-        		if(color) {
-        			addPiece(wking = new King(color, -1, -1), 4, color ? 0 : 7);
-        		} else{
-        			addPiece(bking = new King(color, -1, -1), 4, color ? 0 : 7);
-        		}
-        	}
+            //TODO: either generalize everything or leave this as is
+            //For each color
+            for(int player = 0; player < 2; player++) {
+                boolean color = player == 0 ? true : false;
+                //Insert pawns
+                for(int c = 0; c < BOARD_SIZE; c++) {
+                    addPiece(new Pawn(color, -1, -1), c, color ? 1 : 6);
+                }
+                //Insert rooks
+                addPiece(new Rook(color, -1, -1), 0, color ? 0 : 7);
+                addPiece(new Rook(color, -1, -1), 7, color ? 0 : 7);
+                //Insert knights
+                addPiece(new Knight(color, -1, -1), 1, color ? 0 : 7);
+                addPiece(new Knight(color, -1, -1), 6, color ? 0 : 7);
+                //Insert bishop
+                addPiece(new Bishop(color, -1, -1), 2, color ? 0 : 7);
+                addPiece(new Bishop(color, -1, -1), 5, color ? 0 : 7);
+                //Insert queen and king
+                addPiece(new Queen(color, -1, -1), 3, color ? 0 : 7);
+                if(color) {
+                    addPiece(wking = new King(color, -1, -1), 4, color ? 0 : 7);
+                } else{
+                    addPiece(bking = new King(color, -1, -1), 4, color ? 0 : 7);
+                }
+            }
         }
     }
-    
+
     public Piece[][] getBoard() {
         return board;
     }
-    
+
     public King getKing(boolean color){
         if(color) {
             return wking;
         }
         return bking;
     }
-    
-    
+
+
     protected boolean addPiece(Piece p, int x, int y) {
         // If the board is not empty, the piece cannot be added accordingly.
         if(board[x][y] != null) {
             return false;
         }
-        
+
         p.setX(x);
         p.setY(y);
         board[x][y] = p;
         //TODO: maintain position of some pieces, such as Kings and Knights
         return true;
     }
-    
+
     public List<Piece> getPieceOnBoard(){
         List<Piece> result = new ArrayList<Piece>();
         for(int i = 0; i < BOARD_SIZE; i++) {
@@ -83,7 +80,7 @@ public class ChessboardModel {
         }
         return result;
     }
-    
+
     /*
      * If possible, applies a move on the chessboard
      */
@@ -99,53 +96,53 @@ public class ChessboardModel {
     }
     //Given a legal move, applies it to the chessboard
     private void applyMove(MoveInfo move) {
-    	//update lastMove
-    	lastMove = move;
-    	//we update board positions
-    	Point from = move.getFrom();
-    	Point to = move.getTo();
-    	//TODO: track/untrack feature
-    	Piece p = board[from.getX()][from.getY()];
-    	//Mark piece as moved
-    	p.setMoved(true);
-    	//untrack + track
-    	p.setPoint(to);
-    	//promotion
-    	if(move.getPromotion() != null) {
-    		try {
-    			//untrack p
-    			p = move.getPromotion().getConstructor(boolean.class, int.class, int.class).newInstance(p.isWhite(), p.getX(), p.getY());
-    			//track p
-    			System.out.println("Model promoted to " + p.getClass());
-    		} catch (Exception ex) {
-    			System.out.println("There is a issue with this promotion!");
-    		}
-    	}
-    	board[to.getX()][to.getY()] = p;
-    	//untrack
-    	board[from.getX()][from.getY()] = null;
+        //update lastMove
+        lastMove = move;
+        //we update board positions
+        Point from = move.getFrom();
+        Point to = move.getTo();
+        //TODO: track/untrack feature
+        Piece p = board[from.getX()][from.getY()];
+        //Mark piece as moved
+        p.setMoved(true);
+        //untrack + track
+        p.setPoint(to);
+        //promotion
+        if(move.getPromotion() != null) {
+            try {
+                //untrack p
+                p = move.getPromotion().getConstructor(boolean.class, int.class, int.class).newInstance(p.isWhite(), p.getX(), p.getY());
+                //track p
+                System.out.println("Model promoted to " + p.getClass());
+            } catch (Exception ex) {
+                System.out.println("There is a issue with this promotion!");
+            }
+        }
+        board[to.getX()][to.getY()] = p;
+        //untrack
+        board[from.getX()][from.getY()] = null;
     }
-    
+
     private void track(Piece p) {
-    	// If piece is not interesting
-    	if(toTrack(p) == false) {
-    		return;
-    	}
+        // If piece is not interesting
+        if(toTrack(p) == false) {
+            return;
+        }
     }
     private void untrack(Piece p) {
-    	// If piece is not interesting
-    	if(toTrack(p) == false) {
-    		return;
-    	}
-    	//TODO: positions[p.Type].remove(p.Point);
+        // If piece is not interesting
+        if(toTrack(p) == false) {
+            return;
+        }
+        //TODO: positions[p.Type].remove(p.Point);
     }
-    
+
     //Track non-null Kings only
     //TODO: track knights?
     private boolean toTrack(Piece p) {
-    	return p != null && p instanceof King;
+        return p != null && p instanceof King;
     }
-    
+
     public Piece getSquare(Point p) {
         return board[p.getX()][p.getY()];
     }

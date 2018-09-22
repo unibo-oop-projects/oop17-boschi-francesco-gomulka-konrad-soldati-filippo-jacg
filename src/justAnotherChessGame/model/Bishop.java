@@ -7,12 +7,12 @@ public class Bishop extends Piece
     }
 
     protected Moves[] getMoves(){
-    	final Moves[] m =
+        final Moves[] m =
             {
-        		Moves.UP_RIGHT,
-        		Moves.DOWN_RIGHT,
-        		Moves.UP_LEFT,
-        		Moves.DOWN_LEFT
+                    Moves.UP_RIGHT,
+                    Moves.DOWN_RIGHT,
+                    Moves.UP_LEFT,
+                    Moves.DOWN_LEFT
             };
         return m;
     }
@@ -20,7 +20,7 @@ public class Bishop extends Piece
     protected boolean usesSingleMove(){
         return false;
     }
-    
+
     public String getName(){
         return "Bishop";
     }

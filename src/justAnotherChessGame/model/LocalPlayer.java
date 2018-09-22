@@ -8,50 +8,50 @@ import justAnotherChessGame.util.Point;
 
 public class LocalPlayer extends Player {
 
-	public LocalPlayer(boolean color) {
-		super(color);
-	}
+    public LocalPlayer(boolean color) {
+        super(color);
+    }
 
-	private boolean controlsBoard() {
-		return controller != null;
-	}
-	private Controller controller;
-	public void setController(Controller c) {
-	    System.out.println("set controller player");
-		controller = c;
-	}
+    private boolean controlsBoard() {
+        return controller != null;
+    }
+    private Controller controller;
+    public void setController(Controller c) {
+        System.out.println("set controller player");
+        controller = c;
+    }
 
-	@Override
-	public void notifyMove(MoveInfo m) {
-		//TODO: make async
-		if(controlsBoard()) {
-			//TODO: remove dbg print
-			System.out.println("notifying move to bc");
-			controller.notifyMove(m);
-		}
-	}
+    @Override
+    public void notifyMove(MoveInfo m) {
+        //TODO: make async
+        if(controlsBoard()) {
+            //TODO: remove dbg print
+            System.out.println("notifying move to bc");
+            controller.notifyMove(m);
+        }
+    }
 
-	@Override
-	public void requestMove(MoveInfo m) {
-		//TODO: make async
-		game.requestMove(m);
-	}
+    @Override
+    public void requestMove(MoveInfo m) {
+        //TODO: make async
+        game.requestMove(m);
+    }
 
-	@Override
-	public List<MoveInfo> possibleMoves(Point p) {
-		return game.getValidMoves(p);
-	}
-	
-	public void saveGame(File file) {
-		this.game.saveGame(file);
-	}
-	
-	public List<MoveInfo> getList(int index){
-		return this.game.getHistoryTill(index);
-	}
-	
-	public int getMoveCount(){
-		return this.game.getMovesCount();
-	}
+    @Override
+    public List<MoveInfo> possibleMoves(Point p) {
+        return game.getValidMoves(p);
+    }
+
+    public void saveGame(File file) {
+        this.game.saveGame(file);
+    }
+
+    public List<MoveInfo> getList(int index){
+        return this.game.getHistoryTill(index);
+    }
+
+    public int getMoveCount(){
+        return this.game.getMovesCount();
+    }
 
 }
