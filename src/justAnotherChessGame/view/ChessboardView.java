@@ -32,6 +32,11 @@ public class ChessboardView extends GridPane {
         }
     }
 
+    /**
+     * Function used to inizialize the chessboard.
+     * @param color: A boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
+     * @param controller: The controller of the chessboard.
+     */
     private void initialize(boolean color, Controller controller) {
         //TODO: user proper length
         for (int x = 0; x < table[0].length; x++){

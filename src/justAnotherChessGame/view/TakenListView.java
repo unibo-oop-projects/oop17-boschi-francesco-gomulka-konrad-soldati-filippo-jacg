@@ -29,7 +29,6 @@ public class TakenListView {
 
     private static final String FORMAT = ".png";
     private static final double LIST_PIECE_PROP = 0.4;
-
     private ListView<listMove> logList;    
     private ListView<ChessPiece> whiteList;
     private ListView<ChessPiece> blackList;
@@ -37,6 +36,10 @@ public class TakenListView {
     private ObservableList<ChessPiece>whitePieces;
     private ObservableList<listMove>logListComponents;
 
+    /**
+     * Class constructor.
+     * @param controller: The controller of the list.
+     */
     public TakenListView(Controller controller) {
         System.out.println("creating lists");
         logList = new ListView<listMove>(); 
@@ -48,10 +51,16 @@ public class TakenListView {
         initializeLists(controller);
     }
 
+    /**
+     * Function used to initialize all the lists.
+     * @param controller: The controlle of the lists.
+     */
     private void initializeLists(Controller controller) {
+        
+        //adding the css to the lists.
         logList.getStyleClass().add("transpList");
         whiteList.getStyleClass().add("transpList");
-        blackList.getStyleClass().add("transpList");
+        blackList.getStyleClass().add("transpList");      
         //adding the pieces to black listview
         blackPieces.add(new ChessPiece("King", "black_tKing", 0));
         blackPieces.add(new ChessPiece("Queen", "black_tQueen", 0));
@@ -69,6 +78,8 @@ public class TakenListView {
         //setting the orientation of the pieces litviews
         whiteList.setOrientation(Orientation.HORIZONTAL);    
         blackList.setOrientation(Orientation.HORIZONTAL);
+        
+        //SET UP THE LOG LIST
         logList.setCellFactory(listview -> new ListCell<listMove>() {
             @Override
             protected void updateItem(listMove move, boolean empty) {
@@ -88,8 +99,6 @@ public class TakenListView {
                 }
             }
         });
-
-
         logList.setOnMouseClicked(new EventHandler<MouseEvent>() {
             @Override
             public void handle(final MouseEvent event) {
@@ -116,6 +125,8 @@ public class TakenListView {
         });
         //binding the list to the listview
         logList.setItems(logListComponents);
+        
+        //SET UP THE WHITE LIST
         //setting the type of each cell to display the counter and the image of each piece
         whiteList.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
@@ -137,7 +148,8 @@ public class TakenListView {
         });
         //binding the list to the listview
         whiteList.setItems(whitePieces);
-
+        
+        //SET UP THE BLACK LIST
         //setting the type of each cell to display the counter and the image of each piece
         blackList.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
@@ -204,6 +216,11 @@ public class TakenListView {
         logList.refresh();
     }
 
+    /**
+     * Function used to find a piece inside the list
+     * @param p
+     * @return
+     */
     private int findInList(Piece p) {
         int pos = 0;
         for(ChessPiece look : blackPieces) {
@@ -217,12 +234,19 @@ public class TakenListView {
 }
 
 
-//TODO: FIND HOW TO GET NAME FROM PROMOTED
+/**
+ * This class is used inside the log list to represent each move in a easier way.
+ */
 class listMove{
     private final Piece piece;
     private final Point startPos;
     private final Point finalPos;
 
+    /**
+     * Class constructor.
+     * @param p: The piece moved.
+     * @param m: The move performed.
+     */
     public listMove(Piece p, MoveInfo m) {
         piece = p;
         startPos = m.getFrom();
@@ -243,11 +267,20 @@ class listMove{
 
 }
 
+/**
+ * This class is used inside both taken piece lists to keep track of how many pieces of each type have been eaten.
+ */
 class ChessPiece{
     private final String name;
     private final String image;
     private int count;
 
+    /**
+     * Class constructor.
+     * @param name: The piece name.
+     * @param image: The name used to generate the image of the piece.
+     * @param count: The counter incremented each type a piece of this type is eaten.
+     */
     public ChessPiece(String name, String image, int count) {
         this.name = name;
         this.image = image;

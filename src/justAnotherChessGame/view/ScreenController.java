@@ -5,17 +5,24 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
+/**
+ * Class used to manage the scene swap without changing the stage.
+ */
 public final class ScreenController {
 
     private static ScreenController istanza;
     private final HashMap<String, Pane> screenMap = new HashMap<>();
     private final Scene main;
 
+    /**
+     * Private constructor because this class is a singletone.
+     * @param main
+     */
     private ScreenController(final Scene main) {
         this.main = main;
         this.main.getStylesheets().add("justAnotherChessGame/view/style.css");
     }
-
+    
     public static ScreenController getIstance(final Scene scene) {
         if(istanza == null) {
             System.out.println("Creating new screenController");

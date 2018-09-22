@@ -4,7 +4,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import justAnotherChessGame.model.Main;
 
 public class GameMenuView extends ListView<String>{
     private ObservableList<String> menuItems;
@@ -14,11 +13,14 @@ public class GameMenuView extends ListView<String>{
         initializeList();
     }
 
+    /**
+     * Function used to inizialize the items of the menu list.
+     */
     private void initializeList() {
         menuItems.add("Save");
         menuItems.add("Remove Sound");
         menuItems.add("Back");
-
+        //set the type of the cells.
         this.setCellFactory(listview -> new ListCell<String>() {
             @Override
             protected void updateItem(String name, boolean empty) {
@@ -30,9 +32,7 @@ public class GameMenuView extends ListView<String>{
                 }
             }
         });
-
         //binding listview to its elements
         this.setItems(menuItems);
-
     }
 }

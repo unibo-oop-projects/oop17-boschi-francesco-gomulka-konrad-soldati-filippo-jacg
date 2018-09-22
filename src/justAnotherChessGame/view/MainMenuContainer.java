@@ -12,6 +12,7 @@ public class MainMenuContainer extends MenuContainer {
 
     @Override
     public void resize() {
+        //there are 3 types of container, and for each type the resize values are different.
         this.list.forEach(e->{
             if(this.marker == 1) {
                 e.setEndX(Main.getStageWidth() * 0.2);

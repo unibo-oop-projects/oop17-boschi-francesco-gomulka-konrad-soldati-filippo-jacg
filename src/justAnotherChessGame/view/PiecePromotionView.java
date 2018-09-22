@@ -120,7 +120,14 @@ public class PiecePromotionView {
         return returnValue;
     }
 
+    /**
+     * Class used to create the title inside the promotion view.
+     */
     private static class Title extends StackPane {
+        /**
+         * Function used to create the title.
+         * @param name: The text of the title.
+         */
         public Title(final String name) {
             final Rectangle bg = new Rectangle(370, 60);
             bg.setStroke(Color.SADDLEBROWN);

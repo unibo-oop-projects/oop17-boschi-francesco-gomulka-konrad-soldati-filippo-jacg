@@ -10,7 +10,6 @@ public class GameMenuLine extends MenuLine {
         super(name);
     }
 
-    //TODO:CHANGE THE RESIZE VALUES
     @Override
     public void resize() {
         this.bg.setWidth(Main.getStageWidth() * 0.25);

@@ -10,10 +10,17 @@ import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 
+/**
+ * Class used to create an element of a menu.
+ */
 public abstract class MenuLine extends StackPane {
     protected Rectangle bg = null;
     protected Text text = null;
-
+    
+    /**
+     * Class constructor.
+     * @param name: The text of the menu element.
+     */
     public MenuLine(final String name) {
         final LinearGradient gradient = new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE,
                 new Stop[] { new Stop(0, Color.GHOSTWHITE), new Stop(0.1, Color.BLACK), new Stop(0.9, Color.BLACK),
@@ -56,6 +63,9 @@ public abstract class MenuLine extends StackPane {
             bg.setFill(Color.rgb(66, 163, 24));
         });
     }
-
+    
+    /**
+     * Function used to resize the menu element.
+     */
     public abstract void resize();
 }

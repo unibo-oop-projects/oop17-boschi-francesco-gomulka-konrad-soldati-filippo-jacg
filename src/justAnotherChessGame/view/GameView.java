@@ -50,10 +50,10 @@ public class GameView {
     private static ChessboardView Chessboard = null;
     private static StackPane center = null;   
     private static MediaPlayer player;
-
     //Controller
     //TODO: Make non static
     private static Controller controller;
+    
     public static void setController(Controller controller) {
         GameView.controller = controller;
         lists = new TakenListView(controller);
@@ -194,6 +194,10 @@ public class GameView {
         resize();
     }
 
+    /**
+     * Function used to show the saving view.
+     * @return: An integer indicating if the user actually saved the game or he closed the window before saving.
+     */
     private static int saveView() {
         player.pause();
         FileChooser fileChooser = new FileChooser();                
@@ -279,7 +283,11 @@ public class GameView {
         stage.showAndWait();         
     }
 
-
+    /**
+     * Function used to create the log view, shown where a user click any elemtn of the log.
+     * @param cb: The chessboard of the log.
+     * @return: The entire content used in the scene, in this case a BorderPane.
+     */
     private static BorderPane createLogChess(ChessboardView cb) {
         final BorderPane chess = new BorderPane();
         final StackPane center = new StackPane(cb);

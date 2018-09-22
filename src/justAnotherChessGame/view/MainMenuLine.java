@@ -15,6 +15,7 @@ public class MainMenuLine extends MenuLine {
 
     @Override
     public void resize() {
+      //there are 2 types of lines, and for each type the resize values are different.
         if(this.flag) {
             this.bg.setWidth(Main.getStageWidth() * 0.2);
             this.bg.setHeight(Main.getStageHeight() * 0.04);

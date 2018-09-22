@@ -58,7 +58,14 @@ public class CheckMateView {
         stage.show();
     }
 
+    /**
+     *Class used to create the Title of the view, which is a rectangle with a text inside
+     */
     private static class Title extends StackPane {
+        /**
+         * Function used to create the title.
+         * @param The title.
+         */
         public Title(final String name) {
             final Rectangle bg = new Rectangle(133, 80);
             //bg.setStroke(Color.LIGHTCYAN);

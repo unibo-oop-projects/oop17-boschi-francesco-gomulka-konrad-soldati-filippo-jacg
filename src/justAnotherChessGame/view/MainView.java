@@ -38,7 +38,6 @@ public class MainView {
     private static MainMenuContainer hiddenBox2;
     private static MainMenuContainer vbox;
     private static ImageView img;
-
     private static MediaPlayer player;
 
     public static Parent createContent() {
@@ -55,14 +54,10 @@ public class MainView {
         //create the root of the view
         root = new Pane();
         root.setId("rootPane");
-        //remove
-        //root.setPrefSize(1024, 768);
         img = ImageGenerator.generateImage("bg.jpg");     
         root.getChildren().add(img);
-
-
-        //menu lines of the first hidden menu
-        // creating the popup menu shown after clicking new game     
+        //////MENU LINES OF HIDDEN MENUS
+       
         normalMode = new MainMenuLine("NORMAL", false);
         normalMode.setOnMousePressed(e -> {
             if (!root.getChildren().contains(hiddenBox2) && root.getScene() != null) {
@@ -70,9 +65,7 @@ public class MainView {
             }
         });
         blitzMode = new MainMenuLine("BLITZ", false);
-        challengeMode = new MainMenuLine("CHALL", false);
-
-        //menu lines of the second hidden menu
+        challengeMode = new MainMenuLine("CHALL", false);     
         duoLocal = new MainMenuLine("DUO LOCAL", false);
         duoLocal.setOnMousePressed(e->{
             //TODO: CREATE A NEW GAME WITH TWO LOCAL PLAYER
@@ -88,6 +81,9 @@ public class MainView {
             removeMenu(root.getChildren(), false);
             MainViewController.createNewGame();
         });
+        ////END MENU LINES OF HIDDEN MENUS
+        
+        //Create both hidden menus
         hiddenBox = new MainMenuContainer(2, normalMode, blitzMode, challengeMode);
         hiddenBox2 = new MainMenuContainer(3, singlePlayer, duoLocal, online);
         // creating the main menu of the view
@@ -141,14 +137,23 @@ public class MainView {
 
     }
 
-    private static void removeMenu(ObservableList<Node>lista, boolean choice) {
+    /**
+     * Function used to hide both hidden menu after they are shown.
+     * @param node: The node which containing the menu.
+     * @param choice: A boolean used to determine which menu must be hidden.
+     */
+    private static void removeMenu(ObservableList<Node> node, boolean choice) {
         if(choice == true) {
-            lista.remove(hiddenBox);
+            node.remove(hiddenBox);
         } else {
-            lista.remove(hiddenBox2);
+            node.remove(hiddenBox2);
         }
     }
 
+    /**
+     * Function used to generate the file picker when LoadGame button is clicked.
+     * @param stage: The stage where the new window will be shown.
+     */
     private static void generateFileChooser(Stage stage) {
         FileChooser fileChooser = new FileChooser();
 
@@ -167,9 +172,16 @@ public class MainView {
         }
     }
 
+    /**
+     * Class used to crwate the title.    
+     */
     private static class Title extends StackPane {
         private Rectangle bg;
         private Text text;
+        /**
+         * Function used to create the title.
+         * @param Then text of the title.
+         */
         public Title(final String name) {
             bg = new Rectangle();
             bg.setStroke(Color.rgb(201, 222, 255));
@@ -177,11 +189,10 @@ public class MainView {
             bg.setFill(null);
             text = new Text(name);
             text.setFill(Color.rgb(201, 222, 255));
-
             setAlignment(Pos.CENTER);
             getChildren().addAll(bg, text);
         }
-
+        
         public void resize( ) {
             double width = Main.getStageWidth();
             this.setTranslateX(Main.getStageWidth() * 0.10);

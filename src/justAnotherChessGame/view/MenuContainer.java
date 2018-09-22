@@ -7,9 +7,16 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 
+/**
+ * Class used to create the container of a menu.
+ */
 public abstract class MenuContainer extends VBox {
     protected List<Line> list;
-
+    
+    /**
+     * Class constructor.
+     * @param items: The list of menu elements that will be added the the menu.
+     */
     public MenuContainer(final MenuLine... items) {
         int number = items.length;           
         list = new ArrayList<Line>();          
@@ -26,7 +33,11 @@ public abstract class MenuContainer extends VBox {
             getChildren().addAll(item, list.get(index++));
         }
     }
-
+    
+    /**
+     * Function used to create a separator between each element of the menu.
+     * @return
+     */
     private Line createSeperator() {
         final Line sep = new Line();
         sep.setStroke(Color.rgb(188, 202, 224));
@@ -34,5 +45,8 @@ public abstract class MenuContainer extends VBox {
         return sep;
     }
 
+    /**
+     * Functio used to resize the menu.
+     */
     public abstract void resize();
 }
