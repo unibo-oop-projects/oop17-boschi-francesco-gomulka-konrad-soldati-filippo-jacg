@@ -21,6 +21,7 @@ import sun.reflect.generics.reflectiveObjects.NotImplementedException;
 public class MinMaxAI {
 	public static MoveInfo getMove(final ChessboardModel cb, final boolean color) {
 		MinMaxSol best = bestMoveNM(cb, color, 3);
+		System.out.println(best.getScore() + " - " + best.getMove());
 		return best.getMove();
 	}
 	private static class MinMaxSol{
@@ -45,6 +46,7 @@ public class MinMaxAI {
 	private static MinMaxSol bestMoveNM(ChessboardModel cb, boolean color, int depth) {
 		// If depth 0, we simply return current board's score
 		if(depth == 0) {
+			//TODO: avoid returning null
 			return new MinMaxSol(evaluate(cb, color), null);
 		}
 		// We recur deeper
@@ -61,15 +63,15 @@ public class MinMaxAI {
 				Piece hold = cb.getSquare(m.getTo());
 				// Move piece
 				p.setPoint(m.getTo());
-				board[m.getTo().getX()][m.getTo().getX()] = p;
-				board[m.getFrom().getX()][m.getTo().getY()] = null;
+				board[m.getTo().getX()][m.getTo().getY()] = p;
+				board[m.getFrom().getX()][m.getFrom().getY()] = null;
 				// MinMaxRecursion
 				MinMaxSol tmp = bestMoveNM(cb, !color, depth-1);
 				tmp.setScore(-tmp.getScore());
 				//Place pieces back
 				p.setPoint(m.getFrom());
 				board[m.getFrom().getX()][m.getFrom().getY()] = p;
-				board[m.getFrom().getX()][m.getFrom().getY()] = hold;
+				board[m.getTo().getX()][m.getTo().getY()] = hold;
 				// If move is better 
 				if(best == null || tmp.getScore() > best.getScore()) {
 					best = tmp;
@@ -77,9 +79,15 @@ public class MinMaxAI {
 				}
 				if (tmp.getScore() == best.getScore()) {
 					//We add some salt by considering equal moves randomly
-					choices.add(tmp);
+					choices.add(new MinMaxSol(best.getScore(), m));
 				}
 			}
+		}
+		// If no moves are available, current player has lost / draw
+		// TODO: handle this better
+		if(choices.isEmpty()) {
+			// best = (-INF, null)
+			return best;
 		}
 		return choices.get(new Random().nextInt(choices.size()));
 	}

@@ -7,6 +7,7 @@ import justAnotherChessGame.view.ChessboardView;
 import justAnotherChessGame.view.GameView;
 import justAnotherChessGame.model.Player;
 import justAnotherChessGame.model.SimpleAIPlayer;
+import justAnotherChessGame.model.MinMaxAIPlayer;
 import justAnotherChessGame.model.LocalPlayer;
 import justAnotherChessGame.model.GameModel;
 
@@ -24,7 +25,7 @@ public class MainViewController {
     
     public static void createNewAIGame() {
     	LocalPlayer white = new LocalPlayer(true);
-    	SimpleAIPlayer black = new SimpleAIPlayer(false);
+    	MinMaxAIPlayer black = new MinMaxAIPlayer(false);
     	GameModel game = new GameModel(white, black);
     	Controller ctrl = new Controller(white, null);
     }
