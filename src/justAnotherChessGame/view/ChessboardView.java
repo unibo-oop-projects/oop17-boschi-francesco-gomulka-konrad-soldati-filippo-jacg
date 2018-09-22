@@ -1,135 +1,40 @@
 package justAnotherChessGame.view;
 
-import java.util.List;
-
-import javafx.scene.layout.GridPane;
-import justAnotherChessGame.controller.Controller;
-import justAnotherChessGame.model.Bishop;
-import justAnotherChessGame.model.King;
-import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;
-import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.model.Queen;
-import justAnotherChessGame.model.Rook;
-import justAnotherChessGame.util.Point;
 
-public class ChessboardView extends GridPane {
-
-    private BoxView[][] table = new BoxView[8][8];
-
-    public ChessboardView(boolean color, Controller controller) {
-        super();
-        initialize(color, controller);
-    }
-
-    public ChessboardView(boolean color, List<MoveInfo>moves) {
-        super();
-        initialize(color, null);
-        defineStartPositions();
-        for(MoveInfo m : moves) {
-            this.drawMove(m);
-        }
-    }
-
-    /**
-     * Function used to inizialize the chessboard.
-     * @param color: A boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
-     * @param controller: The controller of the chessboard.
-     */
-    private void initialize(boolean color, Controller controller) {
-        //TODO: user proper length
-        for (int x = 0; x < table[0].length; x++){
-            for (int y = 0; y < table[1].length; y++) {
-                final boolean light = ((x + y) % 2 != 0 ); 
-                table[x][y] = new BoxView(light, x, y);
-
-                //if white, add Spaces so ensured bottom left is 0,0
-                //if Black, add Spaces so ensured bottom left is 7,7
-                if (color) { 
-                    this.add(table[x][y], x, 7 - y); 
-                } else { 
-                    this.add(table[x][y], 7 - x, y); 
-                }   
-                // Gets values into event handler
-                final int xVal = x;
-                final int yVal = y;
-                //just to try methods
-                //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
-                //runs things that happen when a space is clicked
-                if(controller != null){
-                    table[x][y].setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
-                }
-                //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
-            }
-        }
-    }
-
+/**
+ * Class used to create the view of the chessboard.
+ */
+public interface ChessboardView {
+    
     /**
      * Function used to define the typical start position of all the pieces in a chessboard.
      */
-    public void defineStartPositions() {
-        // white pieces
-        this.addPiece( 0, 0, new Rook(true, 0, 0) );
-        this.addPiece( 1, 0, new Knight(true, 1, 0) );
-        this.addPiece( 2, 0, new Bishop(true, 2, 0) );
-        this.addPiece( 3, 0, new Queen(true, 3, 0) );
-        this.addPiece( 4, 0, new King(true, 4, 0) );
-        this.addPiece( 5, 0, new Bishop(true, 5, 0) );
-        this.addPiece( 6, 0, new Knight(true, 6, 0) );
-        this.addPiece( 7, 0, new Rook(true, 7, 0) );
-        for (int i = 0; i < 8; i++) {
-            this.addPiece(i, 1, new Pawn(true, i, 1) );
-        }
-        // black pieces
-        this.addPiece( 0, 7, new Rook(false, 0, 7) );
-        this.addPiece( 1, 7, new Knight(false, 1, 7) );
-        this.addPiece( 2, 7, new Bishop(false, 2, 7) );
-        this.addPiece( 3, 7, new Queen(false, 3, 7) );
-        this.addPiece( 4, 7, new King(false, 4, 7) );
-        this.addPiece( 5, 7, new Bishop(false, 5, 7) );
-        this.addPiece( 6, 7, new Knight(false, 6, 7) );
-        this.addPiece( 7, 7, new Rook(false, 7, 7) );
-        for (int i = 0; i < 8; i++) {
-            this.addPiece( i, 6, new Pawn(false, i, 6));
-        }
-    }
-
-    public void disabelAllSpaces() {
-        for (int x = 0; x < table[0].length; x++){
-            for (int y = 0; y < table[1].length; y++) {
-                table[x][y].setDisable(true);
-            }
-        }
-    }
-
+    public void defineStartPositions();
+    
+    /**
+     * Function used to disable all spaces.
+     */
+    public void disabelAllSpaces();
+    
     /**
      * Function used to perform a move on the chessboard.
      * @param move: The move that is performed.
      */
-    public void drawMove(MoveInfo move) {
-    	Point from = move.getFrom();
-    	Point to = move.getTo();
-    	//check is a piece is eaten while performing this move
-    	table[to.getX()][to.getY()].drawPiece(table[from.getX()][from.getY()].getPiece());
-    	table[from.getX()][from.getY()].drawPiece(null);
-    	// if that's a promotion
-    	Class<? extends Piece> promo = move.getPromotion();
-    	if(promo != null) {
-    		Piece oldP = table[to.getX()][to.getY()].getPiece();
-    		try {
-    			Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
-    			table[to.getX()][to.getY()].drawPiece(newP);
-    		} catch (Exception e) {
-    			System.out.println("excecption: " + e.getMessage());
-    		}
-    	}  	
-    }
-    public void addPiece(int x, int y, Piece p) {
-        this.table[x][y].drawPiece(p);
-    }
-
-    public BoxView[][] getTable(){
-        return table;
-    }
+    public void drawMove(MoveInfo move);
+    
+    /**
+     * Function used to add a piece to the chessboard.
+     * @param x: The first coordinate of the piece.
+     * @param y: The second coordinate of the piece.
+     * @param p: The piece.
+     */
+    public void addPiece(int x, int y, Piece p);
+    
+    /**
+     * Function used to get the matrix containing the chessboard elements.
+     * @return: The chessboard matrix.
+     */
+    public BoxView[][] getTable();
 }

@@ -41,13 +41,13 @@ public class GameView {
     private static MenuLine save;
     private static MenuLine sound;
     private static MenuLine back;
-    private static TakenListView lists;
+    private static TakenListViewImpl lists;
     static //Taken list view was changed so to be initialized everytime a controller is set
     EventHandler<WindowEvent> saveGameEvent;
     private static SplitPane leftPane = null;
     private static SplitPane right = null;
     private static BorderPane chess = null;
-    private static ChessboardView Chessboard = null;
+    private static ChessboardViewImpl Chessboard = null;
     private static StackPane center = null;   
     private static MediaPlayer player;
     //Controller
@@ -56,7 +56,7 @@ public class GameView {
     
     public static void setController(Controller controller) {
         GameView.controller = controller;
-        lists = new TakenListView(controller);
+        lists = new TakenListViewImpl(controller);
     }
 
     /**
@@ -64,11 +64,11 @@ public class GameView {
      * @param chessboard: The chessboard used in the view.
      * @param controller: The controller used by the chessboard for interactions.
      */
-    public static void creategameView(final ChessboardView chessboard, final Controller controller) {
+    public static void creategameView(final ChessboardViewImpl chessboard, final Controller controller) {
         setController(controller);
         Chessboard = chessboard;
         //TODO: ...
-        lists = new TakenListView(controller);
+        lists = new TakenListViewImpl(controller);
         //creating audioplayer
         final String musicFile = "res/audio/GameAudio.wav";
         final Media song = new Media(new File(musicFile).toURI().toString());        
@@ -145,12 +145,12 @@ public class GameView {
         Main.getStage().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
         //timers
         //TODO: MAKE TIMERS WORKING WITH MODEL TIME
-        TimerView t1 = new TimerView(true, 0);
+        TimerViewImpl t1 = new TimerViewImpl(true, 0);
         t1.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
         t1.minHeightProperty().bind(right.widthProperty().multiply(0.53));
         t1.maxWidthProperty().bind(right.widthProperty());
         t1.minWidthProperty().bind(right.widthProperty());
-        TimerView t2 = new TimerView(false, 3789);
+        TimerViewImpl t2 = new TimerViewImpl(false, 3789);
         t2.minHeightProperty().bind(right.widthProperty().multiply(0.53));
         t2.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
         t2.maxWidthProperty().bind(right.widthProperty());
@@ -270,7 +270,7 @@ public class GameView {
      * Function used to create the view when a user click on a log.
      * @param cb: The loaded chessboard.
      */
-    public static void createLogView(ChessboardView cb) {
+    public static void createLogView(ChessboardViewImpl cb) {
         final Scene scene = new Scene(GameView.createLogChess(cb));
         final Stage stage = new Stage();
         ImageGenerator.iconGenerator(stage, "Icon.png");
@@ -288,7 +288,7 @@ public class GameView {
      * @param cb: The chessboard of the log.
      * @return: The entire content used in the scene, in this case a BorderPane.
      */
-    private static BorderPane createLogChess(ChessboardView cb) {
+    private static BorderPane createLogChess(ChessboardViewImpl cb) {
         final BorderPane chess = new BorderPane();
         final StackPane center = new StackPane(cb);
         chess.setCenter(center);

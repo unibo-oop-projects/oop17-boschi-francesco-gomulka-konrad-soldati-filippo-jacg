@@ -8,8 +8,8 @@ import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxView;
-import justAnotherChessGame.view.CheckMateView;
-import justAnotherChessGame.view.ChessboardView;
+import justAnotherChessGame.view.CheckMateViewImpl;
+import justAnotherChessGame.view.ChessboardViewImpl;
 import justAnotherChessGame.view.GameView;
 import justAnotherChessGame.view.PiecePromotionView;
 import justAnotherChessGame.model.Player;
@@ -23,7 +23,7 @@ public final class Controller {
     private LocalPlayer whitePlayer;
     private LocalPlayer blackPlayer;
     //TODO: make non static reference
-    private ChessboardView chessboard;
+    private ChessboardViewImpl chessboard;
     private boolean saved = false;
     private BoxView clickedSpace;
     private List<BoxView> reachableSpaces = new ArrayList<BoxView>();
@@ -34,7 +34,7 @@ public final class Controller {
         blackPlayer = black;
         whitePlayer.setController(this);
         //Creates and sets the initial chessboard
-        chessboard = new ChessboardView(true, this);
+        chessboard = new ChessboardViewImpl(true, this);
         chessboard.defineStartPositions();
         //Creates the proper gameView
         GameView.creategameView(chessboard, this);
@@ -47,7 +47,7 @@ public final class Controller {
      */
 
 	public void logClicked(int index) {
-		ChessboardView cb = null;
+		ChessboardViewImpl cb = null;
 		List<MoveInfo> list = null;
 		if(whitePlayer != null) {
 			//since the move log is shown on the opposite direction, we need to start counting from the last
@@ -55,7 +55,7 @@ public final class Controller {
 		} else if(blackPlayer != null) {
 			list = blackPlayer.getList(blackPlayer.getMoveCount() - index);
 		}
-		cb = new ChessboardView(true, list);
+		cb = new ChessboardViewImpl(true, list);
 		GameView.createLogView(cb);
     }
 
@@ -123,7 +123,7 @@ public final class Controller {
 
     //TODO: define how to implement
     public void callCheckMate(boolean color) {
-        CheckMateView.showCheckMateView(color);
+        CheckMateViewImpl.showCheckMateView(color);
     }
 
 

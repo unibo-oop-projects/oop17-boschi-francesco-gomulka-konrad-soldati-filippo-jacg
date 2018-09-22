@@ -3,7 +3,7 @@ package justAnotherChessGame.controller;
 import java.io.File;
 
 import justAnotherChessGame.util.FileManagement;
-import justAnotherChessGame.view.ChessboardView;
+import justAnotherChessGame.view.ChessboardViewImpl;
 import justAnotherChessGame.view.GameView;
 import justAnotherChessGame.model.Player;
 import justAnotherChessGame.model.SimpleAIPlayer;

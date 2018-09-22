@@ -176,7 +176,7 @@ public class MainView {
     }
 
     /**
-     * Class used to crwate the title.    
+     * Class used to create the title.    
      */
     private static class Title extends StackPane {
         private Rectangle bg;

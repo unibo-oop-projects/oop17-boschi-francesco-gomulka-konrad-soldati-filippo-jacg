@@ -10,7 +10,7 @@ import javafx.scene.layout.Pane;
  */
 public final class ScreenController {
 
-    private static ScreenController istanza;
+    private static ScreenController istance;
     private final HashMap<String, Pane> screenMap = new HashMap<>();
     private final Scene main;
 
@@ -24,11 +24,10 @@ public final class ScreenController {
     }
     
     public static ScreenController getIstance(final Scene scene) {
-        if(istanza == null) {
-            System.out.println("Creating new screenController");
-            istanza = new ScreenController(scene);
+        if(istance == null) {
+            istance = new ScreenController(scene);
         }
-        return istanza;
+        return istance;
     }
 
     public static ScreenController getIstance() {
