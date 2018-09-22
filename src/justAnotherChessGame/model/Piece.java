@@ -67,29 +67,24 @@ public abstract class Piece {
     	// Copies current point
     	for(final Moves m : this.getMoves()){
     		Point current = new Point(point);
-    		System.out.println("considering move " + m);
     		if(usesSingleMove()) {
     			current = Point.sum(current, new Point(m.getX(), m.getY()));
     			if(current.onBoard()) {    			
 	    			if(current.equals(to)) {
-	    		    	System.out.println(this + " in " + point + " can eat " + to);
 	    				return true;
 	    			}
     			}
     		} else { 			
 	    		while(current.onBoard()){
 	    			current = Point.sum(current, new Point(m.getX(), m.getY()));
-	    			System.out.println("move " + this + " in " + current);
 	    			if(current.onBoard()) {  
 		    			if(current.equals(to)) {
-		    		    	System.out.println(this + " in " + point + " can eat " + to);
 		    				return true;
 		    			}
 	    			}
 	    		}	    		
     		}
     	}
-    	System.out.println(this + " in " + point + " cannot eat " + to);
 		return false;
     }
     

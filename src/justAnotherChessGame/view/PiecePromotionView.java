@@ -79,7 +79,6 @@ public class PiecePromotionView {
         });
         returnValue = null;
         listview.setOnMouseClicked(event->{
-            System.out.println("clicked on " + listview.getSelectionModel().getSelectedItem());
             if(listview.getSelectionModel().getSelectedItem() != null) {
                 //BoardController.promotePiece(FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
                 switch(listview.getSelectionModel().getSelectedIndex()) {

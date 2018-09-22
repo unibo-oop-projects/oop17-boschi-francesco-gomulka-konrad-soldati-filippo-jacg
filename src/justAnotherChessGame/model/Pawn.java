@@ -54,11 +54,8 @@ public class Pawn extends Piece
     
     @Override
     public boolean canEatTo(Point to){
-    	System.out.println(point + ", " + to);
     	int deltaY = color ? 1 : -1;
-    	System.out.println("delta richiesto: " + deltaY + ", +- 1");
     	Point delta = Point.subtract(to, point);
-    	System.out.println("vero delta: " + delta);
     	//diff(Y) = deltaY, diff(X) = +-1
     	return delta.getY() == deltaY && (delta.getX() == 1 || delta.getX() == -1);
     }

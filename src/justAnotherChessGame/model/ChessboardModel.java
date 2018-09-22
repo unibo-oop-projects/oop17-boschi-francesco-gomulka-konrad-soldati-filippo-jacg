@@ -105,7 +105,6 @@ public class ChessboardModel {
     	//we update board positions
     	Point from = move.getFrom();
     	Point to = move.getTo();
-    	System.out.println("from " + from + " to " + to);
     	Piece p = board[from.getX()][from.getY()];
     	//Mark piece as moved
     	p.setMoved(true);
@@ -120,7 +119,6 @@ public class ChessboardModel {
     	if(move.getPromotion() != null) {
     		try {
     			p = move.getPromotion().getConstructor(boolean.class, int.class, int.class).newInstance(p.isWhite(), p.getX(), p.getY());
-    			System.out.println("Model promoted to " + p.getClass());
     		} catch (Exception ex) {
     			System.out.println("There is a issue with this promotion!");
     		}
@@ -129,9 +127,7 @@ public class ChessboardModel {
     	track(p);
     	board[to.getX()][to.getY()] = p;
     	//remove old position
-    	board[from.getX()][from.getY()] = null;
-    	System.out.println("ChessboardModel: now " + p + " is in " + p.getPoint());
-    	System.out.println("ChessboardModel : in board: " + board[to.getX()][to.getY()].getPoint());
+    	board[from.getX()][from.getY()] = null;	
     }
 
     private void track(Piece p) {

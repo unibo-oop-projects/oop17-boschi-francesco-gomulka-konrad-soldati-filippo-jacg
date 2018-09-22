@@ -131,12 +131,9 @@ public class MovesChecker {
         
         Piece p = localBoard[from.getX()][from.getY()];
         //TODO: codice veramente brutto, almeno da commentare :(
-        System.out.println("move da " + from + " a " + to);
         localBoard[to.getX()][to.getY()] = p;
         p.setPoint(to);
         localBoard[from.getX()][from.getY()] = null;
-
-        System.out.println("ora in to si trova " + localBoard[to.getX()][to.getY()]);
         
         if(kingCheck(chessboard, localBoard[to.getX()][to.getY()].isWhite() ? chessboard.getKing(true).getPoint() : chessboard.getKing(false).getPoint(), localBoard[to.getX()][to.getY()].isWhite())){
         	//revert move

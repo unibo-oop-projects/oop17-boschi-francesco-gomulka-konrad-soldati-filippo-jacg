@@ -108,26 +108,23 @@ public class ChessboardView extends GridPane {
      * @param move: The move that is performed.
      */
     public void drawMove(MoveInfo move) {
-        System.out.println("drawing " + move);
-        Point from = move.getFrom();
-        Point to = move.getTo();
-        //check is a piece is eaten while performing this move
-        table[to.getX()][to.getY()].drawPiece(table[from.getX()][from.getY()].getPiece());
-        table[from.getX()][from.getY()].drawPiece(null);
-        // if that's a promotion
-        Class<? extends Piece> promo = move.getPromotion();
-        if(promo != null) {
-            System.out.println("promo");
-            Piece oldP = table[to.getX()][to.getY()].getPiece();
-            try {
-                Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
-                table[to.getX()][to.getY()].drawPiece(newP);
-            } catch (Exception e) {
-                System.out.println("excecption: " + e.getMessage());
-            }
-        }  	
+    	Point from = move.getFrom();
+    	Point to = move.getTo();
+    	//check is a piece is eaten while performing this move
+    	table[to.getX()][to.getY()].drawPiece(table[from.getX()][from.getY()].getPiece());
+    	table[from.getX()][from.getY()].drawPiece(null);
+    	// if that's a promotion
+    	Class<? extends Piece> promo = move.getPromotion();
+    	if(promo != null) {
+    		Piece oldP = table[to.getX()][to.getY()].getPiece();
+    		try {
+    			Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
+    			table[to.getX()][to.getY()].drawPiece(newP);
+    		} catch (Exception e) {
+    			System.out.println("excecption: " + e.getMessage());
+    		}
+    	}  	
     }
-
     public void addPiece(int x, int y, Piece p) {
         this.table[x][y].drawPiece(p);
     }

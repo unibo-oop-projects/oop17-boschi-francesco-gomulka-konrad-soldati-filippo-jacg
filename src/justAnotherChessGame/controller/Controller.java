@@ -45,17 +45,18 @@ public final class Controller {
      * Function used to create the view of the chessboard when the user click on a log.
      * @param index: the index used to identify the log.
      */
-    public void logClicked(int index) {
-        ChessboardView cb = null;
-        List<MoveInfo> list = null;
-        if(whitePlayer != null) {
-            //since the move log is shown on the opposite direction, we need to start counting from the last
-            list = whitePlayer.getList(whitePlayer.getMoveCount() - index);
-        } else if(blackPlayer != null) {
-            list = blackPlayer.getList(blackPlayer.getMoveCount() - index);
-        }
-        cb = new ChessboardView(true, list);
-        GameView.createLogView(cb);
+
+	public void logClicked(int index) {
+		ChessboardView cb = null;
+		List<MoveInfo> list = null;
+		if(whitePlayer != null) {
+			//since the move log is shown on the opposite direction, we need to start counting from the last
+			list = whitePlayer.getList(whitePlayer.getMoveCount() - index);
+		} else if(blackPlayer != null) {
+			list = blackPlayer.getList(blackPlayer.getMoveCount() - index);
+		}
+		cb = new ChessboardView(true, list);
+		GameView.createLogView(cb);
     }
 
     /**
@@ -132,9 +133,7 @@ public final class Controller {
      * @return> The piece chosen by the user.
      */
     public Class<? extends Piece> askForPromotion(Piece p) {
-        Class<? extends Piece> x = PiecePromotionView.showPromotionView(p.isWhite());
-        System.out.println("class is " + x);
-        return x;
+    	return PiecePromotionView.showPromotionView(p.isWhite());
     }
 
     /**
