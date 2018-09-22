@@ -5,8 +5,8 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.util.ImageGenerator;
-import justAnotherChessGame.view.GameView;
 import justAnotherChessGame.view.MainView;
 import justAnotherChessGame.view.ScreenController;
 
@@ -30,12 +30,16 @@ public class Main extends Application {
         primaryStage.setResizable(true);
         mainStage = primaryStage;
         mainStage.widthProperty().addListener((obs, oldVal, newVal) -> {
-            GameView.resize();
+            if(ControllerImpl.view != null) {
+                ControllerImpl.view.resize();
+            }
             MainView.resize();
         });
         mainStage.heightProperty().addListener((obs, oldVal, newVal) -> {
-        GameView.resize();
-        MainView.resize();
+            if(ControllerImpl.view != null) {
+                ControllerImpl.view.resize();
+            }
+            MainView.resize();
         });
         primaryStage.show();
 	}

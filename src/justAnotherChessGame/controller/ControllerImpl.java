@@ -27,6 +27,7 @@ public final class ControllerImpl implements Controller {
     private boolean saved = false;
     private BoxView clickedSpace;
     private List<BoxView> reachableSpaces = new ArrayList<BoxView>();
+    public static GameView view = null;
 
     /**
      * Class constructor.
@@ -42,7 +43,7 @@ public final class ControllerImpl implements Controller {
         chessboard = new ChessboardViewImpl(true, this);
         chessboard.defineStartPositions();
         //Creates the proper gameView
-        GameView.creategameView(chessboard, this);
+        view = new GameView(this, chessboard);
     }
     
     public void logClicked(int index) {
@@ -55,7 +56,7 @@ public final class ControllerImpl implements Controller {
             list = blackPlayer.getList(blackPlayer.getMoveCount() - index);
         }
         cb = new ChessboardViewImpl(true, list);
-        GameView.createLogView(cb);
+        view.createLogView(cb);
     }
 
     public void onSpaceClicked(int x, int y) {
@@ -130,7 +131,7 @@ public final class ControllerImpl implements Controller {
     }
 
     public void addTakenpiece(Piece p) {
-        GameView.addTakenpiece(p);
+        view.addTakenpiece(p);
     }
 
     public BoxView getClickedSpace() {
@@ -142,11 +143,11 @@ public final class ControllerImpl implements Controller {
         Point from = m.getFrom();
         Point to = m.getTo();
         if(chessboard.getTable()[to.getX()][to.getY()].hasPiece()) {
-            GameView.addTakenpiece(chessboard.getTable()[to.getX()][to.getY()].getPiece());
+            view.addTakenpiece(chessboard.getTable()[to.getX()][to.getY()].getPiece());
         }
         Piece p = chessboard.getTable()[from.getX()][from.getY()].getPiece();
-        GameView.addLog(p, m);
-        GameView.changeTimerState();
+        view.addLog(p, m);
+        view.changeTimerState();
         chessboard.drawMove(m);
     }
 
@@ -180,5 +181,5 @@ public final class ControllerImpl implements Controller {
         if (getClickedSpace() != null) {
             getClickedSpace().selectBox();
         }
-    }
+    }  
 }
