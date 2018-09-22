@@ -11,16 +11,8 @@ public abstract class Piece {
 
     public Piece(final boolean color, final int x, final int y) {
         this.color = color;
-        //initializing variables to false
         moved = false;
         point = new Point(x, y);
-    }
-
-    //TODO: probably should be a whole different class
-    public Piece(final boolean color) {
-        point = null;
-        moved = false;
-        this.color = color;
     }
 
     public int getX(){ 
