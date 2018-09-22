@@ -4,6 +4,7 @@ import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.model.Queen;
 
 import java.util.Collections;
 import java.util.List;
@@ -21,7 +22,11 @@ public class DumbAI {
 		for(Piece p : pieces) {
 			List<MoveInfo> lm = MovesChecker.possibleMoves(cb, p.getPoint());
 			if(!lm.isEmpty()) {
-				return lm.get(new Random().nextInt(lm.size()));
+				MoveInfo chosen = lm.get(new Random().nextInt(lm.size()));
+				if(MovesChecker.willPromote(p, chosen.getTo())) {
+					chosen.setPromotion(Queen.class);
+				}
+				return chosen;
 			}
 		}
 		//If no moves were found, returns a null reference

@@ -14,7 +14,13 @@ public class MoveInfo implements Serializable
         this.from = from;
         this.to = to;
     }
-
+    public void setPromotion(Class<? extends Piece> type) {
+    	// TODO: throw if setting a non null move?
+    	if(promotedPiece != null) {
+    		return;
+    	}
+    	promotedPiece = type;
+    }
     public Class<? extends Piece> getPromotion(){
         return promotedPiece;
     }
