@@ -19,9 +19,11 @@ import justAnotherChessGame.model.King;
 import sun.reflect.generics.reflectiveObjects.NotImplementedException;
 
 public class MinMaxAI {
+	public static int cont = 0;
 	public static MoveInfo getMove(final ChessboardModel cb, final boolean color) {
-		MinMaxSol best = bestMoveNM(cb, color, 3);
-		System.out.println(best.getScore() + " - " + best.getMove());
+		MinMaxSol best = bestMoveNMab(cb, color, 4, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+		System.out.println(best.getScore() + " - " + best.getMove() + " cont: " + cont);
+		cont = 0;
 		return best.getMove();
 	}
 	private static class MinMaxSol{
@@ -43,7 +45,9 @@ public class MinMaxAI {
 	}
 	
 	//Basic negamax with fixed depth implementation
-	private static MinMaxSol bestMoveNM(ChessboardModel cb, boolean color, int depth) {
+	private static MinMaxSol bestMoveNMab(ChessboardModel cb, boolean color, int depth, double alpha, double beta) {
+		cont++;
+		// System.out.printf("abd: %f / %f %d\n", alpha, beta, depth);
 		// If depth 0, we simply return current board's score
 		if(depth == 0) {
 			//TODO: avoid returning null
@@ -51,36 +55,49 @@ public class MinMaxAI {
 		}
 		// We recur deeper
 		MinMaxSol best = new MinMaxSol(Double.NEGATIVE_INFINITY, null);
+		List<MoveInfo> moves = new ArrayList<MoveInfo>();
 		List<MinMaxSol> choices = new ArrayList<MinMaxSol>();
 		for(Piece p : cb.getPieceOnBoard()){
 			// We skip unwanted pieces
 			if(p.isWhite() != color) {
 				continue;
 			}
-			for(MoveInfo m : MovesChecker.possibleMoves(cb, p.getPoint())) {
-				//TODO: make methods to update boards without checks
-				Piece[][] board = cb.getBoard();
-				Piece hold = cb.getSquare(m.getTo());
-				// Move piece
-				p.setPoint(m.getTo());
-				board[m.getTo().getX()][m.getTo().getY()] = p;
-				board[m.getFrom().getX()][m.getFrom().getY()] = null;
-				// MinMaxRecursion
-				MinMaxSol tmp = bestMoveNM(cb, !color, depth-1);
-				tmp.setScore(-tmp.getScore());
-				//Place pieces back
-				p.setPoint(m.getFrom());
-				board[m.getFrom().getX()][m.getFrom().getY()] = p;
-				board[m.getTo().getX()][m.getTo().getY()] = hold;
-				// If move is better 
-				if(best == null || tmp.getScore() > best.getScore()) {
-					best = tmp;
-					choices.clear();
-				}
-				if (tmp.getScore() == best.getScore()) {
-					//We add some salt by considering equal moves randomly
-					choices.add(new MinMaxSol(best.getScore(), m));
-				}
+			moves.addAll(MovesChecker.possibleMoves(cb, p.getPoint()));
+		}
+		for(MoveInfo m : moves){
+			//TODO: make methods to update boards without checks
+			Piece[][] board = cb.getBoard();
+			Piece p = cb.getSquare(m.getFrom());
+			Piece hold = cb.getSquare(m.getTo());
+			// Move piece
+			p.setPoint(m.getTo());
+			board[m.getTo().getX()][m.getTo().getY()] = p;
+			board[m.getFrom().getX()][m.getFrom().getY()] = null;
+			// NegaMax alpha-beta pruning recursion
+			// Upper bound is current lower bound and vice-versa
+			MinMaxSol tmp = bestMoveNMab(cb, !color, depth - 1, -beta, -alpha);
+			tmp.setScore(-tmp.getScore());
+			//Place pieces back
+			p.setPoint(m.getFrom());
+			board[m.getFrom().getX()][m.getFrom().getY()] = p;
+			board[m.getTo().getX()][m.getTo().getY()] = hold;
+			// If move is better 
+			if(best == null || tmp.getScore() > best.getScore()) {
+				best = tmp;
+				choices.clear();
+			}
+			if (tmp.getScore() == best.getScore()) {
+				//We add some salt by considering equal moves randomly
+				choices.add(new MinMaxSol(best.getScore(), m));
+			}
+			
+			// Update alpha
+			alpha = Math.max(alpha, tmp.getScore());
+			
+			// Alpha-beta check
+			if(alpha >= beta) {
+				// We found a move that's better than the best one in another
+				break;
 			}
 		}
 		// If no moves are available, current player has lost / draw
