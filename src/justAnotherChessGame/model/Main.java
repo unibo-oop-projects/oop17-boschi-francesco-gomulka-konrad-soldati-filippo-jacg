@@ -13,16 +13,15 @@ import justAnotherChessGame.view.ScreenController;
 public class Main extends Application {
     private static Stage mainStage;    
 	@Override
-	public void start(final Stage stage) throws IOException {
-	    Stage primaryStage;
-	    primaryStage = stage;
+	public void start(final Stage primaryStage) throws IOException {
 	    final Pane pane = (Pane)MainView.createContent();
 	    final Scene scene = new Scene(pane);
 	    primaryStage.setTitle("JUST ANOTHER CHESS GAME");
 	    //controller creation
-	    ScreenController.getIstance(scene);
+	    
         //view add to the controller
-	    ScreenController.getIstance(scene).addScreen("MainMenu", pane);
+	    ScreenController.getIstance().addScreen("MainMenu", pane);
+	    ScreenController.getIstance().setScene(scene);
     	primaryStage.setMinHeight(490);
     	primaryStage.setMinWidth(490);
         primaryStage.setScene(scene);

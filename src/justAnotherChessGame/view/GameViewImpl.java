@@ -193,8 +193,8 @@ public class GameViewImpl implements GameView{
         menu = new GameMenuContainer(save, sound, back);
         s5.getChildren().add(menu);            
         //adding the scene to the controller and switching to it
-        ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
-        ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");       
+        ScreenController.getIstance().addScreen("ChessBoard", chess );
+        ScreenController.getIstance().activate("ChessBoard");       
         resize();
         changeTimerState();
     }

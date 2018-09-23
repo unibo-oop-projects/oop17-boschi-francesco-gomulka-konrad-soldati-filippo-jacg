@@ -39,7 +39,7 @@ public class MainView {
     private static ImageView img;
     private static MediaPlayer player;
 
-    public static Parent createContent() {
+    public static Pane createContent() {
         //creating audioPlayer
         final String musicFile = "res/audio/MenuAudio.wav";
         final Media sound = new Media(new File(musicFile).toURI().toString());        

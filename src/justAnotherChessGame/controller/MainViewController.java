@@ -13,6 +13,8 @@ import justAnotherChessGame.model.GameModel;
 
 public class MainViewController {
 
+
+	
     public static void createNewGame() {
         LocalPlayer white = new LocalPlayer(true);
         LocalPlayer black = new LocalPlayer(false);
