@@ -1,91 +1,64 @@
 package justAnotherChessGame.view;
 
-
-import javafx.scene.control.Button;
-import javafx.scene.image.ImageView;
-import justAnotherChessGame.controller.PieceImgController;
-import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.util.ImageGenerator;
-import justAnotherChessGame.util.Point;
 
-public class BoxView extends Button {
-    private Piece piece;
-    private int x;
-    private int y;
-    private ImageView img = null;
-    private static double size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
+/**
+ * Interface used to draw and manage every box of the chessboard.
+ */
+public interface BoxView {
 
-    public BoxView(final boolean color, final int x, final int y){
-        super();
-        this.x = x;
-        this.y = y;
-        this.piece = null;
-        this.setStyle("-fx-background-radius: 0em;");
-        this.setPrefSize(size / 16, size / 16);
-        if (color) {
-            this.getStyleClass().add("whiteButton");
-        }
-        else {
-            this.getStyleClass().add("blackButton");
-        }   
-    }
-
-
-    public boolean hasPiece() {
-        return this.piece!=null;
-    }
-
-    public Piece getPiece(){
-        return this.piece;
-    }
-
-    public void reachableBox() {
-        this.getStyleClass().add("reachableSpace");
-    }
-
-    public void notReachableBox() {
-        this.getStyleClass().remove("reachableSpace");
-    }
-
-    public void selectBox() {
-        this.getStyleClass().add("selectedSpace");
-    }
-
-    public void deselectBox() {
-        this.getStyleClass().remove("selectedSpace");
-    }
-
-    public void drawPiece(final Piece piece) {
-        this.piece = piece;
-        if (this.piece != null) {
-            img = ImageGenerator.generateImage(PieceImgController.getImage(piece));
-            img.setPreserveRatio(true);
-            this.setGraphic(img);
-            this.piece.setPoint(new Point(x, y));
-        }
-        else {
-            img = new ImageView();
-            this.setGraphic(img);
-        }
-        resize();
-    }
-
-    public  void resize() {
-        size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
-        if(img != null) {
-            img.setFitWidth(size * 0.5 / 10);
-            img.setFitHeight(size * 0.5 / 10);
-        }
-    }
-
-    public int getX() {
-        return x;
-    }
-
-    public int getY() {
-        return y;
-    }
-
-
+    /**
+     * Function used to know if a box contains or not a piece.
+     * @return: True if the boxs contains a piece, false otherwise.
+     */
+    public boolean hasPiece();
+    
+    /**
+     * Function used to get the piece contained in the box.
+     * @return
+     */
+    public Piece getPiece();
+    
+    /**
+     * Function used to apply the reachable CSS to the box and mark it as reachable.
+     */
+    public void reachableBox();
+    
+    /**
+     * Function used to remove the reachable CSS to the box and mark it as not reachable.
+     */
+    public void notReachableBox();
+    
+    /**
+     * Function used to apply the select CSS to the box and mark it as selected.
+     */
+    public void selectBox();
+    
+    /**
+     * Function used to remove the CSS to the box and mark it as not selected.
+     */
+    public void deselectBox();
+    
+    /**
+     * Function used to draw a piece in the box.
+     * @param piece: The piece to draw.
+     */
+    public void drawPiece(final Piece piece);
+    
+    /**
+     * Function used to resize the box when the view size changes.
+     */
+    public void resize();
+    
+    /**
+     * Function used to get the first coordinate of the box.
+     * @return: The first coordinate of the box.
+     */
+    public int getX();
+    
+    /**
+     * Function used to get the second coordinate of the box.
+     * @return: The second coordinate of the box.
+     */
+    public int getY();
 }

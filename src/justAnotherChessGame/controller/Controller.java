@@ -3,7 +3,7 @@ package justAnotherChessGame.controller;
 import java.io.File;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.view.BoxView;
+import justAnotherChessGame.view.BoxViewImpl;
 
 /**
  * Interface used to create the controller: the entity used to communicate between localPlayer and view.
@@ -51,7 +51,7 @@ public interface Controller {
      * Function used to get the clicked space
      * @return: The last clicked space.
      */
-    public BoxView getClickedSpace();
+    public BoxViewImpl getClickedSpace();
 
     /**
      * Function used to notify a move when is performed to the view.
