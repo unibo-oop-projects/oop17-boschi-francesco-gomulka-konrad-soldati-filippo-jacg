@@ -11,27 +11,27 @@ import javafx.scene.layout.Pane;
 public final class ScreenController {
 
     private static ScreenController istance;
-    private final HashMap<String, Pane> screenMap = new HashMap<>();
-    private final Scene main;
+    private final HashMap<String, Pane> screenMap;
+    private Scene main;
 
     /**
-     * Private constructor because this class is a singletone.
+     * Private constructor because this class is a singleton.
      * @param main
      */
-    private ScreenController(final Scene main) {
-        this.main = main;
-        this.main.getStylesheets().add("justAnotherChessGame/view/style.css");
+    private ScreenController() {
+    	screenMap = new HashMap<>();    	
     }
     
-    public static ScreenController getIstance(final Scene scene) {
+    public static ScreenController getIstance() {
         if(istance == null) {
-            istance = new ScreenController(scene);
+            istance = new ScreenController();
         }
         return istance;
     }
-
-    public static ScreenController getIstance() {
-        return getIstance(new Scene(new BorderPane()));
+    
+    public void setScene(Scene scene) {
+    	main = scene;
+    	this.main.getStylesheets().add("justAnotherChessGame/view/style.css");
     }
 
     public void resizeScreen(final double width, final double height) {

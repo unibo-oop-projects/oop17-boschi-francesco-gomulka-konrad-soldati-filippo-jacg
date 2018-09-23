@@ -1,7 +1,7 @@
 package justAnotherChessGame.view;
 
 
-import justAnotherChessGame.controller.MainViewController;
+import justAnotherChessGame.controller.MainMenuControllerImpl;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.util.ImageGenerator;
 import java.io.File;
@@ -20,26 +20,76 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class MainView {
-    
-    private static Pane root = null;
-    private static Title title = new Title("J-A-C-G");
-    private static MainMenuLine normalMode;
-    private static MainMenuLine newGame;
-    private static MainMenuLine blitzMode;
-    private static MainMenuLine challengeMode;
-    private static MainMenuLine loadGame;
-    private static MainMenuLine exit;
-    private static MainMenuLine duoLocal;
-    private static MainMenuLine online;
-    private static MainMenuLine singlePlayer;
-    private static MainMenuContainer hiddenBox;
-    private static MainMenuContainer hiddenBox2;
-    private static MainMenuContainer vbox;
-    private static ImageView img;
-    private static MediaPlayer player;
+/**
+ * Class used to create the menu view.
+ */
+public class MainMenuViewImpl {
 
-    public static Parent createContent() {
+    //Graphic components needed to resize
+    private Pane root = null;
+    private Title title = new Title("J-A-C-G");
+    private MainMenuLine normalMode;
+    private MainMenuLine newGame;
+    private MainMenuLine blitzMode;
+    private MainMenuLine challengeMode;
+    private MainMenuLine loadGame;
+    private MainMenuLine exit;
+    private MainMenuLine duoLocal;
+    private MainMenuLine online;
+    private MainMenuLine singlePlayer;
+    private MainMenuContainer hiddenBox;
+    private MainMenuContainer hiddenBox2;
+    private MainMenuContainer vbox;
+    private ImageView img;
+    
+    //Audio player and controller to interact with the view
+    private MediaPlayer player;
+    private MainMenuControllerImpl controller;
+    
+    /**
+     * Class controller.
+     * @param ctrl: the controller used to interact with the class.
+     */
+    public MainMenuViewImpl(MainMenuControllerImpl ctrl) {
+        controller = ctrl;
+    }
+
+    /**
+     * Function used to hide both hidden menu after they are shown.
+     * @param node: The node which containing the menu.
+     * @param choice: A boolean used to determine which menu must be hidden.
+     */
+    private void removeMenu(ObservableList<Node> node, boolean choice) {
+        if(choice == true) {
+            node.remove(hiddenBox);
+        } else {
+            node.remove(hiddenBox2);
+        }
+    }
+
+    /**
+     * Function used to generate the file picker when LoadGame button is clicked.
+     * @param stage: The stage where the new window will be shown.
+     */
+    private void generateFileChooser(Stage stage) {
+        FileChooser fileChooser = new FileChooser();
+
+        //Set extension filter
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
+        fileChooser.getExtensionFilters().add(extFilter);
+
+        //Show save file dialog
+        File file = fileChooser.showOpenDialog(stage);
+
+        if(file != null){
+            player.stop();
+            controller.loadGame(file);
+        } else {
+            player.play();
+        }
+    }
+    
+    public Pane createContent() {
         //creating audioPlayer
         final String musicFile = "res/audio/MenuAudio.wav";
         final Media sound = new Media(new File(musicFile).toURI().toString());        
@@ -56,7 +106,7 @@ public class MainView {
         img = ImageGenerator.generateImage("bg.jpg");     
         root.getChildren().add(img);
         //////MENU LINES OF HIDDEN MENUS
-       
+
         normalMode = new MainMenuLine("NORMAL", false);
         normalMode.setOnMousePressed(e -> {
             if (!root.getChildren().contains(hiddenBox2) && root.getScene() != null) {
@@ -67,10 +117,10 @@ public class MainView {
         challengeMode = new MainMenuLine("CHALL", false);     
         duoLocal = new MainMenuLine("DUO LOCAL", false);
         duoLocal.setOnMousePressed(e->{
-        	player.stop();
-        	removeMenu(root.getChildren(), true);
-        	removeMenu(root.getChildren(), false);        	
-        	MainViewController.createNewGame();
+            player.stop();
+            removeMenu(root.getChildren(), true);
+            removeMenu(root.getChildren(), false);              
+            controller.createNewGame();
         });
         online = new MainMenuLine("ONLINE", false);
         online.setOnMousePressed(e->{
@@ -78,13 +128,13 @@ public class MainView {
         });
         singlePlayer = new MainMenuLine("SOLO", false);
         singlePlayer.setOnMousePressed(e->{
-        	player.stop();
-        	removeMenu(root.getChildren(), true);
-        	removeMenu(root.getChildren(), false);        	
-        	MainViewController.createNewAIGame();
+            player.stop();
+            removeMenu(root.getChildren(), true);
+            removeMenu(root.getChildren(), false);              
+            controller.createNewAIGame();
         });
         ////END MENU LINES OF HIDDEN MENUS
-        
+
         //Create both hidden menus
         hiddenBox = new MainMenuContainer(2, normalMode, blitzMode, challengeMode);
         hiddenBox2 = new MainMenuContainer(3, singlePlayer, duoLocal, online);
@@ -110,8 +160,7 @@ public class MainView {
         return root;
     }
 
-
-    public static void resize() {
+    public void resize() {
         //resizing and moving title
         title.resize();
         //resizing background
@@ -135,43 +184,6 @@ public class MainView {
         duoLocal.resize();
         singlePlayer.resize();
         online.resize();
-
-
-    }
-
-    /**
-     * Function used to hide both hidden menu after they are shown.
-     * @param node: The node which containing the menu.
-     * @param choice: A boolean used to determine which menu must be hidden.
-     */
-    private static void removeMenu(ObservableList<Node> node, boolean choice) {
-        if(choice == true) {
-            node.remove(hiddenBox);
-        } else {
-            node.remove(hiddenBox2);
-        }
-    }
-
-    /**
-     * Function used to generate the file picker when LoadGame button is clicked.
-     * @param stage: The stage where the new window will be shown.
-     */
-    private static void generateFileChooser(Stage stage) {
-        FileChooser fileChooser = new FileChooser();
-
-        //Set extension filter
-        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
-        fileChooser.getExtensionFilters().add(extFilter);
-
-        //Show save file dialog
-        File file = fileChooser.showOpenDialog(stage);
-
-        if(file != null){
-            player.stop();
-            MainViewController.loadGame(file);
-        } else {
-            player.play();
-        }
     }
 
     /**
@@ -194,7 +206,7 @@ public class MainView {
             setAlignment(Pos.CENTER);
             getChildren().addAll(bg, text);
         }
-        
+
         public void resize( ) {
             double width = Main.getStageWidth();
             this.setTranslateX(Main.getStageWidth() * 0.10);

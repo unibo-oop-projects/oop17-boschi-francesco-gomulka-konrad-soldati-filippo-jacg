@@ -3,7 +3,8 @@ package justAnotherChessGame.controller;
 import java.io.File;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.view.BoxView;
+import justAnotherChessGame.view.BoxViewImpl;
+import justAnotherChessGame.util.GameResult;
 
 /**
  * Interface used to create the controller: the entity used to communicate between localPlayer and view.
@@ -17,14 +18,14 @@ public interface Controller {
     public void logClicked(int index);
 
     /**
-     * Function used to manage the click on a cell of the chessboard.
+     * Function used to manage the click on a chessboard cell.
      * @param x: The first coordinate of the cell clicked.
      * @param y: The second coordinate of the cell clicked.
      */
     public void onSpaceClicked(int x, int y);
 
     /**
-     * Function used to set all the reachable boxes as unreachable, updating the list and their Css.
+     * Function used to set all the reachable boxes as unreachable, updating the list and their CSS.
      */
     public void deselect();
 
@@ -51,13 +52,18 @@ public interface Controller {
      * Function used to get the clicked space
      * @return: The last clicked space.
      */
-    public BoxView getClickedSpace();
+    public BoxViewImpl getClickedSpace();
 
     /**
-     * Function used to notify a move when is performed to the view.
+     * Function that notifies about a move being done, in order to update the view accordingly.
      * @param m: The move performed.
      */
     public void notifyMove(MoveInfo m);
+    
+    /*
+     * Function that notifies
+     */
+    public void notifyGameEnd(GameResult result);
 
     /**
      * Function used to know if the game has been saved  afer the last move performed.

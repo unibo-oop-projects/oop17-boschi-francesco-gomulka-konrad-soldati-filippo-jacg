@@ -1,11 +1,8 @@
 package justAnotherChessGame.model;
 
-import java.io.Serializable;
 import justAnotherChessGame.util.Point;
 
-public class MoveInfo implements Serializable
-{
-    private static final long serialVersionUID = 1L;
+public class MoveInfo {
     private Point from, to;
     private Class<? extends Piece> promotedPiece = null;
     //TODO: embed moved Pieces. This is import for both Moves reversing and move displaying...
@@ -14,23 +11,25 @@ public class MoveInfo implements Serializable
         this.from = from;
         this.to = to;
     }
+    
+    public MoveInfo(Point from, Point to, Class<? extends Piece> promotion) {
+        this(from, to);
+        promotedPiece = promotion;
+    }    
+
     public void setPromotion(Class<? extends Piece> type) {
-    	// TODO: throw if setting a non null move?
-    	if(promotedPiece != null) {
-    		return;
-    	}
-    	promotedPiece = type;
+        // TODO: throw if setting a non null move?
+        if(promotedPiece != null) {
+            return;
+        }
+        promotedPiece = type;
     }
+    
     public Class<? extends Piece> getPromotion(){
         return promotedPiece;
     }
 
-    public MoveInfo(Point from, Point to, Class<? extends Piece> promotion) {
-        this(from, to);
-        promotedPiece = promotion;
-    }
-    
-	public String toString(){
+    public String toString(){
         return (getCharLabel(from.getX()+1) + (from.getY()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 
     }
 

@@ -124,7 +124,7 @@ public class TakenListViewImpl implements TakenListView {
                     setText(null);
                 } else {
                     ImageView img = ImageGenerator.generateImage(PieceImgController.getTinyImage(move.getPiece()));
-                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * GameView.CHESSBOARD_PROPORTION / GameView.ROW_LENGTH;
+                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * GameViewImpl.CHESSBOARD_PROPORTION / GameViewImpl.ROW_LENGTH;
                     img.setFitHeight(dim);
                     img.setFitWidth(dim);
                     img.setPreserveRatio(true);
@@ -200,7 +200,7 @@ public class TakenListViewImpl implements TakenListView {
                     setText(null);
                 } else {
                     imageView = ImageGenerator.generateImage(piece.getImage() + TakenListViewImpl.FORMAT);
-                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * TakenListViewImpl.LIST_PIECE_PROP / GameView.ROW_LENGTH;
+                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * TakenListViewImpl.LIST_PIECE_PROP / GameViewImpl.ROW_LENGTH;
                     imageView.setFitHeight(dim);
                     imageView.setFitWidth(dim);
                     imageView.setPreserveRatio(true);

@@ -50,7 +50,7 @@ public class CheckMateViewImpl implements CheckMateView {
         stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
             @Override
             public void handle(WindowEvent event) {
-                ScreenController.getIstance(new Scene(new BorderPane())).activate("MainMenu");
+                ScreenController.getIstance().activate("MainMenu");
                 //TODO: to end the game locally, we comunicate to the controller, not to the model
                 //Game.endGame();
             }
