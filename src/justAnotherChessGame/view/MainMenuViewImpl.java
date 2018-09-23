@@ -1,7 +1,7 @@
 package justAnotherChessGame.view;
 
 
-import justAnotherChessGame.controller.MainViewController;
+import justAnotherChessGame.controller.MainMenuControllerImpl;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.util.ImageGenerator;
 import java.io.File;
@@ -20,129 +20,38 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class MainView {
+/**
+ * Class used to create the menu view.
+ */
+public class MainMenuViewImpl {
+
+    //Graphic components needed to resize
+    private Pane root = null;
+    private Title title = new Title("J-A-C-G");
+    private MainMenuLine normalMode;
+    private MainMenuLine newGame;
+    private MainMenuLine blitzMode;
+    private MainMenuLine challengeMode;
+    private MainMenuLine loadGame;
+    private MainMenuLine exit;
+    private MainMenuLine duoLocal;
+    private MainMenuLine online;
+    private MainMenuLine singlePlayer;
+    private MainMenuContainer hiddenBox;
+    private MainMenuContainer hiddenBox2;
+    private MainMenuContainer vbox;
+    private ImageView img;
     
-    private static Pane root = null;
-    private static Title title = new Title("J-A-C-G");
-    private static MainMenuLine normalMode;
-    private static MainMenuLine newGame;
-    private static MainMenuLine blitzMode;
-    private static MainMenuLine challengeMode;
-    private static MainMenuLine loadGame;
-    private static MainMenuLine exit;
-    private static MainMenuLine duoLocal;
-    private static MainMenuLine online;
-    private static MainMenuLine singlePlayer;
-    private static MainMenuContainer hiddenBox;
-    private static MainMenuContainer hiddenBox2;
-    private static MainMenuContainer vbox;
-    private static ImageView img;
-    private static MediaPlayer player;
-
-    private MainViewController controller;
+    //Audio player and controller to interact with the view
+    private MediaPlayer player;
+    private MainMenuControllerImpl controller;
     
-    public MainView(MainViewController ctrl) {
-    	controller = ctrl;
-    }
-    
-    public Pane createContent() {
-        //creating audioPlayer
-        final String musicFile = "res/audio/MenuAudio.wav";
-        final Media sound = new Media(new File(musicFile).toURI().toString());        
-        player = new MediaPlayer(sound);
-        player.play();
-        player.setOnEndOfMedia(new Runnable() {
-            public void run() {
-                player.seek(Duration.ZERO);
-            }
-        });
-        //create the root of the view
-        root = new Pane();
-        root.setId("rootPane");
-        img = ImageGenerator.generateImage("bg.jpg");     
-        root.getChildren().add(img);
-        //////MENU LINES OF HIDDEN MENUS
-       
-        normalMode = new MainMenuLine("NORMAL", false);
-        normalMode.setOnMousePressed(e -> {
-            if (!root.getChildren().contains(hiddenBox2) && root.getScene() != null) {
-                root.getChildren().add(hiddenBox2);
-            }
-        });
-        blitzMode = new MainMenuLine("BLITZ", false);
-        challengeMode = new MainMenuLine("CHALL", false);     
-        duoLocal = new MainMenuLine("DUO LOCAL", false);
-        duoLocal.setOnMousePressed(e->{
-        	player.stop();
-        	removeMenu(root.getChildren(), true);
-        	removeMenu(root.getChildren(), false);        	
-        	controller.createNewGame();
-        });
-        online = new MainMenuLine("ONLINE", false);
-        online.setOnMousePressed(e->{
-            //TODO:CREATE ONLINE GAME
-        });
-        singlePlayer = new MainMenuLine("SOLO", false);
-        singlePlayer.setOnMousePressed(e->{
-        	player.stop();
-        	removeMenu(root.getChildren(), true);
-        	removeMenu(root.getChildren(), false);        	
-        	controller.createNewGame();
-        });
-        ////END MENU LINES OF HIDDEN MENUS
-        
-        //Create both hidden menus
-        hiddenBox = new MainMenuContainer(2, normalMode, blitzMode, challengeMode);
-        hiddenBox2 = new MainMenuContainer(3, singlePlayer, duoLocal, online);
-        // creating the main menu of the view
-        newGame = new MainMenuLine("NEW GAME", true);
-        newGame.setOnMouseClicked(e -> {
-            if (!root.getChildren().contains(hiddenBox) && root.getScene() != null) {
-                root.getChildren().add(hiddenBox);
-            }
-        });
-        loadGame = new MainMenuLine("LOAD GAME", true);
-        loadGame.setOnMouseClicked(e -> {
-            if (root.getChildren().contains(hiddenBox) && root.getScene() != null) {
-                root.getChildren().remove(hiddenBox);
-            }
-            player.pause();
-            generateFileChooser(Main.getStage());
-        });
-        exit = new MainMenuLine("EXIT", true);
-        exit.setOnMouseClicked(e -> System.exit(0));
-        vbox = new MainMenuContainer(1, newGame, loadGame, exit);     
-        root.getChildren().addAll(title, vbox);
-        return root;
-    }
-
-
-    public static void resize() {
-        //resizing and moving title
-        title.resize();
-        //resizing background
-        img.setFitHeight(Main.getStageHeight());
-        img.setFitWidth(Main.getStageWidth());
-        //resizing menu container
-        vbox.resize();
-        if(hiddenBox != null) {
-            hiddenBox.resize();
-        }
-        if(hiddenBox2 != null) {
-            hiddenBox2.resize();
-        }
-        //resizing items
-        normalMode.resize();
-        newGame.resize();
-        blitzMode.resize();
-        challengeMode.resize();
-        loadGame.resize();
-        exit.resize();
-        duoLocal.resize();
-        singlePlayer.resize();
-        online.resize();
-
-
+    /**
+     * Class controller.
+     * @param ctrl: the controller used to interact with the class.
+     */
+    public MainMenuViewImpl(MainMenuControllerImpl ctrl) {
+        controller = ctrl;
     }
 
     /**
@@ -150,7 +59,7 @@ public class MainView {
      * @param node: The node which containing the menu.
      * @param choice: A boolean used to determine which menu must be hidden.
      */
-    private static void removeMenu(ObservableList<Node> node, boolean choice) {
+    private void removeMenu(ObservableList<Node> node, boolean choice) {
         if(choice == true) {
             node.remove(hiddenBox);
         } else {
@@ -179,6 +88,103 @@ public class MainView {
             player.play();
         }
     }
+    
+    public Pane createContent() {
+        //creating audioPlayer
+        final String musicFile = "res/audio/MenuAudio.wav";
+        final Media sound = new Media(new File(musicFile).toURI().toString());        
+        player = new MediaPlayer(sound);
+        player.play();
+        player.setOnEndOfMedia(new Runnable() {
+            public void run() {
+                player.seek(Duration.ZERO);
+            }
+        });
+        //create the root of the view
+        root = new Pane();
+        root.setId("rootPane");
+        img = ImageGenerator.generateImage("bg.jpg");     
+        root.getChildren().add(img);
+        //////MENU LINES OF HIDDEN MENUS
+
+        normalMode = new MainMenuLine("NORMAL", false);
+        normalMode.setOnMousePressed(e -> {
+            if (!root.getChildren().contains(hiddenBox2) && root.getScene() != null) {
+                root.getChildren().add(hiddenBox2);
+            }
+        });
+        blitzMode = new MainMenuLine("BLITZ", false);
+        challengeMode = new MainMenuLine("CHALL", false);     
+        duoLocal = new MainMenuLine("DUO LOCAL", false);
+        duoLocal.setOnMousePressed(e->{
+            player.stop();
+            removeMenu(root.getChildren(), true);
+            removeMenu(root.getChildren(), false);              
+            controller.createNewGame();
+        });
+        online = new MainMenuLine("ONLINE", false);
+        online.setOnMousePressed(e->{
+            //TODO:CREATE ONLINE GAME
+        });
+        singlePlayer = new MainMenuLine("SOLO", false);
+        singlePlayer.setOnMousePressed(e->{
+            player.stop();
+            removeMenu(root.getChildren(), true);
+            removeMenu(root.getChildren(), false);              
+            controller.createNewAIGame();
+        });
+        ////END MENU LINES OF HIDDEN MENUS
+
+        //Create both hidden menus
+        hiddenBox = new MainMenuContainer(2, normalMode, blitzMode, challengeMode);
+        hiddenBox2 = new MainMenuContainer(3, singlePlayer, duoLocal, online);
+        // creating the main menu of the view
+        newGame = new MainMenuLine("NEW GAME", true);
+        newGame.setOnMouseClicked(e -> {
+            if (!root.getChildren().contains(hiddenBox) && root.getScene() != null) {
+                root.getChildren().add(hiddenBox);
+            }
+        });
+        loadGame = new MainMenuLine("LOAD GAME", true);
+        loadGame.setOnMouseClicked(e -> {
+            if (root.getChildren().contains(hiddenBox) && root.getScene() != null) {
+                root.getChildren().remove(hiddenBox);
+            }
+            player.pause();
+            generateFileChooser(Main.getStage());
+        });
+        exit = new MainMenuLine("EXIT", true);
+        exit.setOnMouseClicked(e -> System.exit(0));
+        vbox = new MainMenuContainer(1, newGame, loadGame, exit);     
+        root.getChildren().addAll(title, vbox);
+        return root;
+    }
+
+    public void resize() {
+        //resizing and moving title
+        title.resize();
+        //resizing background
+        img.setFitHeight(Main.getStageHeight());
+        img.setFitWidth(Main.getStageWidth());
+        //resizing menu container
+        vbox.resize();
+        if(hiddenBox != null) {
+            hiddenBox.resize();
+        }
+        if(hiddenBox2 != null) {
+            hiddenBox2.resize();
+        }
+        //resizing items
+        normalMode.resize();
+        newGame.resize();
+        blitzMode.resize();
+        challengeMode.resize();
+        loadGame.resize();
+        exit.resize();
+        duoLocal.resize();
+        singlePlayer.resize();
+        online.resize();
+    }
 
     /**
      * Class used to create the title.    
@@ -200,7 +206,7 @@ public class MainView {
             setAlignment(Pos.CENTER);
             getChildren().addAll(bg, text);
         }
-        
+
         public void resize( ) {
             double width = Main.getStageWidth();
             this.setTranslateX(Main.getStageWidth() * 0.10);

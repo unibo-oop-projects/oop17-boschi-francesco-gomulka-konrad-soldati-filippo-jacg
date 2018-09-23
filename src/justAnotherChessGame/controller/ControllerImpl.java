@@ -16,7 +16,7 @@ import justAnotherChessGame.model.Player;
 import justAnotherChessGame.model.LocalPlayer;
 
 /**
- * Class used as interface between LocalPlayer and View.
+ * This class is interposed between local player and game view, and it's able to manage all the interactions between user and the game.
  */
 public final class ControllerImpl implements Controller {
 

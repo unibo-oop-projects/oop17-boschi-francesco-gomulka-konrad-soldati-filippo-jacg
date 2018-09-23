@@ -17,14 +17,14 @@ public interface Controller {
     public void logClicked(int index);
 
     /**
-     * Function used to manage the click on a cell of the chessboard.
+     * Function used to manage the click on a chessboard cell.
      * @param x: The first coordinate of the cell clicked.
      * @param y: The second coordinate of the cell clicked.
      */
     public void onSpaceClicked(int x, int y);
 
     /**
-     * Function used to set all the reachable boxes as unreachable, updating the list and their Css.
+     * Function used to set all the reachable boxes as unreachable, updating the list and their CSS.
      */
     public void deselect();
 

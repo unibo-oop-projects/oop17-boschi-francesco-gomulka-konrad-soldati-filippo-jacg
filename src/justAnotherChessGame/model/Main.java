@@ -6,65 +6,64 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import justAnotherChessGame.controller.ControllerImpl;
-import justAnotherChessGame.controller.MainViewController;
+import justAnotherChessGame.controller.MainMenuControllerImpl;
 import justAnotherChessGame.util.ImageGenerator;
-import justAnotherChessGame.view.MainView;
 import justAnotherChessGame.view.ScreenController;
 
 public class Main extends Application {
     private static Stage mainStage;    
-	@Override
-	public void start(final Stage primaryStage) throws IOException {
-		
-		//keep track of the stage because will be used by other classes to get the size
+    @Override
+    public void start(final Stage primaryStage) throws IOException {
+
+        //keep track of the stage because will be used by other classes to get the size
         mainStage = primaryStage;
-        
+
         //Stage set up
         primaryStage.setTitle("JUST ANOTHER CHESS GAME");
         primaryStage.setMinHeight(490);
         primaryStage.setMinWidth(490);
         primaryStage.setResizable(true);
         ImageGenerator.iconGenerator(primaryStage, "Icon.png");
-		//create main view controller
-		MainViewController controller = new MainViewController(primaryStage);
+        //create main view controller
+        MainMenuControllerImpl controller = new MainMenuControllerImpl();
         Pane pane = controller.createMainMenuView();
         Scene scene = new Scene(pane);
-        
+
         primaryStage.setScene(scene);
-		ScreenController.getIstance().setScene(scene);
-		ScreenController.getIstance().addScreen("MainMenu", pane);
-		ScreenController.getIstance().activate("MainMenu");
-	    
-	    //Resize event manage
+        ScreenController.getIstance().setScene(scene);
+        ScreenController.getIstance().addScreen("MainMenu", pane);
+        ScreenController.getIstance().activate("MainMenu");
+
+        //Resize event manage
         mainStage.widthProperty().addListener((obs, oldVal, newVal) -> {
             if(ControllerImpl.view != null) {
                 ControllerImpl.view.resize();
             }
-            MainView.resize();
+            controller.resize();
         });
         mainStage.heightProperty().addListener((obs, oldVal, newVal) -> {
             if(ControllerImpl.view != null) {
                 ControllerImpl.view.resize();
             }
-            MainView.resize();
+            controller.resize();
         });      
         primaryStage.show();
-	}
-	
-	public static double getStageWidth() {
-		return mainStage.getWidth();
-	}
-	
-	public static double getStageHeight() {
-		return mainStage.getHeight();
-	}
-	
-	public static Stage getStage() {
-	    return mainStage;
-	}
-		
-		
-	public static void main(final String[] args) {
-		launch(args);
-	}
+    }
+
+    public static double getStageWidth() {
+        return mainStage.getWidth();
+    }
+
+    public static double getStageHeight() {
+        return mainStage.getHeight();
+    }
+
+    public static Stage getStage() {
+        return mainStage;
+    }
+
+
+    public static void main(final String[] args) {
+        launch(args);
+    }
 }
