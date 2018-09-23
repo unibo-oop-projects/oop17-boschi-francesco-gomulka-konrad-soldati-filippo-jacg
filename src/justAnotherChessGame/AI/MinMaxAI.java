@@ -113,7 +113,7 @@ public class MinMaxAI {
 			// Alpha-beta check
 			if(alpha >= beta) {
 				// We found a move that's better than the best one in another
-				break;
+				// break;
 			}
 		}
 		// If no moves are available, current player has lost / draw
@@ -136,19 +136,93 @@ public class MinMaxAI {
 		}
 		return score;
 	}
+	//TODO: move to another class ?
+	private static double[][] kingPositions = {
+		{2, 2, -1, -2, -3, -3, -3, -3},
+		{3, 2, -2, -3, -4, -4, -4, -4},
+		{1, 0, -2, -3, -4, -4, -4, -4},
+		{0, 0, -2, -4, -5, -5, -5, -5},
+		{0, 0, -2, -4, -5, -5, -5, -5},
+		{1, 0, -2, -3, -4, -4, -4, -4},
+		{3, 2, -2, -3, -4, -4, -4, -4},
+		{2, 2, -1, -2, -3, -3, -3, -3}
+	};
+
+	private static double[][] queenPositions = {
+		{-2, -1, -1, 0, -0.5, -1, -1, -2},
+		{-1, 0, 0.5, 0, 0, 0, 0, -1},
+		{-1, 0.5, 0.5, 0.5, 0.5, 0.5, 0, 1},
+		{-0.5, 0, 0.5, 0.5, 0.5, 0.5, 0, -0.5},
+		{-0.5, 0, 0.5, 0.5, 0.5, 0.5, 0, -0.5},
+		{-1, 0, 0.5, 0.5, 0.5, 0.5, 0, -1},
+		{-1, 0, 0, 0, 0, 0, 0, -1},
+		{-2, -1, -1, -0.5, -0.5, -1, -1, -2}
+	};
+
+	private static double[][] rookPositions = {
+		{0, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0},
+		{0, 0, 0, 0, 0, 0, 1, 0},
+		{0, 0, 0, 0, 0, 0, 1, 0},
+		{0.5, 0, 0, 0, 0, 0, 1, 0},
+		{0.5, 0, 0, 0, 0, 0, 1, 0},
+		{0, 0, 0, 0, 0, 0, 1, 0},
+		{0, 0, 0, 0, 0, 0, 1, 0},
+		{0, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0}
+	};
+
+	private static double[][] bishopPositions = {
+		{-2, -1, -1, -1, -1, -1, -1, -2},
+		{-1, 0.5, 1, 0, 0.5, 0, 0, -1},
+		{-1, 0, 1, 1, 0.5, 0.5, 0, -1},
+		{-1, 0, 1, 1, 1, 1, 0, -1},
+		{-1, 0, 1, 1, 1, 1, 0, -1},
+		{-1, 0, 1, 1, 0.5, 0.5, 0, -1},
+		{-1, 0.5, 1, 0, 0.5, 0, 0, -1},
+		{-2, -1, -1, -1, -1, -1, -1, -2}
+	};
+
+	private static double[][] knightPositions = {
+		{-5, -4, -3, -3, -3, -3, -4, -5},
+		{-4, -2, 0.5, 0, 0.5, 0, -2, -4},
+		{-3, 0, 1, 1.5, 1.5, 1, 0, -3},
+		{-3, 0.5, 1.5, 2, 2, 1.5, 0, -3},
+		{-3, 0.5, 1.5, 2, 2, 1.5, 0, -3},
+		{-3, 0, 1, 1.5, 1.5, 1, 0, -3},
+		{-4, -2, 0.5, 0, 0.5, 0, -2, -4},
+		{-5, -4, -3, -3, -3, -3, -4, -5}
+	};
+
+	private static double[][] pawnPositions = {
+		{0, 0.5, 0.5, 0, 0.5, 1, 5, 0},
+		{0, 1, -0.5, 0, 0.5, 1, 5, 0},
+		{0, 1, -1, 0, 1, 2, 5, 0},
+		{0, -2, 0, 2, 2.5, 3, 5, 0},
+		{0, -2, 0, 2, 2.5, 3, 5, 0},
+		{0, 1, -1, 0, 1, 2, 5, 0},
+		{0, 1, -0.5, 0, 0.5, 1, 5, 0},
+		{0, 0.5, 0.5, 0, 0.5, 1, 5, 0}
+	};
 	
 	//TODO: make fancier?
 	private static double valueOf(Piece p) {
+		int x = p.getX();
+		int y = p.getY();
+		// Flip y for black piece evaluation
+		if(p.isWhite() == false) {
+			y = 7 - y;
+		}
 		if(p instanceof Pawn) {
-			return 10;
-		} else if(p instanceof Bishop || p instanceof Knight) {
-			return 30;
+			return 10 +  pawnPositions[x][y];
+		} else if(p instanceof Bishop) {
+			return 30 +  bishopPositions[x][y];
+		}else if(p instanceof Knight) {
+			return 30 +  knightPositions[x][y];
 		} else if(p instanceof Rook) {
-			return 50;
+			return 50 +  rookPositions[x][y];
 		} else if(p instanceof Queen) {
-			return 100;
+			return 100 +  queenPositions[x][y];
 		} else if(p instanceof King) {
-			return 1000;
+			return 1000 +  kingPositions[x][y];
 		} else {
 			return 0;
 			//TODO: throw NotImplementedException();

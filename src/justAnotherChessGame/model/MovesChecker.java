@@ -53,17 +53,17 @@ public class MovesChecker {
             	temp = chessboard.getSquare(reach);
             	// If we meet a Piece a collision
             	if(temp != null) {
-            		// If we meet a piece of the same color, we just stop
-            		if(temp.getColor() == piece.getColor()) {
-            			break;
-            		}
                     // If it's a pawn and we are not moving diagonally, we stop
                     if(piece instanceof Pawn && piece.canEatTo(reach) == false) {
                     	// TODO: why just don't stretch move_up/down by a factor of 2?
-                    	// WHen moving vertically and we have a collision, we need to avoid the next check
+                    	// When moving vertically and we have a collision, we need to avoid the next check
                     	if(m.getX() == 0) {
                     		break MoveLoop;
                     	}
+                    	break;
+                    }
+                    // If we meet a piece of the same color, we just stop
+                    if(temp.getColor() == piece.getColor()) {
                     	break;
                     }
                     // We add the move only if legal
