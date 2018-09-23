@@ -3,7 +3,6 @@ package justAnotherChessGame.model;
 import justAnotherChessGame.util.Point;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.IntStream;
 
 
 public class MovesChecker {      
@@ -87,12 +86,11 @@ public class MovesChecker {
     	}
     	
         if(piece instanceof King){
-            for(MoveInfo m : checkCastling(chessboard, (King)piece)) {
+            for(MoveInfo m : getCastlings(chessboard, (King)piece)) {
             	result.add(m);
             }
         }        
         return result;
-
     }
 
     //simulate the move locally to check the king
@@ -130,6 +128,23 @@ public class MovesChecker {
         }
         
         Piece p = localBoard[from.getX()][from.getY()];
+        //TODO: delegare a un'altra funzione
+        //Is this a castling?
+        if(p instanceof King) {
+        	Point gap = Point.subtract(move.getTo(),move.getFrom());
+        	if(gap.getY() == 0) {
+        		// Potentially a castling. is it a short or long one?
+        		if(gap.getX() == 2) {
+        			if(MovesChecker.canShortCastle(chessboard, (King)p)) {
+        				return true;
+        			}
+        		} else if(gap.getX() == -2) {
+        			if(MovesChecker.canLongCastle(chessboard, (King)p)) {
+        				return true;
+        			}
+        		}
+        	}
+        }
         //TODO: codice veramente brutto, almeno da commentare :(
         localBoard[to.getX()][to.getY()] = p;
         p.setPoint(to);
@@ -203,7 +218,7 @@ public class MovesChecker {
     }
 
     //TODO: fix the use of coordinates
-    public static List<MoveInfo> checkCastling(ChessboardModel chessboard, King king){
+    public static List<MoveInfo> getCastlings(ChessboardModel chessboard, King king){
     	List<MoveInfo> castlings = new ArrayList<MoveInfo>();
     	if(canShortCastle(chessboard, king)) {
     		castlings.add(new MoveInfo(king.getPoint(), new Point(king.getX()+2, king.getY())));
