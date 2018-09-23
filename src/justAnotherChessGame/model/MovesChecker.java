@@ -254,10 +254,8 @@ public class MovesChecker {
     public static boolean willPromote(Piece p, Point point) {
         // Only pawns promote
         if(p instanceof Pawn == false) {
-            System.out.println("no promotion buddy");
             return false;
         }
-        System.out.println((p.isWhite() && point.getY() == 7) || (p.isWhite() == false && point.getY() == 0));
         return (p.isWhite() && point.getY() == 7) || (p.isWhite() == false && point.getY() == 0);
     }
 }

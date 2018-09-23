@@ -14,6 +14,7 @@ import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Bishop;
 import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.Rook;
+import justAnotherChessGame.util.Point;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.King;
 import sun.reflect.generics.reflectiveObjects.NotImplementedException;
@@ -67,8 +68,17 @@ public class MinMaxAI {
 		for(MoveInfo m : moves){
 			//TODO: make methods to update boards without checks
 			Piece[][] board = cb.getBoard();
+			Point from = m.getFrom();
+			Point to = m.getTo();
 			Piece p = cb.getSquare(m.getFrom());
+			boolean promoted = false;
 			Piece hold = cb.getSquare(m.getTo());
+			// If move is a promotion
+			if(MovesChecker.willPromote(p, m.getTo())) {
+				p = new Queen(p.isWhite(), from.getX(), from.getY());
+				m.setPromotion(Queen.class);
+				promoted = true;
+			}
 			// Move piece
 			p.setPoint(m.getTo());
 			board[m.getTo().getX()][m.getTo().getY()] = p;
@@ -77,10 +87,16 @@ public class MinMaxAI {
 			// Upper bound is current lower bound and vice-versa
 			MinMaxSol tmp = bestMoveNMab(cb, !color, depth - 1, -beta, -alpha);
 			tmp.setScore(-tmp.getScore());
+			// Undo promotion
+			if(promoted) {
+				p = new Pawn(p.isWhite(), to.getX(), to.getY());
+			}
 			//Place pieces back
 			p.setPoint(m.getFrom());
 			board[m.getFrom().getX()][m.getFrom().getY()] = p;
 			board[m.getTo().getX()][m.getTo().getY()] = hold;
+			// Undo promotion
+			
 			// If move is better 
 			if(best == null || tmp.getScore() > best.getScore()) {
 				best = tmp;
