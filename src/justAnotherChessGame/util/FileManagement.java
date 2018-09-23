@@ -5,24 +5,23 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.jdom2.*;
 import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
-import javafx.application.Platform;
-import justAnotherChessGame.model.Bishop;
-import justAnotherChessGame.model.King;
-import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.MoveInfo;
-import justAnotherChessGame.model.Pawn;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.model.Queen;
-import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.util.Point;
 
+/**
+ * Class used to save and load information from a file.
+ */
 public class FileManagement {
 
+    /**
+     * Function used to save the game state on a file.
+     * @param file: The output file.
+     * @param moves: The list of moves which represent the game.
+     */
     public static void saveOnFile(File file, List<MoveInfo> moves){
         //TODO: uncomment and fix
         final Element root = new Element("Moves");
@@ -57,8 +56,12 @@ public class FileManagement {
             e.printStackTrace();
         }
     }
-
-
+    
+    /**
+     * Function used to load a game state from a file.
+     * @param xmlFile: The input file.
+     * @return: Return the list of moves which represent the game state.
+     */
     public static List<MoveInfo> loadFromFile(File xmlFile) {
         final SAXBuilder builder = new SAXBuilder();
         List<MoveInfo> result = new ArrayList<MoveInfo>();
@@ -79,7 +82,7 @@ public class FileManagement {
                 if(promotion.isEmpty()) {
                     move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY));
                 } else {
-                    move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY), generateClass(promotion));
+                    move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY), PieceUtility.generateClass(promotion));
                 }
                 result.add(move);
             }
@@ -87,73 +90,5 @@ public class FileManagement {
             System.out.println("Exception" + io.getMessage());
         }
         return result;
-    }
-
-    public static Piece generatePiece(final String name, final boolean color, final int x, final int y) {
-        Piece result = null;
-        switch(name) {
-        case "King":{
-            result = new King(color, x, y);
-            break;  
-        } 
-        case "Queen":{
-            result = new Queen(color, x, y);
-            break;  
-        } 
-        case "Bishop":{
-            result = new Bishop(color, x, y);
-            break;  
-        } 
-        case "Knight":{
-            result = new Knight(color, x, y);
-            break;  
-        } 
-        case "Rook":{
-            result = new Rook(color, x, y);
-            break;  
-        } 
-        case "Pawn":{
-            result = new Pawn(color, x, y);
-            break;  
-        }
-        default:{
-            Platform.exit();
-        }
-        }
-        return result;    
-    }
-
-    public static Class<? extends Piece> generateClass(final String name) {
-        Class<? extends Piece> result = null;
-        switch(name) {
-        case "King":{
-            result = King.class;
-            break;  
-        } 
-        case "Queen":{
-            result = Queen.class;
-            break;  
-        } 
-        case "Bishop":{
-            result = Bishop.class;
-            break;  
-        } 
-        case "Knight":{
-            result = Knight.class;
-            break;  
-        } 
-        case "Rook":{
-            result = Rook.class;
-            break;  
-        } 
-        case "Pawn":{
-            result = Pawn.class;
-            break;  
-        }
-        default:{
-            Platform.exit();
-        }
-        }
-        return result;    
     }
 }

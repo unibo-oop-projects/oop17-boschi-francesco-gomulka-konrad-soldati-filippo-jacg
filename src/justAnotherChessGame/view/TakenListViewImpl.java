@@ -16,12 +16,13 @@ import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import justAnotherChessGame.controller.ControllerImpl;
-import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.ImageGenerator;
+import justAnotherChessGame.util.PieceImageGenerator;
+import justAnotherChessGame.util.PieceUtility;
 import justAnotherChessGame.util.Point;
 
 /**
@@ -80,7 +81,7 @@ public class TakenListViewImpl implements TakenListView {
     public void addLog(Piece p, MoveInfo m) {
         logListComponents.add(0, new listMove(p, m));
         if(m.getPromotion() != null) {
-            Piece newP = FileManagement.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
+            Piece newP = PieceUtility.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
             logListComponents.add(0, new listMove(newP, m));
         }
         logList.refresh();
@@ -123,7 +124,7 @@ public class TakenListViewImpl implements TakenListView {
                     setGraphic(null);
                     setText(null);
                 } else {
-                    ImageView img = ImageGenerator.generateImage(PieceImgController.getTinyImage(move.getPiece()));
+                    ImageView img = ImageGenerator.generateImage(PieceImageGenerator.getTinyImage(move.getPiece()));
                     double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * GameViewImpl.CHESSBOARD_PROPORTION / GameViewImpl.ROW_LENGTH;
                     img.setFitHeight(dim);
                     img.setFitWidth(dim);

@@ -8,8 +8,16 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
+/**
+ * Class used to generate images and stage icons.
+ */
 public class ImageGenerator {
 
+    /**
+     * Function used to generate a piece image.
+     * @param path: The image path.
+     * @return: The image generated.
+     */
     public static ImageView generateImage(String path) {
         Image img = null;
         ImageView imageView = new ImageView();
@@ -22,6 +30,11 @@ public class ImageGenerator {
         return imageView;
     }
 
+    /**
+     * Function used to generate and set the icon of a stage.
+     * @param stage: The stage we want to set the icon.
+     * @param path: The path of the icon.
+     */
     public static void iconGenerator(Stage stage ,String path) {
         try(InputStream is = Files.newInputStream(Paths.get("res/img/" + path))){
             final Image img = new Image(is);

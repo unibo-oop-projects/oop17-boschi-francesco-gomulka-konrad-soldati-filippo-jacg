@@ -3,10 +3,10 @@ package justAnotherChessGame.view;
 
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
-import justAnotherChessGame.controller.PieceImgController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
+import justAnotherChessGame.util.PieceImageGenerator;
 import justAnotherChessGame.util.Point;
 
 /**
@@ -68,7 +68,7 @@ public class BoxViewImpl extends Button implements BoxView {
     public void drawPiece(final Piece piece) {
         this.piece = piece;
         if (this.piece != null) {
-            img = ImageGenerator.generateImage(PieceImgController.getImage(piece));
+            img = ImageGenerator.generateImage(PieceImageGenerator.getImage(piece));
             img.setPreserveRatio(true);
             this.setGraphic(img);
             this.piece.setPoint(new Point(x, y));
