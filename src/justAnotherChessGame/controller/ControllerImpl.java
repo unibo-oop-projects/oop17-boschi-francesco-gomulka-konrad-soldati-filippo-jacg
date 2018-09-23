@@ -10,7 +10,7 @@ import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.CheckMateViewImpl;
 import justAnotherChessGame.view.ChessboardViewImpl;
-import justAnotherChessGame.view.GameView;
+import justAnotherChessGame.view.GameViewImpl;
 import justAnotherChessGame.view.PiecePromotionView;
 import justAnotherChessGame.model.Player;
 import justAnotherChessGame.model.LocalPlayer;
@@ -27,7 +27,7 @@ public final class ControllerImpl implements Controller {
     private boolean saved = false;
     private BoxView clickedSpace;
     private List<BoxView> reachableSpaces = new ArrayList<BoxView>();
-    public static GameView view = null;
+    public static GameViewImpl view = null;
 
     /**
      * Class constructor.
@@ -43,7 +43,7 @@ public final class ControllerImpl implements Controller {
         chessboard = new ChessboardViewImpl(true, this);
         chessboard.defineStartPositions();
         //Creates the proper gameView
-        view = new GameView(this, chessboard);
+        view = new GameViewImpl(this, chessboard);
     }
     
     /**

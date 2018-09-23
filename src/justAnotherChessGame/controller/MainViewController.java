@@ -4,7 +4,7 @@ import java.io.File;
 
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.view.ChessboardViewImpl;
-import justAnotherChessGame.view.GameView;
+import justAnotherChessGame.view.GameViewImpl;
 import justAnotherChessGame.model.Player;
 import justAnotherChessGame.model.SimpleAIPlayer;
 import justAnotherChessGame.model.MinMaxAIPlayer;
