@@ -46,7 +46,7 @@ public abstract class MenuContainer extends VBox {
     }
 
     /**
-     * Functio used to resize the menu.
+     * Function used to resize the menu.
      */
     public abstract void resize();
 }

@@ -9,8 +9,15 @@ import javafx.scene.layout.BackgroundSize;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.util.ImageGenerator;
 
+/**
+ * Class used to create the menu container in the game view.
+ */
 public class GameMenuContainer extends MenuContainer {
 
+    /**
+     * Class constructor.
+     * @param items: List of menu elements.
+     */
     public GameMenuContainer(final MenuLine... items) {
         super(items);
         Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 

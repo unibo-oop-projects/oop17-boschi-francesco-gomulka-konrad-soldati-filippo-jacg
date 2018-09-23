@@ -2,9 +2,17 @@ package justAnotherChessGame.view;
 
 import justAnotherChessGame.model.Main;
 
+/**
+ * Class used to create the menu container in the main view.
+ */
 public class MainMenuContainer extends MenuContainer {
     private int marker;
 
+    /**
+     * Class constructor.
+     * @param marker: Parameter used in the resize function because there are different type of menu inside the main view.
+     * @param items: List of menu elements.
+     */
     public MainMenuContainer(int marker, final MenuLine... items) {
         super(items);
         this.marker = marker;

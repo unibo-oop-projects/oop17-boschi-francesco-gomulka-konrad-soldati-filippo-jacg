@@ -21,8 +21,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class MainView {
-
-
+    
     private static Pane root = null;
     private static Title title = new Title("J-A-C-G");
     private static MainMenuLine normalMode;
@@ -176,7 +175,7 @@ public class MainView {
     }
 
     /**
-     * Class used to crwate the title.    
+     * Class used to create the title.    
      */
     private static class Title extends StackPane {
         private Rectangle bg;

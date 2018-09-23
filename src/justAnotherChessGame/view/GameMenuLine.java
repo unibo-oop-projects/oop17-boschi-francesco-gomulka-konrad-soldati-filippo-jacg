@@ -4,8 +4,15 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import justAnotherChessGame.model.Main;
 
+/**
+ * Class used to create a menu element in the game view.
+ */
 public class GameMenuLine extends MenuLine {
 
+    /**
+     * Class constructor.
+     * @param name: The displayed name of the element.
+     */
     public GameMenuLine(String name) {
         super(name);
     }

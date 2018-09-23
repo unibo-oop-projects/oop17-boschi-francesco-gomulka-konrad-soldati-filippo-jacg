@@ -13,6 +13,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SplitPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -22,41 +23,46 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import javafx.util.Duration;
-import justAnotherChessGame.controller.Controller;
+import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 
 public class GameView {   
+    
     //Constants
     public static final double CHESSBOARD_PROPORTION = 0.5;
     public static final double MARGIN_PROPORTION = 0.25;
     public static final int ROW_LENGTH = 8;
     //Vars
-    private static double stageHeight = Main.getStageHeight();
-    private static double stageWidth = Main.getStageWidth();    
+    private  double stageHeight = Main.getStageHeight();
+    private  double stageWidth = Main.getStageWidth();    
     //All graphichs component needed to resize the view
-    private static MenuContainer menu;
-    private static MenuLine save;
-    private static MenuLine sound;
-    private static MenuLine back;
-    private static TakenListView lists;
+    private  MenuContainer menu;
+    private  MenuLine save;
+    private  MenuLine sound;
+    private  MenuLine back;
+    private TakenListViewImpl lists;
     static //Taken list view was changed so to be initialized everytime a controller is set
     EventHandler<WindowEvent> saveGameEvent;
-    private static SplitPane leftPane = null;
-    private static SplitPane right = null;
-    private static BorderPane chess = null;
-    private static ChessboardView Chessboard = null;
-    private static StackPane center = null;   
-    private static MediaPlayer player;
+    private  SplitPane leftPane = null;
+    private  SplitPane right = null;
+    private BorderPane chess = null;
+    private ChessboardViewImpl chessboard = null;
+    private  StackPane center = null;   
+    private MediaPlayer player;
+    private  TimerViewImpl t1;
+    private  TimerViewImpl t2;
     //Controller
     //TODO: Make non static
-    private static Controller controller;
+    private ControllerImpl controller;
     
-    public static void setController(Controller controller) {
-        GameView.controller = controller;
-        lists = new TakenListView(controller);
+    
+    public GameView(ControllerImpl controller, ChessboardViewImpl cb) {
+        chessboard = cb;
+        this.controller = controller;
+        creategameView();
     }
 
     /**
@@ -64,11 +70,9 @@ public class GameView {
      * @param chessboard: The chessboard used in the view.
      * @param controller: The controller used by the chessboard for interactions.
      */
-    public static void creategameView(final ChessboardView chessboard, final Controller controller) {
-        setController(controller);
-        Chessboard = chessboard;
+    private void creategameView() {     
         //TODO: ...
-        lists = new TakenListView(controller);
+        lists = new TakenListViewImpl(controller);
         //creating audioplayer
         final String musicFile = "res/audio/GameAudio.wav";
         final Media song = new Media(new File(musicFile).toURI().toString());        
@@ -84,21 +88,18 @@ public class GameView {
         chess.setStyle("-fx-background-color: blue;");
         chess.setPrefSize(stageWidth, stageHeight);       
         //CENTER OF THE VIEW      
-        center = new StackPane(chessboard);
+        center = new StackPane(this.chessboard);
         chessboard.setAlignment(Pos.CENTER);
         chess.setCenter(center);       
         //LEFT COLUMN OF THE VIEW
         leftPane = new SplitPane();
         leftPane.setMinSize(100, 100);
         //listviews creation. They will be the left panel               
-        final StackPane s1 = new StackPane(lists.getLista2());
-        final StackPane s2 = new StackPane(lists.getLista());
-        final StackPane s3 = new StackPane(lists.getLista3());
+        final StackPane s1 = new StackPane(lists.getWhiteList());
+        final StackPane s2 = new StackPane(lists.getLogList());
+        final StackPane s3 = new StackPane(lists.getBlackList());
         //set the height and width of the left containers
-        s1.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
-        s1.minHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
-        s3.minHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
-        s3.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
+
         leftPane.getItems().addAll(s1, s2, s3);
         leftPane.setDividerPositions(0.3f, 0.6f, 0.9f);
         leftPane.setOrientation(Orientation.VERTICAL);
@@ -110,10 +111,8 @@ public class GameView {
         final StackPane s5 = new StackPane(new ListView<String>());
         final StackPane s6 = new StackPane();
         //set the height and width of the left containers
-        s4.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
-        s4.minHeightProperty().bind(right.widthProperty().multiply(0.53));
-        s6.minHeightProperty().bind(right.widthProperty().multiply(0.53));
-        s6.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
+        setSideElemLimits(s4);
+        setSideElemLimits(s6);
         right.getItems().addAll(s4, s5, s6);
         right.setDividerPositions(0.3f, 0.6f, 0.9f);
         right.setOrientation(Orientation.VERTICAL);
@@ -145,14 +144,12 @@ public class GameView {
         Main.getStage().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
         //timers
         //TODO: MAKE TIMERS WORKING WITH MODEL TIME
-        TimerView t1 = new TimerView(true, 0);
-        t1.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
-        t1.minHeightProperty().bind(right.widthProperty().multiply(0.53));
+        t1 = new TimerViewImpl(true, 0);
+        setSideElemLimits(t1);
         t1.maxWidthProperty().bind(right.widthProperty());
         t1.minWidthProperty().bind(right.widthProperty());
-        TimerView t2 = new TimerView(false, 3789);
-        t2.minHeightProperty().bind(right.widthProperty().multiply(0.53));
-        t2.maxHeightProperty().bind(right.widthProperty().multiply(0.53));
+        t2 = new TimerViewImpl(true, 0);
+        setSideElemLimits(t2);
         t2.maxWidthProperty().bind(right.widthProperty());
         t2.minWidthProperty().bind(right.widthProperty());
         t2.setPrefWidth(right.getWidth());
@@ -187,18 +184,42 @@ public class GameView {
         //adding the scene to the controller and switching to it
         ScreenController.getIstance(new Scene(new BorderPane())).addScreen("ChessBoard", chess );
         ScreenController.getIstance(new Scene(new BorderPane())).activate("ChessBoard");       
-        //Manage the window closing event to save the game state
-        Main.getStage().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, e->{
-
-        });
         resize();
+        changeTimerState();
+    }
+    
+    /**
+     * Function used to start and stop timers.
+     */
+    public void changeTimerState() {
+        //t1 is runnig, stop it and start t2
+        if(t1.getState()) {
+            t1.stopTimer();
+            t2.startTimer();
+            //t2 is running: stop it and run t1
+        } else if (t2.getState()) {
+            t2.stopTimer();
+            t1.startTimer();
+        } else {
+            //both timer are stopped: is the first time and so the timer t1 must start
+            t2.startTimer();
+        }
+    }
+    
+    /**
+     * Function used to set height limits for left and right column of the view.
+     * @param reg: The region we want to set the limits.
+     */
+    private void setSideElemLimits(Region reg) {
+            reg.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
+            reg.minHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
     }
 
     /**
      * Function used to show the saving view.
      * @return: An integer indicating if the user actually saved the game or he closed the window before saving.
      */
-    private static int saveView() {
+    private int saveView() {
         player.pause();
         FileChooser fileChooser = new FileChooser();                
         //Set extension filter
@@ -220,25 +241,25 @@ public class GameView {
     /**
      * Function used to resize all the graphic components of the game view.
      */
-    public static void resize() {
+    public void resize() {
         stageWidth = Main.getStageWidth();
         stageHeight = Main.getStageHeight();
-        if(right != null && leftPane != null && center != null && Chessboard != null) {
+        if(right != null && leftPane != null && center != null && chessboard != null) {
             right.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
             leftPane.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
             if(stageHeight > stageWidth) {
                 center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
-                Chessboard.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+                chessboard.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
             } else {
                 center.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
-                Chessboard.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
+                chessboard.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
             }
 
             for(int i = 0; i < ROW_LENGTH; i++) {
                 for(int j = 0; j < ROW_LENGTH; j++) {
                     double size = Math.min(stageWidth * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
-                    Chessboard.getTable()[i][j].setPrefSize(size, size);
-                    Chessboard.getTable()[i][j].resize();
+                    chessboard.getTable()[i][j].setPrefSize(size, size);
+                    chessboard.getTable()[i][j].resize();
                 }
             }
             save.resize();
@@ -253,7 +274,7 @@ public class GameView {
      * Function used to increment the counter of a piece when taken.
      * @param p
      */
-    public static void addTakenpiece(Piece p) {
+    public void addTakenpiece(Piece p) {
         lists.addPiece(p);
     }
 
@@ -262,7 +283,7 @@ public class GameView {
      * @param p: Piece moved.
      * @param m: Move performed.
      */
-    public static void addLog(Piece p, MoveInfo m) {
+    public void addLog(Piece p, MoveInfo m) {
         lists.addLog(p, m);
     }
 
@@ -270,8 +291,8 @@ public class GameView {
      * Function used to create the view when a user click on a log.
      * @param cb: The loaded chessboard.
      */
-    public static void createLogView(ChessboardView cb) {
-        final Scene scene = new Scene(GameView.createLogChess(cb));
+    public void createLogView(ChessboardViewImpl cb) {
+        final Scene scene = new Scene(createLogChess(cb));
         final Stage stage = new Stage();
         ImageGenerator.iconGenerator(stage, "Icon.png");
         stage.setTitle("Review");    
@@ -288,7 +309,7 @@ public class GameView {
      * @param cb: The chessboard of the log.
      * @return: The entire content used in the scene, in this case a BorderPane.
      */
-    private static BorderPane createLogChess(ChessboardView cb) {
+    private BorderPane createLogChess(ChessboardViewImpl cb) {
         final BorderPane chess = new BorderPane();
         final StackPane center = new StackPane(cb);
         chess.setCenter(center);
