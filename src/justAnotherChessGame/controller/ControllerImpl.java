@@ -46,6 +46,30 @@ public final class ControllerImpl implements Controller {
         view = new GameView(this, chessboard);
     }
     
+    /**
+     * Function used to set the last clicked space.
+     * @param b: The new space.
+     */
+    private void setClickedSpace(BoxView b) {
+        clickedSpace = b;
+    }
+    
+    /**
+     * Function used after a chessboard box is clicked to keep track of the last space clicked and to add CSS.
+     * @param s: The clicked cell.
+     */
+    private void ClickedSpace(final BoxView s) {     
+        // Remove style from old active space
+        if (getClickedSpace() != null) {
+            getClickedSpace().deselectBox();
+        }
+        setClickedSpace(s);
+        // Add style to new active space
+        if (getClickedSpace() != null) {
+            getClickedSpace().selectBox();
+        }
+    }
+    
     public void logClicked(int index) {
         ChessboardViewImpl cb = null;
         List<MoveInfo> list = null;
@@ -158,28 +182,4 @@ public final class ControllerImpl implements Controller {
     public void setSaved() {
         this.saved = true;
     }
-    
-    /**
-     * Function used to set the last clicked space.
-     * @param b: The new space.
-     */
-    private void setClickedSpace(BoxView b) {
-        clickedSpace = b;
-    }
-    
-    /**
-     * Function used after a chessboard box is clicked to keep track of the last space clicked and to add CSS.
-     * @param s: The clicked cell.
-     */
-    private void ClickedSpace(final BoxView s) {     
-        // Remove style from old active space
-        if (getClickedSpace() != null) {
-            getClickedSpace().deselectBox();
-        }
-        setClickedSpace(s);
-        // Add style to new active space
-        if (getClickedSpace() != null) {
-            getClickedSpace().selectBox();
-        }
-    }  
 }
