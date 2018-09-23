@@ -6,6 +6,7 @@ import java.util.List;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.MovesChecker;
+import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxViewImpl;
 import justAnotherChessGame.view.CheckMateViewImpl;
@@ -181,5 +182,10 @@ public final class ControllerImpl implements Controller {
 
     public void setSaved() {
         this.saved = true;
+    }
+
+    @Override
+    public void notifyGameEnd(GameResult result) {
+        // TODO: 
     }
 }

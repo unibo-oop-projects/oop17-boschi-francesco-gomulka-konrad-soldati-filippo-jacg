@@ -1,14 +1,10 @@
 package justAnotherChessGame.model;
 
-import java.io.Serializable;
 import justAnotherChessGame.util.Point;
 
-public class MoveInfo implements Serializable
-{
-    private static final long serialVersionUID = 1L;
+public class MoveInfo {
     private Point from, to;
     private Class<? extends Piece> promotedPiece = null;
-    private boolean enpassant = false;
     //TODO: embed moved Pieces. This is import for both Moves reversing and move displaying...
 
     public MoveInfo(Point from, Point to) {
@@ -20,14 +16,6 @@ public class MoveInfo implements Serializable
         this(from, to);
         promotedPiece = promotion;
     }    
-    
-    public void setEnPassant(boolean enpassant) {
-        this.enpassant = enpassant;
-    }
-    
-    public boolean getEnPassant() {
-        return enpassant;
-    }   
 
     public void setPromotion(Class<? extends Piece> type) {
         // TODO: throw if setting a non null move?
@@ -40,14 +28,6 @@ public class MoveInfo implements Serializable
     public Class<? extends Piece> getPromotion(){
         return promotedPiece;
     }
-    
-    public static boolean canEnpassant(Point lastfrom, Point lastto, Piece p) {
-        if(Math.abs(Point.subtract(lastto, lastfrom).getY()) > 1 && p instanceof Pawn) {
-            return true;
-        }
-        return false;
-    }
-
 
     public String toString(){
         return (getCharLabel(from.getX()+1) + (from.getY()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 

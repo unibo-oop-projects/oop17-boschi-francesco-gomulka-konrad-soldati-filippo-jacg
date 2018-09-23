@@ -13,7 +13,6 @@ public class MovesChecker {
      * TODO: check for code quality
      */
     public static List<MoveInfo> possibleMoves(ChessboardModel chessboard, Point p) {
-
         List<MoveInfo> result = new ArrayList<>();
         Piece piece;
         //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
@@ -35,6 +34,9 @@ public class MovesChecker {
         if(piece.usesSingleMove() == false) {
             multiMoveCount = 8;
         }
+
+        //Current player's color
+        boolean color = piece.isWhite();
 
         //runs all the possible moves of the piece
         MoveLoop: //TODO: check if this is a proper coding style
@@ -60,16 +62,19 @@ public class MovesChecker {
                         // If it's a pawn and we are not moving diagonally, we stop
                         if(piece instanceof Pawn && piece.canEatTo(reach) == false) {
                             // TODO: why just don't stretch move_up/down by a factor of 2?
-                            // WHen moving vertically and we have a collision, we need to avoid the next check
+                            // When moving vertically and we have a collision, we need to avoid the next check
                             if(m.getX() == 0) {
                                 break MoveLoop;
                             }
                             break;
                         }
+                        // We need to track eaten
+                        Piece eaten = chessboard.simulateMove(move);
                         // We add the move only if legal
-                        if(isLegal(chessboard, move)) {
+                        if(!kingCheck(chessboard, chessboard.getKing(color).getPoint(), color)) {
                             result.add(move);
                         }
+                        chessboard.undoMove(move, eaten);
                         // As we had a collision, we break
                         break;
                     } else {
@@ -77,91 +82,78 @@ public class MovesChecker {
                         if(piece instanceof Pawn && piece.canEatTo(reach)){
                             break;
                         }
-                        // We add move if legal
-                        if(isLegal(chessboard, move)) {
+                        // We don't need to track the eaten piece
+                        chessboard.simulateMove(move);
+                        if(!kingCheck(chessboard, chessboard.getKing(color).getPoint(), color)) {
                             result.add(move);
                         }
+                        chessboard.undoMove(move, null);
                     }
                 }
             }
+        // End of label MoveLoop
         
-        MoveInfo last = chessboard.getLast();
-        if(last != null && checkEnPassant(last,p)) {
-            result.add(new MoveInfo(new Point(p), new Point(last.getTo().getX(), piece.isWhite() ? last.getTo().getY()+1 : last.getTo().getY()-1)));
-        }
-        
+        //Add castlings
         if(piece instanceof King){
             List<MoveInfo> castling = checkCastling(chessboard, (King)piece);
             if(castling != null) {
                 System.out.println("Castling");
             }
-        }        
+        }
+        
+        //Add en passant
+        if(checkEnPassant(chessboard, piece)) {
+            Point enemyPawn = chessboard.getLast().getTo();
+            // If we are white, we move forward, otherwise backwards
+            MoveInfo m = new MoveInfo(p, new Point(enemyPawn.getX(), p.getY() + (color ? 1 : -1)));
+            result.add(m);
+        }
         return result;
-
     }
     
-    //if an opponent pawn just moved by 2 squares and now has column = your pawn column + or - 1, and row = your pawn row return true
-    public static boolean checkEnPassant(MoveInfo last, Point p) {
-        if(!last.getEnPassant() || p.getY() != last.getTo().getY() || (p.getX() != last.getTo().getX()+1 && p.getX() != last.getTo().getX()-1)) {
+    /**
+     * Method that returns if an enPassant move is possible for piece p
+     * @param chessboard: The chessboard we are considering
+     * @param p: The piece we want to use for En Passant
+     */
+    private static boolean checkEnPassant(ChessboardModel chessboard, Piece p) {
+        // Piece must be a pawn
+        if(p instanceof Pawn == false) {
             return false;
         }
-        return true;
+        MoveInfo last = chessboard.getLast();
+        // Cannot be first move
+        if(last == null) {
+            return false;
+        }
+        // Same y, delta x = +/- 1
+        if(last.getTo().getY() == p.getY() && Math.abs(last.getTo().getX() - p.getX()) == 1) {
+            // Last move is a pawn double step
+            if(chessboard.getSquare(last.getTo()) instanceof Pawn && Math.abs(last.getTo().getY() - last.getFrom().getY()) == 2) {
+                return true;
+            }
+        }
+        // If the conditions above don't hold
+        return false;
     }
 
     //simulate the move locally to check the king
     public static boolean isLegal(ChessboardModel chessboard, MoveInfo move) {
-
-        // Check for null move
-        if (move == null) { 
-            return false; 
+        // We avoid null parameters
+        if(chessboard == null || move == null) {
+            return false;
         }
-
-        Piece[][] localBoard = chessboard.getBoard();
-
-        Point from = move.getFrom();
-        Point to = move.getTo();    
-        Piece eaten;
-
-        // Check if oldSpace in range        
-        if(!from.onBoard()) {
-            return false; 
+        // We generate all possible moves and look for the requested one
+        List<MoveInfo> list = possibleMoves(chessboard, move.getFrom());
+        for(MoveInfo m : list) {
+            // If we find a move with the same Points
+            if(m.getTo().equals(move.getTo()) && m.getFrom().equals(move.getFrom())) {
+                return true;
+            }
         }
-
-        // Check if newSpace in range      
-        if(!to.onBoard()) {
-            return false; 
-        }
-
-        // Check if oldSpace is empty
-        if (localBoard[from.getX()][from.getY()] == null) { 
-            return false; 
-        }
-
-        eaten = localBoard[to.getX()][to.getY()];
-        if(eaten != null && eaten instanceof King && !eaten.getColor().equals(localBoard[from.getX()][from.getY()].getColor())) {
-            return true;
-        }
-
-        Piece p = localBoard[from.getX()][from.getY()];
-        //TODO: codice veramente brutto, almeno da commentare :(
-        localBoard[to.getX()][to.getY()] = p;
-        p.setPoint(to);
-        localBoard[from.getX()][from.getY()] = null;
-
-        if(kingCheck(chessboard, localBoard[to.getX()][to.getY()].isWhite() ? chessboard.getKing(true).getPoint() : chessboard.getKing(false).getPoint(), localBoard[to.getX()][to.getY()].isWhite())){
-            //revert move
-            localBoard[from.getX()][from.getY()] = p;
-            p.setPoint(from);
-            localBoard[to.getX()][to.getY()] = eaten;
-            return true;
-        }
-
-        localBoard[from.getX()][from.getY()] = p;
-        p.setPoint(from);
-        localBoard[to.getX()][to.getY()] = eaten;         
+        // If the move wasn't found, it means it's not possible
         return false;
-
-    }    
+    }
 
     public static boolean kingCheck(ChessboardModel cb, Point check, boolean color){
         //check the king
@@ -189,7 +181,7 @@ public class MovesChecker {
             if(p.onBoard()){
                 //if the piece in next position can eat the king false
                 if(cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p).canEatTo(check)) {
-                    return false;
+                    return true;
                 }
             } 		
         }
@@ -208,11 +200,11 @@ public class MovesChecker {
             p = Point.sum(check, new Point(m.getX(), m.getY()));
             if(p.onBoard()){
                 if(cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p) instanceof Knight) {
-                    return false;
+                    return true;
                 }
             }	
         }
-        return true;
+        return false;
     }
 
     //TODO: fix the use of coordinates

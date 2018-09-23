@@ -36,7 +36,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      * @param color: The chessboard color.
      * @param moves: The list of moves.
      */
-    public ChessboardViewImpl(boolean color, List<MoveInfo>moves) {
+    public ChessboardViewImpl(boolean color, List<MoveInfo> moves) {
         super();
         initialize(color, null);
         defineStartPositions();
@@ -44,7 +44,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
             this.drawMove(m);
         }
     }
-    
+
     public void defineStartPositions() {
         // white pieces
         this.addPiece( 0, 0, new Rook(true, 0, 0) );
@@ -81,24 +81,46 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
     }
 
     public void drawMove(MoveInfo move) {
-    	Point from = move.getFrom();
-    	Point to = move.getTo();
-    	//check is a piece is eaten while performing this move
-    	table[to.getX()][to.getY()].drawPiece(table[from.getX()][from.getY()].getPiece());
-    	table[from.getX()][from.getY()].drawPiece(null);
-    	// if that's a promotion
-    	Class<? extends Piece> promo = move.getPromotion();
-    	if(promo != null) {
-    		Piece oldP = table[to.getX()][to.getY()].getPiece();
-    		try {
-    			Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
-    			table[to.getX()][to.getY()].drawPiece(newP);
-    		} catch (Exception e) {
-    			System.out.println("excecption: " + e.getMessage());
-    		}
-    	}  	
+        Point from = move.getFrom();
+        Point to = move.getTo();
+        Piece moving = table[from.getX()][from.getY()].getPiece();
+        Piece eaten = table[to.getX()][to.getY()].getPiece();
+        //check is a piece is eaten while performing this move
+        table[to.getX()][to.getY()].drawPiece(moving);
+        table[from.getX()][from.getY()].drawPiece(null);
+        // if that's a promotion
+        Class<? extends Piece> promo = move.getPromotion();
+        if(promo != null) {
+            Piece oldP = table[to.getX()][to.getY()].getPiece();
+            try {
+                Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
+                table[to.getX()][to.getY()].drawPiece(newP);
+            } catch (Exception e) {
+                System.out.println("exception: " + e.getMessage());
+            }
+        }
+        //TODO: moved into controller ?
+        // En passant: when you are moving a pawn diagonally in an empty space
+        if(moving instanceof Pawn && to.getX() - from.getX() != 0 && eaten == null) {
+            Point enemyPawn = new Point(to.getX(), from.getY());
+            table[enemyPawn.getX()][enemyPawn.getY()].drawPiece(null);
+        }
+        // Castling: a king moving more than 1 square horizontally
+        if(moving instanceof King && Math.abs(to.getX() - from.getX()) > 1) {
+            // Rook's coordinates
+            int y = from.getY();
+            // If short, take right; else take left
+            int x = to.getX() == 6 ? 7 : 0;
+            Point rookFrom = new Point(x, y);
+            // If right Rook, move in 5, else in 3
+            Point rookTo = new Point(x, x == 7 ? 5 : 3);
+            Piece rook = table[rookFrom.getX()][rookFrom.getY()].getPiece();
+            // Update rook
+            table[rookTo.getX()][rookTo.getY()].drawPiece(rook);
+            rook.setPoint(rookTo);
+        }
     }
-    
+
     public void addPiece(int x, int y, Piece p) {
         this.table[x][y].drawPiece(p);
     }
@@ -106,7 +128,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
     public BoxViewImpl[][] getTable(){
         return table;
     }
-    
+
     /**
      * Function used to inizialize the chessboard.
      * @param color: A boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.

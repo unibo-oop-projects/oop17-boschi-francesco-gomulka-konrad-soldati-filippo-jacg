@@ -106,34 +106,11 @@ public class ChessboardModel {
         Piece p = board[from.getX()][from.getY()];
         //Mark piece as moved
         p.setMoved(true);
-        //untrack both
-        if(board[to.getX()][to.getY()] != null) {
-            untrack(board[to.getX()][to.getY()]);
-        }
-        untrack(p);
-        //Update point
-        p.setPoint(to);
-        //promotion
-        if(move.getPromotion() != null) {
-            try {
-                p = move.getPromotion().getConstructor(boolean.class, int.class, int.class).newInstance(p.isWhite(), p.getX(), p.getY());
-            } catch (Exception ex) {
-                System.out.println("There is a issue with this promotion!");
-            }
-        }
-        //enpassant eat
-        if(lastMove != null && p instanceof Pawn && lastMove.getEnPassant() && to.equals(new Point(lastMove.getTo().getX(),p.isWhite() ? lastMove.getTo().getY()+1 : lastMove.getTo().getY()-1))) {
-            board[lastMove.getTo().getX()][lastMove.getTo().getY()] = null;
-        }
-        //track p
-        track(p);
-        board[to.getX()][to.getY()] = p;
-        //remove old position
-        board[from.getX()][from.getY()] = null;	
+        simulateMove(move);
+        // LastMove need to be created as new to avoid exposing references
         lastMove = new MoveInfo(new Point(from), new Point(to));
-        if(MoveInfo.canEnpassant(from, to, p)) {
-            lastMove.setEnPassant(true);
-        }
+        return;
+        
     }
 
     public MoveInfo getLast() {
@@ -163,5 +140,50 @@ public class ChessboardModel {
 
     public Piece getSquare(Point p) {
         return board[p.getX()][p.getY()];
+    }
+
+    public Piece simulateMove(MoveInfo move) {
+        Piece eaten = getSquare(move.getTo());
+        Piece moving = getSquare(move.getFrom());
+        Point to = move.getTo();
+        Point from = move.getFrom();
+        
+        // Piece in From moves in To        
+        moving.setPoint(to);
+        board[to.getX()][to.getY()] = moving;
+        
+        // Piece in From gets removed
+        board[from.getX()][from.getY()] = null;
+        
+        // Promote piece if required
+        if(move.getPromotion() != null) {
+            try {
+                moving = move.getPromotion().getConstructor(boolean.class, int.class, int.class).newInstance(moving.isWhite(), moving.getX(), moving.getY());
+            } catch (Exception ex) {
+                System.out.println("There is a issue with this promotion!");
+            }
+        }
+        
+        // Check EnPassant
+        if(moving instanceof Pawn && eaten == null && from.getX() != to.getX()) {
+            // Assigns the eaten piece
+            eaten = board[to.getX()][from.getY()];
+            // Clears the eaten piece
+            board[to.getX()][from.getY()] = null;
+        }
+        
+        // Returns the eaten piece, that can be tracked
+        return eaten;
+    }
+    
+    public void undoMove(MoveInfo move, Piece eaten) {
+        //TODO: handle castlings
+        Piece moving = getSquare(move.getTo());
+        //Moves back moving
+        moving.setPoint(move.getFrom());
+        board[move.getFrom().getX()][move.getFrom().getY()] = moving;
+        // We place eaten where it was before, so it works in En Passant too
+        Point prev = eaten == null ? move.getTo() : eaten.getPoint();
+        board[prev.getX()][prev.getY()] = eaten;
     }
 }

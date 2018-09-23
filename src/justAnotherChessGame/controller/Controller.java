@@ -4,6 +4,7 @@ import java.io.File;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.view.BoxViewImpl;
+import justAnotherChessGame.util.GameResult;
 
 /**
  * Interface used to create the controller: the entity used to communicate between localPlayer and view.
@@ -54,10 +55,15 @@ public interface Controller {
     public BoxViewImpl getClickedSpace();
 
     /**
-     * Function used to notify a move when is performed to the view.
+     * Function that notifies about a move being done, in order to update the view accordingly.
      * @param m: The move performed.
      */
     public void notifyMove(MoveInfo m);
+    
+    /*
+     * Function that notifies
+     */
+    public void notifyGameEnd(GameResult result);
 
     /**
      * Function used to know if the game has been saved  afer the last move performed.
