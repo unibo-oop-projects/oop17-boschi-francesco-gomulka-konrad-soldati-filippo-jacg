@@ -39,7 +39,13 @@ public class MainView {
     private static ImageView img;
     private static MediaPlayer player;
 
-    public static Pane createContent() {
+    private MainViewController controller;
+    
+    public MainView(MainViewController ctrl) {
+    	controller = ctrl;
+    }
+    
+    public Pane createContent() {
         //creating audioPlayer
         final String musicFile = "res/audio/MenuAudio.wav";
         final Media sound = new Media(new File(musicFile).toURI().toString());        
@@ -70,7 +76,7 @@ public class MainView {
         	player.stop();
         	removeMenu(root.getChildren(), true);
         	removeMenu(root.getChildren(), false);        	
-        	MainViewController.createNewGame();
+        	controller.createNewGame();
         });
         online = new MainMenuLine("ONLINE", false);
         online.setOnMousePressed(e->{
@@ -81,7 +87,7 @@ public class MainView {
         	player.stop();
         	removeMenu(root.getChildren(), true);
         	removeMenu(root.getChildren(), false);        	
-        	MainViewController.createNewGame();
+        	controller.createNewGame();
         });
         ////END MENU LINES OF HIDDEN MENUS
         
@@ -156,7 +162,7 @@ public class MainView {
      * Function used to generate the file picker when LoadGame button is clicked.
      * @param stage: The stage where the new window will be shown.
      */
-    private static void generateFileChooser(Stage stage) {
+    private void generateFileChooser(Stage stage) {
         FileChooser fileChooser = new FileChooser();
 
         //Set extension filter
@@ -168,7 +174,7 @@ public class MainView {
 
         if(file != null){
             player.stop();
-            MainViewController.loadGame(file);
+            controller.loadGame(file);
         } else {
             player.play();
         }

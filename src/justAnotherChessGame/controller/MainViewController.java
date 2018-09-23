@@ -2,9 +2,14 @@ package justAnotherChessGame.controller;
 
 import java.io.File;
 
+import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.view.ChessboardViewImpl;
 import justAnotherChessGame.view.GameViewImpl;
+import justAnotherChessGame.view.MainView;
+import justAnotherChessGame.view.ScreenController;
 import justAnotherChessGame.model.Player;
 import justAnotherChessGame.model.SimpleAIPlayer;
 import justAnotherChessGame.model.MinMaxAIPlayer;
@@ -12,10 +17,18 @@ import justAnotherChessGame.model.LocalPlayer;
 import justAnotherChessGame.model.GameModel;
 
 public class MainViewController {
-
-
 	
-    public static void createNewGame() {
+	private MainView view = null;
+	
+	public MainViewController(Stage stage) {
+		view = new MainView(this);
+	}
+	
+	public Pane createMainMenuView() {
+		return view.createContent();
+	}
+	
+    public void createNewGame() {
         LocalPlayer white = new LocalPlayer(true);
         LocalPlayer black = new LocalPlayer(false);
         GameModel game = new GameModel(white, black);
@@ -25,14 +38,14 @@ public class MainViewController {
         //not sure it's the right approach but other stuff was uglier otherwise...
     }
     
-    public static void createNewAIGame() {
+    public void createNewAIGame() {
     	LocalPlayer white = new LocalPlayer(true);
     	MinMaxAIPlayer black = new MinMaxAIPlayer(false);
     	GameModel game = new GameModel(white, black);
     	ControllerImpl ctrl = new ControllerImpl(white, null);
     }
 
-    public static void loadGame(File file) {
+    public void loadGame(File file) {
         LocalPlayer white = new LocalPlayer(true);
         LocalPlayer black = new LocalPlayer(false);
         GameModel game = new GameModel(white, black);
