@@ -1,21 +1,21 @@
 package justAnotherChessGame.util;
 
 public class Point {
-	public int x;
-	public int y;
-	
-	public Point(final int x,final int y){
-		this.x=x;
-		this.y=y;
-	}
-	
-	//Creates a copy of a given point
-	public Point(Point point) {
-		x = point.getX();
-		y = point.getY();
-	}
+    public int x;
+    public int y;
 
-	public int getX(){ 
+    public Point(final int x,final int y){
+        this.x=x;
+        this.y=y;
+    }
+
+    //Creates a copy of a given point
+    public Point(Point point) {
+        x = point.getX();
+        y = point.getY();
+    }
+
+    public int getX(){ 
         return x; 
     }
 
@@ -54,9 +54,9 @@ public class Point {
         }
         return false;
     }
-    
+
     @Override
     public String toString() {
-    	return "(" + x + ", " + y + ")";
+        return "(" + x + ", " + y + ")";
     }
 }

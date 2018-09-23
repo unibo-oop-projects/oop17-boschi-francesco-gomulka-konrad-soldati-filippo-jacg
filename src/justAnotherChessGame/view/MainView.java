@@ -81,7 +81,7 @@ public class MainView {
         	player.stop();
         	removeMenu(root.getChildren(), true);
         	removeMenu(root.getChildren(), false);        	
-        	MainViewController.createNewAIGame();
+        	MainViewController.createNewGame();
         });
         ////END MENU LINES OF HIDDEN MENUS
         
