@@ -19,7 +19,7 @@ import justAnotherChessGame.util.Point;
  */
 public class ChessboardViewImpl extends GridPane implements ChessboardView {
 
-    private BoxView[][] table = new BoxView[8][8];
+    private BoxViewImpl[][] table = new BoxViewImpl[8][8];
 
     /**
      * Class constructor used to create a chessboard in its initial state.
@@ -103,7 +103,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         this.table[x][y].drawPiece(p);
     }
 
-    public BoxView[][] getTable(){
+    public BoxViewImpl[][] getTable(){
         return table;
     }
     
@@ -117,7 +117,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         for (int x = 0; x < table[0].length; x++){
             for (int y = 0; y < table[1].length; y++) {
                 final boolean light = ((x + y) % 2 != 0 ); 
-                table[x][y] = new BoxView(light, x, y);
+                table[x][y] = new BoxViewImpl(light, x, y);
 
                 //if white, add Spaces so ensured bottom left is 0,0
                 //if Black, add Spaces so ensured bottom left is 7,7
