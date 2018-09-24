@@ -3,6 +3,10 @@ package justAnotherChessGame.model;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import com.sun.org.apache.xerces.internal.util.SynchronizedSymbolTable;
+
+import justAnotherChessGame.AI.MinMaxAI;
 import justAnotherChessGame.util.Point;
 
 public class ChessboardModel {
@@ -91,24 +95,13 @@ public class ChessboardModel {
     public boolean move(MoveInfo move){
         // If move is legal, perform it
         if(MovesChecker.isLegal(this, move)) {
-            applyMove(move);
+            simulateMove(move);
+            lastMove = new MoveInfo(new Point(move.getFrom()), new Point(move.getTo()));
             return true;
         } else {
             //TODO: consider logging wrong moves somewhere
             return false;
         }
-    }
-    //Given a legal move, applies it to the chessboard
-    private void applyMove(MoveInfo move) {
-        //we update board positions
-        Point from = move.getFrom();
-        Point to = move.getTo();
-        //Mark piece as moved
-        simulateMove(move);
-        // LastMove need to be created as new to avoid exposing references
-        lastMove = new MoveInfo(new Point(from), new Point(to));
-        return;
-
     }
 
     public MoveInfo getLast() {
@@ -139,17 +132,17 @@ public class ChessboardModel {
     public Piece getSquare(Point p) {
         return board[p.getX()][p.getY()];
     }
-
+    // Applies legal move and returns the eaten piece in order to be revertible
     public Piece simulateMove(MoveInfo move) {
         Piece eaten = getSquare(move.getTo());
         Piece moving = getSquare(move.getFrom());
-        Point to = move.getTo();
         Point from = move.getFrom();
-
+        Point to = move.getTo();
         // Mark piece as moved
         moving.increaseMoved();
 
-
+        // Piece in From moves in To        
+        moving.setPoint(to);
         // Promote piece if required
         if(move.getPromotion() != null) {
             try {
@@ -159,10 +152,8 @@ public class ChessboardModel {
             }
         }
 
-        // Piece in From moves in To        
-        moving.setPoint(to);
         board[to.getX()][to.getY()] = moving;
-        
+
         // Piece in From gets removed
         board[from.getX()][from.getY()] = null;
 
@@ -181,8 +172,8 @@ public class ChessboardModel {
             Point rookTo = new Point(rookFrom.getX() == 7 ? 5 : 3, rookFrom.getY());
             board[rookTo.getX()][rookTo.getY()] = rook;
             board[rookFrom.getX()][rookFrom.getY()] = null;
+            rook.setPoint(rookTo);
         }
-
         // Returns the eaten piece, that can be tracked
         return eaten;
     }
@@ -203,6 +194,7 @@ public class ChessboardModel {
         //Moves back moving
         moving.setPoint(from);
         board[from.getX()][from.getY()] = moving;
+        board[to.getX()][to.getY()] = null;
         // We place eaten where it was before, so it works in En Passant too
         Point prev = eaten == null ? to : eaten.getPoint();
         board[prev.getX()][prev.getY()] = eaten;
@@ -214,6 +206,7 @@ public class ChessboardModel {
             Piece rook = getSquare(rookTo);
             board[rookFrom.getX()][rookFrom.getY()] = rook;
             board[rookTo.getX()][rookTo.getY()] = null;
+            rook.setPoint(rookFrom);
         }
     }
 }

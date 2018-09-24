@@ -1,6 +1,7 @@
 package justAnotherChessGame.model;
 
 import justAnotherChessGame.util.FileManagement;
+import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.model.ChessboardModel;
 
@@ -55,7 +56,26 @@ public class GameModel {
             //notifies white and black separately
             whitePlayer.notifyMove(m);
             blackPlayer.notifyMove(m);				
-            //TODO: check for check/stale mate and notify it
+            //TODO: add threefold repetition
+            //Check for stalemate/checkmate
+            boolean hasMoves = false;
+            for(Piece p : board.getPieceOnBoard()) {
+                if(p.isWhite() == nextColor()) {
+                    if(MovesChecker.possibleMoves(board, p.getPoint()).size() > 0) {
+                        hasMoves = true;
+                        break;
+                    }
+                }
+            }
+            // Either checkmate or stalemate
+            if(hasMoves == false) {
+                if(MovesChecker.kingCheck(board, board.getKing(nextColor()).getPoint(), nextColor())) {
+                    // it's a checkmate
+                    //whitePlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
+                    //whitePlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
+                    // TODO: game must change some status variable
+                }
+            }
         }else {
             //TODO: Shall we do anything when game gets a bad request?
         }

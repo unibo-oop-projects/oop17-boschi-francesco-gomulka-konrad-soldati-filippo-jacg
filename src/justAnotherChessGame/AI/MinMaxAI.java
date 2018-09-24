@@ -1,10 +1,8 @@
 package justAnotherChessGame.AI;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-import java.util.stream.Collectors;
 
 import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.model.MoveInfo;
@@ -17,7 +15,6 @@ import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.King;
-import sun.reflect.generics.reflectiveObjects.NotImplementedException;
 
 public class MinMaxAI {
     public static int cont = 0;
@@ -67,17 +64,13 @@ public class MinMaxAI {
             moves.addAll(tmp);
         }
         for(MoveInfo m : moves){
-            //TODO: make methods to update boards without checks
             Point from = m.getFrom();
             Point to = m.getTo();
             Piece p = cb.getSquare(m.getFrom());
-            boolean promoted = false;
             Piece hold = cb.getSquare(m.getTo());
             // If move is a promotion
             if(MovesChecker.willPromote(p, m.getTo())) {
-                p = new Queen(p.isWhite(), from.getX(), from.getY());
                 m.setPromotion(Queen.class);
-                promoted = true;
             }
             // Move piece
             Piece eaten = cb.simulateMove(m);
@@ -107,15 +100,19 @@ public class MinMaxAI {
             }
         }
         // If no moves are available, current player has lost / draw
-        // TODO: handle this better
         if(choices.isEmpty()) {
-            // best = (-INF, null)
+            //Check if current player is being checkmated
+            if(MovesChecker.kingCheck(cb, cb.getKing(color).getPoint(), color)){
+                return best;
+            }
+            best.setScore(0);
             return best;
         }
         return choices.get(new Random().nextInt(choices.size()));
     }
     // Basic evaluation, only piece values
     private static double evaluate(ChessboardModel cb, boolean color) {
+        //TODO: valuate stalemate and checkmate separately
         double score = 0;
         for(Piece p : cb.getPieceOnBoard()){
             if(p.isWhite() == color) {

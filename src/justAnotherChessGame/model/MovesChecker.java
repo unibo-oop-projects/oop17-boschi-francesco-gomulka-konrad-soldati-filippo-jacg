@@ -56,16 +56,13 @@ public class MovesChecker {
                     temp = chessboard.getSquare(reach);
                     // If we meet a Piece
                     if(temp != null) {
-                        // If we meet a piece of the same color, we just stop
-                        if(temp.getColor() == piece.getColor()) {
-                            if(piece instanceof Pawn && piece.canEatTo(reach) == false){
-                                break MoveLoop;
-                            }
-                            break;
-                        }
                         // If it's a pawn and we are not moving diagonally, we stop
                         if(piece instanceof Pawn && piece.canEatTo(reach) == false) {
                             break MoveLoop;
+                        }
+                        // If we meet a piece of the same color, we just stop
+                        if(temp.getColor() == piece.getColor()) {
+                            break;
                         }
                         // We need to track eaten
                         Piece eaten = chessboard.simulateMove(move);
@@ -262,7 +259,7 @@ public class MovesChecker {
         }
         Point e3 = new Point(king.getX() + 3, king.getY());
         Piece p = cb.getSquare(e3);
-        
+
         // p has to be a Rook and never moved
         return p != null && p instanceof Rook && p.hasMoved() == false;
     }
