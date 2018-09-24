@@ -22,60 +22,60 @@ import java.util.*;
  */
 
 public class GameModel {
-	//TODO: make private and add setter/getter
-	private Player whitePlayer;
-	private Player blackPlayer;
-	private ChessboardModel board;
-	private MovesHistory history;
-	public GameModel(Player white, Player black) {
-		history = new MovesHistory();
-		// Builds chessboard as default one
-		board = new ChessboardModel(true);
-		whitePlayer = white;
-		blackPlayer = black;
-		// Must be done last, in order to allow players to ask abour game informations
-		whitePlayer.setGame(this);
-		blackPlayer.setGame(this);
-	}
-	public boolean nextColor() {
-		return history.nextColor();
-	}
-	public void requestMove(MoveInfo m) {
-		System.out.println("requested " + m);
-		// If move is outside board
-		if(!m.getTo().onBoard() || !m.getFrom().onBoard())
-			return;
-		//Check turn validity
-		if(board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
-			return;
-		}
-		//TODO: add security checks
-		if(board.move(m)) {
-			history.addMove(m);
-			//notifies white and black separately
-			whitePlayer.notifyMove(m);
-			blackPlayer.notifyMove(m);				
-			//TODO: check for check/stale mate and notify it
-		}else {
-			//TODO: Shall we do anything when game gets a bad request?
-		}
-	}
-	public List<MoveInfo> getValidMoves(Point p){
-		//Only if proper turn
-		Piece pi = board.getSquare(p);
-		if(pi == null || pi.color != history.nextColor()) {
-			return new ArrayList<MoveInfo>();
-		}
-		return MovesChecker.possibleMoves(board, p);
-	}
-	
-	public ChessboardModel getCurrentBoard() {
-		return new ChessboardModel(history.getMoves());
-	}
-	
-	public List<MoveInfo> saveGame() {
-		return history.getMoves();
-	}
+    //TODO: make private and add setter/getter
+    private Player whitePlayer;
+    private Player blackPlayer;
+    private ChessboardModel board;
+    private MovesHistory history;
+    public GameModel(Player white, Player black) {
+        history = new MovesHistory();
+        // Builds chessboard as default one
+        board = new ChessboardModel(true);
+        whitePlayer = white;
+        blackPlayer = black;
+        // Must be done last, in order to allow players to ask abour game informations
+        whitePlayer.setGame(this);
+        blackPlayer.setGame(this);
+    }
+    public boolean nextColor() {
+        return history.nextColor();
+    }
+    public void requestMove(MoveInfo m) {
+        System.out.println("requested " + m);
+        // If move is outside board
+        if(!m.getTo().onBoard() || !m.getFrom().onBoard())
+            return;
+        //Check turn validity
+        if(board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
+            return;
+        }
+        //TODO: add security checks
+        if(board.move(m)) {
+            history.addMove(m);
+            //notifies white and black separately
+            whitePlayer.notifyMove(m);
+            blackPlayer.notifyMove(m);				
+            //TODO: check for check/stale mate and notify it
+        }else {
+            //TODO: Shall we do anything when game gets a bad request?
+        }
+    }
+    public List<MoveInfo> getValidMoves(Point p){
+        //Only if proper turn
+        Piece pi = board.getSquare(p);
+        if(pi == null || pi.color != history.nextColor()) {
+            return new ArrayList<MoveInfo>();
+        }
+        return MovesChecker.possibleMoves(board, p);
+    }
+
+    public ChessboardModel getCurrentBoard() {
+        return new ChessboardModel(history.getMoves());
+    }
+
+    public List<MoveInfo> saveGame() {
+        return history.getMoves();
+    }
 
     public void loadGame(List<MoveInfo> moves) {       
         for(MoveInfo m : moves) {
