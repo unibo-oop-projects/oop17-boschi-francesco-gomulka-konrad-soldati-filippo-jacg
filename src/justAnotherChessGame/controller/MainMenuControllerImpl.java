@@ -1,13 +1,10 @@
 package justAnotherChessGame.controller;
 
 import java.io.File;
-import java.util.List;
-
 import javafx.scene.layout.Pane;
 import justAnotherChessGame.view.MainMenuView;
 import justAnotherChessGame.view.MainMenuViewImpl;
 import justAnotherChessGame.model.MinMaxAIPlayer;
-import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.model.LocalPlayer;
 import justAnotherChessGame.model.GameModel;

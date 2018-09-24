@@ -12,6 +12,7 @@ import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxViewImpl;
 import justAnotherChessGame.view.CheckMateViewImpl;
 import justAnotherChessGame.view.ChessboardViewImpl;
+import justAnotherChessGame.view.GameView;
 import justAnotherChessGame.view.GameViewImpl;
 import justAnotherChessGame.view.PiecePromotionView;
 import justAnotherChessGame.model.Player;
@@ -29,7 +30,7 @@ public final class ControllerImpl implements Controller {
     private boolean saved = false;
     private BoxViewImpl clickedSpace;
     private List<BoxViewImpl> reachableSpaces = new ArrayList<BoxViewImpl>();
-    public static GameViewImpl view = null;
+    public static GameView view = null;
 
     /**
      * Class constructor.

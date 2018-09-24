@@ -2,7 +2,6 @@ package justAnotherChessGame.view;
 
 
 import justAnotherChessGame.controller.MainMenuController;
-import justAnotherChessGame.controller.MainMenuControllerImpl;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.util.ImageGenerator;
 import java.io.File;
@@ -29,18 +28,18 @@ public class MainMenuViewImpl implements MainMenuView {
     //Graphic components needed to resize
     private Pane root = null;
     private Title title = new Title("J-A-C-G");
-    private MainMenuLine normalMode;
-    private MainMenuLine newGame;
-    private MainMenuLine blitzMode;
-    private MainMenuLine challengeMode;
-    private MainMenuLine loadGame;
-    private MainMenuLine exit;
-    private MainMenuLine duoLocal;
-    private MainMenuLine online;
-    private MainMenuLine singlePlayer;
-    private MainMenuContainer hiddenBox;
-    private MainMenuContainer hiddenBox2;
-    private MainMenuContainer vbox;
+    private MenuLine normalMode;
+    private MenuLine newGame;
+    private MenuLine blitzMode;
+    private MenuLine challengeMode;
+    private MenuLine loadGame;
+    private MenuLine exit;
+    private MenuLine duoLocal;
+    private MenuLine online;
+    private MenuLine singlePlayer;
+    private MenuContainer hiddenBox;
+    private MenuContainer hiddenBox2;
+    private MenuContainer vbox;
     private ImageView img;
     
     //Audio player and controller to interact with the view

@@ -24,7 +24,6 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import javafx.util.Duration;
 import justAnotherChessGame.controller.Controller;
-import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
@@ -47,7 +46,7 @@ public class GameViewImpl implements GameView{
     private MenuLine save;
     private MenuLine sound;
     private MenuLine back;
-    private TakenListViewImpl lists;
+    private TakenListView lists;
     private EventHandler<WindowEvent> saveGameEvent;
     private SplitPane leftPane = null;
     private SplitPane right = null;

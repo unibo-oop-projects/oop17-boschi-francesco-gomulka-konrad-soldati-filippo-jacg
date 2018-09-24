@@ -4,7 +4,6 @@ import java.util.List;
 
 import javafx.scene.layout.GridPane;
 import justAnotherChessGame.controller.Controller;
-import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.model.Bishop;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
