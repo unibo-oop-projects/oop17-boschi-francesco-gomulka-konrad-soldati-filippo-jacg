@@ -256,7 +256,7 @@ public class GameViewImpl implements GameView{
         for(int i = 0; i < ROW_LENGTH; i++) {
             for(int j = 0; j < ROW_LENGTH; j++) {
                 double size = Math.min(stageWidth * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
-                cb.getTable()[i][j].setPrefSize(size, size);
+                ((Region) cb.getTable()[i][j]).setPrefSize(size, size);
                 cb.getTable()[i][j].resize();
             }
         }
@@ -301,7 +301,7 @@ public class GameViewImpl implements GameView{
             for(int i = 0; i < ROW_LENGTH; i++) {
                 for(int j = 0; j < ROW_LENGTH; j++) {
                     double size = Math.min(stageWidth * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
-                    chessboard.getTable()[i][j].setPrefSize(size, size);
+                    ((Region) chessboard.getTable()[i][j]).setPrefSize(size, size);
                     chessboard.getTable()[i][j].resize();
                 }
             }

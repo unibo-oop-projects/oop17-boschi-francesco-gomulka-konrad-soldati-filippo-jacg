@@ -2,6 +2,8 @@ package justAnotherChessGame.view;
 
 import java.util.List;
 
+import javafx.scene.Node;
+import javafx.scene.control.ButtonBase;
 import javafx.scene.layout.GridPane;
 import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.model.Bishop;
@@ -19,7 +21,7 @@ import justAnotherChessGame.util.Point;
  */
 public class ChessboardViewImpl extends GridPane implements ChessboardView {
 
-    private BoxViewImpl[][] table = new BoxViewImpl[8][8];
+    private BoxView[][] table = new BoxViewImpl[8][8];
 
     /**
      * Class constructor used to create a chessboard in its initial state.
@@ -75,7 +77,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
     public void disabelAllSpaces() {
         for (int x = 0; x < table[0].length; x++){
             for (int y = 0; y < table[1].length; y++) {
-                table[x][y].setDisable(true);
+                ((Node) table[x][y]).setDisable(true);
             }
         }
     }
@@ -126,7 +128,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         this.table[x][y].drawPiece(p);
     }
 
-    public BoxViewImpl[][] getTable(){
+    public BoxView[][] getTable(){
         return table;
     }
 
@@ -145,9 +147,9 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
                 //if white, add Spaces so ensured bottom left is 0,0
                 //if Black, add Spaces so ensured bottom left is 7,7
                 if (color) { 
-                    this.add(table[x][y], x, 7 - y); 
+                    this.add((Node) table[x][y], x, 7 - y); 
                 } else { 
-                    this.add(table[x][y], 7 - x, y); 
+                    this.add((Node) table[x][y], 7 - x, y); 
                 }   
                 // Gets values into event handler
                 final int xVal = x;
@@ -156,7 +158,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
                 //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
                 //runs things that happen when a space is clicked
                 if(controller != null){
-                    table[x][y].setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
+                    ((ButtonBase) table[x][y]).setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
                 }
                 //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
             }

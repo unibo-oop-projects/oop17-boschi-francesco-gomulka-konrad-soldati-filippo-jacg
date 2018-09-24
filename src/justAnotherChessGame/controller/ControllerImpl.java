@@ -9,6 +9,7 @@ import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
+import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.view.BoxViewImpl;
 import justAnotherChessGame.view.CheckMateViewImpl;
 import justAnotherChessGame.view.ChessboardViewImpl;
@@ -28,8 +29,8 @@ public final class ControllerImpl implements Controller {
     //TODO: make non static reference
     private ChessboardViewImpl chessboard;
     private boolean saved = false;
-    private BoxViewImpl clickedSpace;
-    private List<BoxViewImpl> reachableSpaces = new ArrayList<BoxViewImpl>();
+    private BoxView clickedSpace;
+    private List<BoxView> reachableSpaces = new ArrayList<BoxView>();
     public static GameView view = null;
 
     /**
@@ -53,7 +54,7 @@ public final class ControllerImpl implements Controller {
      * Function used to set the last clicked space.
      * @param b: The new space.
      */
-    private void setClickedSpace(BoxViewImpl b) {
+    private void setClickedSpace(BoxView b) {
         clickedSpace = b;
     }
     
@@ -61,7 +62,7 @@ public final class ControllerImpl implements Controller {
      * Function used after a chessboard box is clicked to keep track of the last space clicked and to add CSS.
      * @param s: The clicked cell.
      */
-    private void ClickedSpace(final BoxViewImpl s) {     
+    private void ClickedSpace(final BoxView s) {     
         // Remove style from old active space
         if (getClickedSpace() != null) {
             getClickedSpace().deselectBox();
@@ -87,8 +88,8 @@ public final class ControllerImpl implements Controller {
     }
 
     public void onSpaceClicked(int x, int y) {
-        final BoxViewImpl[][] boxes = chessboard.getTable();
-        final BoxViewImpl newSpace = boxes[x][y];
+        final BoxView[][] boxes = chessboard.getTable();
+        final BoxView newSpace = boxes[x][y];
         // if there is already a selected piece
         //TODO: calls to getters within the same class?
         if (getClickedSpace() != null && getClickedSpace().getPiece() != null) {
@@ -115,7 +116,7 @@ public final class ControllerImpl implements Controller {
         else{
             //if there's a piece on the selected square when no active square, you can move it!
             if (boxes[x][y].hasPiece()){
-                for(BoxViewImpl res : reachableSpaces) {
+                for(BoxView res : reachableSpaces) {
                     res.notReachableBox();
                 }
                 reachableSpaces.clear();
@@ -134,7 +135,7 @@ public final class ControllerImpl implements Controller {
     }
 
     public void deselect() {
-        for(BoxViewImpl b : reachableSpaces) {
+        for(BoxView b : reachableSpaces) {
             b.notReachableBox();
         }
         ClickedSpace(null);
@@ -161,7 +162,7 @@ public final class ControllerImpl implements Controller {
         view.addTakenpiece(p);
     }
 
-    public BoxViewImpl getClickedSpace() {
+    public BoxView getClickedSpace() {
         return clickedSpace;
     }
 

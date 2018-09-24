@@ -36,5 +36,5 @@ public interface ChessboardView {
      * Function used to get the matrix containing the chessboard elements.
      * @return: The chessboard matrix.
      */
-    public BoxViewImpl[][] getTable();
+    public BoxView[][] getTable();
 }
