@@ -33,7 +33,7 @@ public interface Controller {
     /**
      * Function used when a Pawn reaches the end of the chessboard and must be promoted.
      * @param p: The pawn that will be promoted.
-     * @return> The piece chosen by the user.
+     * @return: The piece chosen by the user.
      */
     public Class<? extends Piece> askForPromotion(Piece p);
 

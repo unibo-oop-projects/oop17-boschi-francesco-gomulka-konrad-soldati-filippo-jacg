@@ -4,20 +4,48 @@ import java.io.File;
 import java.util.List;
 import justAnotherChessGame.util.Point;
 
+/**
+ * Abstract Class representing a player
+ */
 public abstract class Player {
-	protected boolean color;
-	protected GameModel game;
-	protected Player(boolean color) {
-		this.color = color;
-	}
-	public void setGame(GameModel gameModel) {
-		game = gameModel;
-	}
-	public boolean getColor() {
-		return this.color;
-	}
-	public abstract void notifyMove(MoveInfo m);
-	public abstract void requestMove(MoveInfo m);
-	public abstract List<MoveInfo> possibleMoves(Point p);
-	public abstract List<MoveInfo> saveGame();
+    protected boolean color;
+    protected GameModel game;
+    protected Player(boolean color) {
+        this.color = color;
+    }
+
+    /**
+     * Setter of the players game
+     * @param gameModel: The current game
+     */
+    public void setGame(GameModel gameModel) {
+        game = gameModel;
+    }
+    /**
+     * Getter of the players color
+     * @return: A boolean representing the players color
+     */
+    public boolean getColor() {
+        return this.color;
+    }
+    /**
+     * Method which notifies a given move to the controller
+     * @param m: The move which has to be notified to the controller
+     */
+    public abstract void notifyMove(MoveInfo m);
+    /**
+     * Method which request a certain move to the game
+     * @param m: The move which has to be notified to the game
+     */
+    public abstract void requestMove(MoveInfo m);
+    /**
+     * Method which returns a list of possible moves given a certain point
+     * @param p: The point from which the moves have to start
+     */
+    public abstract List<MoveInfo> possibleMoves(Point p);
+    /**
+     * Method which returns a list of all performed moves during the current game
+     * @return: A list of all performed moves during the current game
+     */
+    public abstract List<MoveInfo> saveGame();
 }

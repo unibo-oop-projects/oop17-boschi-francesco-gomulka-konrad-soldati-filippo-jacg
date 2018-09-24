@@ -1,5 +1,8 @@
 package justAnotherChessGame.model;
 
+/**
+ * Enum representing moves of each piece
+ */
 public enum Moves {
 
     UP(0,1),
@@ -26,17 +29,25 @@ public enum Moves {
     private int x;
     private int y;
 
+    /**
+     * Getter of the x of the move
+     * @return: An int representing the x of the move
+     */
     public int getX(){ 
         return x; 
     }
 
+    /**
+     * Getter of the y of the move
+     * @return: An int representing the y of the move
+     */
+    public int getY(){ 
+        return y; 
+    }
+    
     //TODO :CHECK IF ARE USED
     protected void setX(final int x){ 
         this.x = x; 
-    }
-
-    public int getY(){ 
-        return y; 
     }
 
     protected void setY(final int y){ 

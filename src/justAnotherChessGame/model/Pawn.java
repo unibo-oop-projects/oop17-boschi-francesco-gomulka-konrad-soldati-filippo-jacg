@@ -4,8 +4,14 @@ import java.util.ArrayList;
 
 import justAnotherChessGame.util.Point;
 
+/**
+ * Class relative to a Pawn Piece
+ */
 public class Pawn extends Piece
 {
+    /**
+     * Constructor of the pawn, same as piece
+     */
     public Pawn(final boolean color, final int x, final int y){
         super(color,x,y);
     }
@@ -52,6 +58,9 @@ public class Pawn extends Piece
         return pawnm;
     }
     
+    /**
+     * Override of the canEatTo method from piece, since the logic behind a pawn is different from each other piece
+     */
     @Override
     public boolean canEatTo(Point to){
     	int deltaY = color ? 1 : -1;
