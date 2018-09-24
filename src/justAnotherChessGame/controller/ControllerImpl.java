@@ -10,7 +10,6 @@ import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxView;
-import justAnotherChessGame.view.BoxViewImpl;
 import justAnotherChessGame.view.CheckMateViewImpl;
 import justAnotherChessGame.view.ChessboardViewImpl;
 import justAnotherChessGame.view.GameView;
