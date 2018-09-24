@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import justAnotherChessGame.controller.ControllerImpl;
+import justAnotherChessGame.controller.MainMenuController;
 import justAnotherChessGame.controller.MainMenuControllerImpl;
 import justAnotherChessGame.util.ImageGenerator;
 import justAnotherChessGame.view.ScreenController;
@@ -25,7 +26,7 @@ public class Main extends Application {
         primaryStage.setResizable(true);
         ImageGenerator.iconGenerator(primaryStage, "Icon.png");
         //create main view controller
-        MainMenuControllerImpl controller = new MainMenuControllerImpl();
+        MainMenuController controller = new MainMenuControllerImpl();
         Pane pane = controller.createMainMenuView();
         Scene scene = new Scene(pane);
 

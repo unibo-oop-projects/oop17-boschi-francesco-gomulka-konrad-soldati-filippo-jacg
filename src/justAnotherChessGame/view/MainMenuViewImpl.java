@@ -1,6 +1,7 @@
 package justAnotherChessGame.view;
 
 
+import justAnotherChessGame.controller.MainMenuController;
 import justAnotherChessGame.controller.MainMenuControllerImpl;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.util.ImageGenerator;
@@ -44,13 +45,13 @@ public class MainMenuViewImpl {
     
     //Audio player and controller to interact with the view
     private MediaPlayer player;
-    private MainMenuControllerImpl controller;
+    private MainMenuController controller;
     
     /**
      * Class controller.
      * @param ctrl: the controller used to interact with the class.
      */
-    public MainMenuViewImpl(MainMenuControllerImpl ctrl) {
+    public MainMenuViewImpl(MainMenuController ctrl) {
         controller = ctrl;
     }
 
