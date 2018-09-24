@@ -129,8 +129,6 @@ public class ChessboardModel {
             return false;
         }
     }
-<<<<<<< Updated upstream
-=======
     
     //Given a legal move, applies it to the chessboard
     private void applyMove(MoveInfo move) {
@@ -144,7 +142,6 @@ public class ChessboardModel {
         return;
 
     }
->>>>>>> Stashed changes
 
     /**
      * Method which returns the last applied move
@@ -183,16 +180,12 @@ public class ChessboardModel {
     public Piece getSquare(Point p) {
         return board[p.getX()][p.getY()];
     }
-<<<<<<< Updated upstream
-    // Applies legal move and returns the eaten piece in order to be revertible
-=======
 
     /**
      * Method that returns simulates a given move on the chessboard
      * @param move: The move which will be performed
      * @return: The eaten piece (or null)
      */
->>>>>>> Stashed changes
     public Piece simulateMove(MoveInfo move) {
         Piece eaten = getSquare(move.getTo());
         Piece moving = getSquare(move.getFrom());
@@ -201,11 +194,9 @@ public class ChessboardModel {
         // Mark piece as moved
         moving.increaseMoved();
 
-<<<<<<< Updated upstream
         // Piece in From moves in To        
         moving.setPoint(to);
-=======
->>>>>>> Stashed changes
+
         // Promote piece if required
         if(move.getPromotion() != null) {
             try {
