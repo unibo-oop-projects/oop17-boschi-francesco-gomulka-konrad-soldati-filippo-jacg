@@ -58,7 +58,6 @@ public class GameViewImpl implements GameView{
     private TimerView t1;
     private TimerView t2;
     //Controller
-    //TODO: Make non static
     private Controller controller;
 
     /**
@@ -231,8 +230,6 @@ public class GameViewImpl implements GameView{
         }
         return 0;
     }
-
-
 
     /**
      * Function used to create the log view, shown where a user click any elemtn of the log.
