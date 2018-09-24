@@ -24,7 +24,7 @@ import javafx.util.Duration;
 /**
  * Class used to create the menu view.
  */
-public class MainMenuViewImpl {
+public class MainMenuViewImpl implements MainMenuView {
 
     //Graphic components needed to resize
     private Pane root = null;

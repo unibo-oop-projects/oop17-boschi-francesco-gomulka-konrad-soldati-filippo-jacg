@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.List;
 
 import javafx.scene.layout.Pane;
+import justAnotherChessGame.view.MainMenuView;
 import justAnotherChessGame.view.MainMenuViewImpl;
 import justAnotherChessGame.model.MinMaxAIPlayer;
 import justAnotherChessGame.model.MoveInfo;
@@ -16,7 +17,7 @@ import justAnotherChessGame.model.GameModel;
  */
 public class MainMenuControllerImpl implements MainMenuController {
 
-    private MainMenuViewImpl view = null;
+    private MainMenuView view = null;
 
     /**
      * Class constructor.
