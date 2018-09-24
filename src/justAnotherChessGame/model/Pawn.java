@@ -31,7 +31,7 @@ public class Pawn extends Piece
              */
             temp.add(Moves.UP);
             //first move
-            if(!moved) {
+            if(!hasMoved()) {
                 temp.add(Moves.UP2);
             }
         } else{
@@ -43,7 +43,7 @@ public class Pawn extends Piece
              */
             temp.add(Moves.DOWN);
             //first move
-            if(!moved) {
+            if(!hasMoved()) {
                 temp.add(Moves.DOWN2);
             }
         }

@@ -106,16 +106,17 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
             table[enemyPawn.getX()][enemyPawn.getY()].drawPiece(null);
         }
         // Castling: a king moving more than 1 square horizontally
-        if(moving instanceof King && Math.abs(to.getX() - from.getX()) > 1) {
+        if(moving instanceof King && Math.abs(to.getX() - from.getX()) == 2) {
             // Rook's coordinates
             int y = from.getY();
             // If short, take right; else take left
             int x = to.getX() == 6 ? 7 : 0;
             Point rookFrom = new Point(x, y);
             // If right Rook, move in 5, else in 3
-            Point rookTo = new Point(x, x == 7 ? 5 : 3);
+            Point rookTo = new Point(x == 7 ? 5 : 3, y);
             Piece rook = table[rookFrom.getX()][rookFrom.getY()].getPiece();
             // Update rook
+            table[rookFrom.getX()][rookFrom.getY()].drawPiece(null);
             table[rookTo.getX()][rookTo.getY()].drawPiece(rook);
             rook.setPoint(rookTo);
         }

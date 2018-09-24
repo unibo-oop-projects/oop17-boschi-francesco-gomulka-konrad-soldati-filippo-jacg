@@ -3,7 +3,7 @@ package justAnotherChessGame.model;
 import justAnotherChessGame.util.Point;
 
 public abstract class Piece {
-    protected boolean moved;
+    protected int movedCount;
     protected boolean color;
     protected Point point;
 
@@ -11,7 +11,7 @@ public abstract class Piece {
 
     public Piece(final boolean color, final int x, final int y) {
         this.color = color;
-        moved = false;
+        movedCount = 0;
         point = new Point(x, y);
     }
 
@@ -30,12 +30,16 @@ public abstract class Piece {
     	return new Point(point.getX(), point.getY());
     }
 
-    public boolean getMoved() {
-        return moved;
+    public boolean hasMoved() {
+        return movedCount > 0;
     }
 
-    public void setMoved(final boolean firstMove) {
-        moved = firstMove;
+    public void increaseMoved() {
+        movedCount++;
+    }
+    
+    public void decreaseMoved() {
+        movedCount--;
     }
 
     //TODO: Color's always been a boolean, so maybe refer to this with a different method name

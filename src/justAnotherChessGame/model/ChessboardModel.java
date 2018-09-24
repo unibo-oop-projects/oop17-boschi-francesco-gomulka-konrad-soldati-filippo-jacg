@@ -103,14 +103,12 @@ public class ChessboardModel {
         //we update board positions
         Point from = move.getFrom();
         Point to = move.getTo();
-        Piece p = board[from.getX()][from.getY()];
         //Mark piece as moved
-        p.setMoved(true);
         simulateMove(move);
         // LastMove need to be created as new to avoid exposing references
         lastMove = new MoveInfo(new Point(from), new Point(to));
         return;
-        
+
     }
 
     public MoveInfo getLast() {
@@ -147,14 +145,17 @@ public class ChessboardModel {
         Piece moving = getSquare(move.getFrom());
         Point to = move.getTo();
         Point from = move.getFrom();
-        
+
+        // Mark piece as moved
+        moving.increaseMoved();
+
         // Piece in From moves in To        
         moving.setPoint(to);
         board[to.getX()][to.getY()] = moving;
-        
+
         // Piece in From gets removed
         board[from.getX()][from.getY()] = null;
-        
+
         // Promote piece if required
         if(move.getPromotion() != null) {
             try {
@@ -163,7 +164,7 @@ public class ChessboardModel {
                 System.out.println("There is a issue with this promotion!");
             }
         }
-        
+
         // Check EnPassant
         if(moving instanceof Pawn && eaten == null && from.getX() != to.getX()) {
             // Assigns the eaten piece
@@ -171,19 +172,38 @@ public class ChessboardModel {
             // Clears the eaten piece
             board[to.getX()][from.getY()] = null;
         }
-        
+
+        // Check Castling
+        if(moving instanceof King && Math.abs(from.getX() - to.getX()) == 2) {
+            Point rookFrom = new Point(to.getX() == 6 ? 7 : 0, from.getY());
+            Piece rook = getSquare(rookFrom);
+            Point rookTo = new Point(rookFrom.getX() == 7 ? 5 : 3, rookFrom.getY());
+            board[rookTo.getX()][rookTo.getY()] = rook;
+            board[rookFrom.getX()][rookFrom.getY()] = null;
+        }
+
         // Returns the eaten piece, that can be tracked
         return eaten;
     }
-    
+
     public void undoMove(MoveInfo move, Piece eaten) {
-        //TODO: handle castlings
         Piece moving = getSquare(move.getTo());
+        // Un-marks piece as moved
+        moving.decreaseMoved();
         //Moves back moving
         moving.setPoint(move.getFrom());
         board[move.getFrom().getX()][move.getFrom().getY()] = moving;
         // We place eaten where it was before, so it works in En Passant too
         Point prev = eaten == null ? move.getTo() : eaten.getPoint();
         board[prev.getX()][prev.getY()] = eaten;
+        // Check castling
+        if(moving instanceof King && Math.abs(move.getFrom().getX() - move.getTo().getX()) == 2) {
+            // Restore rook
+            Point rookFrom = new Point(move.getTo().getX() == 6 ? 7 : 0, move.getFrom().getY());
+            Point rookTo = new Point(rookFrom.getX() == 7 ? 5 : 3, rookFrom.getY());
+            Piece rook = getSquare(rookTo);
+            board[rookFrom.getX()][rookFrom.getY()] = rook;
+            board[rookTo.getX()][rookTo.getY()] = null;
+        }
     }
 }

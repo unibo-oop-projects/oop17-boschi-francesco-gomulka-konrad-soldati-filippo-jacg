@@ -53,20 +53,18 @@ public class MovesChecker {
                     move = new MoveInfo(p, reach);
                     // The piece occupying reach, if any
                     temp = chessboard.getSquare(reach);
-                    // If we meet a Piece a collision
+                    // If we meet a Piece
                     if(temp != null) {
                         // If we meet a piece of the same color, we just stop
                         if(temp.getColor() == piece.getColor()) {
+                            if(piece instanceof Pawn && piece.canEatTo(reach) == false){
+                                break MoveLoop;
+                            }
                             break;
                         }
                         // If it's a pawn and we are not moving diagonally, we stop
                         if(piece instanceof Pawn && piece.canEatTo(reach) == false) {
-                            // TODO: why just don't stretch move_up/down by a factor of 2?
-                            // When moving vertically and we have a collision, we need to avoid the next check
-                            if(m.getX() == 0) {
-                                break MoveLoop;
-                            }
-                            break;
+                            break MoveLoop;
                         }
                         // We need to track eaten
                         Piece eaten = chessboard.simulateMove(move);
@@ -92,14 +90,14 @@ public class MovesChecker {
                 }
             }
         // End of label MoveLoop
-        
+
         //Add castlings
         if(piece instanceof King){
             for(MoveInfo m : getCastlings(chessboard, (King)piece)) {
-            	result.add(m);
+                result.add(m);
             }
         }
-        
+
         //Add en passant
         if(checkEnPassant(chessboard, piece)) {
             Point enemyPawn = chessboard.getLast().getTo();
@@ -109,7 +107,7 @@ public class MovesChecker {
         }
         return result;
     }
-    
+
     /**
      * Method that returns if an enPassant move is possible for piece p
      * @param chessboard: The chessboard we are considering
@@ -208,66 +206,68 @@ public class MovesChecker {
 
     //TODO: fix the use of coordinates
     public static List<MoveInfo> getCastlings(ChessboardModel chessboard, King king){
-    	List<MoveInfo> castlings = new ArrayList<MoveInfo>();
-    	if(canShortCastle(chessboard, king)) {
-    		castlings.add(new MoveInfo(king.getPoint(), new Point(king.getX()+2, king.getY())));
-    	}
-    	if(canLongCastle(chessboard, king)) {
-    		castlings.add(new MoveInfo(king.getPoint(), new Point(king.getX()-2, king.getY())));
-    	}
-    	return castlings;
+        List<MoveInfo> castlings = new ArrayList<MoveInfo>();
+        if(canShortCastle(chessboard, king)) {
+            castlings.add(new MoveInfo(king.getPoint(), new Point(king.getX()+2, king.getY())));
+        }
+        if(canLongCastle(chessboard, king)) {
+            castlings.add(new MoveInfo(king.getPoint(), new Point(king.getX()-2, king.getY())));
+        }
+        return castlings;
     }		
     // Check if a long castle is possible
     private static boolean canLongCastle(ChessboardModel cb, King king) {
-    	// King must have not moved
-    	if(king.getMoved()) {
-			return false;
-		}
-    	boolean color = king.isWhite();
-    	// Two empty squares on the left
-    	Point e1 = new Point(king.getX() - 1, king.getY());
-    	Point e2 = new Point(king.getX() - 2, king.getY());
-    	if(cb.getSquare(e1) != null || cb.getSquare(e2) != null) {
-    		return false;
-    	}
-    	// King, e1, e2 not in check
-    	if(kingCheck(cb, king.getPoint(), color) || 
-    			kingCheck(cb, e1, color) ||
-    			kingCheck(cb, e2, color)) {
-    		return false;
-    	}
-    	Point e4 = new Point(king.getX() - 4, king.getY());
-    	Piece p = cb.getSquare(e4);
-    	// p has to be a Rook and never moved
-    	return p instanceof Rook && p.getMoved() == false;
-	}
+        // King must have not moved
+        if(king.hasMoved()) {
+            return false;
+        }
+        boolean color = king.isWhite();
+        // Two empty squares on the left
+        Point e1 = new Point(king.getX() - 1, king.getY());
+        Point e2 = new Point(king.getX() - 2, king.getY());
+        if(cb.getSquare(e1) != null || cb.getSquare(e2) != null) {
+            return false;
+        }
+        // King, e1, e2 not in check
+        if(kingCheck(cb, king.getPoint(), color) || 
+                kingCheck(cb, e1, color) ||
+                kingCheck(cb, e2, color)) {
+            return false;
+        }
+        Point e4 = new Point(king.getX() - 4, king.getY());
+        System.out.println(king.getPoint() + ", " + e1 + ", " + e2 + ", " + e4);
+        Piece p = cb.getSquare(e4);
+        // p has to be a Rook and never moved
+        return p != null && p instanceof Rook && p.hasMoved() == false;
+    }
 
     // Check if a short castle is possible
-	private static boolean canShortCastle(ChessboardModel cb, King king) {
-		// King must have not moved
-    	if(king.getMoved()) {
-			return false;
-		}
-    	boolean color = king.isWhite();
-    	// Two empty squares on the right
-    	Point e1 = new Point(king.getX() + 1, king.getY());
-    	Point e2 = new Point(king.getX() + 2, king.getY());
-    	if(cb.getSquare(e1) != null || cb.getSquare(e2) != null) {
-    		return false;
-    	}
-    	// King, e1, e2 not in check
-    	if(kingCheck(cb, king.getPoint(), color) || 
-    			kingCheck(cb, e1, color) ||
-    			kingCheck(cb, e2, color)) {
-    		return false;
-    	}
-    	Point e3 = new Point(king.getX() + 3, king.getY());
-    	Piece p = cb.getSquare(e3);
-    	// p has to be a Rook and never moved
-    	return p instanceof Rook && p.getMoved() == false;
-	}
+    private static boolean canShortCastle(ChessboardModel cb, King king) {
+        // King must have not moved
+        if(king.hasMoved()) {
+            return false;
+        }
+        boolean color = king.isWhite();
+        // Two empty squares on the right
+        Point e1 = new Point(king.getX() + 1, king.getY());
+        Point e2 = new Point(king.getX() + 2, king.getY());
+        if(cb.getSquare(e1) != null || cb.getSquare(e2) != null) {
+            return false;
+        }
+        // King, e1, e2 not in check
+        if(kingCheck(cb, king.getPoint(), color) || 
+                kingCheck(cb, e1, color) ||
+                kingCheck(cb, e2, color)) {
+            return false;
+        }
+        Point e3 = new Point(king.getX() + 3, king.getY());
+        Piece p = cb.getSquare(e3);
+        
+        // p has to be a Rook and never moved
+        return p != null && p instanceof Rook && p.hasMoved() == false;
+    }
 
-	public static boolean willPromote(Piece p, Point point) {
+    public static boolean willPromote(Piece p, Point point) {
         // Only pawns promote
         if(p instanceof Pawn == false) {
             return false;

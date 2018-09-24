@@ -63,7 +63,10 @@ public class MinMaxAI {
 			if(p.isWhite() != color) {
 				continue;
 			}
-			moves.addAll(MovesChecker.possibleMoves(cb, p.getPoint()));
+			List<MoveInfo> tmp = MovesChecker.possibleMoves(cb, p.getPoint());
+			if(tmp != null) {
+			    moves.addAll(tmp);
+			}
 		}
 		for(MoveInfo m : moves){
 			//TODO: make methods to update boards without checks
@@ -80,23 +83,13 @@ public class MinMaxAI {
 				promoted = true;
 			}
 			// Move piece
-			p.setPoint(m.getTo());
-			board[m.getTo().getX()][m.getTo().getY()] = p;
-			board[m.getFrom().getX()][m.getFrom().getY()] = null;
+			Piece eaten = cb.simulateMove(m);
 			// NegaMax alpha-beta pruning recursion
 			// Upper bound is current lower bound and vice-versa
 			MinMaxSol tmp = bestMoveNMab(cb, !color, depth - 1, -beta, -alpha);
 			tmp.setScore(-tmp.getScore());
-			// Undo promotion
-			if(promoted) {
-				p = new Pawn(p.isWhite(), to.getX(), to.getY());
-			}
-			//Place pieces back
-			p.setPoint(m.getFrom());
-			board[m.getFrom().getX()][m.getFrom().getY()] = p;
-			board[m.getTo().getX()][m.getTo().getY()] = hold;
-			// Undo promotion
-			
+			// Undo move
+			cb.undoMove(m, eaten);
 			// If move is better 
 			if(best == null || tmp.getScore() > best.getScore()) {
 				best = tmp;
