@@ -23,12 +23,13 @@ public class MovesChecker {
 
         // Check for empty arguments and invalid Point
         if(chessboard == null || p == null || !p.onBoard()) {
-            return null;
+            System.out.println("unexpected return: " + chessboard + " " + p);
+            return result;
         }
         piece = chessboard.getSquare(p);
         // Check for empty square
         if(piece == null) {
-            return null;
+            return result;
         }
         multiMoveCount = 1;
         if(piece.usesSingleMove() == false) {
@@ -235,7 +236,6 @@ public class MovesChecker {
             return false;
         }
         Point e4 = new Point(king.getX() - 4, king.getY());
-        System.out.println(king.getPoint() + ", " + e1 + ", " + e2 + ", " + e4);
         Piece p = cb.getSquare(e4);
         // p has to be a Rook and never moved
         return p != null && p instanceof Rook && p.hasMoved() == false;
