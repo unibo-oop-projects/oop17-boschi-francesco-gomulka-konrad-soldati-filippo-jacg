@@ -6,6 +6,7 @@ import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -54,8 +55,8 @@ public class GameViewImpl implements GameView{
     private ChessboardViewImpl chessboard = null;
     private StackPane center = null;   
     private MediaPlayer player;
-    private TimerViewImpl t1;
-    private TimerViewImpl t2;
+    private TimerView t1;
+    private TimerView t2;
     //Controller
     //TODO: Make non static
     private Controller controller;
@@ -152,16 +153,16 @@ public class GameViewImpl implements GameView{
         //timers
         //TODO: MAKE TIMERS WORKING WITH MODEL TIME
         t1 = new TimerViewImpl(true, 0);
-        setSideElemLimits(t1);
-        t1.maxWidthProperty().bind(right.widthProperty());
-        t1.minWidthProperty().bind(right.widthProperty());
+        setSideElemLimits((Region) t1);
+        ((Region) t1).maxWidthProperty().bind(right.widthProperty());
+        ((Region) t1).minWidthProperty().bind(right.widthProperty());
         t2 = new TimerViewImpl(true, 0);
-        setSideElemLimits(t2);
-        t2.maxWidthProperty().bind(right.widthProperty());
-        t2.minWidthProperty().bind(right.widthProperty());
-        t2.setPrefWidth(right.getWidth());
-        s4.getChildren().add(t1);
-        s6.getChildren().add(t2);
+        setSideElemLimits((Region) t2);
+        ((Region) t2).maxWidthProperty().bind(right.widthProperty());
+        ((Region) t2).minWidthProperty().bind(right.widthProperty());
+        ((Region) t2).setPrefWidth(right.getWidth());
+        s4.getChildren().add((Node) t1);
+        s6.getChildren().add((Node) t2);
 
         //Save button event
         save = new GameMenuLine("Save");

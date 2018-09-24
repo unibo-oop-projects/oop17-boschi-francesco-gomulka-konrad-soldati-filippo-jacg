@@ -298,4 +298,32 @@ class ChessPiece{
     public void setCount(int count) {
         this.count = count;
     }
+    
+    public boolean equals(Object obj) {
+        return this.hashCode() == obj.hashCode();    
+    }
+    
+    public int hashCode() {
+        switch(this.name) {
+        case "King": {
+            return 0;
+        }
+        case "Queen":{
+            return 1;
+        }
+        case "Bishop":{
+            return 2;
+        }
+        case "Knight":{
+            return 3;
+        }
+        case "Pawn":{
+            return 4;
+        }
+        case "Rook":{
+            return 5;
+        }
+        }
+        return -1;
+    }
 }
