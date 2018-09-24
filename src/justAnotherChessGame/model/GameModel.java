@@ -77,8 +77,7 @@ public class GameModel {
 		return history.getMoves();
 	}
 
-    public void loadGame(File file) {
-        List<MoveInfo> moves = FileManagement.loadFromFile(file);
+    public void loadGame(List<MoveInfo> moves) {       
         for(MoveInfo m : moves) {
             requestMove(m);
         }

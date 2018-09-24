@@ -1,10 +1,13 @@
 package justAnotherChessGame.controller;
 
 import java.io.File;
+import java.util.List;
 
 import javafx.scene.layout.Pane;
 import justAnotherChessGame.view.MainMenuViewImpl;
 import justAnotherChessGame.model.MinMaxAIPlayer;
+import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.model.LocalPlayer;
 import justAnotherChessGame.model.GameModel;
 
@@ -44,7 +47,7 @@ public class MainMenuControllerImpl implements MainMenuController {
         LocalPlayer white = new LocalPlayer(true);
         MinMaxAIPlayer black = new MinMaxAIPlayer(false);
         GameModel game = new GameModel(white, black);
-        ControllerImpl ctrl = new ControllerImpl(white, null);
+        Controller ctrl = new ControllerImpl(white, null);
     }
 
     public void loadGame(File file) {
@@ -52,8 +55,8 @@ public class MainMenuControllerImpl implements MainMenuController {
         LocalPlayer black = new LocalPlayer(false);
         GameModel game = new GameModel(white, black);
         //setup view
-        ControllerImpl ctrl = new ControllerImpl(white, black);
-        game.loadGame(file);
+        Controller ctrl = new ControllerImpl(white, black);
+        game.loadGame(FileManagement.loadFromFile(file));
     }
 
 }       
