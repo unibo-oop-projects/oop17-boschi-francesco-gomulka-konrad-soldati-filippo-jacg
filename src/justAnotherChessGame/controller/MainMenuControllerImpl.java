@@ -34,7 +34,7 @@ public class MainMenuControllerImpl implements MainMenuController {
         LocalPlayer black = new LocalPlayer(false);
         GameModel game = new GameModel(white, black);
         //setup view
-        ControllerImpl ctrl = new ControllerImpl(white, black);
+        Controller ctrl = new ControllerImpl(white, black);
         //TODO: actually , the controller creates the gameView by himself.
         //not sure it's the right approach but other stuff was uglier otherwise...
     }

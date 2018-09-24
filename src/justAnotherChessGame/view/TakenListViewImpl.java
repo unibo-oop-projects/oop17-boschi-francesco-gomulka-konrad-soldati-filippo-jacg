@@ -15,6 +15,7 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
+import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
@@ -39,19 +40,21 @@ public class TakenListViewImpl implements TakenListView {
     private ObservableList<ChessPiece>whitePieces;
     private ObservableList<listMove>logListComponents;
 
+    private Controller controller;
     /**
      * Class constructor.
      * @param controller: The controller of the list.
      */
-    public TakenListViewImpl(ControllerImpl controller) {
+    public TakenListViewImpl(Controller controller) {
         System.out.println("creating lists");
+        this.controller = controller;
         logList = new ListView<listMove>(); 
         whiteList = new ListView<ChessPiece>();
         blackList = new ListView<ChessPiece>();
         blackPieces = FXCollections.observableArrayList();
         whitePieces = FXCollections.observableArrayList();   
         logListComponents = FXCollections.observableArrayList();
-        initializeLists(controller);
+        initializeLists();
     }
     
     public ListView<listMove> getLogList() {
@@ -91,7 +94,7 @@ public class TakenListViewImpl implements TakenListView {
      * Function used to initialize all the lists.
      * @param controller: The controlle of the lists.
      */
-    private void initializeLists(ControllerImpl controller) {
+    private void initializeLists() {
         
         //adding the css to the lists.
         logList.getStyleClass().add("transpList");

@@ -23,6 +23,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import javafx.util.Duration;
+import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
@@ -58,14 +59,14 @@ public class GameViewImpl implements GameView{
     private TimerViewImpl t2;
     //Controller
     //TODO: Make non static
-    private ControllerImpl controller;
+    private Controller controller;
 
     /**
      * Class constructor.
      * @param controller: The controller of the view.
      * @param cb: The chessboard view, created externally.
      */
-    public GameViewImpl(ControllerImpl controller, ChessboardViewImpl cb) {
+    public GameViewImpl(Controller controller, ChessboardViewImpl cb) {
         chessboard = cb;
         this.controller = controller;
         creategameView();

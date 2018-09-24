@@ -3,6 +3,7 @@ package justAnotherChessGame.view;
 import java.util.List;
 
 import javafx.scene.layout.GridPane;
+import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.model.Bishop;
 import justAnotherChessGame.model.King;
@@ -26,7 +27,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      * @param color: The chessboard color.
      * @param controller: The chessboard controller.
      */
-    public ChessboardViewImpl(boolean color, ControllerImpl controller) {
+    public ChessboardViewImpl(boolean color, Controller controller) {
         super();
         initialize(color, controller);
     }
@@ -134,7 +135,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      * @param color: A boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
      * @param controller: The controller of the chessboard.
      */
-    private void initialize(boolean color, ControllerImpl controller) {
+    private void initialize(boolean color, Controller controller) {
         //TODO: user proper length
         for (int x = 0; x < table[0].length; x++){
             for (int y = 0; y < table[1].length; y++) {

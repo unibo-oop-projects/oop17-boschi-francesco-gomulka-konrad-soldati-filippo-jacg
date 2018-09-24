@@ -3,6 +3,7 @@ package justAnotherChessGame.model;
 import java.io.File;
 import java.util.List;
 
+import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.controller.ControllerImpl;
 import justAnotherChessGame.util.Point;
 
@@ -15,8 +16,8 @@ public class LocalPlayer extends Player {
     private boolean controlsBoard() {
         return controller != null;
     }
-    private ControllerImpl controller;
-    public void setController(ControllerImpl c) {
+    private Controller controller;
+    public void setController(Controller c) {
         System.out.println("set controller player");
         controller = c;
     }
