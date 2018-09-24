@@ -19,5 +19,5 @@ public abstract class Player {
 	public abstract void notifyMove(MoveInfo m);
 	public abstract void requestMove(MoveInfo m);
 	public abstract List<MoveInfo> possibleMoves(Point p);
-	public abstract void saveGame(File file);
+	public abstract List<MoveInfo> saveGame();
 }

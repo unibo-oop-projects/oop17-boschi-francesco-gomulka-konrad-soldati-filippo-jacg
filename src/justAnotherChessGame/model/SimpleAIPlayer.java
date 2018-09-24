@@ -40,7 +40,8 @@ public class SimpleAIPlayer extends Player {
 	}
 
 	@Override
-	public void saveGame(File file) {
+	public List<MoveInfo> saveGame() {
+		return null;
 		//TODO: same as above, except that I think this should be done completely differently 
 	}
 
