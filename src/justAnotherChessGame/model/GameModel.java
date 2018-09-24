@@ -73,8 +73,8 @@ public class GameModel {
 		return new ChessboardModel(history.getMoves());
 	}
 	
-	public void saveGame(File file) {
-		FileManagement.saveOnFile(file, history.getMoves());
+	public List<MoveInfo> saveGame() {
+		return history.getMoves();
 	}
 
     public void loadGame(File file) {

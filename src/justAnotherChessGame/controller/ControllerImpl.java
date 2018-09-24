@@ -6,6 +6,7 @@ import java.util.List;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.MovesChecker;
+import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxViewImpl;
@@ -149,9 +150,9 @@ public final class ControllerImpl implements Controller {
 
     public void saveGame(File file) {
         if(whitePlayer != null) {
-            whitePlayer.saveGame(file);
+            FileManagement.saveOnFile(file, whitePlayer.saveGame());
         } else if(blackPlayer != null) {
-            blackPlayer.saveGame(file);
+        	FileManagement.saveOnFile(file, blackPlayer.saveGame());
         }
     }
 

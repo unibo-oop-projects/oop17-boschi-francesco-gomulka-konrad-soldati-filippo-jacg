@@ -42,8 +42,8 @@ public class LocalPlayer extends Player {
         return game.getValidMoves(p);
     }
 
-    public void saveGame(File file) {
-        this.game.saveGame(file);
+    public List<MoveInfo> saveGame() {
+        return this.game.saveGame();
     }
 
     public List<MoveInfo> getList(int index){
