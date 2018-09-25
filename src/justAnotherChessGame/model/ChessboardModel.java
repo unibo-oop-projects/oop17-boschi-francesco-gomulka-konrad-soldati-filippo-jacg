@@ -4,13 +4,32 @@ package justAnotherChessGame.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.sun.org.apache.xerces.internal.util.SynchronizedSymbolTable;
-
-import justAnotherChessGame.AI.MinMaxAI;
 import justAnotherChessGame.util.Point;
 
 /**
  * Class representing the Chessboard
+
+    private void track(Piece p) {
+        // If piece is not interesting
+        if(toTrack(p) == false) {
+            return;
+        }
+        //TODO: implement
+    }
+    private void untrack(Piece p) {
+        // If piece is not interesting
+        if(toTrack(p) == false) {
+            return;
+        }
+        //TODO: positions[p.Type].remove(p.Point);
+    }
+
+    //Track non-null Kings only
+    //TODO: track knights?
+    private boolean toTrack(Piece p) {
+        return p != null && p instanceof King;
+    }
+
  */
 public class ChessboardModel {
     private final static int BOARD_SIZE = 8;
@@ -93,7 +112,6 @@ public class ChessboardModel {
             return false;
         }
         board[x][y] = p;
-        //TODO: maintain position of some pieces, such as Kings and Knights
         return true;
     }
 
@@ -122,25 +140,11 @@ public class ChessboardModel {
         // If move is legal, perform it
         if(MovesChecker.isLegal(this, move)) {
             simulateMove(move);
-            lastMove = new MoveInfo(new Point(move.getFrom()), new Point(move.getTo()));
             return true;
         } else {
             //TODO: consider logging wrong moves somewhere
             return false;
         }
-    }
-    
-    //Given a legal move, applies it to the chessboard
-    private void applyMove(MoveInfo move) {
-        //we update board positions
-        Point from = move.getFrom();
-        Point to = move.getTo();
-        //Mark piece as moved
-        simulateMove(move);
-        // LastMove need to be created as new to avoid exposing references
-        lastMove = new MoveInfo(new Point(from), new Point(to));
-        return;
-
     }
 
     /**
@@ -149,27 +153,6 @@ public class ChessboardModel {
      */
     public MoveInfo getLast() {
         return lastMove;
-    }
-
-    private void track(Piece p) {
-        // If piece is not interesting
-        if(toTrack(p) == false) {
-            return;
-        }
-        //TODO: implement
-    }
-    private void untrack(Piece p) {
-        // If piece is not interesting
-        if(toTrack(p) == false) {
-            return;
-        }
-        //TODO: positions[p.Type].remove(p.Point);
-    }
-
-    //Track non-null Kings only
-    //TODO: track knights?
-    private boolean toTrack(Piece p) {
-        return p != null && p instanceof King;
     }
 
     /**
@@ -191,6 +174,7 @@ public class ChessboardModel {
         Piece moving = getSquare(move.getFrom());
         Point from = move.getFrom();
         Point to = move.getTo();
+
         // Mark piece as moved
         moving.increaseMoved();
 
@@ -228,6 +212,8 @@ public class ChessboardModel {
             board[rookFrom.getX()][rookFrom.getY()] = null;
             rook.setPoint(rookTo);
         }
+        // Updates reference to lastMove
+        lastMove = move;
         // Returns the eaten piece, that can be tracked
         return eaten;
     }
@@ -237,7 +223,7 @@ public class ChessboardModel {
      * @param move: The move which will be performed
      * @param eaten: The piece which has been eaten (or null)
      */
-    public void undoMove(MoveInfo move, Piece eaten) {
+    public void undoMove(MoveInfo move, Piece eaten, MoveInfo previousMove) {
         Piece moving = getSquare(move.getTo());
         Point from = move.getFrom();
         Point to = move.getTo();
@@ -267,5 +253,7 @@ public class ChessboardModel {
             board[rookTo.getX()][rookTo.getY()] = null;
             rook.setPoint(rookFrom);
         }
+        // Updates reference to lastMove
+        lastMove = previousMove;
     }
 }

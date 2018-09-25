@@ -72,6 +72,8 @@ public class MinMaxAI {
             if(MovesChecker.willPromote(p, m.getTo())) {
                 m.setPromotion(Queen.class);
             }
+            // Store previous move
+            MoveInfo previousMove = cb.getLast();
             // Move piece
             Piece eaten = cb.simulateMove(m);
             // NegaMax alpha-beta pruning recursion
@@ -79,7 +81,7 @@ public class MinMaxAI {
             MinMaxSol tmp = bestMoveNMab(cb, !color, depth - 1, -beta, -alpha);
             tmp.setScore(-tmp.getScore());
             // Undo move
-            cb.undoMove(m, eaten);
+            cb.undoMove(m, eaten, previousMove);
             // If move is better 
             if(best == null || tmp.getScore() > best.getScore()) {
                 best = tmp;

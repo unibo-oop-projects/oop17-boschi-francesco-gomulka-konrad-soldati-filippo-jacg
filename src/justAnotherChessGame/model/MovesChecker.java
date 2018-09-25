@@ -71,26 +71,26 @@ public class MovesChecker {
                         if(temp.getColor() == piece.getColor()) {
                             break;
                         }
-                        // We need to track eaten
-                        Piece eaten = chessboard.simulateMove(move);
-                        // We add the move only if legal
-                        if(!kingCheck(chessboard, chessboard.getKing(color).getPoint(), color)) {
-                            result.add(move);
-                        }
-                        chessboard.undoMove(move, eaten);
-                        // As we had a collision, we break
-                        break;
                     } else {
-                        // If we're moving a Pawn, we need to make sure it's allowed not to eat there
-                        if(piece instanceof Pawn && piece.canEatTo(reach)){
+                        // If no collision, check for Pawns, as we want to skip diagonals
+                        if(piece instanceof Pawn && piece.canEatTo(reach)) {
                             break;
                         }
-                        // We don't need to track the eaten piece
-                        chessboard.simulateMove(move);
-                        if(!kingCheck(chessboard, chessboard.getKing(color).getPoint(), color)) {
-                            result.add(move);
-                        }
-                        chessboard.undoMove(move, null);
+                    }
+                    
+                    // Store previous move
+                    MoveInfo previous = chessboard.getLast();
+                    // We need to track eaten
+                    Piece eaten = chessboard.simulateMove(move);
+                    // We add the move only if legal
+                    if(!kingCheck(chessboard, chessboard.getKing(color).getPoint(), color)) {
+                        result.add(move);
+                    }
+                    // Restore chessboard state
+                    chessboard.undoMove(move, eaten, previous);
+                    // If we had a collision, we break
+                    if(temp != null) {
+                        break;
                     }
                 }
             }
