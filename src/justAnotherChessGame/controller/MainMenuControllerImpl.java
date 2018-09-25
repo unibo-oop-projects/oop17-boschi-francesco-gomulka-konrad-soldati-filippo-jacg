@@ -8,6 +8,7 @@ import justAnotherChessGame.model.MinMaxAIPlayer;
 import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.model.LocalPlayer;
 import justAnotherChessGame.model.GameModel;
+import justAnotherChessGame.model.GameModelImpl;
 
 /**
  * This class is interposed between user and main menu view, and it's able to manage all the interactions between user and view.
@@ -30,7 +31,7 @@ public class MainMenuControllerImpl implements MainMenuController {
     public void createNewGame() {
         LocalPlayer white = new LocalPlayer(true);
         LocalPlayer black = new LocalPlayer(false);
-        new GameModel(white, black);
+        new GameModelImpl(white, black);
         //setup view
         new ControllerImpl(white, black);
         //TODO: actually , the controller creates the gameView by himself.
@@ -44,14 +45,14 @@ public class MainMenuControllerImpl implements MainMenuController {
     public void createNewAIGame() {
         LocalPlayer white = new LocalPlayer(true);
         MinMaxAIPlayer black = new MinMaxAIPlayer(false);
-        new GameModel(white, black);
+        new GameModelImpl(white, black);
         new ControllerImpl(white, null);
     }
 
     public void loadGame(File file) {
         LocalPlayer white = new LocalPlayer(true);
         LocalPlayer black = new LocalPlayer(false);
-        GameModel game = new GameModel(white, black);
+        GameModel game = new GameModelImpl(white, black);
         //setup view
         new ControllerImpl(white, black);
         game.loadGame(FileManagement.loadFromFile(file));

@@ -31,8 +31,7 @@ import justAnotherChessGame.util.Point;
     }
 
  */
-public class ChessboardModelImpl implements ChessboardModel
-{
+public class ChessboardModelImpl implements ChessboardModel {
     private final static int BOARD_SIZE = 8;
     private Piece[][] board;
     private King wking;

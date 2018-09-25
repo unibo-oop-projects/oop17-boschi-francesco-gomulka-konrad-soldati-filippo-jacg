@@ -10,6 +10,7 @@ import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Bishop;
+import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.model.Knight;
 import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.util.Point;
@@ -18,7 +19,7 @@ import justAnotherChessGame.model.King;
 
 public class MinMaxAI {
     public static int cont = 0;
-    public static MoveInfo getMove(final ChessboardModelImpl cb, final boolean color) {
+    public static MoveInfo getMove(final ChessboardModel cb, final boolean color) {
         MinMaxSol best = bestMoveNMab(cb, color, 4, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         System.out.println(best.getScore() + " - " + best.getMove() + " cont: " + cont);
         cont = 0;
@@ -43,7 +44,7 @@ public class MinMaxAI {
     }
 
     //Basic negamax with fixed depth implementation
-    private static MinMaxSol bestMoveNMab(ChessboardModelImpl cb, boolean color, int depth, double alpha, double beta) {
+    private static MinMaxSol bestMoveNMab(ChessboardModel cb, boolean color, int depth, double alpha, double beta) {
         cont++;
         // System.out.printf("abd: %f / %f %d\n", alpha, beta, depth);
         // If depth 0, we simply return current board's score
@@ -113,7 +114,7 @@ public class MinMaxAI {
         return choices.get(new Random().nextInt(choices.size()));
     }
     // Basic evaluation, only piece values
-    private static double evaluate(ChessboardModelImpl cb, boolean color) {
+    private static double evaluate(ChessboardModel cb, boolean color) {
         //TODO: valuate stalemate and checkmate separately
         double score = 0;
         for(Piece p : cb.getPieceOnBoard()){

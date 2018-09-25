@@ -9,7 +9,7 @@ import justAnotherChessGame.util.Point;
 //This players uses the simplest AI possible (random legal moves)
 
 public class MinMaxAIPlayer extends Player {
-    private ChessboardModelImpl cb;
+    private ChessboardModel cb;
     public MinMaxAIPlayer(boolean color) {
         super(color);
     }

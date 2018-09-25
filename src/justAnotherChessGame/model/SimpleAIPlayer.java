@@ -10,7 +10,7 @@ import justAnotherChessGame.util.Point;
  * Class representing an AI players which uses the simplest AI possible (random legal moves)
  */
 public class SimpleAIPlayer extends Player {
-    private ChessboardModelImpl cb;
+    private ChessboardModel cb;
 
     /**
      * Constructor of the AI player
