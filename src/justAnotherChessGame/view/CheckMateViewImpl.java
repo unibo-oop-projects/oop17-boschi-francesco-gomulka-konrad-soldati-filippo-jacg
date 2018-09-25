@@ -34,7 +34,7 @@ public class CheckMateViewImpl implements CheckMateView {
         imageView1.setPreserveRatio(true);
         StackPane left = new StackPane(imageView);
         StackPane right = new StackPane(imageView1);
-        StackPane center = new StackPane(new Title("CHECKMATE!"));
+        StackPane center = new StackPane(generateTitle("CHECKMATE"));
         //bot.setStyle("-fx-background-color: rgb(207,181,59)");
         center.setPrefSize(133, 80);
         left.setPrefSize(100, 80);
@@ -60,26 +60,21 @@ public class CheckMateViewImpl implements CheckMateView {
     }
 
     /**
-     *Class used to create the Title of the view, which is a rectangle with a text inside
+     * Function used to create the "title" of the view.
+     * @param name: The text of the title.
+     * @return: Return the graphic component used as title.
      */
-    private static class Title extends StackPane {
-        /**
-         * Function used to create the title.
-         * @param The title.
-         */
-        public Title(final String name) {
-            final Rectangle bg = new Rectangle(133, 80);
-            //bg.setStroke(Color.LIGHTCYAN);
-            //bg.setStrokeWidth(0);
-            bg.setFill(Color.rgb(230, 255, 255));
+    private static StackPane generateTitle(String name) {
+        StackPane result = new StackPane();
+        final Rectangle bg = new Rectangle(133, 80);
+        bg.setFill(Color.rgb(230, 255, 255));
 
-            final Text text = new Text(name);
-            text.setFill(Color.BLACK);
-            text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 20));
+        final Text text = new Text(name);
+        text.setFill(Color.BLACK);
+        text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 20));
 
-            setAlignment(Pos.CENTER);
-            getChildren().addAll(bg, text);
-        }
-    }
-
+        result.setAlignment(Pos.CENTER);
+        result.getChildren().addAll(bg, text);
+        return result;
+    }      
 }

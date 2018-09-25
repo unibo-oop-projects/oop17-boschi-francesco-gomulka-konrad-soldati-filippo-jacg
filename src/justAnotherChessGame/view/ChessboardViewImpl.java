@@ -9,6 +9,7 @@ import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.model.Bishop;
 import justAnotherChessGame.model.King;
 import justAnotherChessGame.model.Knight;
+import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Pawn;
 import justAnotherChessGame.model.Piece;
@@ -130,6 +131,17 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
 
     public BoxView[][] getTable(){
         return table;
+    }
+    
+    public void resize() {
+        double size = Math.min(Main.getStageWidth(), Main.getStageHeight());
+        this.setPrefSize(size * GameViewImpl.CHESSBOARD_PROPORTION, size * GameViewImpl.CHESSBOARD_PROPORTION );
+        int limit = GameViewImpl.ROW_LENGTH;
+        for(int i = 0; i < limit; i++) {
+            for(int j = 0; j < limit; j++) {
+                this.table[i][j].resize();
+            }
+        }
     }
 
     /**

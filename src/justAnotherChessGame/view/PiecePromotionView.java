@@ -41,7 +41,7 @@ public class PiecePromotionView {
         ImageGenerator.iconGenerator(stage, "Icon.png");
         stage.setTitle("PAWN PROMOTION");
         root.getStylesheets().add("justAnotherChessGame/view/style.css");
-        root.setTop(new Title("Promote your pawn"));
+        root.setTop(generateTitle("Promote your pawn"));
         List<String> list;
         final ListView<String> listview = new ListView<String>();
         root.setCenter(listview);
@@ -118,27 +118,25 @@ public class PiecePromotionView {
         stage.showAndWait();
         return returnValue;
     }
-
+    
     /**
-     * Class used to create the title inside the promotion view.
+     * Function used to create the "title" of the view.
+     * @param name: The text of the title.
+     * @return: Return the graphic component used as title.
      */
-    private static class Title extends StackPane {
-        /**
-         * Function used to create the title.
-         * @param name: The text of the title.
-         */
-        public Title(final String name) {
-            final Rectangle bg = new Rectangle(370, 60);
-            bg.setStroke(Color.SADDLEBROWN);
-            bg.setStrokeWidth(2);
-            bg.setFill(Color.rgb(222,184,135));
+    private static StackPane generateTitle(String name) {
+        StackPane result = new StackPane();
+        final Rectangle bg = new Rectangle(370, 60);
+        bg.setStroke(Color.SADDLEBROWN);
+        bg.setStrokeWidth(2);
+        bg.setFill(Color.rgb(222,184,135));
 
-            final Text text = new Text(name);
-            text.setFill(Color.BLACK);
-            text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 20));
+        final Text text = new Text(name);
+        text.setFill(Color.BLACK);
+        text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, 20));
 
-            setAlignment(Pos.CENTER);
-            getChildren().addAll(bg, text);
-        }
-    }
+        result.setAlignment(Pos.CENTER);
+        result.getChildren().addAll(bg, text);
+        return result;
+    }   
 }

@@ -86,6 +86,8 @@ public class BoxViewImpl extends Button implements BoxView {
             img.setFitWidth(size * 0.5 / 10);
             img.setFitHeight(size * 0.5 / 10);
         }
+        double siz = Math.min(Main.getStageWidth() * GameViewImpl.CHESSBOARD_PROPORTION , Main.getStageHeight()) / GameViewImpl.ROW_LENGTH;
+        this.setPrefSize(siz, siz);
     }
 
     public int getX() {

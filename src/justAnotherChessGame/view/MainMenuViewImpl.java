@@ -185,7 +185,7 @@ public class MainMenuViewImpl implements MainMenuView {
         singlePlayer.resize();
         online.resize();
     }
-
+   
     /**
      * Class used to create the title.    
      */

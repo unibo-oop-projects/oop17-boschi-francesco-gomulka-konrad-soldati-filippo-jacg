@@ -4,7 +4,6 @@ import java.io.File;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.view.BoxView;
-import justAnotherChessGame.view.BoxViewImpl;
 import justAnotherChessGame.util.GameResult;
 
 /**

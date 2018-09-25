@@ -244,20 +244,13 @@ public class GameViewImpl implements GameView{
         stageHeight = Main.getStageHeight();    
         if(stageHeight > stageWidth) {
             center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
-            cb.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+            cb.resize();
             chess.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
         } else {
             center.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
-            cb.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
+            cb.resize();
             chess.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
         }                
-        for(int i = 0; i < ROW_LENGTH; i++) {
-            for(int j = 0; j < ROW_LENGTH; j++) {
-                double size = Math.min(stageWidth * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
-                ((Region) cb.getTable()[i][j]).setPrefSize(size, size);
-                cb.getTable()[i][j].resize();
-            }
-        }
         return chess;
     }
 
@@ -289,19 +282,11 @@ public class GameViewImpl implements GameView{
             right.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
             leftPane.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
             if(stageHeight > stageWidth) {
-                center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
-                chessboard.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
+                center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);                
+                chessboard.resize();
             } else {
                 center.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
-                chessboard.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
-            }
-
-            for(int i = 0; i < ROW_LENGTH; i++) {
-                for(int j = 0; j < ROW_LENGTH; j++) {
-                    double size = Math.min(stageWidth * CHESSBOARD_PROPORTION , Main.getStageHeight()) / ROW_LENGTH;
-                    ((Region) chessboard.getTable()[i][j]).setPrefSize(size, size);
-                    chessboard.getTable()[i][j].resize();
-                }
+                chessboard.resize();
             }
             save.resize();
             back.resize();
