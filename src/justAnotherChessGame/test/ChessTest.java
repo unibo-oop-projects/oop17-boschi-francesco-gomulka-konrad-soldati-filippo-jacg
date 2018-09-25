@@ -11,7 +11,7 @@ import org.junit.Test;
 
 import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.model.ChessboardModelImpl;
-import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.util.Point;
 
@@ -103,36 +103,36 @@ public class ChessTest {
     @Test
     public void loadedChessboardStateCheck() { 
         
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
         //generate a list of valid moves
-        moves.add(new MoveInfo(new Point(0,1), new Point(0,3)));
-        moves.add(new MoveInfo(new Point(3,6), new Point(3,4)));
-        moves.add(new MoveInfo(new Point(1,0), new Point(2,2)));
-        moves.add(new MoveInfo(new Point(1,7), new Point(0,5)));
-        moves.add(new MoveInfo(new Point(3,1), new Point(3,2)));
-        moves.add(new MoveInfo(new Point(2,7), new Point(7,2)));
-        moves.add(new MoveInfo(new Point(6,1), new Point(7,2)));
-        moves.add(new MoveInfo(new Point(0,5), new Point(1,7)));
-        moves.add(new MoveInfo(new Point(6,0), new Point(5,2)));
-        moves.add(new MoveInfo(new Point(1,7), new Point(2,5)));
-        moves.add(new MoveInfo(new Point(5,2), new Point(6,0)));
-        moves.add(new MoveInfo(new Point(3,7), new Point(3,5)));
-        moves.add(new MoveInfo(new Point(6,0), new Point(5,2)));
-        moves.add(new MoveInfo(new Point(6,7), new Point(5,5)));
-        moves.add(new MoveInfo(new Point(5,2), new Point(6,0)));
-        moves.add(new MoveInfo(new Point(5,5), new Point(6,3)));
-        moves.add(new MoveInfo(new Point(7,2), new Point(6,3)));
-        moves.add(new MoveInfo(new Point(4,7), new Point(3,7)));
-        moves.add(new MoveInfo(new Point(6,0), new Point(5,2)));
-        moves.add(new MoveInfo(new Point(3,7), new Point(2,7)));
-        moves.add(new MoveInfo(new Point(5,2), new Point(6,0)));
-        moves.add(new MoveInfo(new Point(2,7), new Point(1,7)));
-        moves.add(new MoveInfo(new Point(2,2), new Point(3,4)));
-        moves.add(new MoveInfo(new Point(3,5), new Point(3,4)));
-        moves.add(new MoveInfo(new Point(3,2), new Point(3,3)));
-        moves.add(new MoveInfo(new Point(3,4), new Point(6,4)));
-        moves.add(new MoveInfo(new Point(2,0), new Point(6,4)));
-        moves.add(new MoveInfo(new Point(2,5), new Point(3,3)));
+        moves.add(new MoveInfoImpl(new Point(0,1), new Point(0,3)));
+        moves.add(new MoveInfoImpl(new Point(3,6), new Point(3,4)));
+        moves.add(new MoveInfoImpl(new Point(1,0), new Point(2,2)));
+        moves.add(new MoveInfoImpl(new Point(1,7), new Point(0,5)));
+        moves.add(new MoveInfoImpl(new Point(3,1), new Point(3,2)));
+        moves.add(new MoveInfoImpl(new Point(2,7), new Point(7,2)));
+        moves.add(new MoveInfoImpl(new Point(6,1), new Point(7,2)));
+        moves.add(new MoveInfoImpl(new Point(0,5), new Point(1,7)));
+        moves.add(new MoveInfoImpl(new Point(6,0), new Point(5,2)));
+        moves.add(new MoveInfoImpl(new Point(1,7), new Point(2,5)));
+        moves.add(new MoveInfoImpl(new Point(5,2), new Point(6,0)));
+        moves.add(new MoveInfoImpl(new Point(3,7), new Point(3,5)));
+        moves.add(new MoveInfoImpl(new Point(6,0), new Point(5,2)));
+        moves.add(new MoveInfoImpl(new Point(6,7), new Point(5,5)));
+        moves.add(new MoveInfoImpl(new Point(5,2), new Point(6,0)));
+        moves.add(new MoveInfoImpl(new Point(5,5), new Point(6,3)));
+        moves.add(new MoveInfoImpl(new Point(7,2), new Point(6,3)));
+        moves.add(new MoveInfoImpl(new Point(4,7), new Point(3,7)));
+        moves.add(new MoveInfoImpl(new Point(6,0), new Point(5,2)));
+        moves.add(new MoveInfoImpl(new Point(3,7), new Point(2,7)));
+        moves.add(new MoveInfoImpl(new Point(5,2), new Point(6,0)));
+        moves.add(new MoveInfoImpl(new Point(2,7), new Point(1,7)));
+        moves.add(new MoveInfoImpl(new Point(2,2), new Point(3,4)));
+        moves.add(new MoveInfoImpl(new Point(3,5), new Point(3,4)));
+        moves.add(new MoveInfoImpl(new Point(3,2), new Point(3,3)));
+        moves.add(new MoveInfoImpl(new Point(3,4), new Point(6,4)));
+        moves.add(new MoveInfoImpl(new Point(2,0), new Point(6,4)));
+        moves.add(new MoveInfoImpl(new Point(2,5), new Point(3,3)));
         
         
         chessboard = new ChessboardModelImpl(moves);

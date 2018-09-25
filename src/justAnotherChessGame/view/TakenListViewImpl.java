@@ -17,7 +17,7 @@ import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.model.Main;
-import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 import justAnotherChessGame.util.PieceImageGenerator;
@@ -79,7 +79,7 @@ public class TakenListViewImpl implements TakenListView {
         blackList.refresh();
     }
     
-    public void addLog(Piece p, MoveInfo m) {
+    public void addLog(Piece p, MoveInfoImpl m) {
         logListComponents.add(0, new listMove(p, m));
         if(m.getPromotion() != null) {
             Piece newP = PieceUtility.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
@@ -243,7 +243,7 @@ class listMove{
      * @param p: The piece moved.
      * @param m: The move performed.
      */
-    public listMove(Piece p, MoveInfo m) {
+    public listMove(Piece p, MoveInfoImpl m) {
         piece = p;
         startPos = m.getFrom();
         finalPos = m.getTo();

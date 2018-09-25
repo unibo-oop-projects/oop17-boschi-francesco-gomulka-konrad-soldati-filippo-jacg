@@ -1,6 +1,6 @@
 package justAnotherChessGame.view;
 
-import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.Piece;
 
 /**
@@ -29,7 +29,7 @@ public interface GameView {
      * @param p: Piece moved.
      * @param m: Move performed.
      */
-    public void addLog(Piece p, MoveInfo m);
+    public void addLog(Piece p, MoveInfoImpl m);
     
     /**
      * Function used to create the view when a user click on a log.

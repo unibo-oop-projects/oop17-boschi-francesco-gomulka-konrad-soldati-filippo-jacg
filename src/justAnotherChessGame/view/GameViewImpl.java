@@ -26,7 +26,7 @@ import javafx.stage.WindowEvent;
 import javafx.util.Duration;
 import justAnotherChessGame.controller.Controller;
 import justAnotherChessGame.model.Main;
-import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 
@@ -258,7 +258,7 @@ public class GameViewImpl implements GameView{
         lists.addPiece(p);
     }
 
-    public void addLog(Piece p, MoveInfo m) {
+    public void addLog(Piece p, MoveInfoImpl m) {
         lists.addLog(p, m);
     }
 

@@ -1,6 +1,6 @@
 package justAnotherChessGame.view;
 
-import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.Piece;
 
 /**
@@ -22,7 +22,7 @@ public interface ChessboardView {
      * Function used to perform a move on the chessboard.
      * @param move: The move that is performed.
      */
-    public void drawMove(MoveInfo move);
+    public void drawMove(MoveInfoImpl move);
     
     /**
      * Function used to add a piece to the chessboard.

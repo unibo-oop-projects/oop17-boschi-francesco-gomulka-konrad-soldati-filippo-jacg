@@ -1,6 +1,6 @@
 package justAnotherChessGame.AI;
 
-import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.model.ChessboardModelImpl;
@@ -17,13 +17,13 @@ import java.util.stream.Collectors;
 //This AI just returns a random move out of the legal ones
 
 public class DumbAI {
-    public static MoveInfo getMove(ChessboardModel cb, boolean color) {
+    public static MoveInfoImpl getMove(ChessboardModel cb, boolean color) {
         List<Piece> pieces = cb.getPieceOnBoard().stream().filter(x -> x.isWhite() == color).collect(Collectors.toList());
         Collections.shuffle(pieces);
         for(Piece p : pieces) {
-            List<MoveInfo> lm = MovesChecker.possibleMoves(cb, p.getPoint());
+            List<MoveInfoImpl> lm = MovesChecker.possibleMoves(cb, p.getPoint());
             if(!lm.isEmpty()) {
-                MoveInfo chosen = lm.get(new Random().nextInt(lm.size()));
+                MoveInfoImpl chosen = lm.get(new Random().nextInt(lm.size()));
                 if(MovesChecker.willPromote(p, chosen.getTo())) {
                     chosen.setPromotion(Queen.class);
                 }

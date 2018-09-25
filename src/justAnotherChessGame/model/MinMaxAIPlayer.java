@@ -14,7 +14,7 @@ public class MinMaxAIPlayer extends Player {
         super(color);
     }
 
-    public void notifyMove(MoveInfo m) {
+    public void notifyMove(MoveInfoImpl m) {
         cb = game.getCurrentBoard();
         if(game.nextColor() == color) {
             game.requestMove(MinMaxAI.getMove(cb, color));
@@ -28,19 +28,19 @@ public class MinMaxAIPlayer extends Player {
     }
 
     @Override
-    public void requestMove(MoveInfo m) {
+    public void requestMove(MoveInfoImpl m) {
         //TODO: I think that the AI should be the player himself, so I don't like the current interface :(
         return;
     }
 
     @Override
-    public List<MoveInfo> possibleMoves(Point p) {
+    public List<MoveInfoImpl> possibleMoves(Point p) {
         //TODO: refer to requestMove. No AI should ask player about stuff
         return null;
     }
 
     @Override
-    public List<MoveInfo> getMoveHistory() {
+    public List<MoveInfoImpl> getMoveHistory() {
         return null;
         //TODO: same as above, except that I think this should be done completely differently 
     }

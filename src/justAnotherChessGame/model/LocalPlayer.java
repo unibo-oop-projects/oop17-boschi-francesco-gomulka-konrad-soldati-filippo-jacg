@@ -38,7 +38,7 @@ public class LocalPlayer extends Player {
      * @param m: The move which has to be notified to the controller
      */
     @Override
-    public void notifyMove(MoveInfo m) {
+    public void notifyMove(MoveInfoImpl m) {
         //TODO: make async
         if(controlsBoard()) {
             //TODO: remove dbg print
@@ -52,7 +52,7 @@ public class LocalPlayer extends Player {
      * @param m: The move which has to be notified to the game
      */
     @Override
-    public void requestMove(MoveInfo m) {
+    public void requestMove(MoveInfoImpl m) {
         //TODO: make async
         game.requestMove(m);
     }
@@ -62,7 +62,7 @@ public class LocalPlayer extends Player {
      * @param p: The point from which the moves have to start
      */
     @Override
-    public List<MoveInfo> possibleMoves(Point p) {
+    public List<MoveInfoImpl> possibleMoves(Point p) {
         return game.getValidMoves(p);
     }
 
@@ -71,14 +71,14 @@ public class LocalPlayer extends Player {
      * Same as GameModel saveGame
      */
     @Override
-    public List<MoveInfo> getMoveHistory() {
+    public List<MoveInfoImpl> getMoveHistory() {
         return game.getMoveHistory();
     }
 
     /**
      * Same as GameModel getList(int index)
      */
-    public List<MoveInfo> getList(int index){
+    public List<MoveInfoImpl> getList(int index){
         return this.game.getHistoryTill(index);
     }
 

@@ -36,7 +36,7 @@ public class ChessboardModelImpl implements ChessboardModel {
     private Piece[][] board;
     private King wking;
     private King bking;
-    private MoveInfo lastMove = null;
+    private MoveInfoImpl lastMove = null;
 
     //TODO: are other constructors appropriate?
     /**
@@ -78,7 +78,7 @@ public class ChessboardModelImpl implements ChessboardModel {
      * Class constructor which reconstructs a chessboard from a given list of moves.
      * @param lm: The list of moves which will be performed.
      */
-    public ChessboardModelImpl(List<MoveInfo> lm) {
+    public ChessboardModelImpl(List<MoveInfoImpl> lm) {
         this(true);
         lm.stream().forEach(m -> move(m));
     }
@@ -123,7 +123,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         return result;
     }
 
-    public boolean move(MoveInfo move) {
+    public boolean move(MoveInfoImpl move) {
         // If move is legal, perform it
         if(MovesChecker.isLegal(this, move)) {
             simulateMove(move);
@@ -134,7 +134,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         }
     }
 
-    public MoveInfo getLast() {
+    public MoveInfoImpl getLast() {
         return lastMove;
     }
 
@@ -142,7 +142,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         return board[p.getX()][p.getY()];
     }
 
-    public Piece simulateMove(MoveInfo move) {
+    public Piece simulateMove(MoveInfoImpl move) {
         Piece eaten = getSquare(move.getTo());
         Piece moving = getSquare(move.getFrom());
         Point from = move.getFrom();
@@ -191,7 +191,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         return eaten;
     }
 
-    public void undoMove(MoveInfo move, Piece eaten, MoveInfo previousMove) {
+    public void undoMove(MoveInfoImpl move, Piece eaten, MoveInfoImpl previousMove) {
         Piece moving = getSquare(move.getTo());
         Point from = move.getFrom();
         Point to = move.getTo();

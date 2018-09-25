@@ -9,7 +9,7 @@ import org.jdom2.*;
 import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
-import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.util.Point;
 
 /**
@@ -22,11 +22,11 @@ public class FileManagement {
      * @param file: The output file.
      * @param moves: The list of moves which represent the game.
      */
-    public static void saveOnFile(File file, List<MoveInfo> moves){
+    public static void saveOnFile(File file, List<MoveInfoImpl> moves){
         //TODO: uncomment and fix
         final Element root = new Element("Moves");
         final Document doc = new Document();
-        for(final MoveInfo x : moves) {
+        for(final MoveInfoImpl x : moves) {
             Point from = x.getFrom();
             Point to = x.getTo();
             final Element parent = new Element("Move");
@@ -62,9 +62,9 @@ public class FileManagement {
      * @param xmlFile: The input file.
      * @return: Return the list of moves which represent the game state.
      */
-    public static List<MoveInfo> loadFromFile(File xmlFile) {
+    public static List<MoveInfoImpl> loadFromFile(File xmlFile) {
         final SAXBuilder builder = new SAXBuilder();
-        List<MoveInfo> result = new ArrayList<MoveInfo>();
+        List<MoveInfoImpl> result = new ArrayList<MoveInfoImpl>();
         try {
             final Document document = (Document) builder.build(xmlFile);
             final Element rootNode = document.getRootElement();
@@ -78,11 +78,11 @@ public class FileManagement {
                 newX = Integer.parseInt(node.getChildText("FinalX"));
                 newY = Integer.parseInt(node.getChildText("FinalY"));
                 promotion = node.getChildText("Promotion");
-                MoveInfo move = null;
+                MoveInfoImpl move = null;
                 if(promotion.isEmpty()) {
-                    move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY));
+                    move = new MoveInfoImpl(new Point(oldX, oldY), new Point(newX, newY));
                 } else {
-                    move = new MoveInfo(new Point(oldX, oldY), new Point(newX, newY), PieceUtility.generateClass(promotion));
+                    move = new MoveInfoImpl(new Point(oldX, oldY), new Point(newX, newY), PieceUtility.generateClass(promotion));
                 }
                 result.add(move);
             }

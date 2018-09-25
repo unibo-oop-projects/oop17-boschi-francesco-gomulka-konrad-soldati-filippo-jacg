@@ -88,7 +88,7 @@ public class GameModelImpl implements GameModel {
         return history.nextColor();
     }
     
-    public void requestMove(MoveInfo m) {
+    public void requestMove(MoveInfoImpl m) {
         // If game is over, ignore request
         if(!running) {
             return;
@@ -116,11 +116,11 @@ public class GameModelImpl implements GameModel {
         }
     }
         
-    public List<MoveInfo> getValidMoves(Point p) {
+    public List<MoveInfoImpl> getValidMoves(Point p) {
         //Only if proper turn
         Piece pi = board.getSquare(p);
         if(pi == null || pi.color != history.nextColor()) {
-            return new ArrayList<MoveInfo>();
+            return new ArrayList<MoveInfoImpl>();
         }
         return MovesChecker.possibleMoves(board, p);
     }
@@ -129,17 +129,17 @@ public class GameModelImpl implements GameModel {
         return new ChessboardModelImpl(history.getMoves());
     }
 
-    public List<MoveInfo> getMoveHistory() {
+    public List<MoveInfoImpl> getMoveHistory() {
         return history.getMoves();
     }
  
-    public void loadGame(List<MoveInfo> moves) {       
-        for(MoveInfo m : moves) {
+    public void loadGame(List<MoveInfoImpl> moves) {       
+        for(MoveInfoImpl m : moves) {
             requestMove(m);
         }
     }
 
-    public List<MoveInfo> getHistoryTill(int index) {
+    public List<MoveInfoImpl> getHistoryTill(int index) {
         return history.getMovesTill(index);
     }
 

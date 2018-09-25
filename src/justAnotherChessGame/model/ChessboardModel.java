@@ -32,13 +32,13 @@ public interface ChessboardModel {
      * @param move: The move that might be applied
      * @return: A boolean indicating if the move has been applied
      */
-    public boolean move(MoveInfo move);
+    public boolean move(MoveInfoImpl move);
     
     /**
      * Method which returns the last applied move
      * @return: The last applied move
      */
-    public MoveInfo getLast();
+    public MoveInfoImpl getLast();
     
     /**
      * Method that returns a certain square on the chessboard
@@ -52,12 +52,12 @@ public interface ChessboardModel {
      * @param move: The move which will be performed
      * @return: The eaten piece (or null)
      */
-    public Piece simulateMove(MoveInfo move);
+    public Piece simulateMove(MoveInfoImpl move);
     
     /**
      * Method that returns undo a given move on the chessboard
      * @param move: The move which will be performed
      * @param eaten: The piece which has been eaten (or null)
      */
-    public void undoMove(MoveInfo move, Piece eaten, MoveInfo previousMove);
+    public void undoMove(MoveInfoImpl move, Piece eaten, MoveInfoImpl previousMove);
 }

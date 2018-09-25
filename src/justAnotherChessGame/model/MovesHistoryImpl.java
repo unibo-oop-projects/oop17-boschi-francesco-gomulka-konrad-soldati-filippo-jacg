@@ -8,13 +8,13 @@ import java.util.List;
  */
 public class MovesHistoryImpl implements MovesHistory{
     
-    private List<MoveInfo> moves;
+    private List<MoveInfoImpl> moves;
 
     /**
      * Constructor of the Move History
      */
     public MovesHistoryImpl() {
-        moves = new ArrayList<MoveInfo>();
+        moves = new ArrayList<MoveInfoImpl>();
     }
     
     public boolean nextColor() {
@@ -22,15 +22,15 @@ public class MovesHistoryImpl implements MovesHistory{
         return moves.size() % 2 == 0;
     }
     
-    public void addMove(MoveInfo m) {
+    public void addMove(MoveInfoImpl m) {
         moves.add(m);
     }
 
-    public List<MoveInfo> getMoves() {
+    public List<MoveInfoImpl> getMoves() {
         return moves;
     }
 
-    public List<MoveInfo> getMovesTill(int index) {
+    public List<MoveInfoImpl> getMovesTill(int index) {
         return moves.subList(0, index);
     }
 }

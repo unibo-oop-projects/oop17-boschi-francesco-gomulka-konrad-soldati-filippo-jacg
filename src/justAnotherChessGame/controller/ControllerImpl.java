@@ -3,7 +3,7 @@ package justAnotherChessGame.controller;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import justAnotherChessGame.model.MoveInfo;
+import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.util.FileManagement;
@@ -79,7 +79,7 @@ public final class ControllerImpl implements Controller {
     
     public void logClicked(int index) {
         ChessboardViewImpl cb = null;
-        List<MoveInfo> list = new ArrayList<MoveInfo>();
+        List<MoveInfoImpl> list = new ArrayList<MoveInfoImpl>();
         if(whitePlayer != null) {
             //since the move log is shown on the opposite direction, we need to start counting from the last
             list = whitePlayer.getList(whitePlayer.getMoveCount() - index);
@@ -108,7 +108,7 @@ public final class ControllerImpl implements Controller {
                     if(promotion == null)
                         return;
                 }
-                MoveInfo move = new MoveInfo(from, to, promotion);
+                MoveInfoImpl move = new MoveInfoImpl(from, to, promotion);
                 Player owner = p.isWhite() ? whitePlayer : blackPlayer;
                 owner.requestMove(move);
             }
@@ -126,7 +126,7 @@ public final class ControllerImpl implements Controller {
                 Piece pi = boxes[x][y].getPiece();
                 // ask the owner of the piece about the possible moves
                 Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
-                for(MoveInfo res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))){
+                for(MoveInfoImpl res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))){
                     Point p = res.getTo();
                     boxes[p.getX()][p.getY()].reachableBox();
                     reachableSpaces.add(boxes[p.getX()][p.getY()]);
@@ -164,7 +164,7 @@ public final class ControllerImpl implements Controller {
         return clickedSpace;
     }
 
-    public void notifyMove(MoveInfo m) {
+    public void notifyMove(MoveInfoImpl m) {
         this.saved = false;
         Point from = m.getFrom();
         Point to = m.getTo();

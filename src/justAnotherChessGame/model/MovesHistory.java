@@ -17,17 +17,17 @@ public interface MovesHistory {
      * Method which adds a move to the log
      * @param m: The move which has to be added to the log
      */
-    public void addMove(MoveInfo m);
+    public void addMove(MoveInfoImpl m);
     
     /**
      * Method which returns the list of all performed moves in the current log
      * @return: The list of all performed moves in the current log
      */
-    public List<MoveInfo> getMoves();
+    public List<MoveInfoImpl> getMoves();
     
     /**
      * Method which returns the list of all performed moves in the current log until a certain index
      * @return: The list of all performed moves in the current log until a certain index
      */
-    public List<MoveInfo> getMovesTill(int index);
+    public List<MoveInfoImpl> getMovesTill(int index);
 }

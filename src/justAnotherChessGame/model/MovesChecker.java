@@ -19,14 +19,14 @@ public class MovesChecker {
     /* 
      * TODO: check for code quality
      */
-    public static List<MoveInfo> possibleMoves(ChessboardModel chessboard, Point p) {
-        List<MoveInfo> result = new ArrayList<>();
+    public static List<MoveInfoImpl> possibleMoves(ChessboardModel chessboard, Point p) {
+        List<MoveInfoImpl> result = new ArrayList<>();
         Piece piece;
         //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
         int multiMoveCount;
         Point stretchedMove;
         Piece temp;
-        MoveInfo move;
+        MoveInfoImpl move;
 
         // Check for empty arguments and invalid Point
         if(chessboard == null || p == null || !p.onBoard()) {
@@ -58,7 +58,7 @@ public class MovesChecker {
                     if(!reach.onBoard()) {
                         break;
                     }
-                    move = new MoveInfo(p, reach);
+                    move = new MoveInfoImpl(p, reach);
                     // The piece occupying reach, if any
                     temp = chessboard.getSquare(reach);
                     // If we meet a Piece
@@ -79,7 +79,7 @@ public class MovesChecker {
                     }
                     
                     // Store previous move
-                    MoveInfo previous = chessboard.getLast();
+                    MoveInfoImpl previous = chessboard.getLast();
                     // We need to track eaten
                     Piece eaten = chessboard.simulateMove(move);
                     // We add the move only if legal
@@ -98,7 +98,7 @@ public class MovesChecker {
 
         //Add castlings
         if(piece instanceof King){
-            for(MoveInfo m : getCastlings(chessboard, (King)piece)) {
+            for(MoveInfoImpl m : getCastlings(chessboard, (King)piece)) {
                 result.add(m);
             }
         }
@@ -107,7 +107,7 @@ public class MovesChecker {
         if(checkEnPassant(chessboard, piece)) {
             Point enemyPawn = chessboard.getLast().getTo();
             // If we are white, we move forward, otherwise backwards
-            MoveInfo m = new MoveInfo(p, new Point(enemyPawn.getX(), p.getY() + (color ? 1 : -1)));
+            MoveInfoImpl m = new MoveInfoImpl(p, new Point(enemyPawn.getX(), p.getY() + (color ? 1 : -1)));
             result.add(m);
         }
         return result;
@@ -124,7 +124,7 @@ public class MovesChecker {
         if(p instanceof Pawn == false) {
             return false;
         }
-        MoveInfo last = chessboard.getLast();
+        MoveInfoImpl last = chessboard.getLast();
         // Cannot be first move
         if(last == null) {
             return false;
@@ -146,14 +146,14 @@ public class MovesChecker {
      * @param move: The Move whose legality is questioned
      * @return: A boolean indicating if the move is legal
      */
-    public static boolean isLegal(ChessboardModel chessboard, MoveInfo move) {
+    public static boolean isLegal(ChessboardModel chessboard, MoveInfoImpl move) {
         // We avoid null parameters
         if(chessboard == null || move == null) {
             return false;
         }
         // We generate all possible moves and look for the requested one
-        List<MoveInfo> list = possibleMoves(chessboard, move.getFrom());
-        for(MoveInfo m : list) {
+        List<MoveInfoImpl> list = possibleMoves(chessboard, move.getFrom());
+        for(MoveInfoImpl m : list) {
             // If we find a move with the same Points
             if(m.getTo().equals(move.getTo()) && m.getFrom().equals(move.getFrom())) {
                 return true;
@@ -229,13 +229,13 @@ public class MovesChecker {
      * @return: A list of the possible castlings (can be empty)
      */
     //TODO: fix the use of coordinates
-    public static List<MoveInfo> getCastlings(ChessboardModel chessboard, King king){
-        List<MoveInfo> castlings = new ArrayList<MoveInfo>();
+    public static List<MoveInfoImpl> getCastlings(ChessboardModel chessboard, King king){
+        List<MoveInfoImpl> castlings = new ArrayList<MoveInfoImpl>();
         if(canShortCastle(chessboard, king)) {
-            castlings.add(new MoveInfo(king.getPoint(), new Point(king.getX()+2, king.getY())));
+            castlings.add(new MoveInfoImpl(king.getPoint(), new Point(king.getX()+2, king.getY())));
         }
         if(canLongCastle(chessboard, king)) {
-            castlings.add(new MoveInfo(king.getPoint(), new Point(king.getX()-2, king.getY())));
+            castlings.add(new MoveInfoImpl(king.getPoint(), new Point(king.getX()-2, king.getY())));
         }
         return castlings;
     }		
