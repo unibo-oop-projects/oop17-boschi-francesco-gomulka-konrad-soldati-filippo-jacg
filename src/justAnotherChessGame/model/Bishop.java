@@ -1,7 +1,13 @@
 package justAnotherChessGame.model;
 
+/**
+ * Class relative to a Bishop Piece
+ */
 public class Bishop extends Piece
 {
+    /**
+     * Constructor of the bishop, same as piece
+     */
     public Bishop(final boolean color, final int x, final int y){
         super(color,x,y);
     }

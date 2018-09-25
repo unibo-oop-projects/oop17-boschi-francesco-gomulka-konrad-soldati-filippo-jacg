@@ -1,7 +1,13 @@
 package justAnotherChessGame.model;
 
+/**
+ * Class relative to a Queen Piece
+ */
 public class Queen extends Piece
 {
+    /**
+     * Constructor of the Queen, same as piece
+     */
     public Queen(final boolean color, final int x, final int y){
         super(color,x,y);
     }

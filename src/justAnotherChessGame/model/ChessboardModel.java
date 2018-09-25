@@ -9,6 +9,9 @@ import com.sun.org.apache.xerces.internal.util.SynchronizedSymbolTable;
 import justAnotherChessGame.AI.MinMaxAI;
 import justAnotherChessGame.util.Point;
 
+/**
+ * Class representing the Chessboard
+ */
 public class ChessboardModel {
     private final static int BOARD_SIZE = 8;
     private Piece[][] board;
@@ -17,6 +20,10 @@ public class ChessboardModel {
     private MoveInfo lastMove = null;
 
     //TODO: are other constructors appropriate?
+    /**
+     * Standard Constructor of the Chessboard
+     * @param standardBoard: A boolean which indicates if the board has to be empty
+     */
     public ChessboardModel(boolean standardBoard){
         board = new Piece[BOARD_SIZE][BOARD_SIZE];
         if(standardBoard) {
@@ -48,15 +55,28 @@ public class ChessboardModel {
         }
     }
 
+    /**
+     * Method which reconstructs a chessboard from a given list of moves
+     * @param lm: The list of moves which will be performed
+     */
     public ChessboardModel(List<MoveInfo> lm) {
         this(true);
         lm.stream().forEach(m -> move(m));
     }
 
+    /**
+     * Method which returns the chessboard matrix
+     * @return: The chessboard
+     */
     public Piece[][] getBoard() {
         return board;
     }
 
+    /**
+     * Method which returns the king piece of a given color
+     * @param color: The color of the requested king
+     * @return: The King Piece of a given color
+     */
     public King getKing(boolean color){
         if(color) {
             return wking;
@@ -77,6 +97,10 @@ public class ChessboardModel {
         return true;
     }
 
+    /**
+     * Method which returns a list of all the pieces on board
+     * @return: The list of all Pieces on board
+     */
     public List<Piece> getPieceOnBoard(){
         List<Piece> result = new ArrayList<Piece>();
         for(int i = 0; i < BOARD_SIZE; i++) {
@@ -89,8 +113,10 @@ public class ChessboardModel {
         return result;
     }
 
-    /*
-     * If possible, applies a move on the chessboard
+    /**
+     * Method which applies the move if its possible
+     * @param move: The move that might be applied
+     * @return: A boolean indicating if the move has been applied
      */
     public boolean move(MoveInfo move){
         // If move is legal, perform it
@@ -103,7 +129,24 @@ public class ChessboardModel {
             return false;
         }
     }
+    
+    //Given a legal move, applies it to the chessboard
+    private void applyMove(MoveInfo move) {
+        //we update board positions
+        Point from = move.getFrom();
+        Point to = move.getTo();
+        //Mark piece as moved
+        simulateMove(move);
+        // LastMove need to be created as new to avoid exposing references
+        lastMove = new MoveInfo(new Point(from), new Point(to));
+        return;
 
+    }
+
+    /**
+     * Method which returns the last applied move
+     * @return: The last applied move
+     */
     public MoveInfo getLast() {
         return lastMove;
     }
@@ -129,10 +172,20 @@ public class ChessboardModel {
         return p != null && p instanceof King;
     }
 
+    /**
+     * Method that returns a certain square on the chessboard
+     * @param p: The point of the chessboard
+     * @return: The piece (or null) located in the given point on the chessboard
+     */
     public Piece getSquare(Point p) {
         return board[p.getX()][p.getY()];
     }
-    // Applies legal move and returns the eaten piece in order to be revertible
+
+    /**
+     * Method that returns simulates a given move on the chessboard
+     * @param move: The move which will be performed
+     * @return: The eaten piece (or null)
+     */
     public Piece simulateMove(MoveInfo move) {
         Piece eaten = getSquare(move.getTo());
         Piece moving = getSquare(move.getFrom());
@@ -143,6 +196,7 @@ public class ChessboardModel {
 
         // Piece in From moves in To        
         moving.setPoint(to);
+
         // Promote piece if required
         if(move.getPromotion() != null) {
             try {
@@ -178,6 +232,11 @@ public class ChessboardModel {
         return eaten;
     }
 
+    /**
+     * Method that returns undo a given move on the chessboard
+     * @param move: The move which will be performed
+     * @param eaten: The piece which has been eaten (or null)
+     */
     public void undoMove(MoveInfo move, Piece eaten) {
         Piece moving = getSquare(move.getTo());
         Point from = move.getFrom();

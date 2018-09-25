@@ -22,12 +22,24 @@ import java.util.*;
  * 									returns a list of moves
  */
 
+/**
+ * The Game model represents the status of the game being played.
+ * It contains the Chessboard and the moves history. It also must
+ * contain reference to the players, so to notify them about the game
+ * progress.
+ */
 public class GameModel {
     //TODO: make private and add setter/getter
     private Player whitePlayer;
     private Player blackPlayer;
     private ChessboardModel board;
     private MovesHistory history;
+    
+    /**
+     * Constructor of the Game Model
+     * @param white: The instance of the White player
+     * @param black: The instance of the Black player
+     */
     public GameModel(Player white, Player black) {
         history = new MovesHistory();
         // Builds chessboard as default one
@@ -38,9 +50,18 @@ public class GameModel {
         whitePlayer.setGame(this);
         blackPlayer.setGame(this);
     }
+    /**
+     * Method which returns the color of the next expected player
+     * @return: A boolean representing the next expected player
+     */
     public boolean nextColor() {
         return history.nextColor();
     }
+    
+    /**
+     * Method which requests a certain move on the chessboard
+     * @param m: The move which is requested
+     */
     public void requestMove(MoveInfo m) {
         System.out.println("requested " + m);
         // If move is outside board
@@ -80,6 +101,12 @@ public class GameModel {
             //TODO: Shall we do anything when game gets a bad request?
         }
     }
+    
+    /**
+     * Method which returns a list of possible moves given a certain point
+     * @param p: The point from which the moves will be calculated
+     * @return: A list of all the possible moves from the given point
+     */
     public List<MoveInfo> getValidMoves(Point p){
         //Only if proper turn
         Piece pi = board.getSquare(p);
@@ -89,24 +116,45 @@ public class GameModel {
         return MovesChecker.possibleMoves(board, p);
     }
 
+    /**
+     * A method which returns the currently used board
+     * @return: The currently used board
+     */
     public ChessboardModel getCurrentBoard() {
         return new ChessboardModel(history.getMoves());
     }
 
+    /**
+     * Method which returns all the performed moves during this game
+     * @return: The list of all performed moves
+     */
     public List<MoveInfo> saveGame() {
         return history.getMoves();
     }
 
+    /**
+     * Method which loads a game from a list of moves
+     * @param moves: The list of all moves which have ti be applied
+     */
     public void loadGame(List<MoveInfo> moves) {       
         for(MoveInfo m : moves) {
             requestMove(m);
         }
     }
 
+    /**
+     * Method which returns all the performed moves during this game until a certain point
+     * @param index: The index of the last move which has to be returned
+     * @return: A list of all the performed moves during this game until a certain point
+     */
     public List<MoveInfo> getHistoryTill(int index){
         return history.getMovesTill(index);
     }
 
+    /**
+     * Method which returns the number of all performed moves during this game
+     * @return: An int representing the number of performed moves during current game
+     */
     public int getMovesCount() {
         return this.history.getMoves().size();
     }

@@ -4,12 +4,19 @@ import justAnotherChessGame.util.Point;
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * Class responsible to manage all the moves related logic
+ */
 public class MovesChecker {      
-    /*
+    /**
      * Method that given a chessboard and a point on it,
      * returns all possible moves that can be performed
      * by moving the piece located there
+     * @param chessboard: The chessboard we are working on
+     * @param p: The given point from which the moves will be calculated
+     * @return: An array of all the possible moves
+     */
+    /* 
      * TODO: check for code quality
      */
     public static List<MoveInfo> possibleMoves(ChessboardModel chessboard, Point p) {
@@ -110,6 +117,7 @@ public class MovesChecker {
      * Method that returns if an enPassant move is possible for piece p
      * @param chessboard: The chessboard we are considering
      * @param p: The piece we want to use for En Passant
+     * @return: A boolean indicating if the En Passant is possible
      */
     private static boolean checkEnPassant(ChessboardModel chessboard, Piece p) {
         // Piece must be a pawn
@@ -132,7 +140,12 @@ public class MovesChecker {
         return false;
     }
 
-    //simulate the move locally to check the king
+    /**
+     * Method that checks if a given move respects standard chess rules
+     * @param chessboard: The chessboard we are considering
+     * @param move: The Move whose legality is questioned
+     * @return: A boolean indicating if the move is legal
+     */
     public static boolean isLegal(ChessboardModel chessboard, MoveInfo move) {
         // We avoid null parameters
         if(chessboard == null || move == null) {
@@ -150,6 +163,13 @@ public class MovesChecker {
         return false;
     }
 
+    /**
+     * Method that checks if a given point (presumably where the king is or will be) is under check
+     * @param cd: The chessboard we are considering
+     * @param check: The point to check
+     * @param color: The current player color
+     * @return: A boolean indicating if the point can be eaten by an enemy piece
+     */
     public static boolean kingCheck(ChessboardModel cb, Point check, boolean color){
         //check the king
         ArrayList<Moves> mosse = new ArrayList<Moves>();
@@ -202,6 +222,12 @@ public class MovesChecker {
         return false;
     }
 
+    /**
+     * Method that checks if a castling is possible, considering a certain King
+     * @param chessboard: The chessboard we are considering
+     * @param King: The King which may perform a castling
+     * @return: A list of the possible castlings (can be empty)
+     */
     //TODO: fix the use of coordinates
     public static List<MoveInfo> getCastlings(ChessboardModel chessboard, King king){
         List<MoveInfo> castlings = new ArrayList<MoveInfo>();
@@ -213,7 +239,13 @@ public class MovesChecker {
         }
         return castlings;
     }		
-    // Check if a long castle is possible
+
+    /**
+     * Method that checks if a long castling is possible
+     * @param chessboard: The chessboard we are considering
+     * @param King: The King which may perform a castling
+     * @return: A boolean indicating if the Long castling is possible
+     */
     private static boolean canLongCastle(ChessboardModel cb, King king) {
         // King must have not moved
         if(king.hasMoved()) {
@@ -238,7 +270,12 @@ public class MovesChecker {
         return p != null && p instanceof Rook && p.hasMoved() == false;
     }
 
-    // Check if a short castle is possible
+    /**
+     * Method that checks if a short castling is possible
+     * @param chessboard: The chessboard we are considering
+     * @param King: The King which may perform a castling
+     * @return: A boolean indicating if the Short castling is possible
+     */
     private static boolean canShortCastle(ChessboardModel cb, King king) {
         // King must have not moved
         if(king.hasMoved()) {
@@ -264,6 +301,12 @@ public class MovesChecker {
         return p != null && p instanceof Rook && p.hasMoved() == false;
     }
 
+    /**
+     * Method that checks if a piece is a Pawn about to promote
+     * @param p: The piece which might promote
+     * @param point: The Coordinates of the piece
+     * @return: A boolean indicating if the piece is a Pawn that can promote
+     */
     public static boolean willPromote(Piece p, Point point) {
         // Only pawns promote
         if(p instanceof Pawn == false) {
