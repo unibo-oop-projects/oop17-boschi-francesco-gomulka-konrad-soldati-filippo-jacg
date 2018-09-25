@@ -42,7 +42,7 @@ public class GameModelImpl implements GameModel {
      * @param black: The instance of the Black player
      */
     public GameModelImpl (Player white, Player black) {
-        history = new MovesHistory();
+        history = new MovesHistoryImpl();
         // Builds chessboard as default one
         board = new ChessboardModelImpl(true);
         whitePlayer = white;
