@@ -13,7 +13,7 @@ import javafx.scene.text.Text;
 /**
  * Class used to create an element of a menu.
  */
-public abstract class MenuLine extends StackPane {
+public abstract class MenuLine extends StackPane implements ResizableGraphicComponent {
     protected Rectangle bg = null;
     protected Text text = null;
     

@@ -20,7 +20,7 @@ import justAnotherChessGame.util.Point;
 /**
  * Class used to create and manage the chessboard view-side.
  */
-public class ChessboardViewImpl extends GridPane implements ChessboardView {
+public class ChessboardViewImpl extends GridPane implements ChessboardView, ResizableGraphicComponent {
 
     private BoxView[][] table = new BoxViewImpl[8][8];
 

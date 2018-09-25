@@ -12,7 +12,7 @@ import justAnotherChessGame.util.Point;
 /**
  * Class used to draw and manage every box of the chessboard.
  */
-public class BoxViewImpl extends Button implements BoxView {
+public class BoxViewImpl extends Button implements BoxView, ResizableGraphicComponent {
     
     private Piece piece;
     private int x;

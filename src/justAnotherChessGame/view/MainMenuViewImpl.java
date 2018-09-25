@@ -189,7 +189,7 @@ public class MainMenuViewImpl implements MainMenuView {
     /**
      * Class used to create the title.    
      */
-    private static class Title extends StackPane {
+    private static class Title extends StackPane implements ResizableGraphicComponent {
         private Rectangle bg;
         private Text text;
         /**

@@ -10,7 +10,7 @@ import javafx.scene.shape.Line;
 /**
  * Class used to create the container of a menu.
  */
-public abstract class MenuContainer extends VBox {
+public abstract class MenuContainer extends VBox implements ResizableGraphicComponent {
     protected List<Line> list;
     
     /**

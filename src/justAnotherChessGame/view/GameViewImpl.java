@@ -33,7 +33,7 @@ import justAnotherChessGame.util.ImageGenerator;
 /**
  * Class used to create the entire game view.
  */
-public class GameViewImpl implements GameView{   
+public class GameViewImpl implements GameView, ResizableGraphicComponent{   
 
     //Constants
     public static final double CHESSBOARD_PROPORTION = 0.5;
