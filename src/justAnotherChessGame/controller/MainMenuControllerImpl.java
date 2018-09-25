@@ -30,9 +30,9 @@ public class MainMenuControllerImpl implements MainMenuController {
     public void createNewGame() {
         LocalPlayer white = new LocalPlayer(true);
         LocalPlayer black = new LocalPlayer(false);
-        GameModel game = new GameModel(white, black);
+        new GameModel(white, black);
         //setup view
-        Controller ctrl = new ControllerImpl(white, black);
+        new ControllerImpl(white, black);
         //TODO: actually , the controller creates the gameView by himself.
         //not sure it's the right approach but other stuff was uglier otherwise...
     }
@@ -44,8 +44,8 @@ public class MainMenuControllerImpl implements MainMenuController {
     public void createNewAIGame() {
         LocalPlayer white = new LocalPlayer(true);
         MinMaxAIPlayer black = new MinMaxAIPlayer(false);
-        GameModel game = new GameModel(white, black);
-        Controller ctrl = new ControllerImpl(white, null);
+        new GameModel(white, black);
+        new ControllerImpl(white, null);
     }
 
     public void loadGame(File file) {
@@ -53,7 +53,7 @@ public class MainMenuControllerImpl implements MainMenuController {
         LocalPlayer black = new LocalPlayer(false);
         GameModel game = new GameModel(white, black);
         //setup view
-        Controller ctrl = new ControllerImpl(white, black);
+        new ControllerImpl(white, black);
         game.loadGame(FileManagement.loadFromFile(file));
     }
 

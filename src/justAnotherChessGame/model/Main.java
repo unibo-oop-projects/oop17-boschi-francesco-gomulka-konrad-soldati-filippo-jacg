@@ -11,13 +11,16 @@ import justAnotherChessGame.controller.MainMenuControllerImpl;
 import justAnotherChessGame.util.ImageGenerator;
 import justAnotherChessGame.view.ScreenController;
 
+/**
+ * Class used to start the application
+ */
 public class Main extends Application {
     private static Stage mainStage;    
     @Override
     public void start(final Stage primaryStage) throws IOException {
 
         //keep track of the stage because will be used by other classes to get the size
-        mainStage = primaryStage;
+        setStage(primaryStage);
 
         //Stage set up
         primaryStage.setTitle("JUST ANOTHER CHESS GAME");
@@ -50,15 +53,35 @@ public class Main extends Application {
         });      
         primaryStage.show();
     }
+    
+    /**
+     * Function used to set the stage. Can't be done directly because would be a static assignment via non static method.
+     * @param stage
+     */
+    private static void setStage(Stage stage) {
+        mainStage = stage;
+    }
 
+    /**
+     * Function used to get the width of the window.
+     * @return: The window width.
+     */
     public static double getStageWidth() {
         return mainStage.getWidth();
     }
 
+    /**
+     * Function used to get the height of the window.
+     * @return: The window height.
+     */
     public static double getStageHeight() {
         return mainStage.getHeight();
     }
 
+    /**
+     * Function used to get the stage.
+     * @return: Return the stage.
+     */
     public static Stage getStage() {
         return mainStage;
     }

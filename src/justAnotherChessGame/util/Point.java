@@ -57,6 +57,12 @@ public class Point {
     	}
         return false;
     }
+    
+    @Override
+    public int hashCode() {
+        return 0;
+        
+    }
 
     @Override
     public String toString() {

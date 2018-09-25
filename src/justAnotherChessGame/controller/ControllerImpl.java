@@ -46,7 +46,11 @@ public final class ControllerImpl implements Controller {
         chessboard = new ChessboardViewImpl(true, this);
         chessboard.defineStartPositions();
         //Creates the proper gameView
-        view = new GameViewImpl(this, chessboard);
+        setView(new GameViewImpl(this, chessboard));
+    }
+    
+    private static void setView(GameView view) {
+        ControllerImpl.view = view;
     }
     
     /**

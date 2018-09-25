@@ -1,7 +1,6 @@
 package justAnotherChessGame.view;
 
 
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
@@ -14,7 +13,6 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.WindowEvent;
 import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.ImageGenerator;
 
