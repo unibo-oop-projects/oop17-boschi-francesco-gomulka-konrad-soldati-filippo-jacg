@@ -2,6 +2,7 @@ package justAnotherChessGame.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -167,5 +168,136 @@ public class ChessTest {
         
     }
     
+    /**
+     * Function used to check the short Castling
+     */
+    @Test
+    public void shortcastlingCheck() { 
+        
+        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        //generate a list of valid moves
+        moves.add(new MoveInfo(new Point(6,0), new Point(7,2)));
+        moves.add(new MoveInfo(new Point(6,1), new Point(6,2)));
+        moves.add(new MoveInfo(new Point(5,0), new Point(6,1)));
+        moves.add(new MoveInfo(new Point(4,0), new Point(6,0)));
+               
+        chessboard = new ChessboardModelImpl(moves);
+        
+        //CHECK THE POSITION OF KING AND ROOK     
+        assertEquals("Position 6-0 is white king", chessboard.getSquare(new Point(6,0)).toString(), "King white");
+        assertEquals("Position 5-0 is white rook", chessboard.getSquare(new Point(5,0)).toString(), "Rook white"); 
+    }
+    
+    /**
+     * Function used to check the long Castling
+     */
+    @Test
+    public void longcastlingCheck() { 
+        
+        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        //generate a list of valid moves
+        moves.add(new MoveInfo(new Point(1,0), new Point(0,2)));
+        moves.add(new MoveInfo(new Point(1,1), new Point(1,2)));
+        moves.add(new MoveInfo(new Point(2,1), new Point(2,2)));
+        moves.add(new MoveInfo(new Point(2,0), new Point(1,1)));
+        moves.add(new MoveInfo(new Point(3,0), new Point(2,1)));
+        moves.add(new MoveInfo(new Point(4,0), new Point(2,0)));
+               
+        chessboard = new ChessboardModelImpl(moves);
+        
+        //CHECK THE POSITION OF KING AND ROOK     
+        assertEquals("Position 2-0 is white king", chessboard.getSquare(new Point(2,0)).toString(), "King white");
+        assertEquals("Position 3-0 is white rook", chessboard.getSquare(new Point(3,0)).toString(), "Rook white"); 
+    }
+    
+    /**
+     * Function used to check the En Passant
+     */
+    @Test
+    public void enpassantCheck() { 
+        
+        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        //generate a list of valid moves
+        moves.add(new MoveInfo(new Point(1,1), new Point(1,3)));
+        moves.add(new MoveInfo(new Point(1,3), new Point(1,4)));
+        moves.add(new MoveInfo(new Point(2,6), new Point(2,4)));
+        moves.add(new MoveInfo(new Point(1,4), new Point(2,5)));
+               
+        chessboard = new ChessboardModelImpl(moves);
+        
+        //CHECK THE POSITION OF PAWN AND IF THE OTHER PAWN HAS BEEN EATEN  
+        assertEquals("Position 2-5 is white pawn", chessboard.getSquare(new Point(2,5)).toString(), "Pawn white");
+        assertNull("Position 2-4 is empty", chessboard.getSquare(new Point(2,4))); 
+    }
+    
+    /**
+     * Function used to check if the short Castling is not legal since the tower has moved 
+     */
+    @Test
+    public void castlingNotPossibleCheck() { 
+        
+        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        //generate a list of valid moves
+        moves.add(new MoveInfo(new Point(6,0), new Point(7,2)));
+        moves.add(new MoveInfo(new Point(6,1), new Point(6,2)));
+        moves.add(new MoveInfo(new Point(5,0), new Point(6,1)));
+        //the rook moves
+        moves.add(new MoveInfo(new Point(7,0), new Point(6,0)));
+        moves.add(new MoveInfo(new Point(6,0), new Point(7,0)));
+        //illegal move
+        moves.add(new MoveInfo(new Point(4,0), new Point(6,0)));
+               
+        chessboard = new ChessboardModelImpl(moves);
+        
+        //CHECK THE POSITION OF KING AND ROOK     
+        assertEquals("Position 4-0 is white king", chessboard.getSquare(new Point(4,0)).toString(), "King white");
+        assertEquals("Position 7-0 is white rook", chessboard.getSquare(new Point(7,0)).toString(), "Rook white"); 
+    }
+    
+    /**
+     * Function used to check if the En Passant is not legal when the pawn hasn't performed a double move
+     */
+    @Test
+    public void enpassantNotPossibleCheck() { 
+        
+        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        //generate a list of valid moves
+        moves.add(new MoveInfo(new Point(1,1), new Point(1,3)));
+        moves.add(new MoveInfo(new Point(1,3), new Point(1,4)));
+        moves.add(new MoveInfo(new Point(2,6), new Point(2,5)));
+        moves.add(new MoveInfo(new Point(2,5), new Point(2,4)));
+        //illegal move
+        moves.add(new MoveInfo(new Point(1,4), new Point(2,5)));
+               
+        chessboard = new ChessboardModelImpl(moves);
+        
+        //CHECK THE POSITION OF PAWN AND IF THE OTHER PAWN HAS BEEN EATEN  
+        assertEquals("Position 1-4 is white pawn", chessboard.getSquare(new Point(1,4)).toString(), "Pawn white");
+        assertEquals("Position 2-4 is black pawn", chessboard.getSquare(new Point(2,4)).toString(), "Pawn black");
+    }
+    
+    /**
+     * Function used to check if the method to avoid the king moving into a position that would put him under check works
+     */
+    @Test
+    public void kingCheck() { 
+        
+        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        //generate a list of valid moves
+        moves.add(new MoveInfo(new Point(5,1), new Point(5,2)));
+        moves.add(new MoveInfo(new Point(6,1), new Point(6,3)));
+        moves.add(new MoveInfo(new Point(4,6), new Point(4,5)));
+        moves.add(new MoveInfo(new Point(4,1), new Point(4,2)));
+        moves.add(new MoveInfo(new Point(3,7), new Point(7,3)));
+        //illegal move
+        moves.add(new MoveInfo(new Point(4,0), new Point(5,1)));
+        //legal move
+        moves.add(new MoveInfo(new Point(4,0), new Point(4,1)));
+               
+        chessboard = new ChessboardModelImpl(moves);
+        
+        //check if the king has moved into the right square
+        assertEquals("Position 4-1 is white king", chessboard.getSquare(new Point(4,1)).toString(), "King white");
+    }
     
 }
