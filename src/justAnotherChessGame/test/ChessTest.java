@@ -7,13 +7,18 @@ import static org.junit.Assert.assertNull;
 import java.util.ArrayList;
 import java.util.List;
 
+
 import org.junit.Before;
 import org.junit.Test;
 
 import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.model.ChessboardModelImpl;
+import justAnotherChessGame.model.GameModel;
+import justAnotherChessGame.model.GameModelImpl;
+import justAnotherChessGame.model.LocalPlayer;
 import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.MovesChecker;
+import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.Point;
 
 /**
@@ -174,12 +179,12 @@ public class ChessTest {
     @Test
     public void shortcastlingCheck() { 
         
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
         //generate a list of valid moves
-        moves.add(new MoveInfo(new Point(6,0), new Point(7,2)));
-        moves.add(new MoveInfo(new Point(6,1), new Point(6,2)));
-        moves.add(new MoveInfo(new Point(5,0), new Point(6,1)));
-        moves.add(new MoveInfo(new Point(4,0), new Point(6,0)));
+        moves.add(new MoveInfoImpl(new Point(6,0), new Point(7,2)));
+        moves.add(new MoveInfoImpl(new Point(6,1), new Point(6,2)));
+        moves.add(new MoveInfoImpl(new Point(5,0), new Point(6,1)));
+        moves.add(new MoveInfoImpl(new Point(4,0), new Point(6,0)));
                
         chessboard = new ChessboardModelImpl(moves);
         
@@ -194,14 +199,14 @@ public class ChessTest {
     @Test
     public void longcastlingCheck() { 
         
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
         //generate a list of valid moves
-        moves.add(new MoveInfo(new Point(1,0), new Point(0,2)));
-        moves.add(new MoveInfo(new Point(1,1), new Point(1,2)));
-        moves.add(new MoveInfo(new Point(2,1), new Point(2,2)));
-        moves.add(new MoveInfo(new Point(2,0), new Point(1,1)));
-        moves.add(new MoveInfo(new Point(3,0), new Point(2,1)));
-        moves.add(new MoveInfo(new Point(4,0), new Point(2,0)));
+        moves.add(new MoveInfoImpl(new Point(1,0), new Point(0,2)));
+        moves.add(new MoveInfoImpl(new Point(1,1), new Point(1,2)));
+        moves.add(new MoveInfoImpl(new Point(2,1), new Point(2,2)));
+        moves.add(new MoveInfoImpl(new Point(2,0), new Point(1,1)));
+        moves.add(new MoveInfoImpl(new Point(3,0), new Point(2,1)));
+        moves.add(new MoveInfoImpl(new Point(4,0), new Point(2,0)));
                
         chessboard = new ChessboardModelImpl(moves);
         
@@ -216,12 +221,12 @@ public class ChessTest {
     @Test
     public void enpassantCheck() { 
         
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
         //generate a list of valid moves
-        moves.add(new MoveInfo(new Point(1,1), new Point(1,3)));
-        moves.add(new MoveInfo(new Point(1,3), new Point(1,4)));
-        moves.add(new MoveInfo(new Point(2,6), new Point(2,4)));
-        moves.add(new MoveInfo(new Point(1,4), new Point(2,5)));
+        moves.add(new MoveInfoImpl(new Point(1,1), new Point(1,3)));
+        moves.add(new MoveInfoImpl(new Point(1,3), new Point(1,4)));
+        moves.add(new MoveInfoImpl(new Point(2,6), new Point(2,4)));
+        moves.add(new MoveInfoImpl(new Point(1,4), new Point(2,5)));
                
         chessboard = new ChessboardModelImpl(moves);
         
@@ -236,16 +241,16 @@ public class ChessTest {
     @Test
     public void castlingNotPossibleCheck() { 
         
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
         //generate a list of valid moves
-        moves.add(new MoveInfo(new Point(6,0), new Point(7,2)));
-        moves.add(new MoveInfo(new Point(6,1), new Point(6,2)));
-        moves.add(new MoveInfo(new Point(5,0), new Point(6,1)));
+        moves.add(new MoveInfoImpl(new Point(6,0), new Point(7,2)));
+        moves.add(new MoveInfoImpl(new Point(6,1), new Point(6,2)));
+        moves.add(new MoveInfoImpl(new Point(5,0), new Point(6,1)));
         //the rook moves
-        moves.add(new MoveInfo(new Point(7,0), new Point(6,0)));
-        moves.add(new MoveInfo(new Point(6,0), new Point(7,0)));
+        moves.add(new MoveInfoImpl(new Point(7,0), new Point(6,0)));
+        moves.add(new MoveInfoImpl(new Point(6,0), new Point(7,0)));
         //illegal move
-        moves.add(new MoveInfo(new Point(4,0), new Point(6,0)));
+        moves.add(new MoveInfoImpl(new Point(4,0), new Point(6,0)));
                
         chessboard = new ChessboardModelImpl(moves);
         
@@ -260,14 +265,14 @@ public class ChessTest {
     @Test
     public void enpassantNotPossibleCheck() { 
         
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
         //generate a list of valid moves
-        moves.add(new MoveInfo(new Point(1,1), new Point(1,3)));
-        moves.add(new MoveInfo(new Point(1,3), new Point(1,4)));
-        moves.add(new MoveInfo(new Point(2,6), new Point(2,5)));
-        moves.add(new MoveInfo(new Point(2,5), new Point(2,4)));
+        moves.add(new MoveInfoImpl(new Point(1,1), new Point(1,3)));
+        moves.add(new MoveInfoImpl(new Point(1,3), new Point(1,4)));
+        moves.add(new MoveInfoImpl(new Point(2,6), new Point(2,5)));
+        moves.add(new MoveInfoImpl(new Point(2,5), new Point(2,4)));
         //illegal move
-        moves.add(new MoveInfo(new Point(1,4), new Point(2,5)));
+        moves.add(new MoveInfoImpl(new Point(1,4), new Point(2,5)));
                
         chessboard = new ChessboardModelImpl(moves);
         
@@ -282,17 +287,17 @@ public class ChessTest {
     @Test
     public void kingCheck() { 
         
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
         //generate a list of valid moves
-        moves.add(new MoveInfo(new Point(5,1), new Point(5,2)));
-        moves.add(new MoveInfo(new Point(6,1), new Point(6,3)));
-        moves.add(new MoveInfo(new Point(4,6), new Point(4,5)));
-        moves.add(new MoveInfo(new Point(4,1), new Point(4,2)));
-        moves.add(new MoveInfo(new Point(3,7), new Point(7,3)));
+        moves.add(new MoveInfoImpl(new Point(5,1), new Point(5,2)));
+        moves.add(new MoveInfoImpl(new Point(6,1), new Point(6,3)));
+        moves.add(new MoveInfoImpl(new Point(4,6), new Point(4,5)));
+        moves.add(new MoveInfoImpl(new Point(4,1), new Point(4,2)));
+        moves.add(new MoveInfoImpl(new Point(3,7), new Point(7,3)));
         //illegal move
-        moves.add(new MoveInfo(new Point(4,0), new Point(5,1)));
+        moves.add(new MoveInfoImpl(new Point(4,0), new Point(5,1)));
         //legal move
-        moves.add(new MoveInfo(new Point(4,0), new Point(4,1)));
+        moves.add(new MoveInfoImpl(new Point(4,0), new Point(4,1)));
                
         chessboard = new ChessboardModelImpl(moves);
         
@@ -300,4 +305,34 @@ public class ChessTest {
         assertEquals("Position 4-1 is white king", chessboard.getSquare(new Point(4,1)).toString(), "King white");
     }
     
+    /**
+     * Function used to check if the king can go under checkmate
+     */
+    @Test
+    public void checkMateCheck() { 
+        
+        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
+        //generate a list of valid moves
+        moves.add(new MoveInfoImpl(new Point(5,1), new Point(5,2)));
+        moves.add(new MoveInfoImpl(new Point(6,1), new Point(6,3)));
+        moves.add(new MoveInfoImpl(new Point(4,6), new Point(4,5)));
+        moves.add(new MoveInfoImpl(new Point(3,7), new Point(7,3)));
+               
+        chessboard = new ChessboardModelImpl(moves);
+        LocalPlayer white = new LocalPlayer(true);
+        LocalPlayer black = new LocalPlayer(false);
+        GameModel game = new GameModelImpl(white, black);
+        
+        boolean hasMoves = false;
+        for(Piece p : chessboard.getPieceOnBoard()) {
+            if(p.isWhite() == game.nextColor()) {
+                if(MovesChecker.possibleMoves(chessboard, p.getPoint()).size() > 0) {
+                    hasMoves = true;
+                    break;
+                }
+            }
+        }
+        //check if the king has moved into the right square
+        assertEquals("There are 0 possible moves", hasMoves, false);
+    }
 }
