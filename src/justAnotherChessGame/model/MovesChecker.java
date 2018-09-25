@@ -19,7 +19,7 @@ public class MovesChecker {
     /* 
      * TODO: check for code quality
      */
-    public static List<MoveInfo> possibleMoves(ChessboardModel chessboard, Point p) {
+    public static List<MoveInfo> possibleMoves(ChessboardModelImpl chessboard, Point p) {
         List<MoveInfo> result = new ArrayList<>();
         Piece piece;
         //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
@@ -119,7 +119,7 @@ public class MovesChecker {
      * @param p: The piece we want to use for En Passant
      * @return: A boolean indicating if the En Passant is possible
      */
-    private static boolean checkEnPassant(ChessboardModel chessboard, Piece p) {
+    private static boolean checkEnPassant(ChessboardModelImpl chessboard, Piece p) {
         // Piece must be a pawn
         if(p instanceof Pawn == false) {
             return false;
@@ -146,7 +146,7 @@ public class MovesChecker {
      * @param move: The Move whose legality is questioned
      * @return: A boolean indicating if the move is legal
      */
-    public static boolean isLegal(ChessboardModel chessboard, MoveInfo move) {
+    public static boolean isLegal(ChessboardModelImpl chessboard, MoveInfo move) {
         // We avoid null parameters
         if(chessboard == null || move == null) {
             return false;
@@ -170,7 +170,7 @@ public class MovesChecker {
      * @param color: The current player color
      * @return: A boolean indicating if the point can be eaten by an enemy piece
      */
-    public static boolean kingCheck(ChessboardModel cb, Point check, boolean color){
+    public static boolean kingCheck(ChessboardModelImpl cb, Point check, boolean color){
         //check the king
         ArrayList<Moves> mosse = new ArrayList<Moves>();
         Point p;
@@ -229,7 +229,7 @@ public class MovesChecker {
      * @return: A list of the possible castlings (can be empty)
      */
     //TODO: fix the use of coordinates
-    public static List<MoveInfo> getCastlings(ChessboardModel chessboard, King king){
+    public static List<MoveInfo> getCastlings(ChessboardModelImpl chessboard, King king){
         List<MoveInfo> castlings = new ArrayList<MoveInfo>();
         if(canShortCastle(chessboard, king)) {
             castlings.add(new MoveInfo(king.getPoint(), new Point(king.getX()+2, king.getY())));
@@ -246,7 +246,7 @@ public class MovesChecker {
      * @param King: The King which may perform a castling
      * @return: A boolean indicating if the Long castling is possible
      */
-    private static boolean canLongCastle(ChessboardModel cb, King king) {
+    private static boolean canLongCastle(ChessboardModelImpl cb, King king) {
         // King must have not moved
         if(king.hasMoved()) {
             return false;
@@ -276,7 +276,7 @@ public class MovesChecker {
      * @param King: The King which may perform a castling
      * @return: A boolean indicating if the Short castling is possible
      */
-    private static boolean canShortCastle(ChessboardModel cb, King king) {
+    private static boolean canShortCastle(ChessboardModelImpl cb, King king) {
         // King must have not moved
         if(king.hasMoved()) {
             return false;

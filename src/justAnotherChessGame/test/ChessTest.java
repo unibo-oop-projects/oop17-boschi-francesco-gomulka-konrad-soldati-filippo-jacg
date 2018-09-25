@@ -9,7 +9,7 @@ import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 
-import justAnotherChessGame.model.ChessboardModel;
+import justAnotherChessGame.model.ChessboardModelImpl;
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.MovesChecker;
 import justAnotherChessGame.util.Point;
@@ -18,14 +18,14 @@ import justAnotherChessGame.util.Point;
  * Class used to test the application.
  */
 public class ChessTest {
-    private ChessboardModel chessboard;
+    private ChessboardModelImpl chessboard;
     
     /**
      * Function used to initialize the chessboard
      */
     @Before
     public void startTest() {
-        chessboard = new ChessboardModel(true);
+        chessboard = new ChessboardModelImpl(true);
     }
     
     /**
@@ -134,7 +134,7 @@ public class ChessTest {
         moves.add(new MoveInfo(new Point(2,5), new Point(3,3)));
         
         
-        chessboard = new ChessboardModel(moves);
+        chessboard = new ChessboardModelImpl(moves);
         
         //CHECK THE POSITION OF ALL PIECES ON BOARD      
         assertEquals("Position 0-0 is white rook", chessboard.getSquare(new Point(0,0)).toString(), "Rook white");

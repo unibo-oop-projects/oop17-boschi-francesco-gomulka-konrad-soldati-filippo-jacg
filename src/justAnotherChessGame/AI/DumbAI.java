@@ -2,7 +2,7 @@ package justAnotherChessGame.AI;
 
 import justAnotherChessGame.model.MoveInfo;
 import justAnotherChessGame.model.MovesChecker;
-import justAnotherChessGame.model.ChessboardModel;
+import justAnotherChessGame.model.ChessboardModelImpl;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 
@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 //This AI just returns a random move out of the legal ones
 
 public class DumbAI {
-    public static MoveInfo getMove(ChessboardModel cb, boolean color) {
+    public static MoveInfo getMove(ChessboardModelImpl cb, boolean color) {
         List<Piece> pieces = cb.getPieceOnBoard().stream().filter(x -> x.isWhite() == color).collect(Collectors.toList());
         Collections.shuffle(pieces);
         for(Piece p : pieces) {

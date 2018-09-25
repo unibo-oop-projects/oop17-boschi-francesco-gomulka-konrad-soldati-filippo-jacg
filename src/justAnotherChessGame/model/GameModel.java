@@ -6,7 +6,7 @@ import justAnotherChessGame.util.Point;
 import java.util.ArrayList;
 import java.util.List;
 
-import justAnotherChessGame.model.ChessboardModel;
+import justAnotherChessGame.model.ChessboardModelImpl;
 
 /*
  * TODO: this should extend some interface,
@@ -32,7 +32,7 @@ public class GameModel {
     // Private variables
     private Player whitePlayer;
     private Player blackPlayer;
-    private ChessboardModel board;
+    private ChessboardModelImpl board;
     private MovesHistory history;
     private boolean running;
     
@@ -44,7 +44,7 @@ public class GameModel {
     public GameModel(Player white, Player black) {
         history = new MovesHistory();
         // Builds chessboard as default one
-        board = new ChessboardModel(true);
+        board = new ChessboardModelImpl(true);
         whitePlayer = white;
         blackPlayer = black;
         // Must be done last, in order to allow players to ask abour game informations
@@ -140,8 +140,8 @@ public class GameModel {
      * A method which returns the currently used board
      * @return: The currently used board
      */
-    public ChessboardModel getCurrentBoard() {
-        return new ChessboardModel(history.getMoves());
+    public ChessboardModelImpl getCurrentBoard() {
+        return new ChessboardModelImpl(history.getMoves());
     }
 
     /**
