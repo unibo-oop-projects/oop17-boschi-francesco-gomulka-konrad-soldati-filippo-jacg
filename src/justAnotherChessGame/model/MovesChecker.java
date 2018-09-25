@@ -68,7 +68,7 @@ public class MovesChecker {
                             break MoveLoop;
                         }
                         // If we meet a piece of the same color, we just stop
-                        if(temp.getColor() == piece.getColor()) {
+                        if(temp.getColor().equals(piece.getColor())) {
                             break;
                         }
                     } else {

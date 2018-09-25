@@ -75,7 +75,7 @@ public final class ControllerImpl implements Controller {
     
     public void logClicked(int index) {
         ChessboardViewImpl cb = null;
-        List<MoveInfo> list = null;
+        List<MoveInfo> list = new ArrayList<MoveInfo>();
         if(whitePlayer != null) {
             //since the move log is shown on the opposite direction, we need to start counting from the last
             list = whitePlayer.getList(whitePlayer.getMoveCount() - index);

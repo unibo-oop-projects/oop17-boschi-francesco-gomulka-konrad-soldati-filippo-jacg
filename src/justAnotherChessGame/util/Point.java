@@ -48,10 +48,13 @@ public class Point {
         return new Point(a.getX() * k, a.getY() * k);
     }
 
-    public boolean equals(Point p) {
-        if(this.x == p.x && this.y == p.y) {
-            return true;
-        }
+    @Override
+    public boolean equals(Object obj) {
+    	if(obj instanceof Point) {
+    		if(this.x == ((Point)obj).x && this.y == ((Point)obj).y) {
+    			return true;
+    		}
+    	}
         return false;
     }
 

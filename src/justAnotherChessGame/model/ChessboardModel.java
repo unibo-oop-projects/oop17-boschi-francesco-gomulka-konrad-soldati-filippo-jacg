@@ -66,9 +66,9 @@ public class ChessboardModel {
                 //Insert queen and king
                 addPiece(new Queen(color, 3, color ? 0 : 7));
                 if(color) {
-                    addPiece(wking = new King(color, 4, color ? 0 : 7));
+                    addPiece(wking = new King(true, 4, 0));
                 } else{
-                    addPiece(bking = new King(color, 4, color ? 0 : 7));
+                    addPiece(bking = new King(false, 4, 7));
                 }
             }
         }
