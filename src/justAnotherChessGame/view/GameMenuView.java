@@ -5,16 +5,22 @@ import javafx.collections.ObservableList;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 
+/**
+ * Class used to create the small menu during a game.
+ */
 public class GameMenuView extends ListView<String>{
     private ObservableList<String> menuItems;
 
+    /**
+     * Class constructor.
+     */
     public GameMenuView() {
         menuItems = FXCollections.observableArrayList();
         initializeList();
     }
 
     /**
-     * Function used to inizialize the items of the menu list.
+     * Function used to initialize the items of the menu list.
      */
     private void initializeList() {
         menuItems.add("Save");

@@ -18,7 +18,7 @@ public interface MoveInfo {
     Class<? extends Piece> getPromotion();
 
     /**
-     * Method which returns the move as a string.
+     * Function which returns the move as a string.
      * @return is the move as a string.
      */
     String toString();   

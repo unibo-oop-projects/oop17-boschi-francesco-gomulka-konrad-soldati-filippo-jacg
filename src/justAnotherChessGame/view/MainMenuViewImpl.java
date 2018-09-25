@@ -48,7 +48,7 @@ public class MainMenuViewImpl implements MainMenuView {
     
     /**
      * Class controller.
-     * @param ctrl: the controller used to interact with the class.
+     * @param ctrl is the controller used to interact with the class.
      */
     public MainMenuViewImpl(MainMenuController ctrl) {
         controller = ctrl;
@@ -56,8 +56,8 @@ public class MainMenuViewImpl implements MainMenuView {
 
     /**
      * Function used to hide both hidden menu after they are shown.
-     * @param node: The node which containing the menu.
-     * @param choice: A boolean used to determine which menu must be hidden.
+     * @param node is the node which containing the menu.
+     * @param choice is a boolean used to determine which menu must be hidden.
      */
     private void removeMenu(ObservableList<Node> node, boolean choice) {
         if(choice == true) {
@@ -69,7 +69,7 @@ public class MainMenuViewImpl implements MainMenuView {
 
     /**
      * Function used to generate the file picker when LoadGame button is clicked.
-     * @param stage: The stage where the new window will be shown.
+     * @param stage is the stage where the new window will be shown.
      */
     private void generateFileChooser(Stage stage) {
         FileChooser fileChooser = new FileChooser();
@@ -194,7 +194,7 @@ public class MainMenuViewImpl implements MainMenuView {
         private Text text;
         /**
          * Function used to create the title.
-         * @param Then text of the title.
+         * @param name is text of the title.
          */
         public Title(final String name) {
             bg = new Rectangle();

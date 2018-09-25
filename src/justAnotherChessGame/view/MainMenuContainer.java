@@ -10,8 +10,8 @@ public class MainMenuContainer extends MenuContainer {
 
     /**
      * Class constructor.
-     * @param marker: Parameter used in the resize function because there are different type of menu inside the main view.
-     * @param items: List of menu elements.
+     * @param marker is a parameter used in the resize function because there are different type of menu inside the main view.
+     * @param items is the list of menu elements.
      */
     public MainMenuContainer(int marker, final MenuLine... items) {
         super(items);

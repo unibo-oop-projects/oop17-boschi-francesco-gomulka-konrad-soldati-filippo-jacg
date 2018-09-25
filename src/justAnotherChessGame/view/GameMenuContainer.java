@@ -16,7 +16,7 @@ public class GameMenuContainer extends MenuContainer {
 
     /**
      * Class constructor.
-     * @param items: List of menu elements.
+     * @param items is th list of menu elements.
      */
     public GameMenuContainer(final MenuLine... items) {
         super(items);

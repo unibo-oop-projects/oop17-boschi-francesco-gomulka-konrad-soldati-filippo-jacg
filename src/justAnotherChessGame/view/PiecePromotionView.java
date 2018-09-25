@@ -29,8 +29,17 @@ import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.*;
 import justAnotherChessGame.util.ImageGenerator;
 
+/**
+ * Class used to show the view when a piece needs to be promoted.
+ */
 public class PiecePromotionView {
     private static Class<? extends Piece> returnValue;
+    
+    /**
+     * Function used to create the promotion view.
+     * @param color is the color of the piece that will be promoted.
+     * @return the class of the promoted piece chosen by the user.
+     */
     public static Class<? extends Piece> showPromotionView(boolean color) {
         final Stage stage = new Stage();
         final BorderPane root = new BorderPane();
@@ -121,8 +130,8 @@ public class PiecePromotionView {
     
     /**
      * Function used to create the "title" of the view.
-     * @param name: The text of the title.
-     * @return: Return the graphic component used as title.
+     * @param name is the text of the title.
+     * @return the graphic component used as title.
      */
     private static StackPane generateTitle(String name) {
         StackPane result = new StackPane();

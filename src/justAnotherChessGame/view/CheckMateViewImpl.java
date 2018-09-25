@@ -60,8 +60,8 @@ public class CheckMateViewImpl implements CheckMateView {
 
     /**
      * Function used to create the "title" of the view.
-     * @param name: The text of the title.
-     * @return: Return the graphic component used as title.
+     * @param name is the text of the title.
+     * @return the graphic component used as title.
      */
     private static StackPane generateTitle(String name) {
         StackPane result = new StackPane();

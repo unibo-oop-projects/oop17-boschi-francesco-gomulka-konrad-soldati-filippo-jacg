@@ -9,12 +9,12 @@ public interface MainMenuView {
     
     /**
      * Function used to create the main menu view.
-     * @return
+     * @return the main view.
      */
-    public Pane createContent();
+    Pane createContent();
     
     /**
      * Function used to resize the main menu view when the stage is resized.
      */
-    public void resize();
+    void resize();
 }

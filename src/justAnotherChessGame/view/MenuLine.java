@@ -19,7 +19,7 @@ public abstract class MenuLine extends StackPane {
     
     /**
      * Class constructor.
-     * @param name: The text of the menu element.
+     * @param name is the text of the menu element.
      */
     public MenuLine(final String name) {
         final LinearGradient gradient = new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE,

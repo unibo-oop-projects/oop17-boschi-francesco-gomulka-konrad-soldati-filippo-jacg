@@ -8,5 +8,5 @@ public interface ResizableGraphicComponent {
     /**
      * Function used to resized the graphic component.
      */
-    public void resize();
+    void resize();
 }

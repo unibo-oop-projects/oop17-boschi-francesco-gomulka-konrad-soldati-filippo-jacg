@@ -13,8 +13,8 @@ public class MainMenuLine extends MenuLine {
 
     /**
      * Class constructor.
-     * @param name: The displayed name of the element.
-     * @param flag: A flag used to set different resize values depending on what kind of element is created.
+     * @param name is the displayed name of the element.
+     * @param flag is a flag used to set different resize values depending on what kind of element is created.
      */
     public MainMenuLine(String name, boolean flag) {
         super(name);

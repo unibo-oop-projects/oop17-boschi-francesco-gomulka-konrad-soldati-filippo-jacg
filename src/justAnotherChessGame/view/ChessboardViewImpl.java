@@ -26,8 +26,8 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
 
     /**
      * Class constructor used to create a chessboard in its initial state.
-     * @param color: The chessboard color.
-     * @param controller: The chessboard controller.
+     * @param color is the chessboard color.
+     * @param controller is the chessboard controller.
      */
     public ChessboardViewImpl(boolean color, Controller controller) {
         super();
@@ -36,8 +36,8 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
 
     /**
      * Class constructor used to create a chessboard starting from a list of moves performed starting from a chessboard in its initial state.
-     * @param color: The chessboard color.
-     * @param moves: The list of moves.
+     * @param color is the chessboard color.
+     * @param moves is the list of moves.
      */
     public ChessboardViewImpl(boolean color, List<MoveInfoImpl> moves) {
         super();
@@ -45,6 +45,39 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         defineStartPositions();
         for(MoveInfoImpl m : moves) {
             this.drawMove(m);
+        }
+    }
+    
+    /**
+     * Function used to inizialize the chessboard.
+     * @param color is a boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
+     * @param controller is the controller of the chessboard.
+     */
+    private void initialize(boolean color, Controller controller) {
+        //TODO: user proper length
+        for (int x = 0; x < table[0].length; x++){
+            for (int y = 0; y < table[1].length; y++) {
+                final boolean light = ((x + y) % 2 != 0 ); 
+                table[x][y] = new BoxViewImpl(light, x, y);
+
+                //if white, add Spaces so ensured bottom left is 0,0
+                //if Black, add Spaces so ensured bottom left is 7,7
+                if (color) { 
+                    this.add((Node) table[x][y], x, 7 - y); 
+                } else { 
+                    this.add((Node) table[x][y], 7 - x, y); 
+                }   
+                // Gets values into event handler
+                final int xVal = x;
+                final int yVal = y;
+                //just to try methods
+                //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
+                //runs things that happen when a space is clicked
+                if(controller != null){
+                    ((ButtonBase) table[x][y]).setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
+                }
+                //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
+            }
         }
     }
 
@@ -140,39 +173,6 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         for(int i = 0; i < limit; i++) {
             for(int j = 0; j < limit; j++) {
                 this.table[i][j].resize();
-            }
-        }
-    }
-
-    /**
-     * Function used to inizialize the chessboard.
-     * @param color: A boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
-     * @param controller: The controller of the chessboard.
-     */
-    private void initialize(boolean color, Controller controller) {
-        //TODO: user proper length
-        for (int x = 0; x < table[0].length; x++){
-            for (int y = 0; y < table[1].length; y++) {
-                final boolean light = ((x + y) % 2 != 0 ); 
-                table[x][y] = new BoxViewImpl(light, x, y);
-
-                //if white, add Spaces so ensured bottom left is 0,0
-                //if Black, add Spaces so ensured bottom left is 7,7
-                if (color) { 
-                    this.add((Node) table[x][y], x, 7 - y); 
-                } else { 
-                    this.add((Node) table[x][y], 7 - x, y); 
-                }   
-                // Gets values into event handler
-                final int xVal = x;
-                final int yVal = y;
-                //just to try methods
-                //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
-                //runs things that happen when a space is clicked
-                if(controller != null){
-                    ((ButtonBase) table[x][y]).setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
-                }
-                //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
             }
         }
     }

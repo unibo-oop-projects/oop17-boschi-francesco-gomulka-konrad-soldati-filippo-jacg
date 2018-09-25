@@ -15,7 +15,6 @@ public final class ScreenController {
 
     /**
      * Private constructor because this class is a singleton.
-     * @param main
      */
     private ScreenController() {
     	screenMap = new HashMap<>();    	

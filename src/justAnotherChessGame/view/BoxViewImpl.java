@@ -22,9 +22,9 @@ public class BoxViewImpl extends Button implements BoxView {
 
     /**
      * Class constructor.
-     * @param color: The color of the box: dark or light.
-     * @param x: The first coordinate of the box.
-     * @param y: The second coordinate of the box.
+     * @param color is the color of the box: dark or light.
+     * @param x is the first coordinate of the box.
+     * @param y is the second coordinate of the box.
      */
     public BoxViewImpl(final boolean color, final int x, final int y){
         super();

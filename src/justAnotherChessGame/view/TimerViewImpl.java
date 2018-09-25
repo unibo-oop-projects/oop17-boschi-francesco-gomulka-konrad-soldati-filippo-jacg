@@ -24,8 +24,8 @@ public class TimerViewImpl extends Label implements TimerView {
 
     /**
      * Class constructor.
-     * @param way: Boolean used to set if the timer will be ascending or descending.
-     * @param limit: The max or min, depending on the way, value the timer can have.
+     * @param way boolean used to set if the timer will be ascending or descending.
+     * @param limit the max or min, depending on the way, value the timer can have.
      */
     public TimerViewImpl(boolean way, int limit) {
         this.limit = limit;

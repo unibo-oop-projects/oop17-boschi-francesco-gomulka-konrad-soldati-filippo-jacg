@@ -11,30 +11,30 @@ public interface ChessboardView {
     /**
      * Function used to define the typical start position of all the pieces in a chessboard.
      */
-    public void defineStartPositions();
+    void defineStartPositions();
     
     /**
      * Function used to disable all spaces.
      */
-    public void disabelAllSpaces();
+    void disabelAllSpaces();
     
     /**
      * Function used to perform a move on the chessboard.
-     * @param move: The move that is performed.
+     * @param move is the move that is performed.
      */
-    public void drawMove(MoveInfoImpl move);
+    void drawMove(MoveInfoImpl move);
     
     /**
      * Function used to add a piece to the chessboard.
-     * @param x: The first coordinate of the piece.
-     * @param y: The second coordinate of the piece.
-     * @param p: The piece.
+     * @param x is the first coordinate of the piece.
+     * @param y is the second coordinate of the piece.
+     * @param p is the piece.
      */
-    public void addPiece(int x, int y, Piece p);
+    void addPiece(int x, int y, Piece p);
     
     /**
      * Function used to get the matrix containing the chessboard elements.
-     * @return: The chessboard matrix.
+     * @return the chessboard matrix.
      */
-    public BoxView[][] getTable();
+    BoxView[][] getTable();
 }

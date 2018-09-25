@@ -13,61 +13,63 @@ public interface Controller {
 
     /**
      * Function used to create the view of the chessboard when the user click on a log.
-     * @param index: the index used to identify the log.
+     * @param index is the index used to identify the log.
      */
-    public void logClicked(int index);
+    void logClicked(int index);
 
     /**
      * Function used to manage the click on a chessboard cell.
-     * @param x: The first coordinate of the cell clicked.
-     * @param y: The second coordinate of the cell clicked.
+     * @param x is the first coordinate of the cell clicked.
+     * @param y is the second coordinate of the cell clicked.
      */
-    public void onSpaceClicked(int x, int y);
+    void onSpaceClicked(int x, int y);
 
     /**
      * Function used to set all the reachable boxes as unreachable, updating the list and their CSS.
      */
-    public void deselect();
+    void deselect();
 
     /**
      * Function used when a Pawn reaches the end of the chessboard and must be promoted.
-     * @param p: The pawn that will be promoted.
-     * @return: The piece chosen by the user.
+     * @param p is the pawn that will be promoted.
+     * @return the piece chosen by the user.
      */
-    public Class<? extends Piece> askForPromotion(Piece p);
+    Class<? extends Piece> askForPromotion(Piece p);
 
     /**
      * Function used to save the game.
-     * @param file: The output file.
+     * @param file is the output file.
      */
-    public void saveGame(File file);
+    void saveGame(File file);
 
     /**
      * Function used to update the view when a piece is taken.
-     * @param p: The piece taken.
+     * @param p is the piece taken.
      */
-    public void addTakenpiece(Piece p);
+    void addTakenpiece(Piece p);
 
     /**
-     * Function used to get the clicked space
-     * @return: The last clicked space.
+     * Function used to get the clicked space.
+     * @return the last clicked space.
      */
-    public BoxView getClickedSpace();
+    BoxView getClickedSpace();
 
     /**
      * Function that notifies about a move being done, in order to update the view accordingly.
-     * @param m: The move performed.
+     * @param m is the move performed.
      */
-    public void notifyMove(MoveInfoImpl m);
+    void notifyMove(MoveInfoImpl m);
     
-    /*
-     * Function that notifies the controller that the game has ended
+
+    /**
+     * Function used to notify the game end.
+     * @param result indicated who is the winner.
      */
     public void notifyGameEnd(GameResult result);
 
     /**
-     * Function used to know if the game has been saved  afer the last move performed.
-     * @return: A boolean indicating if is already saved.
+     * Function used to know if the game has been saved  after the last move performed.
+     * @return a boolean indicating if the game is already saved.
      */
     public boolean getSaved();
 

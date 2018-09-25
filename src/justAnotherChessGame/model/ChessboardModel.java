@@ -8,56 +8,57 @@ import justAnotherChessGame.util.Point;
  * Interface used to manage and create a chessboard.
  */
 public interface ChessboardModel {
-    /**
-     * Method which returns the chessboard matrix
-     * @return: The chessboard
-     */
-    public Piece[][] getBoard();
     
     /**
-     * Method which returns the king piece of a given color
-     * @param color: The color of the requested king
-     * @return: The King Piece of a given color
+     * Method which returns the chessboard matrix.
+     * @return the chessboard created.
      */
-    public King getKing(boolean color);
+    Piece[][] getBoard();
     
     /**
-     * Method which returns a list of all the pieces on board
-     * @return: The list of all Pieces on board
+     * Method which returns the king piece of a given color.
+     * @param color is the color of the requested king.
+     * @return the King Piece of a given color.
      */
-    public List<Piece> getPieceOnBoard();
+    King getKing(boolean color);
     
     /**
-     * Method which applies the move if its possible
-     * @param move: The move that might be applied
-     * @return: A boolean indicating if the move has been applied
+     * Function which returns a list of all the pieces on board.
+     * @return the list of all Pieces on board.
      */
-    public boolean move(MoveInfoImpl move);
+    List<Piece> getPieceOnBoard();
     
     /**
-     * Method which returns the last applied move
-     * @return: The last applied move
+     * Function which applies the move if its possible.
+     * @param move is the move that might be applied.
+     * @return a boolean indicating if the move has been applied.
      */
-    public MoveInfoImpl getLast();
+    boolean move(MoveInfoImpl move);
     
     /**
-     * Method that returns a certain square on the chessboard
-     * @param p: The point of the chessboard
-     * @return: The piece (or null) located in the given point on the chessboard
+     * Function which returns the last applied move.
+     * @return the last applied move.
      */
-    public Piece getSquare(Point p);
+    MoveInfoImpl getLast();
     
     /**
-     * Method that returns simulates a given move on the chessboard
-     * @param move: The move which will be performed
-     * @return: The eaten piece (or null)
+     * Function that returns a certain square on the chessboard.
+     * @param p is the point of the chessboard.
+     * @return the piece (or null) located in the given point on the chessboard.
      */
-    public Piece simulateMove(MoveInfoImpl move);
+    Piece getSquare(Point p);
     
     /**
-     * Method that returns undo a given move on the chessboard
-     * @param move: The move which will be performed
-     * @param eaten: The piece which has been eaten (or null)
+     * Function that returns simulates a given move on the chessboard.
+     * @param move is the move which will be performed.
+     * @return the eaten piece (or null).
      */
-    public void undoMove(MoveInfoImpl move, Piece eaten, MoveInfoImpl previousMove);
+    Piece simulateMove(MoveInfoImpl move);
+    
+    /**
+     * Function that returns undo a given move on the chessboard.
+     * @param move is the move which will be performed.
+     * @param eaten is the piece which has been eaten (or null).
+     */
+    void undoMove(MoveInfoImpl move, Piece eaten, MoveInfoImpl previousMove);
 }

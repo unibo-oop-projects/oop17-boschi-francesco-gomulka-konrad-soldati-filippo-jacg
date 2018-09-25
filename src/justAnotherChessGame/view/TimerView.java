@@ -8,21 +8,21 @@ public interface TimerView {
     /**
      * Function used to initialize the timer.
      */
-    public void initializeTimer();
+    void initializeTimer();
     
     /**
      * Function used to start the timer.
      */
-    public void startTimer();
+    void startTimer();
     
     /**
      * Function used to stop the timer.
      */
-    public void stopTimer();
+    void stopTimer();
     
     /**
      * Function used to get the state of the timer: if it is running or not.
-     * @return: The timer state: true is running, false is not.
+     * @return the timer state: true is running, false is not.
      */
-    public boolean getState();
+    boolean getState();
 }

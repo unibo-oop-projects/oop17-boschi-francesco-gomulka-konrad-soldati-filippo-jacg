@@ -41,7 +41,7 @@ public class TakenListViewImpl implements TakenListView {
     private Controller controller;
     /**
      * Class constructor.
-     * @param controller: The controller of the list.
+     * @param controller is the controller of the list.
      */
     public TakenListViewImpl(Controller controller) {
         System.out.println("creating lists");
@@ -90,7 +90,7 @@ public class TakenListViewImpl implements TakenListView {
 
     /**
      * Function used to initialize all the lists.
-     * @param controller: The controlle of the lists.
+     * @param controller is the controlle of the lists.
      */
     private void initializeLists() {
         
@@ -179,7 +179,7 @@ public class TakenListViewImpl implements TakenListView {
     
     /**
      * Function used set the background of a given list.
-     * @param list: The list we want to set the background.
+     * @param list is the list we want to set the background.
      */
     private static <T> void setListBackground(ListView<T> list) {
         Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
@@ -189,7 +189,7 @@ public class TakenListViewImpl implements TakenListView {
     
     /**
      * Function used to set the cell factory of the taken pieces lists.
-     * @param list
+     * @param list is the list we are setting the cell factory.
      */
     private static void setListCell(ListView<ChessPiece> list) {
         list.setCellFactory(listview -> new ListCell<ChessPiece>() {
@@ -214,9 +214,9 @@ public class TakenListViewImpl implements TakenListView {
     }
 
     /**
-     * Function used to find a piece inside the list
-     * @param p
-     * @return
+     * Function used to find a piece inside the list.
+     * @param p is the piece we are looking for.
+     * @return the position of the element in list, -1 if is not contained.
      */
     private int findInList(Piece p) {
         int pos = 0;
@@ -240,8 +240,8 @@ class listMove{
 
     /**
      * Class constructor.
-     * @param p: The piece moved.
-     * @param m: The move performed.
+     * @param p is the piece moved.
+     * @param m is the move performed.
      */
     public listMove(Piece p, MoveInfoImpl m) {
         piece = p;
@@ -273,9 +273,9 @@ class ChessPiece{
 
     /**
      * Class constructor.
-     * @param name: The piece name.
-     * @param image: The name used to generate the image of the piece.
-     * @param count: The counter incremented each type a piece of this type is eaten.
+     * @param name is the piece name.
+     * @param image is the name used to generate the image of the piece.
+     * @param count is the counter incremented each type a piece of this type is eaten.
      */
     public ChessPiece(String name, String image, int count) {
         this.name = name;

@@ -11,7 +11,7 @@ public class GameMenuLine extends MenuLine {
 
     /**
      * Class constructor.
-     * @param name: The displayed name of the element.
+     * @param name is the displayed name of the element.
      */
     public GameMenuLine(String name) {
         super(name);

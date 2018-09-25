@@ -11,28 +11,28 @@ public interface MainMenuController {
     
     /**
      * This function is interposed between user and view, and its used to create the main menu view. 
-     * @return : the graphic content of the main menu.
+     * @return the graphic content of the main menu.
      */
-    public Pane createMainMenuView();
+     Pane createMainMenuView();
     
     /**
      * This function is used to create a new game with two local players.
      */
-    public void createNewGame();
+     void createNewGame();
     
     /**
      * This function is used to create a new game with one local player and an artificial intelligence.
      */
-    public void createNewAIGame();
+     void createNewAIGame();
     
     /**
      * This function is used to load a game.
-     * @param file: The loading file.
+     * @param file is the loading file.
      */
-    public void loadGame(File file);
+     void loadGame(File file);
     
     /**
-     * Functio used to resize the main menu view.
+     * Function used to resize the main menu view.
      */
-    public void resize();
+     void resize();
 }

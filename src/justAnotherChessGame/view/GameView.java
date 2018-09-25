@@ -11,35 +11,34 @@ public interface GameView {
     /**
      * Function used to start and stop timers.
      */
-    public void changeTimerState();
+    void changeTimerState();
     
     /**
      * Function used to resize all the graphic components of the game view.
      */
-    public void resize();
+    void resize();
     
     /**
      * Function used to increment the counter of a piece when taken.
-     * @param p
+     * @param p is the taken piece.
      */
-    public void addTakenpiece(Piece p);
+    void addTakenpiece(Piece p);
     
     /**
      * Function used to add a move to the log on the left part of the game view.
-     * @param p: Piece moved.
-     * @param m: Move performed.
+     * @param p is the piece moved.
+     * @param m is the move performed.
      */
-    public void addLog(Piece p, MoveInfoImpl m);
+    void addLog(Piece p, MoveInfoImpl m);
     
     /**
      * Function used to create the view when a user click on a log.
-     * @param cb: The loaded chessboard.
+     * @param cb is the loaded chessboard.
      */
-    public void createLogView(ChessboardViewImpl cb);
-    
-    
+     void createLogView(ChessboardViewImpl cb);
+     
     /**
      * Method to completely stop both timers
      */
-    public void stopTimers();
+    void stopTimers();
 }

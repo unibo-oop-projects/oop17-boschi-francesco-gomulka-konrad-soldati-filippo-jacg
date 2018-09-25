@@ -15,7 +15,7 @@ public abstract class MenuContainer extends VBox {
     
     /**
      * Class constructor.
-     * @param items: The list of menu elements that will be added the the menu.
+     * @param items is the list of menu elements that will be added the the menu.
      */
     public MenuContainer(final MenuLine... items) {
         int number = items.length;           
@@ -36,7 +36,7 @@ public abstract class MenuContainer extends VBox {
     
     /**
      * Function used to create a separator between each element of the menu.
-     * @return
+     * @return a line used to separate menu items.
      */
     private Line createSeperator() {
         final Line sep = new Line();

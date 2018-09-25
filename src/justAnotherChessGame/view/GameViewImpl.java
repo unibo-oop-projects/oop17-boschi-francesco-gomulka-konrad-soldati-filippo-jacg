@@ -62,8 +62,8 @@ public class GameViewImpl implements GameView{
 
     /**
      * Class constructor.
-     * @param controller: The controller of the view.
-     * @param cb: The chessboard view, created externally.
+     * @param controller is thhe controller of the view.
+     * @param cb is the chessboard view, created externally.
      */
     public GameViewImpl(Controller controller, ChessboardViewImpl cb) {
         chessboard = cb;
@@ -73,8 +73,8 @@ public class GameViewImpl implements GameView{
 
     /**
      * Function used to create the game view.
-     * @param chessboard: The chessboard used in the view.
-     * @param controller: The controller used by the chessboard for interactions.
+     * @param chessboard is the chessboard used in the view.
+     * @param controller is the controller used by the chessboard for interactions.
      */
     private void creategameView() {     
         //TODO: ...
@@ -201,7 +201,7 @@ public class GameViewImpl implements GameView{
 
     /**
      * Function used to set height limits for left and right column of the view.
-     * @param reg: The region we want to set the limits.
+     * @param reg is the region we want to set the limits.
      */
     private void setSideElemLimits(Region reg) {
         reg.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
@@ -210,7 +210,7 @@ public class GameViewImpl implements GameView{
 
     /**
      * Function used to show the saving view.
-     * @return: An integer indicating if the user actually saved the game or he closed the window before saving.
+     * @return an integer indicating if the user actually saved the game or he closed the window before saving.
      */
     private int saveView() {
         player.pause();
@@ -232,9 +232,9 @@ public class GameViewImpl implements GameView{
     }
 
     /**
-     * Function used to create the log view, shown where a user click any elemtn of the log.
-     * @param cb: The chessboard of the log.
-     * @return: The entire content used in the scene, in this case a BorderPane.
+     * Function used to create the log view, shown where a user click any element of the log.
+     * @param cb is the chessboard of the log.
+     * @return the entire content used in the scene, in this case a BorderPane.
      */
     private BorderPane createLogChess(ChessboardViewImpl cb) {
         final BorderPane chess = new BorderPane();
