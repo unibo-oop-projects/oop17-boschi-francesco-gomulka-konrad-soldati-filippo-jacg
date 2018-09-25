@@ -7,18 +7,13 @@ import static org.junit.Assert.assertNull;
 import java.util.ArrayList;
 import java.util.List;
 
-
 import org.junit.Before;
 import org.junit.Test;
 
 import justAnotherChessGame.model.ChessboardModel;
 import justAnotherChessGame.model.ChessboardModelImpl;
-import justAnotherChessGame.model.GameModel;
-import justAnotherChessGame.model.GameModelImpl;
-import justAnotherChessGame.model.LocalPlayer;
 import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.MovesChecker;
-import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.Point;
 
 /**
@@ -305,34 +300,4 @@ public class ChessTest {
         assertEquals("Position 4-1 is white king", chessboard.getSquare(new Point(4,1)).toString(), "King white");
     }
     
-    /**
-     * Function used to check if the king can go under checkmate
-     */
-    @Test
-    public void checkMateCheck() { 
-        
-        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
-        //generate a list of valid moves
-        moves.add(new MoveInfoImpl(new Point(5,1), new Point(5,2)));
-        moves.add(new MoveInfoImpl(new Point(6,1), new Point(6,3)));
-        moves.add(new MoveInfoImpl(new Point(4,6), new Point(4,5)));
-        moves.add(new MoveInfoImpl(new Point(3,7), new Point(7,3)));
-               
-        chessboard = new ChessboardModelImpl(moves);
-        LocalPlayer white = new LocalPlayer(true);
-        LocalPlayer black = new LocalPlayer(false);
-        GameModel game = new GameModelImpl(white, black);
-        
-        boolean hasMoves = false;
-        for(Piece p : chessboard.getPieceOnBoard()) {
-            if(p.isWhite() == game.nextColor()) {
-                if(MovesChecker.possibleMoves(chessboard, p.getPoint()).size() > 0) {
-                    hasMoves = true;
-                    break;
-                }
-            }
-        }
-        //check if the king has moved into the right square
-        assertEquals("There are 0 possible moves", hasMoves, false);
-    }
 }
