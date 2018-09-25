@@ -140,20 +140,15 @@ public final class ControllerImpl implements Controller {
         ClickedSpace(null);
     }
 
-    //TODO: define how to implement
-    public void callCheckMate(boolean color) {
-        CheckMateViewImpl.showCheckMateView(color);
-    }
-
     public Class<? extends Piece> askForPromotion(Piece p) {
         return PiecePromotionView.showPromotionView(p.isWhite());
     }
 
     public void saveGame(File file) {
         if(whitePlayer != null) {
-            FileManagement.saveOnFile(file, whitePlayer.saveGame());
+            FileManagement.saveOnFile(file, whitePlayer.getGameHistory());
         } else if(blackPlayer != null) {
-        	FileManagement.saveOnFile(file, blackPlayer.saveGame());
+            FileManagement.saveOnFile(file, blackPlayer.getGameHistory());
         }
     }
 
@@ -188,6 +183,11 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void notifyGameEnd(GameResult result) {
-        // TODO: 
+        // We display a message and freeze the chessboard
+        CheckMateViewImpl.showCheckMateView(result);
+        // Disable board
+        deselect();
+        view.stopTimers();
+        chessboard.disabelAllSpaces();      
     }
 }

@@ -15,17 +15,26 @@ import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.ImageGenerator;
 
 public class CheckMateViewImpl implements CheckMateView {
     
-    public static void showCheckMateView(boolean color) {
+    public static void showCheckMateView(GameResult result) {
         Stage stage = new Stage();
         BorderPane main = new BorderPane();
         main.setStyle("-fx-background-color:rgb(204, 255, 255)");
         main.setPrefSize(333, 80);
-        ImageView imageView = ImageGenerator.generateImage((color != true? "blackCheckMate" : "whiteCheckMate") + ".png");
-        ImageView imageView1 = ImageGenerator.generateImage((color != true? "blackCheckMate" : "whiteCheckMate") + ".png");
+        String imgName;
+        if(result == GameResult.WHITE_WIN) {
+            imgName = "blackCheckMate.png";
+        } else if(result == GameResult.BLACK_WIN){
+            imgName = "whiteCheckMate.png";
+        } else {
+            imgName = "staleMate.png";
+        }
+        ImageView imageView = ImageGenerator.generateImage(imgName);
+        ImageView imageView1 = ImageGenerator.generateImage(imgName);
         imageView.setFitHeight(300);
         imageView.setFitWidth(50);
         imageView.setPreserveRatio(true);
@@ -47,14 +56,6 @@ public class CheckMateViewImpl implements CheckMateView {
         stage.setResizable(false);
         stage.setTitle("CHECKMATE!");
         ImageGenerator.iconGenerator(stage, "Icon.png");
-        stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
-            @Override
-            public void handle(WindowEvent event) {
-                ScreenController.getIstance().activate("MainMenu");
-                //TODO: to end the game locally, we comunicate to the controller, not to the model
-                //Game.endGame();
-            }
-        });
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.show();
     }

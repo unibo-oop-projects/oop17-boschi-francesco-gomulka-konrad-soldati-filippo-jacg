@@ -1,7 +1,8 @@
 package justAnotherChessGame.model;
 
-import java.io.File;
 import java.util.List;
+
+import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 
 /**
@@ -47,5 +48,11 @@ public abstract class Player {
      * Method which returns a list of all performed moves during the current game
      * @return: A list of all performed moves during the current game
      */
-    public abstract List<MoveInfo> saveGame();
+    public abstract List<MoveInfo> getGameHistory();
+
+    /**
+     * Method to notify a player about the ending result of the game
+     * @param result: the result of the game.
+     */
+    public abstract void notifyResult(GameResult result);
 }

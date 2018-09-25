@@ -7,7 +7,7 @@ import justAnotherChessGame.model.Piece;
  * Interface used to create the game view.
  */
 public interface GameView {
-    
+        
     /**
      * Function used to start and stop timers.
      */
@@ -36,4 +36,10 @@ public interface GameView {
      * @param cb: The loaded chessboard.
      */
     public void createLogView(ChessboardViewImpl cb);
+    
+    
+    /**
+     * Method to completely stop both timers
+     */
+    public void stopTimers();
 }

@@ -1,9 +1,9 @@
 package justAnotherChessGame.model;
 
-import java.io.File;
 import java.util.List;
 
 import justAnotherChessGame.AI.DumbAI;
+import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 
 /**
@@ -54,9 +54,14 @@ public class SimpleAIPlayer extends Player {
     }
 
     @Override
-    public List<MoveInfo> saveGame() {
+    public void notifyResult(GameResult result) {
+        // We don't care about the result, as game is simply over now
+    }
+
+    @Override
+    public List<MoveInfo> getGameHistory() {
+        // TODO Auto-generated method stub
         return null;
-        //TODO: same as above, except that I think this should be done completely differently 
     }
 
 }

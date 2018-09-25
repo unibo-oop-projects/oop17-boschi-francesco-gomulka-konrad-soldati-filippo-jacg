@@ -61,7 +61,7 @@ public interface Controller {
     public void notifyMove(MoveInfo m);
     
     /*
-     * Function that notifies
+     * Function that notifies the controller that the game has ended
      */
     public void notifyGameEnd(GameResult result);
 

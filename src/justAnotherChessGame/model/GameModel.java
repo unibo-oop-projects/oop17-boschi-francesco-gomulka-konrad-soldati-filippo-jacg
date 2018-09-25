@@ -1,12 +1,12 @@
 package justAnotherChessGame.model;
 
-import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
-import justAnotherChessGame.model.ChessboardModel;
 
-import java.io.File;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import justAnotherChessGame.model.ChessboardModel;
 
 /*
  * TODO: this should extend some interface,
@@ -29,11 +29,12 @@ import java.util.*;
  * progress.
  */
 public class GameModel {
-    //TODO: make private and add setter/getter
+    // Private variables
     private Player whitePlayer;
     private Player blackPlayer;
     private ChessboardModel board;
     private MovesHistory history;
+    private boolean running;
     
     /**
      * Constructor of the Game Model
@@ -49,6 +50,8 @@ public class GameModel {
         // Must be done last, in order to allow players to ask abour game informations
         whitePlayer.setGame(this);
         blackPlayer.setGame(this);
+        // The game is currently running
+        running = true;
     }
     /**
      * Method which returns the color of the next expected player
@@ -63,10 +66,15 @@ public class GameModel {
      * @param m: The move which is requested
      */
     public void requestMove(MoveInfo m) {
+        // If game is over, ignore request
+        if(!running) {
+            return;
+        }
         System.out.println("requested " + m);
         // If move is outside board
-        if(!m.getTo().onBoard() || !m.getFrom().onBoard())
+        if(!m.getTo().onBoard() || !m.getFrom().onBoard()) {
             return;
+        }
         //Check turn validity
         if(board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
             return;
@@ -79,26 +87,38 @@ public class GameModel {
             blackPlayer.notifyMove(m);				
             //TODO: add threefold repetition
             //Check for stalemate/checkmate
-            boolean hasMoves = false;
-            for(Piece p : board.getPieceOnBoard()) {
-                if(p.isWhite() == nextColor()) {
-                    if(MovesChecker.possibleMoves(board, p.getPoint()).size() > 0) {
-                        hasMoves = true;
-                        break;
-                    }
-                }
-            }
-            // Either checkmate or stalemate
-            if(hasMoves == false) {
-                if(MovesChecker.kingCheck(board, board.getKing(nextColor()).getPoint(), nextColor())) {
-                    // it's a checkmate
-                    //whitePlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
-                    //whitePlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
-                    // TODO: game must change some status variable
-                }
-            }
+            checkGameEnd();
         }else {
             //TODO: Shall we do anything when game gets a bad request?
+        }
+    }
+    /**
+     * Method that checks if the game should end now and eventually ends it.
+     */
+    private void checkGameEnd() {
+        // Are there any moves available now?
+        boolean hasMoves = false;
+        for(Piece p : board.getPieceOnBoard()) {
+            if(p.isWhite() == nextColor()) {
+                if(MovesChecker.possibleMoves(board, p.getPoint()).size() > 0) {
+                    hasMoves = true;
+                    break;
+                }
+            }
+        }
+        // Either checkmate or stalemate
+        if(hasMoves == false) {
+            if(MovesChecker.kingCheck(board, board.getKing(nextColor()).getPoint(), nextColor())) {
+                // it's a checkmate
+                whitePlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
+                blackPlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
+            } else {
+                // It's a stalemate
+                whitePlayer.notifyResult(GameResult.STALEMATE);
+                blackPlayer.notifyResult(GameResult.STALEMATE);
+            }
+            // Updates game status
+            running = false;
         }
     }
     
@@ -128,7 +148,7 @@ public class GameModel {
      * Method which returns all the performed moves during this game
      * @return: The list of all performed moves
      */
-    public List<MoveInfo> saveGame() {
+    public List<MoveInfo> getMoveHistory() {
         return history.getMoves();
     }
 

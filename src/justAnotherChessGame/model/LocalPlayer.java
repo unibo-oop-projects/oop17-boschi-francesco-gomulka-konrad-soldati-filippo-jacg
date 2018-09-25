@@ -1,10 +1,9 @@
 package justAnotherChessGame.model;
 
-import java.io.File;
 import java.util.List;
 
 import justAnotherChessGame.controller.Controller;
-import justAnotherChessGame.controller.ControllerImpl;
+import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 
 /**
@@ -70,8 +69,8 @@ public class LocalPlayer extends Player {
     /**
      * Same as GameModel saveGame
      */
-    public List<MoveInfo> saveGame() {
-        return this.game.saveGame();
+    public List<MoveInfo> getMoveHistory() {
+        return game.getMoveHistory();
     }
 
     /**
@@ -86,6 +85,19 @@ public class LocalPlayer extends Player {
      */
     public int getMoveCount(){
         return this.game.getMovesCount();
+    }
+
+    @Override
+    public List<MoveInfo> getGameHistory() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public void notifyResult(GameResult result) {
+        if(controller != null) {
+            controller.notifyGameEnd(result);                 
+        }
     }
 
 }

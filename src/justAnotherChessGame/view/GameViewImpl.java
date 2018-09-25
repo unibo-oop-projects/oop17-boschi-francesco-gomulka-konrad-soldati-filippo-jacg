@@ -309,4 +309,10 @@ public class GameViewImpl implements GameView{
             t2.startTimer();
         }
     }
+
+    @Override
+    public void stopTimers() {
+        t1.stopTimer();
+        t2.stopTimer();
+    }
 }
