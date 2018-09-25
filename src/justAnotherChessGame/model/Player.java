@@ -48,7 +48,7 @@ public abstract class Player {
      * Method which returns a list of all performed moves during the current game
      * @return: A list of all performed moves during the current game
      */
-    public abstract List<MoveInfo> getGameHistory();
+    public abstract List<MoveInfo> getMoveHistory();
 
     /**
      * Method to notify a player about the ending result of the game

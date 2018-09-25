@@ -146,9 +146,9 @@ public final class ControllerImpl implements Controller {
 
     public void saveGame(File file) {
         if(whitePlayer != null) {
-            FileManagement.saveOnFile(file, whitePlayer.getGameHistory());
+            FileManagement.saveOnFile(file, whitePlayer.getMoveHistory());
         } else if(blackPlayer != null) {
-            FileManagement.saveOnFile(file, blackPlayer.getGameHistory());
+            FileManagement.saveOnFile(file, blackPlayer.getMoveHistory());
         }
     }
 

@@ -67,8 +67,10 @@ public class LocalPlayer extends Player {
     }
 
     /**
+     * TODO
      * Same as GameModel saveGame
      */
+    @Override
     public List<MoveInfo> getMoveHistory() {
         return game.getMoveHistory();
     }
@@ -85,12 +87,6 @@ public class LocalPlayer extends Player {
      */
     public int getMoveCount(){
         return this.game.getMovesCount();
-    }
-
-    @Override
-    public List<MoveInfo> getGameHistory() {
-        // TODO Auto-generated method stub
-        return null;
     }
 
     @Override

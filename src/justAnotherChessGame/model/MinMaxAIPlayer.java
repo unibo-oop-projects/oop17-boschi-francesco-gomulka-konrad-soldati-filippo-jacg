@@ -40,7 +40,7 @@ public class MinMaxAIPlayer extends Player {
     }
 
     @Override
-    public List<MoveInfo> getGameHistory() {
+    public List<MoveInfo> getMoveHistory() {
         return null;
         //TODO: same as above, except that I think this should be done completely differently 
     }

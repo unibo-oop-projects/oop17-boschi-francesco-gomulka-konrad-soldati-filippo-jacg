@@ -59,7 +59,7 @@ public class SimpleAIPlayer extends Player {
     }
 
     @Override
-    public List<MoveInfo> getGameHistory() {
+    public List<MoveInfo> getMoveHistory() {
         // TODO Auto-generated method stub
         return null;
     }
