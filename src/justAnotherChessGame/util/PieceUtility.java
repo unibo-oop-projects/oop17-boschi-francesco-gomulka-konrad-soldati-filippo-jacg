@@ -16,11 +16,11 @@ public class PieceUtility {
     
     /**
      * Function used to generate a piece from its information.
-     * @param name: The piece name.
-     * @param color: The piece color:
-     * @param x: The first coordinate of the piece.
-     * @param y: The second coordinate of the piece.
-     * @return: Return the piece created.
+     * @param name is the piece name.
+     * @param color is the piece color:
+     * @param x is the first coordinate of the piece.
+     * @param y is the second coordinate of the piece.
+     * @return the piece created.
      */
     public static Piece generatePiece(final String name, final boolean color, final int x, final int y) {
         Piece result = null;
@@ -58,8 +58,8 @@ public class PieceUtility {
 
     /**
      * Function used to generate a class used to keep track of the pieces promoted.
-     * @param name: The piece name.
-     * @return: Return the class created.
+     * @param name is the piece name.
+     * @return the class created.
      */
     public static Class<? extends Piece> generateClass(final String name) {
         Class<? extends Piece> result = null;

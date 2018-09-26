@@ -89,7 +89,6 @@ public class PiecePromotionView {
         returnValue = null;
         listview.setOnMouseClicked(event->{
             if(listview.getSelectionModel().getSelectedItem() != null) {
-                //BoardController.promotePiece(FileManagement.generatePiece(staticList.get(listview.getSelectionModel().getSelectedIndex()), color, box.getX(), box.getY()));
                 switch(listview.getSelectionModel().getSelectedIndex()) {
                 case 0:{
                     returnValue = Queen.class;

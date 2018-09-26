@@ -19,8 +19,8 @@ public class FileManagement {
 
     /**
      * Function used to save the game state on a file.
-     * @param file: The output file.
-     * @param moves: The list of moves which represent the game.
+     * @param file is the output file.
+     * @param moves is the list of moves which represent the game.
      */
     public static void saveOnFile(File file, List<MoveInfoImpl> moves){
         //TODO: uncomment and fix
@@ -59,8 +59,8 @@ public class FileManagement {
     
     /**
      * Function used to load a game state from a file.
-     * @param xmlFile: The input file.
-     * @return: Return the list of moves which represent the game state.
+     * @param xmlFile is the input file.
+     * @return the list of moves which represent the game state.
      */
     public static List<MoveInfoImpl> loadFromFile(File xmlFile) {
         final SAXBuilder builder = new SAXBuilder();

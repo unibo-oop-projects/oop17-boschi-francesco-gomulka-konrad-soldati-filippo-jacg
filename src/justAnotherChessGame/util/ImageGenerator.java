@@ -15,8 +15,8 @@ public class ImageGenerator {
 
     /**
      * Function used to generate a piece image.
-     * @param path: The image path.
-     * @return: The image generated.
+     * @param path is the image path.
+     * @return is the image generated.
      */
     public static ImageView generateImage(String path) {
         Image img = null;
@@ -32,8 +32,8 @@ public class ImageGenerator {
 
     /**
      * Function used to generate and set the icon of a stage.
-     * @param stage: The stage we want to set the icon.
-     * @param path: The path of the icon.
+     * @param stage is the stage we want to set the icon.
+     * @param path is the path of the icon.
      */
     public static void iconGenerator(Stage stage ,String path) {
         try(InputStream is = Files.newInputStream(Paths.get("res/img/" + path))){
