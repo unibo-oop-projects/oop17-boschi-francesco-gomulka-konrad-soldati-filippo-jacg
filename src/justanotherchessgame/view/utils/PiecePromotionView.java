@@ -1,4 +1,4 @@
-package justanotherchessgame.view.game;
+package justanotherchessgame.view.utils;
 
 
 import java.util.Arrays;
@@ -25,17 +25,21 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import justanotherchessgame.model.Piece;
 import justanotherchessgame.model.*;
 import justanotherchessgame.util.ImageGenerator;
 
 /**
- * Class used to show the view when a piece needs to be promoted.
+ * Class used to show the view when a piece needs to be promoted. Is a static class.
  */
-//TODO: CONSIDER MAKING THIS CLASS UTILITY
-public class PiecePromotionView {
+public final class PiecePromotionView {
+    
+    
     private static Class<? extends Piece> returnValue;
 
+    private PiecePromotionView() {
+        
+    };
+    
     /**
      * Function used to create the promotion view.
      * @param color is the color of the piece that will be promoted.

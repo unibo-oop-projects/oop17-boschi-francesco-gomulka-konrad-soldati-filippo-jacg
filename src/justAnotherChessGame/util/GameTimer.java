@@ -5,8 +5,9 @@ package justanotherchessgame.util;
  */
 public final class GameTimer {
     private static long begin, end, total;
+    
     private GameTimer() {
-    }
+    };
 
     /**
      * Method which sets the starting time.

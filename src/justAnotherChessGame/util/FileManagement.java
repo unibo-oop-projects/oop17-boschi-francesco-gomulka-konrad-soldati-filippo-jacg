@@ -17,7 +17,8 @@ import justanotherchessgame.model.MoveInfoImpl;
 public final class FileManagement {
 
     private FileManagement() {
-    }
+    };
+    
     /**
      * Function used to save the game state on a file.
      * @param file is the output file.

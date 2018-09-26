@@ -15,7 +15,7 @@ import justanotherchessgame.view.game.CheckMateViewImpl;
 import justanotherchessgame.view.game.ChessboardViewImpl;
 import justanotherchessgame.view.game.GameView;
 import justanotherchessgame.view.game.GameViewImpl;
-import justanotherchessgame.view.game.PiecePromotionView;
+import justanotherchessgame.view.utils.PiecePromotionView;
 import justanotherchessgame.model.Player;
 import justanotherchessgame.model.LocalPlayer;
 

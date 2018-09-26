@@ -9,7 +9,7 @@ import justanotherchessgame.controller.ControllerImpl;
 import justanotherchessgame.controller.MainMenuController;
 import justanotherchessgame.controller.MainMenuControllerImpl;
 import justanotherchessgame.util.ImageGenerator;
-import justanotherchessgame.view.ScreenController;
+import justanotherchessgame.view.utils.ScreenController;
 
 /**
  * Class used to start the application.

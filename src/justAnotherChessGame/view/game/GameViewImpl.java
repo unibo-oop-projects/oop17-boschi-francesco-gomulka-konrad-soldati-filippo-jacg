@@ -31,7 +31,7 @@ import justanotherchessgame.model.Piece;
 import justanotherchessgame.util.ImageGenerator;
 import justanotherchessgame.view.MenuContainer;
 import justanotherchessgame.view.MenuLine;
-import justanotherchessgame.view.ScreenController;
+import justanotherchessgame.view.utils.ScreenController;
 
 /**
  * Class used to create the entire game view.

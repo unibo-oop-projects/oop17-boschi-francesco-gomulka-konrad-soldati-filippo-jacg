@@ -16,8 +16,7 @@ public final class ImageGenerator {
     private static final String FOLDER = "res/img/";
 
     private ImageGenerator() {
-
-    }
+    };
 
     /**
      * Function used to generate a piece image.

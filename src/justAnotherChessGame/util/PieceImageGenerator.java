@@ -8,7 +8,7 @@ import justanotherchessgame.model.Piece;
 public final class PieceImageGenerator {
 
     private PieceImageGenerator() {
-    }
+    };
 
     /**
      * Function used to generate the path of the image of a piece.
