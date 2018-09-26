@@ -14,8 +14,8 @@ import justanotherchessgame.util.Point;
 public class BoxViewImpl extends Button implements BoxView {
 
     private Piece piece;
-    final private int x;
-    final private int y;
+    private final int x;
+    private final int y;
     private ImageView img;
     private static double size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
 
@@ -83,7 +83,7 @@ public class BoxViewImpl extends Button implements BoxView {
             img.setFitWidth(size * 0.5 / 10);
             img.setFitHeight(size * 0.5 / 10);
         }
-        final double siz = Math.min(Main.getStageWidth() * GameViewImpl.CHESSBOARD_PROPORTION , Main.getStageHeight()) / GameViewImpl.ROW_LENGTH;
+        final double siz = Math.min(Main.getStageWidth() * GameViewImpl.CHESSBOARD_PROPORTION, Main.getStageHeight()) / GameViewImpl.ROW_LENGTH;
         this.setPrefSize(siz, siz);
     }
 

@@ -13,9 +13,9 @@ import justanotherchessgame.model.Rook;
  * utility class used to generate pieces and classes from strings.
  */
 public final class PieceUtility {
-    
+
     private PieceUtility() {
-       
+
     }
     /**
      * Function used to generate a piece from its information.
@@ -27,7 +27,7 @@ public final class PieceUtility {
      */
     public static Piece generatePiece(final String name, final boolean color, final int x, final int y) {
         Piece result = null;
-        switch(name) {
+        switch (name) {
         case "King": 
         result = new King(color, x, y);
             break;
@@ -48,7 +48,7 @@ public final class PieceUtility {
             break;
         default:Platform.exit();
         }
-        return result;    
+        return result;
     }
 
     /**
@@ -58,7 +58,7 @@ public final class PieceUtility {
      */
     public static Class<? extends Piece> generateClass(final String name) {
         Class<? extends Piece> result = null;
-        switch(name) {
+        switch (name) {
         case "King": 
         result = King.class;
             break;
@@ -79,7 +79,7 @@ public final class PieceUtility {
             break;
         default:Platform.exit();
         }
-        return result;    
+        return result;
     }
 
 }

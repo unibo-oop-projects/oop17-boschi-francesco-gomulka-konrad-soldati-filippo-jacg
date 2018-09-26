@@ -47,7 +47,6 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
             this.drawMove(m);
         }
     }
-    
     /**
      * Function used to inizialize the chessboard.
      * @param color is a boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
@@ -66,7 +65,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
                     this.add((Node) table[x][y], x, 7 - y); 
                 } else { 
                     this.add((Node) table[x][y], 7 - x, y); 
-                }   
+                }
                 // Gets values into event handler
                 final int xVal = x;
                 final int yVal = y;
@@ -126,7 +125,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         table[from.getX()][from.getY()].drawPiece(null);
         // if that's a promotion
         final Class<? extends Piece> promo = move.getPromotion();
-        if(promo != null) {
+        if (promo != null) {
             final Piece oldP = table[to.getX()][to.getY()].getPiece();
             try {
                 final Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
@@ -137,7 +136,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         }
         //TODO: moved into controller ?
         // En passant: when you are moving a pawn diagonally in an empty space
-        if(moving instanceof Pawn && to.getX() - from.getX() != 0 && eaten == null) {
+        if (moving instanceof Pawn && to.getX() - from.getX() != 0 && eaten == null) {
             final Point enemyPawn = new Point(to.getX(), from.getY());
             table[enemyPawn.getX()][enemyPawn.getY()].drawPiece(null);
         }
@@ -162,16 +161,15 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         this.table[x][y].drawPiece(p);
     }
 
-    public final BoxView[][] getTable(){
+    public final BoxView[][] getTable() {
         return Arrays.copyOf(table, table.length);
     }
-    
     public final void resize() {
         final double size = Math.min(Main.getStageWidth(), Main.getStageHeight());
-        this.setPrefSize(size * GameViewImpl.CHESSBOARD_PROPORTION, size * GameViewImpl.CHESSBOARD_PROPORTION );
+        this.setPrefSize(size * GameViewImpl.CHESSBOARD_PROPORTION, size * GameViewImpl.CHESSBOARD_PROPORTION);
         final int limit = GameViewImpl.ROW_LENGTH;
-        for(int i = 0; i < limit; i++) {
-            for(int j = 0; j < limit; j++) {
+        for (int i = 0; i < limit; i++) {
+            for (int j = 0; j < limit; j++) {
                 this.table[i][j].resize();
             }
         }

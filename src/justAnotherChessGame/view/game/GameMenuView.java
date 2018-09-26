@@ -8,8 +8,8 @@ import javafx.scene.control.ListView;
 /**
  * Class used to create the small menu during a game.
  */
-public class GameMenuView extends ListView<String>{
-    final private ObservableList<String> menuItems;
+public class GameMenuView extends ListView<String> {
+    private final ObservableList<String> menuItems;
 
     /**
      * Class constructor.
@@ -33,7 +33,7 @@ public class GameMenuView extends ListView<String>{
                 super.updateItem(name, empty);
                 if (empty) {
                     setText(null);
-                } else {                  
+                } else {
                     setText(name);
                 }
             }

@@ -26,14 +26,14 @@ public class SimpleAIPlayer extends Player {
      */
     public void notifyMove(final MoveInfoImpl m) {
         cb = game.getCurrentBoard();
-        if(game.nextColor() == color) {
+        if (game.nextColor() == color) {
             game.requestMove(DumbAI.getMove(cb, color));
         }
     }
 
     /**
      * Setter of the players game.
-     * @param gameModel is the current game.
+     * @param GameModel is the current game.
      */
     @Override
     public void setGame(final GameModel gm) {

@@ -44,7 +44,6 @@ public enum Moves {
     public int getY() {
         return y; 
     }
-    
     /**
      * Setter of the x of the move.
      * @param x is an int representing the x of the move.
@@ -66,7 +65,7 @@ public enum Moves {
      * @param x is the x of the move.
      * @param y is the y of the move.
      */
-    private Moves(final int x,  final int y) {
+    Moves(final int x,  final int y) {
         this.x = x;
         this.y = y;
     }

@@ -33,12 +33,11 @@ public class MoveInfoImpl implements MoveInfo {
 
     public final void setPromotion(final Class<? extends Piece> type) {
         // TODO: throw if setting a non null move?
-        if(promotedPiece != null) {
+        if (promotedPiece != null) {
             return;
         }
         promotedPiece = type;
     }
-    
     public final Class<? extends Piece> getPromotion() {
         return promotedPiece;
     }
@@ -71,7 +70,7 @@ public class MoveInfoImpl implements MoveInfo {
      * @return converted string.
      */
     private String getCharLabel(final int i) {
-        return i > 0 && i < 27 ? String.valueOf((char)(i + 64)) : null;
+        return i > 0 && i < 27 ? String.valueOf((char) (i + 64)) : null;
     }
 
     //TODO: convert to some standard formats

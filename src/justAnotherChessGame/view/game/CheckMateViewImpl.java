@@ -17,23 +17,20 @@ import justanotherchessgame.util.GameResult;
 import justanotherchessgame.util.ImageGenerator;
 
 public class CheckMateViewImpl implements CheckMateView {
-    
-    final private GameResult result;
-    
+    private final GameResult result;
     public CheckMateViewImpl(final GameResult result) {
         this.result = result;
     }
-    
     public final void showCheckMateView() {
         final Stage stage = new Stage();
         final BorderPane main = new BorderPane();
         main.setStyle("-fx-background-color:rgb(204, 255, 255)");
         main.setPrefSize(333, 80);
         String imgName, desc;
-        if(result == GameResult.WHITE_WIN) {
+        if (result == GameResult.WHITE_WIN) {
             imgName = "blackCheckMate.png";
             desc = "WHITE WIN";
-        } else if(result == GameResult.BLACK_WIN) {
+        } else if (result == GameResult.BLACK_WIN) {
             imgName = "whiteCheckMate.png";
             desc = "BLACK WIN";
         } else {
@@ -84,5 +81,5 @@ public class CheckMateViewImpl implements CheckMateView {
         result.setAlignment(Pos.CENTER);
         result.getChildren().addAll(bg, text);
         return result;
-    }      
+    }
 }

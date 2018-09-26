@@ -17,9 +17,7 @@ import justanotherchessgame.model.MoveInfoImpl;
 public final class FileManagement {
 
     private FileManagement() {
-        
     }
-    
     /**
      * Function used to save the game state on a file.
      * @param file is the output file.
@@ -29,7 +27,7 @@ public final class FileManagement {
         //TODO: uncomment and fix
         final Element root = new Element("Moves");
         final Document doc = new Document();
-        for(final MoveInfoImpl x : moves) {
+        for (final MoveInfoImpl x : moves) {
             final Point from = x.getFrom();
             final Point to = x.getTo();
             final Element parent = new Element("Move");
@@ -59,7 +57,6 @@ public final class FileManagement {
             e.printStackTrace();
         }
     }
-    
     /**
      * Function used to load a game state from a file.
      * @param xmlFile is the input file.

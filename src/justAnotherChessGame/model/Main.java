@@ -15,7 +15,7 @@ import justanotherchessgame.view.ScreenController;
  * Class used to start the application.
  */
 public class Main extends Application {
-    private static Stage mainStage;    
+    private static Stage mainStage;
     @Override
     public final void start(final Stage primaryStage) throws IOException {
 
@@ -40,20 +40,19 @@ public class Main extends Application {
 
         //Resize event manage
         mainStage.widthProperty().addListener((obs, oldVal, newVal) -> {
-            if(ControllerImpl.view != null) {
+            if (ControllerImpl.view != null) {
                 ControllerImpl.view.resize();
             }
             controller.resize();
         });
         mainStage.heightProperty().addListener((obs, oldVal, newVal) -> {
-            if(ControllerImpl.view != null) {
+            if (ControllerImpl.view != null) {
                 ControllerImpl.view.resize();
             }
             controller.resize();
-        });      
+        });
         primaryStage.show();
     }
-    
     /**
      * Function used to set the stage. Can't be done directly because would be a static assignment via non static method.
      * @param stage.

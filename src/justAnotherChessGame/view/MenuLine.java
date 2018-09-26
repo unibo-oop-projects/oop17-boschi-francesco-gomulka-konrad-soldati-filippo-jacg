@@ -16,7 +16,6 @@ import javafx.scene.text.Text;
 public abstract class MenuLine extends StackPane implements ResizableGraphicComponent {
     protected Rectangle bg;
     protected Text text;
-    
     /**
      * Class constructor.
      * @param name is the text of the menu element.

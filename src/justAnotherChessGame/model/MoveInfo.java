@@ -21,5 +21,5 @@ public interface MoveInfo {
      * Function which returns the move as a string.
      * @return is the move as a string.
      */
-    String toString();   
+    String toString();
 }

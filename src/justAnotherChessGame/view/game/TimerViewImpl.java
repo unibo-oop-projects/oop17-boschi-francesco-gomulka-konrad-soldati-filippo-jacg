@@ -17,10 +17,10 @@ import javafx.util.Duration;
  */
 public class TimerViewImpl extends Label implements TimerView {
 
-    final private boolean way;
-    final private int limit;
+    private final boolean way;
+    private final int limit;
     private Timeline timeline;
-    final private IntegerProperty timeSeconds;
+    private final IntegerProperty timeSeconds;
 
     /**
      * Class constructor.

@@ -59,7 +59,6 @@ public interface Controller {
      * @param m is the move performed.
      */
     void notifyMove(MoveInfoImpl m);
-    
 
     /**
      * Function used to notify the game end.

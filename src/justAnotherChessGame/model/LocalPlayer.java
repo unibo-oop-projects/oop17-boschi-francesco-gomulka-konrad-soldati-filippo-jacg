@@ -41,7 +41,7 @@ public class LocalPlayer extends Player {
     @Override
     public void notifyMove(final MoveInfoImpl m) {
         //TODO: make async
-        if(controlsBoard()) {
+        if (controlsBoard()) {
             //TODO: remove dbg print
             System.out.println("notifying move to bc");
             controller.notifyMove(m);
@@ -59,8 +59,8 @@ public class LocalPlayer extends Player {
     }
 
     /**
-     * Method which returns a list of possible moves given a certain point
-     * @param p is the point from which the moves have to start
+     * Method which returns a list of possible moves given a certain point.
+     * @param p is the point from which the moves have to start.
      */
     @Override
     public List<MoveInfoImpl> possibleMoves(final Point p) {
@@ -83,8 +83,8 @@ public class LocalPlayer extends Player {
 
     @Override
     public final void notifyResult(final GameResult result) {
-        if(controller != null) {
-            controller.notifyGameEnd(result);                 
+        if (controller != null) {
+            controller.notifyGameEnd(result);
         }
     }
 

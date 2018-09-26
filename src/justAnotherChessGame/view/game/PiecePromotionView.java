@@ -35,7 +35,7 @@ import justanotherchessgame.util.ImageGenerator;
 //TODO: CONSIDER MAKING THIS CLASS UTILITY
 public class PiecePromotionView {
     private static Class<? extends Piece> returnValue;
-    
+
     /**
      * Function used to create the promotion view.
      * @param color is the color of the piece that will be promoted.
@@ -47,7 +47,7 @@ public class PiecePromotionView {
         final Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.sizeToScene();
-        stage.setResizable(false);       
+        stage.setResizable(false);
         ImageGenerator.iconGenerator(stage, "Icon.png");
         stage.setTitle("PAWN PROMOTION");
         root.getStylesheets().add("justAnotherChessGame/view/style.css");
@@ -79,36 +79,31 @@ public class PiecePromotionView {
                 }
             }
         });
-        listview.setOnMouseEntered(event -> {           
+        listview.setOnMouseEntered(event -> {
             listview.getScene().setCursor(Cursor.HAND);
         });
         listview.setOnMouseExited(event -> {
-            listview.getScene().setCursor(Cursor.DEFAULT);           
+            listview.getScene().setCursor(Cursor.DEFAULT);
         });
         returnValue = null;
         listview.setOnMouseClicked(event -> {
-            if(listview.getSelectionModel().getSelectedItem() != null) {
-                switch(listview.getSelectionModel().getSelectedIndex()) {
-                case 0: {
+            if (listview.getSelectionModel().getSelectedItem() != null) {
+                switch (listview.getSelectionModel().getSelectedIndex()) {
+                case 0: 
                     returnValue = Queen.class;
                     break;
-                }
-                case 1: {
+                case 1: 
                     returnValue = Rook.class;
                     break;
-                }
-                case 2: {
+                case 2: 
                     returnValue = Knight.class;
                     break;
-                }
-                case 3: {
+                case 3: 
                     returnValue = Bishop.class;
                     break;
-                }
-                default: {
+                default: 
                     returnValue = null;
                     break;
-                }
                 }
                 root.getScene().getWindow().hide();
             }
@@ -125,7 +120,7 @@ public class PiecePromotionView {
         stage.showAndWait();
         return returnValue;
     }
-    
+
     /**
      * Function used to create the "title" of the view.
      * @param name is the text of the title.
@@ -145,5 +140,5 @@ public class PiecePromotionView {
         result.setAlignment(Pos.CENTER);
         result.getChildren().addAll(bg, text);
         return result;
-    }   
+    }
 }

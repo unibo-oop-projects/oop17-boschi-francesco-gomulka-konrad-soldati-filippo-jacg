@@ -31,8 +31,8 @@ public class Point {
         this.y = y; 
     }
 
-    public final boolean onBoard(){
-        return(x < 8 && x >= 0 && y < 8 && y >= 0);
+    public final boolean onBoard() {
+        return (x < 8 && x >= 0 && y < 8 && y >= 0);
     }
     //Basic math operators
     public static Point sum(final Point a, final Point b) {
@@ -47,7 +47,7 @@ public class Point {
 
     @Override
     public final boolean equals(final Object obj) {
-    	return (obj instanceof Point && this.x == ((Point)obj).x && this.y == ((Point)obj).y);
+        return (obj instanceof Point && this.x == ((Point) obj).x && this.y == ((Point) obj).y);
     }
 
     @Override

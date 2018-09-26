@@ -58,8 +58,8 @@ public class Pawn extends Piece {
     }
 
     /**
-     * Override of the canEatTo method from piece, since the logic behind a pawn is different from each other piece
-     * @param to is the end point to check
+     * Override of the canEatTo method from piece, since the logic behind a pawn is different from each other piece.
+     * @param to is the end point to check.
      */
     @Override
     public boolean canEatTo(final Point to) {

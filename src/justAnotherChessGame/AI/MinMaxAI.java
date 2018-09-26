@@ -26,7 +26,7 @@ public class MinMaxAI {
     private static class MinMaxSol {
         private double score;
         private MoveInfoImpl move;
-        public MinMaxSol(final double score, final MoveInfoImpl move) {
+        MinMaxSol(final double score, final MoveInfoImpl move) {
             this.score = score;
             this.move = move;
         }
@@ -196,10 +196,10 @@ public class MinMaxAI {
         int x = p.getX();
         int y = p.getY();
         // Flip y for black piece evaluation
-        if(p.isWhite() == false) {
+        if (!p.isWhite()) {
             y = 7 - y;
         }
-        if(p instanceof Pawn) {
+        if (p instanceof Pawn) {
             return 10 +  pawnPositions[x][y];
         } else if (p instanceof Bishop) {
             return 30 +  bishopPositions[x][y];

@@ -118,20 +118,20 @@ public abstract class Piece {
      */
     public boolean canEatTo(final Point to) {
         // Copies current point
-        for(final Moves m : this.getMoves()) {
+        for (final Moves m : this.getMoves()) {
             Point current = new Point(point);
-            if(usesSingleMove()) {
+            if (usesSingleMove()) {
                 current = Point.sum(current, new Point(m.getX(), m.getY()));
                 if(current.onBoard() && current.equals(to)) {    			
                         return true;
                 }
-            } else { 			
-                while(current.onBoard()) {
+            } else {
+                while (current.onBoard()) {
                     current = Point.sum(current, new Point(m.getX(), m.getY()));
                     if(current.onBoard() && current.equals(to)) {  
                             return true;
                     }
-                }	    		
+                }
             }
         }
         return false;
@@ -144,7 +144,7 @@ public abstract class Piece {
     @Override
     public int hashCode() {
         int result = 0;
-        switch(this.getName()) {
+        switch (this.getName()) {
         case "King":
         //System.out.println("case1");
             result += 1;
@@ -172,7 +172,7 @@ public abstract class Piece {
         default:
             break;
         }
-        if(this.isWhite()) {
+        if (this.isWhite()) {
             result += 20;
         } else {
             result += 30;
@@ -187,7 +187,7 @@ public abstract class Piece {
      */
     @Override
     public boolean equals(final Object obj) {
-        if(obj == null) {
+        if (obj == null) {
             return false;
         } else {
             return this.hashCode() == obj.hashCode();
@@ -205,9 +205,8 @@ public abstract class Piece {
      */
     protected abstract boolean usesSingleMove();
     /**
-     * Method which returns the name of the piece as a string
-     * @return a string indicating the name of the piece
+     * Method which returns the name of the piece as a string.
+     * @return a string indicating the name of the piece.
      */
     public abstract String getName();
-
 }

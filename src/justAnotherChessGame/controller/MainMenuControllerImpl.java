@@ -37,7 +37,6 @@ public class MainMenuControllerImpl implements MainMenuController {
         //TODO: actually , the controller creates the gameView by himself.
         //not sure it's the right approach but other stuff was uglier otherwise...
     }
-    
     public final void resize() {
         view.resize();
     }
@@ -58,4 +57,4 @@ public class MainMenuControllerImpl implements MainMenuController {
         game.loadGame(FileManagement.loadFromFile(file));
     }
 
-}       
+}

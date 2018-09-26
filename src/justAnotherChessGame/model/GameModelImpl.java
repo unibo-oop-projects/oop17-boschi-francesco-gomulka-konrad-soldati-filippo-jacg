@@ -13,10 +13,10 @@ import java.util.List;
  * contain reference to the players, so to notify them about the game
  * progress.
  * Core methods identified so far:
- * 		requestMove(Move m):	 receives some move request, which must be validated.
- * 								if performed successfully, must notify players
- * 		getValidMoves(Square s):	in which Locations can I actually move starting from s?
- * 									returns a list of moves
+ * requestMove(Move m): receives some move request, which must be validated.
+ * if performed successfully, must notify players
+ * getValidMoves(Square s): in which Locations can I actually move starting from s?
+ * returns a list of moves
  */
 
 /**
@@ -32,7 +32,7 @@ public class GameModelImpl implements GameModel {
     final private ChessboardModel board;
     final private MovesHistory history;
     private boolean running;
-    
+
     /**
      * Constructor of the Game Model.
      * @param white is the instance of the White player.
@@ -50,7 +50,7 @@ public class GameModelImpl implements GameModel {
         // The game is currently running
         running = true;
     }
-    
+
     /**
      * Method that checks if the game should end now and eventually ends it.
      */
@@ -78,11 +78,11 @@ public class GameModelImpl implements GameModel {
             running = false;
         }
     }
-    
+
     public final boolean nextColor() {
         return history.nextColor();
     }
-    
+
     public final void requestMove(final MoveInfoImpl m) {
         // If game is over, ignore request
         if (!running) {
@@ -102,13 +102,13 @@ public class GameModelImpl implements GameModel {
             history.addMove(m);
             //notifies white and black separately
             whitePlayer.notifyMove(m);
-            blackPlayer.notifyMove(m);				
+            blackPlayer.notifyMove(m);
             //TODO: add threefold repetition
             //Check for stalemate/checkmate
             checkGameEnd();
         }
     }
-        
+
     public final List<MoveInfoImpl> getValidMoves(final Point p) {
         //Only if proper turn
         final Piece pi = board.getSquare(p);

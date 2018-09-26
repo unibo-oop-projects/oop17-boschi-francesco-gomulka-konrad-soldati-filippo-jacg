@@ -12,14 +12,14 @@ import justanotherchessgame.util.Point;
 
     private void track(Piece p) {
         // If piece is not interesting
-        if(toTrack(p) == false) {
+        if (toTrack(p) == false) {
             return;
         }
         //TODO: implement
     }
     private void untrack(Piece p) {
         // If piece is not interesting
-        if(toTrack(p) == false) {
+        if (toTrack(p) == false) {
             return;
         }
         //TODO: positions[p.Type].remove(p.Point);
@@ -46,7 +46,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
      */
     public ChessboardModelImpl(final boolean standardBoard) {
         board = new Piece[BOARD_SIZE][BOARD_SIZE];
-        if(standardBoard) {
+        if (standardBoard) {
             //TODO: either generalize everything or leave this as is
             //For each color
             for (int player = 0; player < 2; player++) {
@@ -66,10 +66,12 @@ public final class ChessboardModelImpl implements ChessboardModel {
                 addPiece(new Bishop(color, 5, color ? 0 : 7));
                 //Insert queen and king
                 addPiece(new Queen(color, 3, color ? 0 : 7));
-                if(color) {
-                    addPiece(wking = new King(true, 4, 0));
+                if (color) {
+                    wking = new King(true, 4, 0);
+                    addPiece(wking);
                 } else {
-                    addPiece(bking = new King(false, 4, 7));
+                    bking = new King(false, 4, 7);
+                    addPiece(bking);
                 }
             }
         }
@@ -90,7 +92,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
     }
 
     public final King getKing(final boolean color) {
-        if(color) {
+        if (color) {
             return wking;
         }
         return bking;
@@ -105,7 +107,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
         int x = p.getPoint().getX();
         int y = p.getPoint().getY();
         // If the board is not empty, the piece cannot be added accordingly.
-        if(board[x][y] != null) {
+        if (board[x][y] != null) {
             return false;
         }
         board[x][y] = p;
@@ -152,7 +154,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
         // Mark piece as moved
         moving.increaseMoved();
 
-        // Piece in From moves in To        
+        // Piece in From moves in To
         moving.setPoint(to);
 
         // Promote piece if required

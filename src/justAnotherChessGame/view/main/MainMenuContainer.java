@@ -8,7 +8,7 @@ import justanotherchessgame.view.MenuLine;
  * Class used to create the menu container in the main view.
  */
 public class MainMenuContainer extends MenuContainer {
-    final private int marker;
+    private final int marker;
 
     /**
      * Class constructor.
@@ -24,11 +24,11 @@ public class MainMenuContainer extends MenuContainer {
     public final void resize() {
         //there are 3 types of container, and for each type the resize values are different.
         this.list.forEach(e -> {
-            if(this.marker == 1) {
+            if (this.marker == 1) {
                 e.setEndX(Main.getStageWidth() * 0.2);
                 this.setTranslateX(Main.getStageWidth() * 0.15);
                 this.setTranslateY(Main.getStageHeight() * 0.4);
-            } else if(this.marker == 2) {
+            } else if (this.marker == 2) {
                 e.setEndX(Main.getStageWidth() * 0.15);
                 this.setTranslateX(Main.getStageWidth() * 0.38);
                 this.setTranslateY(Main.getStageHeight() * 0.4);

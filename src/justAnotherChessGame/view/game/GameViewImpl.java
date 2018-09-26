@@ -36,7 +36,7 @@ import justanotherchessgame.view.ScreenController;
 /**
  * Class used to create the entire game view.
  */
-public class GameViewImpl implements GameView {   
+public class GameViewImpl implements GameView {
 
     //Constants
     public static final double CHESSBOARD_PROPORTION = 0.5;
@@ -44,7 +44,7 @@ public class GameViewImpl implements GameView {
     public static final int ROW_LENGTH = 8;
     //Vars
     private double stageHeight = Main.getStageHeight();
-    private double stageWidth = Main.getStageWidth();    
+    private double stageWidth = Main.getStageWidth();
     //All graphichs component needed to resize the view
     private MenuContainer menu;
     private MenuLine save;
@@ -54,13 +54,13 @@ public class GameViewImpl implements GameView {
     private EventHandler<WindowEvent> saveGameEvent;
     private SplitPane leftPane;
     private SplitPane right;
-    final private ChessboardViewImpl chessboard;
-    private StackPane center;   
+    private final ChessboardViewImpl chessboard;
+    private StackPane center;
     private MediaPlayer player;
     private TimerView t1;
     private TimerView t2;
     //Controller
-    final private Controller controller;
+    private final Controller controller;
 
     /**
      * Class constructor.
@@ -78,41 +78,41 @@ public class GameViewImpl implements GameView {
      * @param chessboard is the chessboard used in the view.
      * @param controller is the controller used by the chessboard for interactions.
      */
-    private void creategameView() {     
+    private void creategameView() {
         //create the lists on the left side
         lists = new TakenListViewImpl(controller);
         //creating audioplayer
         final String musicFile = "res/audio/GameAudio.wav";
-        final Media song = new Media(new File(musicFile).toURI().toString());        
+        final Media song = new Media(new File(musicFile).toURI().toString());
         player = new MediaPlayer(song);
         player.play();
         player.setOnEndOfMedia(new Runnable() {
             public void run() {
                 player.seek(Duration.ZERO);
             }
-        });      
-        //creating the main container        
+        });
+        //creating the main container
         final BorderPane chess = new BorderPane();
         chess.setStyle("-fx-background-color: blue;");
-        chess.setPrefSize(stageWidth, stageHeight);       
-        //CENTER OF THE VIEW      
+        chess.setPrefSize(stageWidth, stageHeight);
+        //CENTER OF THE VIEW
         center = new StackPane(this.chessboard);
         chessboard.setAlignment(Pos.CENTER);
-        chess.setCenter(center);       
+        chess.setCenter(center);
         //LEFT COLUMN OF THE VIEW
         leftPane = new SplitPane();
         leftPane.setMinSize(100, 100);
-        //listviews creation. They will be the left panel               
+        //listviews creation. They will be the left panel
         final StackPane s1 = new StackPane(lists.getWhiteList());
         final StackPane s2 = new StackPane(lists.getLogList());
         final StackPane s3 = new StackPane(lists.getBlackList());
         //set the height and width of the left containers
         setSideElemLimits(s1);
-        setSideElemLimits(s3);     
+        setSideElemLimits(s3);
         leftPane.getItems().addAll(s1, s2, s3);
         leftPane.setDividerPositions(0.3f, 0.6f, 0.9f);
         leftPane.setOrientation(Orientation.VERTICAL);
-        chess.setLeft(leftPane);      
+        chess.setLeft(leftPane);
         //RIGHT COLUMN OF THE VIEW
         right = new SplitPane();
         right.setMinSize(100, 100);
@@ -128,18 +128,18 @@ public class GameViewImpl implements GameView {
         chess.setRight(right);
         //The event needs to be saved because the stage is the same in both Main and Game view but only the second one has this event, so it must be removed
         saveGameEvent = new EventHandler<WindowEvent>() {
-            public void handle(final WindowEvent event) {           
+            public void handle(final WindowEvent event) {
                 event.consume();
                 final Alert alert = new Alert(AlertType.CONFIRMATION);
                 alert.setTitle("Program closing");
                 alert.setHeaderText("You are closing the program.");
                 alert.setContentText("Do you want to save the game state?");
                 final ButtonType buttonSave = new ButtonType("Save");
-                final ButtonType buttonNo = new ButtonType("Don't save");         
+                final ButtonType buttonNo = new ButtonType("Don't save");
                 alert.getButtonTypes().setAll(buttonSave, buttonNo);
                 final Optional<ButtonType> result = alert.showAndWait();
-                if (result.get() == buttonSave){
-                    if(saveView() == 1) {
+                if (result.get() == buttonSave) {
+                    if (saveView() == 1) {
                         player.stop();
                         Platform.exit();
                     } else {
@@ -149,7 +149,7 @@ public class GameViewImpl implements GameView {
                     Platform.exit();
                 }
             }
-        };            
+        };
         Main.getStage().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
         //timers
         //TODO: MAKE TIMERS WORKING WITH MODEL TIME
@@ -169,7 +169,7 @@ public class GameViewImpl implements GameView {
         save = new GameMenuLine("Save");
         save.setOnMouseClicked(e -> {
             //save the game only if it's not already saved
-            if(!controller.getSaved()) {
+            if (!controller.getSaved()) {
                 saveView();
                 player.play();
             }
@@ -178,7 +178,7 @@ public class GameViewImpl implements GameView {
         //Back button event
         back = new GameMenuLine("Back");
         back.setOnMouseClicked(e -> {
-            player.stop();           
+            player.stop();
             Main.getStage().removeEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
             ScreenController.getIstance().activate("MainMenu");
         });
@@ -186,17 +186,17 @@ public class GameViewImpl implements GameView {
         //Sound button event
         sound = new GameMenuLine("Sound");
         sound.setOnMouseClicked(e -> {
-            if(player.getStatus() == Status.PLAYING) {
+            if (player.getStatus() == Status.PLAYING) {
                 player.pause();
             } else {
                 player.play();
             }
         });
         menu = new GameMenuContainer(save, sound, back);
-        s5.getChildren().add(menu);            
+        s5.getChildren().add(menu);
         //adding the scene to the controller and switching to it
         ScreenController.getIstance().addScreen("ChessBoard", chess);
-        ScreenController.getIstance().activate("ChessBoard");       
+        ScreenController.getIstance().activate("ChessBoard");
         resize();
         changeTimerState();
     }
@@ -216,14 +216,14 @@ public class GameViewImpl implements GameView {
      */
     private int saveView() {
         player.pause();
-        final FileChooser fileChooser = new FileChooser();                
+        final FileChooser fileChooser = new FileChooser();
         //Set extension filter
         final FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
-        fileChooser.getExtensionFilters().add(extFilter);                                              
+        fileChooser.getExtensionFilters().add(extFilter);
         //Show save file dialog
-        File file = fileChooser.showSaveDialog(Main.getStage());                                                
-        if(file != null) {
-            if(!file.getName().contains(".")) {
+        File file = fileChooser.showSaveDialog(Main.getStage());
+        if (file != null) {
+            if (!file.getName().contains(".")) {
                 file = new File(file.getAbsolutePath() + ".xml");
             }
             controller.setSaved();
@@ -243,8 +243,8 @@ public class GameViewImpl implements GameView {
         final StackPane center = new StackPane(cb);
         chess.setCenter(center);
         stageWidth = Main.getStageWidth();
-        stageHeight = Main.getStageHeight();    
-        if(stageHeight > stageWidth) {
+        stageHeight = Main.getStageHeight();
+        if (stageHeight > stageWidth) {
             center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
             cb.resize();
             chess.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
@@ -252,7 +252,7 @@ public class GameViewImpl implements GameView {
             center.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
             cb.resize();
             chess.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
-        }                
+        }
         return chess;
     }
 
@@ -268,23 +268,23 @@ public class GameViewImpl implements GameView {
         final Scene scene = new Scene(createLogChess(cb));
         final Stage stage = new Stage();
         ImageGenerator.iconGenerator(stage, "Icon.png");
-        stage.setTitle("Review");    
+        stage.setTitle("Review");
         scene.getStylesheets().add("justAnotherChessGame/view/style.css");
         stage.setScene(scene);
         stage.sizeToScene();
         stage.setResizable(false);
         stage.initModality(Modality.APPLICATION_MODAL);
-        stage.showAndWait();         
+        stage.showAndWait();
     }
 
     public final void resize() {
         stageWidth = Main.getStageWidth();
         stageHeight = Main.getStageHeight();
-        if(right != null && leftPane != null && center != null && chessboard != null) {
+        if (right != null && leftPane != null && center != null && chessboard != null) {
             right.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
             leftPane.setPrefSize(stageWidth * MARGIN_PROPORTION, stageHeight);
-            if(stageHeight > stageWidth) {
-                center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);                
+            if (stageHeight > stageWidth) {
+                center.setPrefSize(stageWidth * CHESSBOARD_PROPORTION, stageWidth * CHESSBOARD_PROPORTION);
                 chessboard.resize();
             } else {
                 center.setPrefSize(stageHeight * CHESSBOARD_PROPORTION, stageHeight * CHESSBOARD_PROPORTION);
@@ -299,7 +299,7 @@ public class GameViewImpl implements GameView {
 
     public final void changeTimerState() {
         //t1 is runnig, stop it and start t2
-        if(t1.isActive()) {
+        if (t1.isActive()) {
             t1.stopTimer();
             t2.startTimer();
             //t2 is running: stop it and run t1

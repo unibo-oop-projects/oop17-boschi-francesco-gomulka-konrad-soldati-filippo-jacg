@@ -19,19 +19,19 @@ public final class ScreenController {
      * Private constructor because this class is a singleton.
      */
     private ScreenController() {
-    	screenMap = new HashMap<>();    	
+        screenMap = new HashMap<>();
     }
-    
+
     public static ScreenController getIstance() {
-        if(istance == null) {
+        if (istance == null) {
             istance = new ScreenController();
         }
         return istance;
     }
-    
+
     public void setScene(final Scene scene) {
-    	main = scene;
-    	this.main.getStylesheets().add("justAnotherChessGame/view/style.css");
+        main = scene;
+        this.main.getStylesheets().add("justAnotherChessGame/view/style.css");
     }
 
     public void resizeScreen(final double width, final double height) {

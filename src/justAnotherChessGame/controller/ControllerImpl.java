@@ -35,8 +35,8 @@ public final class ControllerImpl implements Controller {
 
     /**
      * Class constructor.
-     * @param white: White player of the game.
-     * @param black: Black player of the game.
+     * @param white is the White player of the game.
+     * @param black is the Black player of the game.
      */
     public ControllerImpl(final LocalPlayer white, final LocalPlayer black) {
         // Assigns board control to one of the players
@@ -66,7 +66,7 @@ public final class ControllerImpl implements Controller {
      * Function used after a chessboard box is clicked to keep track of the last space clicked and to add CSS.
      * @param s: The clicked cell.
      */
-    private void ClickedSpace(final BoxView s) {     
+    private void clickedspace(final BoxView s) {
         // Remove style from old active space
         if (getClickedSpace() != null) {
             getClickedSpace().deselectBox();
@@ -120,29 +120,29 @@ public final class ControllerImpl implements Controller {
             //no piece was selected
             //if there's a piece on the selected square when no active square, you can move it!
             if (boxes[x][y].hasPiece()) {
-                for(BoxView res : reachableSpaces) {
+                for (BoxView res : reachableSpaces) {
                     res.notReachableBox();
                 }
                 reachableSpaces.clear();
                 Piece pi = boxes[x][y].getPiece();
                 // ask the owner of the piece about the possible moves
                 Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
-                for(MoveInfoImpl res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))) {
+                for (MoveInfoImpl res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))) {
                     Point p = res.getTo();
                     boxes[p.getX()][p.getY()].reachableBox();
                     reachableSpaces.add(boxes[p.getX()][p.getY()]);
                 }
                 //make active square clicked square
-                ClickedSpace(boxes[x][y]);
+                clickedspace(boxes[x][y]);
             }
         }
     }
 
     public void deselect() {
-        for(BoxView b : reachableSpaces) {
+        for (BoxView b : reachableSpaces) {
             b.notReachableBox();
         }
-        ClickedSpace(null);
+        clickedspace(null);
     }
 
     public Class<? extends Piece> askForPromotion(final Piece p) {

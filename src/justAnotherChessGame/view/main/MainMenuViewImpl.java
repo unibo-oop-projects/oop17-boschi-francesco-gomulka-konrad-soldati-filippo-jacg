@@ -31,7 +31,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
 
     //Graphic components needed to resize
     private Pane root;
-    final private Title title = new Title("J-A-C-G");
+    private final Title title = new Title("J-A-C-G");
     private MenuLine normalMode;
     private MenuLine newGame;
     private MenuLine blitzMode;
@@ -45,11 +45,9 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
     private MenuContainer hiddenBox2;
     private MenuContainer vbox;
     private ImageView img;
-    
     //Audio player and controller to interact with the view
     private MediaPlayer player;
-    final private MainMenuController controller;
-    
+    private final MainMenuController controller;
     /**
      * Class controller.
      * @param ctrl is the controller used to interact with the class.
@@ -64,7 +62,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
      * @param choice is a boolean used to determine which menu must be hidden.
      */
     private void removeMenu(final ObservableList<Node> node, final boolean choice) {
-        if(choice) {
+        if (choice) {
             node.remove(hiddenBox);
         } else {
             node.remove(hiddenBox2);
@@ -85,18 +83,17 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         //Show save file dialog
         final File file = fileChooser.showOpenDialog(stage);
 
-        if(file != null) {
+        if (file != null) {
             player.stop();
             controller.loadGame(file);
         } else {
             player.play();
         }
     }
-    
     public final Pane createContent() {
         //creating audioPlayer
         final String musicFile = "res/audio/MenuAudio.wav";
-        final Media sound = new Media(new File(musicFile).toURI().toString());        
+        final Media sound = new Media(new File(musicFile).toURI().toString());
         player = new MediaPlayer(sound);
         player.play();
         player.setOnEndOfMedia(new Runnable() {
@@ -107,7 +104,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         //create the root of the view
         root = new Pane();
         root.setId("rootPane");
-        img = ImageGenerator.generateImage("bg.jpg");     
+        img = ImageGenerator.generateImage("bg.jpg");
         root.getChildren().add(img);
         //////MENU LINES OF HIDDEN MENUS
 
@@ -118,12 +115,12 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             }
         });
         blitzMode = new MainMenuLine("BLITZ", false);
-        challengeMode = new MainMenuLine("CHALL", false);     
+        challengeMode = new MainMenuLine("CHALL", false);
         duoLocal = new MainMenuLine("DUO LOCAL", false);
         duoLocal.setOnMousePressed(e -> {
             player.stop();
             removeMenu(root.getChildren(), true);
-            removeMenu(root.getChildren(), false);              
+            removeMenu(root.getChildren(), false);
             controller.createNewGame();
         });
         online = new MainMenuLine("ONLINE", false);
@@ -134,7 +131,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         singlePlayer.setOnMousePressed(e -> {
             player.stop();
             removeMenu(root.getChildren(), true);
-            removeMenu(root.getChildren(), false);              
+            removeMenu(root.getChildren(), false);
             controller.createNewAIGame();
         });
         ////END MENU LINES OF HIDDEN MENUS
@@ -161,7 +158,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         });
         exit = new MainMenuLine("EXIT", true);
         exit.setOnMouseClicked(e -> System.exit(0));
-        vbox = new MainMenuContainer(1, newGame, loadGame, exit);     
+        vbox = new MainMenuContainer(1, newGame, loadGame, exit);
         root.getChildren().addAll(title, vbox);
         return root;
     }
@@ -174,10 +171,10 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         img.setFitWidth(Main.getStageWidth());
         //resizing menu container
         vbox.resize();
-        if(hiddenBox != null) {
+        if (hiddenBox != null) {
             hiddenBox.resize();
         }
-        if(hiddenBox2 != null) {
+        if (hiddenBox2 != null) {
             hiddenBox2.resize();
         }
         //resizing items
@@ -191,18 +188,17 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         singlePlayer.resize();
         online.resize();
     }
-   
     /**
-     * Class used to create the title.    
+     * Class used to create the title.
      */
     private static class Title extends StackPane implements ResizableGraphicComponent {
-        final private Rectangle bg;
-        final private Text text;
+        private final Rectangle bg;
+        private final Text text;
         /**
          * Function used to create the title.
          * @param name is text of the title.
          */
-        public Title(final String name) {
+        Title(final String name) {
             bg = new Rectangle();
             bg.setStroke(Color.rgb(201, 222, 255));
             bg.setStrokeWidth(2);
@@ -213,14 +209,13 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             getChildren().addAll(bg, text);
         }
 
-        public void resize( ) {
+        public void resize() {
             final double width = Main.getStageWidth();
             this.setTranslateX(Main.getStageWidth() * 0.10);
             this.setTranslateY(Main.getStageHeight() * 0.20);
             this.bg.setWidth(width * 0.3);
-            this.bg.setHeight(width * 0.3 / 3.5);  
-            this.text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, width * 0.2 / 3.5 - 10));        
+            this.bg.setHeight(width * 0.3 / 3.5);
+            this.text.setFont(Font.font("Terminator Two", FontWeight.SEMI_BOLD, width * 0.2 / 3.5 - 10));
         }
     }
-
 }

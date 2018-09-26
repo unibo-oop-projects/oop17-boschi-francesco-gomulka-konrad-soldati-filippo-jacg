@@ -16,7 +16,7 @@ public class MinMaxAIPlayer extends Player {
 
     public final void notifyMove(final MoveInfoImpl m) {
         cb = game.getCurrentBoard();
-        if(game.nextColor() == color) {
+        if (game.nextColor() == color) {
             game.requestMove(MinMaxAI.getMove(cb, color));
         }
     }
