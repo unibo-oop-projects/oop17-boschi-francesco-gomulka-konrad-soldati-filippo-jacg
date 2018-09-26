@@ -10,13 +10,16 @@ import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 import justanotherchessgame.model.MoveInfoImpl;
-import justanotherchessgame.util.Point;
 
 /**
  * Class used to save and load information from a file.
  */
-public class FileManagement {
+public final class FileManagement {
 
+    private FileManagement() {
+        
+    }
+    
     /**
      * Function used to save the game state on a file.
      * @param file is the output file.
@@ -27,8 +30,8 @@ public class FileManagement {
         final Element root = new Element("Moves");
         final Document doc = new Document();
         for(final MoveInfoImpl x : moves) {
-            Point from = x.getFrom();
-            Point to = x.getTo();
+            final Point from = x.getFrom();
+            final Point to = x.getTo();
             final Element parent = new Element("Move");
             final Element child = new Element("StartX");
             child.addContent(Integer.toString(from.getX()));
@@ -64,7 +67,7 @@ public class FileManagement {
      */
     public static List<MoveInfoImpl> loadFromFile(final File xmlFile) {
         final SAXBuilder builder = new SAXBuilder();
-        List<MoveInfoImpl> result = new ArrayList<MoveInfoImpl>();
+        final List<MoveInfoImpl> result = new ArrayList<MoveInfoImpl>();
         try {
             final Document document = (Document) builder.build(xmlFile);
             final Element rootNode = document.getRootElement();

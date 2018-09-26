@@ -3,8 +3,13 @@ package justanotherchessgame.util;
 /**
  * Class used to measure time.
  */
-public class GameTimer {
-    private static long begin, end, total = 0;
+public final class GameTimer {
+    
+    private static long begin, end, total;
+    
+    private GameTimer() {
+        
+    }
 
     /**
      * Method which sets the starting time.
@@ -18,6 +23,7 @@ public class GameTimer {
      */
     public static void stop(){    	
         end = System.currentTimeMillis();
+        total = 0;
         total += (end - begin);
     }
 

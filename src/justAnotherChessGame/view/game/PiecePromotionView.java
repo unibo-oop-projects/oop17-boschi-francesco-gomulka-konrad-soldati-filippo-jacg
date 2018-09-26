@@ -32,6 +32,7 @@ import justanotherchessgame.util.ImageGenerator;
 /**
  * Class used to show the view when a piece needs to be promoted.
  */
+//TODO: CONSIDER MAKING THIS CLASS UTILITY
 public class PiecePromotionView {
     private static Class<? extends Piece> returnValue;
     

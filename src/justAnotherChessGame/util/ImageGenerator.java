@@ -11,8 +11,14 @@ import javafx.stage.Stage;
 /**
  * Class used to generate images and stage icons.
  */
-public class ImageGenerator {
-
+public final class ImageGenerator {
+    
+    private final static String FOLDER = "res/img/";
+    
+    private ImageGenerator() {
+        
+    }
+    
     /**
      * Function used to generate a piece image.
      * @param path is the image path.
@@ -20,11 +26,11 @@ public class ImageGenerator {
      */
     public static ImageView generateImage(final String path) {
         Image img = null;
-        ImageView imageView = new ImageView();
-        try (InputStream is = Files.newInputStream(Paths.get("res/img/" + path))) {
+        final ImageView imageView = new ImageView();
+        try (final InputStream is = Files.newInputStream(Paths.get(FOLDER + path))) {
             img = new Image(is);
         } catch (IOException e) {
-            System.out.println("Couldn't load " + Paths.get("res/img/" + path) +" image");
+            System.out.println("Couldn't load " + Paths.get(FOLDER + path) +" image");
         }
         imageView.setImage(img);
         return imageView;
@@ -36,11 +42,11 @@ public class ImageGenerator {
      * @param path is the path of the icon.
      */
     public static void iconGenerator(final Stage stage ,final String path) {
-        try(InputStream is = Files.newInputStream(Paths.get("res/img/" + path))){
+        try(InputStream is = Files.newInputStream(Paths.get(FOLDER + path))){
             final Image img = new Image(is);
             stage.getIcons().add(img);
         } catch(IOException e) {
-            System.out.println("Couldn't load image" + Paths.get("res/img/" + path));
+            System.out.println("Couldn't load image" + Paths.get(FOLDER + path));
         }
     }
 }

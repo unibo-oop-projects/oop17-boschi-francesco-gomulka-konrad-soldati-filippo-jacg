@@ -12,8 +12,11 @@ import justanotherchessgame.model.Rook;
 /**
  * utility class used to generate pieces and classes from strings.
  */
-public class PieceUtility {
+public final class PieceUtility {
     
+    private PieceUtility() {
+       
+    }
     /**
      * Function used to generate a piece from its information.
      * @param name is the piece name.
