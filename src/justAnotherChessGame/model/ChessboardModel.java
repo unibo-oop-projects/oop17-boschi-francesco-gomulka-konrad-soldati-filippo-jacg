@@ -8,6 +8,7 @@ import justanotherchessgame.util.Point;
  * Interface used to manage and create a chessboard.
  */
 public interface ChessboardModel {
+    
     /**
      * Method which returns the chessboard matrix.
      * @return the chessboard created.

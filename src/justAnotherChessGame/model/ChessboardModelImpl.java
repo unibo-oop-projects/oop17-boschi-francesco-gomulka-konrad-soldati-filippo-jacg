@@ -4,7 +4,6 @@ package justanotherchessgame.model;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 import justanotherchessgame.util.Point;
 
 /**
@@ -87,11 +86,13 @@ public final class ChessboardModelImpl implements ChessboardModel {
     }
 
 
+    @Override
     public Piece[][] getBoard() {
         return Arrays.copyOf(board, board.length);
     }
 
-    public final King getKing(final boolean color) {
+    @Override
+    public King getKing(final boolean color) {
         if (color) {
             return wking;
         }
@@ -104,8 +105,8 @@ public final class ChessboardModelImpl implements ChessboardModel {
      * @return true on success, false otherwise.
      */
     protected boolean addPiece(final Piece p) {
-        int x = p.getPoint().getX();
-        int y = p.getPoint().getY();
+        final int x = p.getPoint().getX();
+        final int y = p.getPoint().getY();
         // If the board is not empty, the piece cannot be added accordingly.
         if (board[x][y] != null) {
             return false;
@@ -114,8 +115,9 @@ public final class ChessboardModelImpl implements ChessboardModel {
         return true;
     }
 
-    public final List<Piece> getPieceOnBoard() {
-        List<Piece> result = new ArrayList<Piece>();
+    @Override
+    public List<Piece> getPieceOnBoard() {
+        final List<Piece> result = new ArrayList<Piece>();
         for (int i = 0; i < BOARD_SIZE; i++) {
             for (int j = 0; j < BOARD_SIZE; j++) {
                 if (board[i][j] != null) {
@@ -126,7 +128,8 @@ public final class ChessboardModelImpl implements ChessboardModel {
         return result;
     }
 
-    public final boolean move(final MoveInfoImpl move) {
+    @Override
+    public boolean move(final MoveInfoImpl move) {
         // If move is legal, perform it
         if (MovesChecker.isLegal(this, move)) {
             simulateMove(move);
@@ -137,19 +140,22 @@ public final class ChessboardModelImpl implements ChessboardModel {
         }
     }
 
-    public final MoveInfoImpl getLast() {
+    @Override
+    public MoveInfoImpl getLast() {
         return lastMove;
     }
 
-    public final Piece getSquare(final Point p) {
+    @Override
+    public Piece getSquare(final Point p) {
         return board[p.getX()][p.getY()];
     }
 
-    public final Piece simulateMove(final MoveInfoImpl move) {
+    @Override
+    public Piece simulateMove(final MoveInfoImpl move) {
         Piece eaten = getSquare(move.getTo());
         Piece moving = getSquare(move.getFrom());
-        Point from = move.getFrom();
-        Point to = move.getTo();
+        final Point from = move.getFrom();
+        final Point to = move.getTo();
 
         // Mark piece as moved
         moving.increaseMoved();
@@ -181,9 +187,9 @@ public final class ChessboardModelImpl implements ChessboardModel {
 
         // Check Castling
         if (moving instanceof King && Math.abs(from.getX() - to.getX()) == 2) {
-            Point rookFrom = new Point(to.getX() == 6 ? 7 : 0, from.getY());
-            Piece rook = getSquare(rookFrom);
-            Point rookTo = new Point(rookFrom.getX() == 7 ? 5 : 3, rookFrom.getY());
+            final Point rookFrom = new Point(to.getX() == 6 ? 7 : 0, from.getY());
+            final Piece rook = getSquare(rookFrom);
+            final Point rookTo = new Point(rookFrom.getX() == 7 ? 5 : 3, rookFrom.getY());
             board[rookTo.getX()][rookTo.getY()] = rook;
             board[rookFrom.getX()][rookFrom.getY()] = null;
             rook.setPoint(rookTo);
@@ -194,10 +200,11 @@ public final class ChessboardModelImpl implements ChessboardModel {
         return eaten;
     }
 
-    public final void undoMove(final MoveInfoImpl move, final Piece eaten, final MoveInfoImpl previousMove) {
+    @Override
+    public void undoMove(final MoveInfoImpl move, final Piece eaten, final MoveInfoImpl previousMove) {
         Piece moving = getSquare(move.getTo());
-        Point from = move.getFrom();
-        Point to = move.getTo();
+        final Point from = move.getFrom();
+        final Point to = move.getTo();
         // Check promotion
         if (move.getPromotion() != null) {
             moving = new Pawn(moving.isWhite(), to.getX(), to.getY());
@@ -212,14 +219,14 @@ public final class ChessboardModelImpl implements ChessboardModel {
         board[from.getX()][from.getY()] = moving;
         board[to.getX()][to.getY()] = null;
         // We place eaten where it was before, so it works in En Passant too
-        Point prev = eaten == null ? to : eaten.getPoint();
+        final Point prev = eaten == null ? to : eaten.getPoint();
         board[prev.getX()][prev.getY()] = eaten;
         // Check castling
         if (moving instanceof King && Math.abs(from.getX() - to.getX()) == 2) {
             // Restore rook
-            Point rookFrom = new Point(to.getX() == 6 ? 7 : 0, from.getY());
-            Point rookTo = new Point(rookFrom.getX() == 7 ? 5 : 3, rookFrom.getY());
-            Piece rook = getSquare(rookTo);
+            final Point rookFrom = new Point(to.getX() == 6 ? 7 : 0, from.getY());
+            final Point rookTo = new Point(rookFrom.getX() == 7 ? 5 : 3, rookFrom.getY());
+            final Piece rook = getSquare(rookTo);
             board[rookFrom.getX()][rookFrom.getY()] = rook;
             board[rookTo.getX()][rookTo.getY()] = null;
             rook.setPoint(rookFrom);

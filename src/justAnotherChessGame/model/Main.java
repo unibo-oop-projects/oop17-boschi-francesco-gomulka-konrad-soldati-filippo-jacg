@@ -40,14 +40,14 @@ public class Main extends Application {
 
         //Resize event manage
         mainStage.widthProperty().addListener((obs, oldVal, newVal) -> {
-            if (ControllerImpl.view != null) {
-                ControllerImpl.view.resize();
+            if (ControllerImpl.getGame() != null) {
+                ControllerImpl.getGame().resize();
             }
             controller.resize();
         });
         mainStage.heightProperty().addListener((obs, oldVal, newVal) -> {
-            if (ControllerImpl.view != null) {
-                ControllerImpl.view.resize();
+            if (ControllerImpl.getGame() != null) {
+                ControllerImpl.getGame().resize();
             }
             controller.resize();
         });

@@ -15,7 +15,7 @@ import justanotherchessgame.model.GameModelImpl;
  */
 public class MainMenuControllerImpl implements MainMenuController {
 
-    final private MainMenuView view;
+    private final MainMenuView view;
 
     /**
      * Class constructor.
@@ -24,10 +24,12 @@ public class MainMenuControllerImpl implements MainMenuController {
         view = new MainMenuViewImpl(this);
     }
 
+    @Override
     public final Pane createMainMenuView() {
         return view.createContent();
     }
 
+    @Override
     public final void createNewGame() {
         final LocalPlayer white = new LocalPlayer(true);
         final LocalPlayer black = new LocalPlayer(false);
@@ -37,10 +39,13 @@ public class MainMenuControllerImpl implements MainMenuController {
         //TODO: actually , the controller creates the gameView by himself.
         //not sure it's the right approach but other stuff was uglier otherwise...
     }
+
+    @Override
     public final void resize() {
         view.resize();
     }
 
+    @Override
     public final void createNewAIGame() {
         final LocalPlayer white = new LocalPlayer(true);
         final MinMaxAIPlayer black = new MinMaxAIPlayer(false);
@@ -48,6 +53,7 @@ public class MainMenuControllerImpl implements MainMenuController {
         new ControllerImpl(white, null);
     }
 
+    @Override
     public final void loadGame(final File file) {
         final LocalPlayer white = new LocalPlayer(true);
         final LocalPlayer black = new LocalPlayer(false);

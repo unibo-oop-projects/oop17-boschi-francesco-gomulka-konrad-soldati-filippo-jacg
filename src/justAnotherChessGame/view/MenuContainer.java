@@ -11,7 +11,9 @@ import javafx.scene.shape.Line;
  * Class used to create the container of a menu.
  */
 public abstract class MenuContainer extends VBox implements ResizableGraphicComponent {
-    protected List<Line> list;
+
+    private final List<Line> list;
+
     /**
      * Class constructor.
      * @param items is the list of menu elements that will be added the the menu.
@@ -41,5 +43,13 @@ public abstract class MenuContainer extends VBox implements ResizableGraphicComp
         sep.setStroke(Color.rgb(188, 202, 224));
         sep.setStrokeWidth(2);
         return sep;
+    }
+
+    /**
+     * Getter of the elements of the menu.
+     * @return the list containing all the elements of the menu.
+     */
+    public List<Line> getList() {
+        return this.list;
     }
 }

@@ -7,6 +7,9 @@ import justanotherchessgame.model.Piece;
  */
 public final class PieceImageGenerator {
 
+    /**
+     * Private constructor for the static utility class.
+     */
     private PieceImageGenerator() {
     };
 

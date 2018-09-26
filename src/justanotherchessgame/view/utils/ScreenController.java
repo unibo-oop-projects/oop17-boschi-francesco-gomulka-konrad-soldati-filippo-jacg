@@ -16,14 +16,14 @@ public final class ScreenController {
     private Scene main;
 
     private ScreenController() {
-        
+
     };
     /**
      * Function used to call the singleton from outside.
      * @return the only instance of the class, making all his methods available.
      */
     public static ScreenController getIstance() {
-        if(INSTANCE == null) {
+        if (INSTANCE == null) {
             throw new IllegalStateException("Already created!");
         }
         return INSTANCE;

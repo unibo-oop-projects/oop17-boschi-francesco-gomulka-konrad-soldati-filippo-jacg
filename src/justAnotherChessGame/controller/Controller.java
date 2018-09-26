@@ -70,10 +70,11 @@ public interface Controller {
      * Function used to know if the game has been saved  after the last move performed.
      * @return a boolean indicating if the game is already saved.
      */
-    boolean getSaved();
+    boolean isSaved();
 
     /**
      * Function used to set the game as saved.
      */
     void setSaved();
+
 }

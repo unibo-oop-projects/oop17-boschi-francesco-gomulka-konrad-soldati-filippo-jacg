@@ -48,6 +48,7 @@ public class TimerViewImpl extends Label implements TimerView {
         this.setText(Integer.toString(timeSeconds.get() / 3600) + ": " + Integer.toString(timeSeconds.get() / 60) + " : " + Integer.toString(timeSeconds.get() % 60));
     }
 
+    @Override
     public final void initializeTimer() {
         //loading the font used for the timer
         Font.loadFont(getClass().getResourceAsStream("digital-7.ttf"), 10);
@@ -57,14 +58,17 @@ public class TimerViewImpl extends Label implements TimerView {
         timeSeconds.set(limit);
     }
 
+    @Override
     public final void startTimer() {
         timeline.play();
     }
 
+    @Override
     public final void stopTimer() {
         timeline.stop();
     }
 
+    @Override
     public final boolean isActive() {
         return this.timeline.getStatus() == Status.RUNNING;
     }

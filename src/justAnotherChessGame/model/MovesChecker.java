@@ -8,10 +8,10 @@ import java.util.List;
  * Class responsible to manage all the moves related logic.
  */
 public final class MovesChecker {      
-    
+
     private MovesChecker() {
-        
     }
+    
     /**
      * Method that given a chessboard and a point on it,
      * returns all possible moves that can be performed
@@ -19,9 +19,6 @@ public final class MovesChecker {
      * @param chessboard is the chessboard we are working on.
      * @param p is the given point from which the moves will be calculated.
      * @return an array of all the possible moves.
-     */
-    /* 
-     * TODO: check for code quality
      */
     public static List<MoveInfoImpl> possibleMoves(final ChessboardModel chessboard, final Point p) {
         final List<MoveInfoImpl> result = new ArrayList<>();
@@ -83,9 +80,9 @@ public final class MovesChecker {
                     }
 
                     // Store previous move
-                    MoveInfoImpl previous = chessboard.getLast();
+                    final MoveInfoImpl previous = chessboard.getLast();
                     // We need to track eaten
-                    Piece eaten = chessboard.simulateMove(move);
+                    final Piece eaten = chessboard.simulateMove(move);
                     // We add the move only if legal
                     if (!kingCheck(chessboard, chessboard.getKing(color).getPoint(), color)) {
                         result.add(move);
@@ -102,16 +99,16 @@ public final class MovesChecker {
 
         //Add castlings
         if (piece instanceof King) {
-            for (MoveInfoImpl m : getCastlings(chessboard, (King) piece)) {
+            for (final MoveInfoImpl m : getCastlings(chessboard, (King) piece)) {
                 result.add(m);
             }
         }
 
         //Add en passant
         if (checkEnPassant(chessboard, piece)) {
-            Point enemyPawn = chessboard.getLast().getTo();
+            final Point enemyPawn = chessboard.getLast().getTo();
             // If we are white, we move forward, otherwise backwards
-            MoveInfoImpl m = new MoveInfoImpl(p, new Point(enemyPawn.getX(), p.getY() + (color ? 1 : -1)));
+            final MoveInfoImpl m = new MoveInfoImpl(p, new Point(enemyPawn.getX(), p.getY() + (color ? 1 : -1)));
             result.add(m);
         }
         return result;
@@ -128,7 +125,7 @@ public final class MovesChecker {
         if (!(p instanceof Pawn)) {
             return false;
         }
-        MoveInfoImpl last = chessboard.getLast();
+        final MoveInfoImpl last = chessboard.getLast();
         // Cannot be first move
         if (last == null) {
             return false;

@@ -90,6 +90,8 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             player.play();
         }
     }
+
+    @Override
     public final Pane createContent() {
         //creating audioPlayer
         final String musicFile = "res/audio/MenuAudio.wav";
@@ -163,6 +165,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         return root;
     }
 
+    @Override
     public final void resize() {
         //resizing and moving title
         title.resize();
@@ -209,6 +212,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             getChildren().addAll(bg, text);
         }
 
+        @Override
         public void resize() {
             final double width = Main.getStageWidth();
             this.setTranslateX(Main.getStageWidth() * 0.10);

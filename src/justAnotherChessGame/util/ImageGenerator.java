@@ -15,6 +15,9 @@ public final class ImageGenerator {
 
     private static final String FOLDER = "res/img/";
 
+    /**
+     * Private constructor for the static utility class.
+     */
     private ImageGenerator() {
     };
 

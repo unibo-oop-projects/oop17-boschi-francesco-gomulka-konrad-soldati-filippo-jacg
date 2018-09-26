@@ -4,8 +4,12 @@ package justanotherchessgame.util;
  * Class used to measure time.
  */
 public final class GameTimer {
+
     private static long begin, end, total;
-    
+
+    /**
+     * Private constructor for the static utility class.
+     */
     private GameTimer() {
     };
 

@@ -16,11 +16,21 @@ import javafx.stage.Stage;
 import justanotherchessgame.util.GameResult;
 import justanotherchessgame.util.ImageGenerator;
 
+/**
+ * Class used to show the chackmate view when the game end.
+ */
 public class CheckMateViewImpl implements CheckMateView {
     private final GameResult result;
+
+    /**
+     * Class constructor.
+     * @param result is the game result: black win, white win, stale.
+     */
     public CheckMateViewImpl(final GameResult result) {
         this.result = result;
     }
+
+    @Override
     public final void showCheckMateView() {
         final Stage stage = new Stage();
         final BorderPane main = new BorderPane();

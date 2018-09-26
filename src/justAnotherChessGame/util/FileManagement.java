@@ -5,7 +5,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import org.jdom2.*;
+import org.jdom2.Document;
+import org.jdom2.Element;
 import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
@@ -16,16 +17,18 @@ import justanotherchessgame.model.MoveInfoImpl;
  */
 public final class FileManagement {
 
+    /**
+     * Private constructor for the static utility class.
+     */
     private FileManagement() {
     };
-    
+
     /**
      * Function used to save the game state on a file.
      * @param file is the output file.
      * @param moves is the list of moves which represent the game.
      */
     public static void saveOnFile(final File file, final List<MoveInfoImpl> moves) {
-        //TODO: uncomment and fix
         final Element root = new Element("Moves");
         final Document doc = new Document();
         for (final MoveInfoImpl x : moves) {

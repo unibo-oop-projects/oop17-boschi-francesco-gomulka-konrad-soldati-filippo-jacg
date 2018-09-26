@@ -14,8 +14,10 @@ import javafx.scene.text.Text;
  * Class used to create an element of a menu.
  */
 public abstract class MenuLine extends StackPane implements ResizableGraphicComponent {
-    protected Rectangle bg;
-    protected Text text;
+
+    private final Rectangle bg;
+    private final Text text;
+
     /**
      * Class constructor.
      * @param name is the text of the menu element.
@@ -61,5 +63,21 @@ public abstract class MenuLine extends StackPane implements ResizableGraphicComp
         setOnMousePressed(event -> {
             bg.setFill(Color.rgb(66, 163, 24));
         });
+    }
+
+    /**
+     * Getter of the line container.
+     * @return the container of the element.
+     */
+    public Rectangle getBg() {
+        return this.bg;
+    }
+
+    /**
+     * Getter for the line text.
+     * @return the text of the line.
+     */
+    public Text getText() {
+        return this.text;
     }
 }

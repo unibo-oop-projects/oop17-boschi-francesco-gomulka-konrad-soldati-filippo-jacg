@@ -11,6 +11,11 @@ import justanotherchessgame.util.Point;
 public abstract class Player {
     protected boolean color;
     protected GameModel game;
+    
+    /**
+     * Player constructor.
+     * @param color is the player color (white or black).
+     */
     protected Player(final boolean color) {
         this.color = color;
     }
@@ -42,6 +47,7 @@ public abstract class Player {
     /**
      * Method which returns a list of possible moves given a certain point.
      * @param p is the point from which the moves have to start.
+     * @return the list of possible moves.
      */
     public abstract List<MoveInfoImpl> possibleMoves(Point p);
     /**

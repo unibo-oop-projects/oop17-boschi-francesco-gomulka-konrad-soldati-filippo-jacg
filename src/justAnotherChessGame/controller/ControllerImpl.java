@@ -24,14 +24,13 @@ import justanotherchessgame.model.LocalPlayer;
  */
 public final class ControllerImpl implements Controller {
 
-    final private LocalPlayer whitePlayer;
-    final private LocalPlayer blackPlayer;
-    //TODO: make non static reference
-    final private ChessboardViewImpl chessboard;
+    private final LocalPlayer whitePlayer;
+    private final LocalPlayer blackPlayer;
+    private final ChessboardViewImpl chessboard;
     private boolean saved;
-    private BoxView clickedSpace;
-    final private List<BoxView> reachableSpaces = new ArrayList<BoxView>();
-    public static GameView view;
+    private BoxView lastClickedSpace;
+    private final List<BoxView> reachableSpaces = new ArrayList<BoxView>();
+    private static GameView view;
 
     /**
      * Class constructor.
@@ -59,7 +58,7 @@ public final class ControllerImpl implements Controller {
      * @param b: The new space.
      */
     private void setClickedSpace(final BoxView b) {
-        clickedSpace = b;
+        lastClickedSpace = b;
     }
 
     /**
@@ -78,6 +77,15 @@ public final class ControllerImpl implements Controller {
         }
     }
 
+    /**
+     * Class getter to get the GameView.
+     * @return the view of the game.
+     */
+    public static GameView getGame() {
+        return view;
+    }
+
+    @Override
     public void logClicked(final int index) {
         ChessboardViewImpl cb = null;
         List<MoveInfoImpl> list = new ArrayList<MoveInfoImpl>();
@@ -91,13 +99,14 @@ public final class ControllerImpl implements Controller {
         view.createLogView(cb);
     }
 
+    @Override
     public void onSpaceClicked(final int x, final int y) {
         final BoxView[][] boxes = chessboard.getTable();
         final BoxView newSpace = boxes[x][y];
         // if there is already a selected piece
         //TODO: calls to getters within the same class?
         if (getClickedSpace() != null && getClickedSpace().getPiece() != null) {
-            final Piece p = clickedSpace.getPiece();
+            final Piece p = lastClickedSpace.getPiece();
             //Click on "apparently legal" position
             if (reachableSpaces.contains(newSpace)) {
                 final Point to = new Point(x, y);
@@ -109,7 +118,7 @@ public final class ControllerImpl implements Controller {
                         return;
                     }
                 }
-                final Point from = new Point(clickedSpace.getX(), clickedSpace.getY());
+                final Point from = new Point(lastClickedSpace.getX(), lastClickedSpace.getY());
                 final MoveInfoImpl move = new MoveInfoImpl(from, to, promotion);
                 final Player owner = p.isWhite() ? whitePlayer : blackPlayer;
                 owner.requestMove(move);
@@ -138,6 +147,7 @@ public final class ControllerImpl implements Controller {
         }
     }
 
+    @Override
     public void deselect() {
         for (final BoxView b : reachableSpaces) {
             b.notReachableBox();
@@ -145,10 +155,12 @@ public final class ControllerImpl implements Controller {
         clickedspace(null);
     }
 
+    @Override
     public Class<? extends Piece> askForPromotion(final Piece p) {
         return PiecePromotionView.showPromotionView(p.isWhite());
     }
 
+    @Override
     public void saveGame(final File file) {
         if (whitePlayer != null) {
             FileManagement.saveOnFile(file, whitePlayer.getMoveHistory());
@@ -157,14 +169,17 @@ public final class ControllerImpl implements Controller {
         }
     }
 
+    @Override
     public void addTakenpiece(final Piece p) {
         view.addTakenpiece(p);
     }
 
+    @Override
     public BoxView getClickedSpace() {
-        return clickedSpace;
+        return lastClickedSpace;
     }
 
+    @Override
     public void notifyMove(final MoveInfoImpl m) {
         this.saved = false;
         final Point from = m.getFrom();
@@ -178,10 +193,12 @@ public final class ControllerImpl implements Controller {
         chessboard.drawMove(m);
     }
 
-    public boolean getSaved() {
+    @Override
+    public boolean isSaved() {
         return this.saved;
     }
 
+    @Override
     public void setSaved() {
         this.saved = true;
     }

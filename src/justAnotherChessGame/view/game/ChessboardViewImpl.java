@@ -47,6 +47,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
             this.drawMove(m);
         }
     }
+
     /**
      * Function used to inizialize the chessboard.
      * @param color is a boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
@@ -80,6 +81,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         }
     }
 
+    @Override
     public final void defineStartPositions() {
         // white pieces
         this.addPiece(0, 0, new Rook(true, 0, 0));
@@ -107,6 +109,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         }
     }
 
+    @Override
     public final void disabelAllSpaces() {
         for (int x = 0; x < table[0].length; x++) {
             for (int y = 0; y < table[1].length; y++) {
@@ -115,6 +118,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         }
     }
 
+    @Override
     public final void drawMove(final MoveInfoImpl move) {
         final Point from = move.getFrom();
         final Point to = move.getTo();
@@ -157,13 +161,17 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         }
     }
 
+    @Override
     public final void addPiece(final int x, final int y, final Piece p) {
         this.table[x][y].drawPiece(p);
     }
 
+    @Override
     public final BoxView[][] getTable() {
         return Arrays.copyOf(table, table.length);
     }
+
+    @Override
     public final void resize() {
         final double size = Math.min(Main.getStageWidth(), Main.getStageHeight());
         this.setPrefSize(size * GameViewImpl.CHESSBOARD_PROPORTION, size * GameViewImpl.CHESSBOARD_PROPORTION);

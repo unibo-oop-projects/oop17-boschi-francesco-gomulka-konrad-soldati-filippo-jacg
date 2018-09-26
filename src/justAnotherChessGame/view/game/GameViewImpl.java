@@ -38,9 +38,19 @@ import justanotherchessgame.view.utils.ScreenController;
  */
 public class GameViewImpl implements GameView {
 
-    //Constants
+    /**
+     * The proportion of the center of the view, which is the chessboard.
+     */
     public static final double CHESSBOARD_PROPORTION = 0.5;
+
+    /**
+     * The proportion of the left and right panel of the game view.
+     */
     public static final double MARGIN_PROPORTION = 0.25;
+
+    /**
+     * The number of elements in each row7column of the chessboard.
+     */
     public static final int ROW_LENGTH = 8;
     //Vars
     private double stageHeight = Main.getStageHeight();
@@ -169,7 +179,7 @@ public class GameViewImpl implements GameView {
         save = new GameMenuLine("Save");
         save.setOnMouseClicked(e -> {
             //save the game only if it's not already saved
-            if (!controller.getSaved()) {
+            if (!controller.isSaved()) {
                 saveView();
                 player.play();
             }
@@ -256,14 +266,17 @@ public class GameViewImpl implements GameView {
         return chess;
     }
 
+    @Override
     public final void addTakenpiece(final Piece p) {
         lists.addPiece(p);
     }
 
+    @Override
     public final void addLog(final Piece p, final MoveInfoImpl m) {
         lists.addLog(p, m);
     }
 
+    @Override
     public final void createLogView(final ChessboardViewImpl cb) {
         final Scene scene = new Scene(createLogChess(cb));
         final Stage stage = new Stage();
@@ -277,6 +290,7 @@ public class GameViewImpl implements GameView {
         stage.showAndWait();
     }
 
+    @Override
     public final void resize() {
         stageWidth = Main.getStageWidth();
         stageHeight = Main.getStageHeight();
@@ -297,6 +311,7 @@ public class GameViewImpl implements GameView {
         }
     }
 
+    @Override
     public final void changeTimerState() {
         //t1 is runnig, stop it and start t2
         if (t1.isActive()) {

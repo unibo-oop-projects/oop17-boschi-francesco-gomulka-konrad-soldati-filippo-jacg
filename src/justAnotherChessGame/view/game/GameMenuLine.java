@@ -20,9 +20,9 @@ public class GameMenuLine extends MenuLine {
 
     @Override
     public final void resize() {
-        this.bg.setWidth(Main.getStageWidth() * 0.25);
-        this.bg.setHeight(Main.getStageHeight() * 0.04);
-        this.text.setFont(Font.font("November", FontWeight.SEMI_BOLD, Main.getStageHeight() * 0.025));
+        this.getBg().setWidth(Main.getStageWidth() * 0.25);
+        this.getBg().setHeight(Main.getStageHeight() * 0.04);
+        this.getText().setFont(Font.font("November", FontWeight.SEMI_BOLD, Main.getStageHeight() * 0.025));
     }
 
 }

@@ -55,18 +55,22 @@ public class TakenListViewImpl implements TakenListView {
         initializeLists();
     }
 
+    @Override
     public final ListView<ListMove> getLogList() {
         return logList;
     }
 
+    @Override
     public final ListView<ChessPiece> getWhiteList() {
         return whiteList;
     }
 
+    @Override
     public final ListView<ChessPiece> getBlackList() {
         return blackList;
     }
 
+    @Override
     public final void addPiece(final Piece p) {
         ChessPiece piece;
         if (!p.getColor().equals("white")) {
@@ -79,6 +83,7 @@ public class TakenListViewImpl implements TakenListView {
         blackList.refresh();
     }
 
+    @Override
     public final void addLog(final Piece p, final MoveInfoImpl m) {
         logListComponents.add(0, new ListMove(p, m));
         if (m.getPromotion() != null) {
