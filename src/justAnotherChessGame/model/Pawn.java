@@ -1,8 +1,8 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 import java.util.ArrayList;
 
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.util.Point;
 
 /**
  * Class relative to a Pawn Piece.

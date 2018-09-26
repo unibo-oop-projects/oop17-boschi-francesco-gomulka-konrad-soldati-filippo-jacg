@@ -1,11 +1,11 @@
-package justAnotherChessGame.AI;
+package justanotherchessgame.ai;
 
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.MovesChecker;
-import justAnotherChessGame.model.ChessboardModel;
-import justAnotherChessGame.model.ChessboardModelImpl;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.model.Queen;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.MovesChecker;
+import justanotherchessgame.model.ChessboardModel;
+import justanotherchessgame.model.ChessboardModelImpl;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.model.Queen;
 
 import java.util.Collections;
 import java.util.List;

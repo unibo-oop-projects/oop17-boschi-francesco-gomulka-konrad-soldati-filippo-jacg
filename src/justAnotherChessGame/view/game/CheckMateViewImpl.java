@@ -1,4 +1,4 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 
 import javafx.geometry.Pos;
@@ -13,20 +13,20 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import justAnotherChessGame.util.GameResult;
-import justAnotherChessGame.util.ImageGenerator;
+import justanotherchessgame.util.GameResult;
+import justanotherchessgame.util.ImageGenerator;
 
 public class CheckMateViewImpl implements CheckMateView {
     
-    private GameResult result;
+    final private GameResult result;
     
     public CheckMateViewImpl(final GameResult result) {
         this.result = result;
     }
     
     public final void showCheckMateView() {
-        Stage stage = new Stage();
-        BorderPane main = new BorderPane();
+        final Stage stage = new Stage();
+        final BorderPane main = new BorderPane();
         main.setStyle("-fx-background-color:rgb(204, 255, 255)");
         main.setPrefSize(333, 80);
         String imgName, desc;
@@ -40,17 +40,17 @@ public class CheckMateViewImpl implements CheckMateView {
             imgName = "staleMate.png";
             desc = "STALE";
         }
-        ImageView imageView = ImageGenerator.generateImage(imgName);
-        ImageView imageView1 = ImageGenerator.generateImage(imgName);
+        final ImageView imageView = ImageGenerator.generateImage(imgName);
+        final ImageView imageView1 = ImageGenerator.generateImage(imgName);
         imageView.setFitHeight(300);
         imageView.setFitWidth(50);
         imageView.setPreserveRatio(true);
         imageView1.setFitHeight(300);
         imageView1.setFitWidth(50);
         imageView1.setPreserveRatio(true);
-        StackPane left = new StackPane(imageView);
-        StackPane right = new StackPane(imageView1);
-        StackPane center = new StackPane(generateTitle(desc));
+        final StackPane left = new StackPane(imageView);
+        final StackPane right = new StackPane(imageView1);
+        final StackPane center = new StackPane(generateTitle(desc));
         //bot.setStyle("-fx-background-color: rgb(207,181,59)");
         center.setPrefSize(133, 80);
         left.setPrefSize(100, 80);
@@ -58,7 +58,7 @@ public class CheckMateViewImpl implements CheckMateView {
         main.setRight(right);
         main.setLeft(left);
         main.setCenter(center);
-        Scene scene = new Scene(main);
+        final Scene scene = new Scene(main);
         stage.setScene(scene);
         stage.setResizable(false);
         stage.setTitle("CHECKMATE");
@@ -73,7 +73,7 @@ public class CheckMateViewImpl implements CheckMateView {
      * @return the graphic component used as title.
      */
     private static StackPane generateTitle(final String name) {
-        StackPane result = new StackPane();
+        final StackPane result = new StackPane();
         final Rectangle bg = new Rectangle(133, 80);
         bg.setFill(Color.rgb(230, 255, 255));
 

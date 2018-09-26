@@ -1,4 +1,4 @@
-package justAnotherChessGame.util;
+package justanotherchessgame.util;
 
 /**
  *Enum class used to represent the game result.

@@ -1,4 +1,4 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 /**
  * Enum representing moves of each piece.

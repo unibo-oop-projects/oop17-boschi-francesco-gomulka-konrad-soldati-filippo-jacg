@@ -1,4 +1,4 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -9,7 +9,7 @@ import javafx.scene.control.ListView;
  * Class used to create the small menu during a game.
  */
 public class GameMenuView extends ListView<String>{
-    private ObservableList<String> menuItems;
+    final private ObservableList<String> menuItems;
 
     /**
      * Class constructor.
@@ -29,7 +29,7 @@ public class GameMenuView extends ListView<String>{
         //set the type of the cells.
         this.setCellFactory(listview -> new ListCell<String>() {
             @Override
-            protected void updateItem(String name, boolean empty) {
+            protected void updateItem(final String name, final boolean empty) {
                 super.updateItem(name, empty);
                 if (empty) {
                     setText(null);

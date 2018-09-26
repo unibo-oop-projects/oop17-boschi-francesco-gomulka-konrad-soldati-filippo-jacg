@@ -1,12 +1,12 @@
-package justAnotherChessGame.view.main;
+package justanotherchessgame.view.main;
 
 
-import justAnotherChessGame.controller.MainMenuController;
-import justAnotherChessGame.model.Main;
-import justAnotherChessGame.util.ImageGenerator;
-import justAnotherChessGame.view.MenuContainer;
-import justAnotherChessGame.view.MenuLine;
-import justAnotherChessGame.view.ResizableGraphicComponent;
+import justanotherchessgame.controller.MainMenuController;
+import justanotherchessgame.model.Main;
+import justanotherchessgame.util.ImageGenerator;
+import justanotherchessgame.view.MenuContainer;
+import justanotherchessgame.view.MenuLine;
+import justanotherchessgame.view.ResizableGraphicComponent;
 
 import java.io.File;
 import javafx.collections.ObservableList;
@@ -30,8 +30,8 @@ import javafx.util.Duration;
 public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent {
 
     //Graphic components needed to resize
-    private Pane root = null;
-    private Title title = new Title("J-A-C-G");
+    private Pane root;
+    final private Title title = new Title("J-A-C-G");
     private MenuLine normalMode;
     private MenuLine newGame;
     private MenuLine blitzMode;
@@ -48,7 +48,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
     
     //Audio player and controller to interact with the view
     private MediaPlayer player;
-    private MainMenuController controller;
+    final private MainMenuController controller;
     
     /**
      * Class controller.
@@ -64,7 +64,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
      * @param choice is a boolean used to determine which menu must be hidden.
      */
     private void removeMenu(final ObservableList<Node> node, final boolean choice) {
-        if(choice == true) {
+        if(choice) {
             node.remove(hiddenBox);
         } else {
             node.remove(hiddenBox2);
@@ -76,14 +76,14 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
      * @param stage is the stage where the new window will be shown.
      */
     private void generateFileChooser(final Stage stage) {
-        FileChooser fileChooser = new FileChooser();
+        final FileChooser fileChooser = new FileChooser();
 
         //Set extension filter
-        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
+        final FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
         fileChooser.getExtensionFilters().add(extFilter);
 
         //Show save file dialog
-        File file = fileChooser.showOpenDialog(stage);
+        final File file = fileChooser.showOpenDialog(stage);
 
         if(file != null){
             player.stop();
@@ -196,8 +196,8 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
      * Class used to create the title.    
      */
     private static class Title extends StackPane implements ResizableGraphicComponent {
-        private Rectangle bg;
-        private Text text;
+        final private Rectangle bg;
+        final private Text text;
         /**
          * Function used to create the title.
          * @param name is text of the title.
@@ -214,7 +214,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         }
 
         public void resize( ) {
-            double width = Main.getStageWidth();
+            final double width = Main.getStageWidth();
             this.setTranslateX(Main.getStageWidth() * 0.10);
             this.setTranslateY(Main.getStageHeight() * 0.20);
             this.bg.setWidth(width * 0.3);

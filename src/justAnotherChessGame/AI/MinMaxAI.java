@@ -1,19 +1,19 @@
-package justAnotherChessGame.AI;
+package justanotherchessgame.ai;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.MovesChecker;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.model.Pawn;
-import justAnotherChessGame.model.Bishop;
-import justAnotherChessGame.model.ChessboardModel;
-import justAnotherChessGame.model.Knight;
-import justAnotherChessGame.model.Rook;
-import justAnotherChessGame.util.Point;
-import justAnotherChessGame.model.Queen;
-import justAnotherChessGame.model.King;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.MovesChecker;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.model.Pawn;
+import justanotherchessgame.model.Bishop;
+import justanotherchessgame.model.ChessboardModel;
+import justanotherchessgame.model.Knight;
+import justanotherchessgame.model.Rook;
+import justanotherchessgame.util.Point;
+import justanotherchessgame.model.Queen;
+import justanotherchessgame.model.King;
 
 public class MinMaxAI {
     public static int cont = 0;

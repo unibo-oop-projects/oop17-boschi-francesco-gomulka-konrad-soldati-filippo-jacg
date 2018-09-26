@@ -1,4 +1,4 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 /**
  * Class relative to a Queen Piece.

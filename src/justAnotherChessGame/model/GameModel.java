@@ -1,8 +1,8 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 import java.util.List;
 
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.util.Point;
 
 /**
  * Interface used to represent the state of a game and all the usefull functions.

@@ -1,4 +1,4 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 /**
  * Interfaces used to manage moves.

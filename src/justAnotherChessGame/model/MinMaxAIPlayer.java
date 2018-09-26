@@ -1,10 +1,10 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 import java.util.List;
 
-import justAnotherChessGame.AI.MinMaxAI;
-import justAnotherChessGame.util.GameResult;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.util.GameResult;
+import justanotherchessgame.util.Point;
+import justanotherchessgame.ai.MinMaxAI;
 
 //This players uses the simplest AI possible (random legal moves)
 

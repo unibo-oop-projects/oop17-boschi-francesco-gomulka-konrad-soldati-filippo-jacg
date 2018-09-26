@@ -1,4 +1,4 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 /**
  * Interface used to create and show the game ending view.

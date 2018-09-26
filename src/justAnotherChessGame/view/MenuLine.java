@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justanotherchessgame.view;
 
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
@@ -14,8 +14,8 @@ import javafx.scene.text.Text;
  * Class used to create an element of a menu.
  */
 public abstract class MenuLine extends StackPane implements ResizableGraphicComponent {
-    protected Rectangle bg = null;
-    protected Text text = null;
+    protected Rectangle bg;
+    protected Text text;
     
     /**
      * Class constructor.

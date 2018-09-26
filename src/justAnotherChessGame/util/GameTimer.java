@@ -1,4 +1,4 @@
-package justAnotherChessGame.util;
+package justanotherchessgame.util;
 
 /**
  * Class used to measure time.

@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justanotherchessgame.view;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +18,7 @@ public abstract class MenuContainer extends VBox implements ResizableGraphicComp
      * @param items is the list of menu elements that will be added the the menu.
      */
     public MenuContainer(final MenuLine... items) {
-        int number = items.length;           
+        final int number = items.length;           
         list = new ArrayList<Line>();          
         //add one separator for each menuitem
         for(int i = 0; i < number; i++) {

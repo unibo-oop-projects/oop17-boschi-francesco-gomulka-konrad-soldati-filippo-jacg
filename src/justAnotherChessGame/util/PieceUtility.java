@@ -1,13 +1,13 @@
-package justAnotherChessGame.util;
+package justanotherchessgame.util;
 
 import javafx.application.Platform;
-import justAnotherChessGame.model.Bishop;
-import justAnotherChessGame.model.King;
-import justAnotherChessGame.model.Knight;
-import justAnotherChessGame.model.Pawn;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.model.Queen;
-import justAnotherChessGame.model.Rook;
+import justanotherchessgame.model.Bishop;
+import justanotherchessgame.model.King;
+import justanotherchessgame.model.Knight;
+import justanotherchessgame.model.Pawn;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.model.Queen;
+import justanotherchessgame.model.Rook;
 
 /**
  * utility class used to generate pieces and classes from strings.

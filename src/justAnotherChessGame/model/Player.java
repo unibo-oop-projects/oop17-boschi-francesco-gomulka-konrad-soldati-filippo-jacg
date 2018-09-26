@@ -1,9 +1,9 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 import java.util.List;
 
-import justAnotherChessGame.util.GameResult;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.util.GameResult;
+import justanotherchessgame.util.Point;
 
 /**
  * Abstract Class representing a player.

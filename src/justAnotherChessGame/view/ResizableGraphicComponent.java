@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justanotherchessgame.view;
 
 public interface ResizableGraphicComponent {
     void resize();

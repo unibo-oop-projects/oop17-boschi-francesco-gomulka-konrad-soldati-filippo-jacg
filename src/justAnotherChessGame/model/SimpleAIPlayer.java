@@ -1,10 +1,10 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 import java.util.List;
 
-import justAnotherChessGame.AI.DumbAI;
-import justAnotherChessGame.util.GameResult;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.util.GameResult;
+import justanotherchessgame.util.Point;
+import justanotherchessgame.ai.DumbAI;
 
 /**
  * Class representing an AI players which uses the simplest AI possible (random legal moves).

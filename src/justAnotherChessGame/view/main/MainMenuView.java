@@ -1,7 +1,7 @@
-package justAnotherChessGame.view.main;
+package justanotherchessgame.view.main;
 
 import javafx.scene.layout.Pane;
-import justAnotherChessGame.view.ResizableGraphicComponent;
+import justanotherchessgame.view.ResizableGraphicComponent;
 
 /**
  * Interface used to create the main menu view.

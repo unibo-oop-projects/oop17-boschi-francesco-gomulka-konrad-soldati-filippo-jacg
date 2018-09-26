@@ -1,9 +1,9 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import justAnotherChessGame.model.Main;
-import justAnotherChessGame.view.MenuLine;
+import justanotherchessgame.model.Main;
+import justanotherchessgame.view.MenuLine;
 
 /**
  * Class used to create a menu element in the game view.

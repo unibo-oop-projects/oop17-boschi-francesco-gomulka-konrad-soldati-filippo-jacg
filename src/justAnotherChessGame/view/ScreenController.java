@@ -1,6 +1,8 @@
-package justAnotherChessGame.view;
+package justanotherchessgame.view;
 
 import java.util.HashMap;
+import java.util.Map;
+
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 
@@ -10,7 +12,7 @@ import javafx.scene.layout.Pane;
 public final class ScreenController {
 
     private static ScreenController istance;
-    private final HashMap<String, Pane> screenMap;
+    private final Map<String, Pane> screenMap;
     private Scene main;
 
     /**

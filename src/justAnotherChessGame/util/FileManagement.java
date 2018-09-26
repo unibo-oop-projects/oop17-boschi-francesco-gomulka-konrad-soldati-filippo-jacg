@@ -1,4 +1,4 @@
-package justAnotherChessGame.util;
+package justanotherchessgame.util;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -9,8 +9,8 @@ import org.jdom2.*;
 import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.util.Point;
 
 /**
  * Class used to save and load information from a file.

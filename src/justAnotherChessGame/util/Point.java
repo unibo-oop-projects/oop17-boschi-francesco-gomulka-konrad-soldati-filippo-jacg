@@ -1,4 +1,4 @@
-package justAnotherChessGame.util;
+package justanotherchessgame.util;
 
 public class Point {
     public int x;

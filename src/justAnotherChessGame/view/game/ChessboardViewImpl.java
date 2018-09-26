@@ -1,21 +1,21 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
+import java.util.Arrays;
 import java.util.List;
-
 import javafx.scene.Node;
 import javafx.scene.control.ButtonBase;
 import javafx.scene.layout.GridPane;
-import justAnotherChessGame.controller.Controller;
-import justAnotherChessGame.model.Bishop;
-import justAnotherChessGame.model.King;
-import justAnotherChessGame.model.Knight;
-import justAnotherChessGame.model.Main;
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.Pawn;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.model.Queen;
-import justAnotherChessGame.model.Rook;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.controller.Controller;
+import justanotherchessgame.model.Bishop;
+import justanotherchessgame.model.King;
+import justanotherchessgame.model.Knight;
+import justanotherchessgame.model.Main;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.Pawn;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.model.Queen;
+import justanotherchessgame.model.Rook;
+import justanotherchessgame.util.Point;
 
 /**
  * Class used to create and manage the chessboard view-side.
@@ -43,7 +43,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         super();
         initialize(color, null);
         defineStartPositions();
-        for(MoveInfoImpl m : moves) {
+        for(final MoveInfoImpl m : moves) {
             this.drawMove(m);
         }
     }
@@ -117,19 +117,19 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
     }
 
     public final void drawMove(final MoveInfoImpl move) {
-        Point from = move.getFrom();
-        Point to = move.getTo();
-        Piece moving = table[from.getX()][from.getY()].getPiece();
-        Piece eaten = table[to.getX()][to.getY()].getPiece();
+        final Point from = move.getFrom();
+        final Point to = move.getTo();
+        final Piece moving = table[from.getX()][from.getY()].getPiece();
+        final Piece eaten = table[to.getX()][to.getY()].getPiece();
         //check is a piece is eaten while performing this move
         table[to.getX()][to.getY()].drawPiece(moving);
         table[from.getX()][from.getY()].drawPiece(null);
         // if that's a promotion
-        Class<? extends Piece> promo = move.getPromotion();
+        final Class<? extends Piece> promo = move.getPromotion();
         if(promo != null) {
-            Piece oldP = table[to.getX()][to.getY()].getPiece();
+            final Piece oldP = table[to.getX()][to.getY()].getPiece();
             try {
-                Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
+                final Piece newP = promo.getConstructor(Boolean.TYPE, Integer.TYPE, Integer.TYPE).newInstance(oldP.isWhite(), oldP.getX(), oldP.getY());
                 table[to.getX()][to.getY()].drawPiece(newP);
             } catch (Exception e) {
                 System.out.println("exception: " + e.getMessage());
@@ -138,19 +138,19 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         //TODO: moved into controller ?
         // En passant: when you are moving a pawn diagonally in an empty space
         if(moving instanceof Pawn && to.getX() - from.getX() != 0 && eaten == null) {
-            Point enemyPawn = new Point(to.getX(), from.getY());
+            final Point enemyPawn = new Point(to.getX(), from.getY());
             table[enemyPawn.getX()][enemyPawn.getY()].drawPiece(null);
         }
         // Castling: a king moving more than 1 square horizontally
         if(moving instanceof King && Math.abs(to.getX() - from.getX()) == 2) {
             // Rook's coordinates
-            int y = from.getY();
+            final int y = from.getY();
             // If short, take right; else take left
-            int x = to.getX() == 6 ? 7 : 0;
-            Point rookFrom = new Point(x, y);
+            final int x = to.getX() == 6 ? 7 : 0;
+            final Point rookFrom = new Point(x, y);
             // If right Rook, move in 5, else in 3
-            Point rookTo = new Point(x == 7 ? 5 : 3, y);
-            Piece rook = table[rookFrom.getX()][rookFrom.getY()].getPiece();
+            final Point rookTo = new Point(x == 7 ? 5 : 3, y);
+            final Piece rook = table[rookFrom.getX()][rookFrom.getY()].getPiece();
             // Update rook
             table[rookFrom.getX()][rookFrom.getY()].drawPiece(null);
             table[rookTo.getX()][rookTo.getY()].drawPiece(rook);
@@ -163,13 +163,13 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
     }
 
     public final BoxView[][] getTable(){
-        return table;
+        return Arrays.copyOf(table, table.length);
     }
     
     public final void resize() {
-        double size = Math.min(Main.getStageWidth(), Main.getStageHeight());
+        final double size = Math.min(Main.getStageWidth(), Main.getStageHeight());
         this.setPrefSize(size * GameViewImpl.CHESSBOARD_PROPORTION, size * GameViewImpl.CHESSBOARD_PROPORTION );
-        int limit = GameViewImpl.ROW_LENGTH;
+        final int limit = GameViewImpl.ROW_LENGTH;
         for(int i = 0; i < limit; i++) {
             for(int j = 0; j < limit; j++) {
                 this.table[i][j].resize();

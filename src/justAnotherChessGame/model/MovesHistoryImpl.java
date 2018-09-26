@@ -1,4 +1,4 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 import java.util.ArrayList;
 import java.util.List;

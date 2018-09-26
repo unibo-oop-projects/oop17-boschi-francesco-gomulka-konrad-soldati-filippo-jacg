@@ -1,4 +1,4 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 import javafx.animation.Animation;
 import javafx.animation.Animation.Status;
@@ -17,10 +17,10 @@ import javafx.util.Duration;
  */
 public class TimerViewImpl extends Label implements TimerView {
 
-    private boolean way;
-    private int limit;
+    final private boolean way;
+    final private int limit;
     private Timeline timeline;
-    private IntegerProperty timeSeconds = null;
+    final private IntegerProperty timeSeconds;
 
     /**
      * Class constructor.
@@ -43,7 +43,7 @@ public class TimerViewImpl extends Label implements TimerView {
      */
     private void updateTime() {
         // increment seconds
-        int seconds = timeSeconds.get();
+        final int seconds = timeSeconds.get();
         timeSeconds.set(way ? seconds + 1 : seconds - 1);
         this.setText(Integer.toString(timeSeconds.get() / 3600) + ": " + Integer.toString(timeSeconds.get() / 60) + " : " + Integer.toString(timeSeconds.get() % 60) );
     }
@@ -65,7 +65,7 @@ public class TimerViewImpl extends Label implements TimerView {
         timeline.stop();
     }
 
-    public final boolean getState() {
+    public final boolean isActive() {
         return this.timeline.getStatus() == Status.RUNNING;
     }
 

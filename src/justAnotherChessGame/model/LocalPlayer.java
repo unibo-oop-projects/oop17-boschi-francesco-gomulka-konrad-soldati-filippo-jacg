@@ -1,10 +1,10 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 import java.util.List;
 
-import justAnotherChessGame.controller.Controller;
-import justAnotherChessGame.util.GameResult;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.controller.Controller;
+import justanotherchessgame.util.GameResult;
+import justanotherchessgame.util.Point;
 
 /**
  * Class representing a Real Player.

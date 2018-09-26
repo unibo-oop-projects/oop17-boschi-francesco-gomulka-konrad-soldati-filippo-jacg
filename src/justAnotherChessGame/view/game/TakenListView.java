@@ -1,8 +1,8 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 import javafx.scene.control.ListView;
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.Piece;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.Piece;
 
 /**
  * Class used to create and manage all the game lists.
@@ -13,7 +13,7 @@ public interface TakenListView {
      * Function used to get the list containing the game log.
      * @return the log list.
      */
-    ListView<listMove> getLogList();
+    ListView<ListMove> getLogList();
     
     /**
      * Function used to get the list of the white taken pieces.

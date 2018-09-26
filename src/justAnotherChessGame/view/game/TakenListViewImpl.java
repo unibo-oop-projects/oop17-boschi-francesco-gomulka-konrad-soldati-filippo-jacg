@@ -1,4 +1,4 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -15,14 +15,14 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
-import justAnotherChessGame.controller.Controller;
-import justAnotherChessGame.model.Main;
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.util.ImageGenerator;
-import justAnotherChessGame.util.PieceImageGenerator;
-import justAnotherChessGame.util.PieceUtility;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.controller.Controller;
+import justanotherchessgame.model.Main;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.util.ImageGenerator;
+import justanotherchessgame.util.PieceImageGenerator;
+import justanotherchessgame.util.PieceUtility;
+import justanotherchessgame.util.Point;
 
 /**
  * Class used to create the lists used in the game view.
@@ -31,14 +31,14 @@ public class TakenListViewImpl implements TakenListView {
 
     private static final String FORMAT = ".png";
     private static final double LIST_PIECE_PROP = 0.4;
-    private ListView<listMove> logList;    
-    private ListView<ChessPiece> whiteList;
-    private ListView<ChessPiece> blackList;
-    private ObservableList<ChessPiece>blackPieces;
-    private ObservableList<ChessPiece>whitePieces;
-    private ObservableList<listMove>logListComponents;
+    final private ListView<ListMove> logList;    
+    final private ListView<ChessPiece> whiteList;
+    final private ListView<ChessPiece> blackList;
+    final private ObservableList<ChessPiece>blackPieces;
+    final private ObservableList<ChessPiece>whitePieces;
+    final private ObservableList<ListMove>logListComponents;
 
-    private Controller controller;
+    final private Controller controller;
     /**
      * Class constructor.
      * @param controller is the controller of the list.
@@ -46,7 +46,7 @@ public class TakenListViewImpl implements TakenListView {
     public TakenListViewImpl(final Controller controller) {
         System.out.println("creating lists");
         this.controller = controller;
-        logList = new ListView<listMove>(); 
+        logList = new ListView<ListMove>(); 
         whiteList = new ListView<ChessPiece>();
         blackList = new ListView<ChessPiece>();
         blackPieces = FXCollections.observableArrayList();
@@ -55,7 +55,7 @@ public class TakenListViewImpl implements TakenListView {
         initializeLists();
     }
     
-    public final ListView<listMove> getLogList() {
+    public final ListView<ListMove> getLogList() {
         return logList;
     }
 
@@ -80,10 +80,10 @@ public class TakenListViewImpl implements TakenListView {
     }
     
     public final void addLog(final Piece p, final MoveInfoImpl m) {
-        logListComponents.add(0, new listMove(p, m));
+        logListComponents.add(0, new ListMove(p, m));
         if(m.getPromotion() != null) {
-            Piece newP = PieceUtility.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
-            logListComponents.add(0, new listMove(newP, m));
+            final Piece newP = PieceUtility.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
+            logListComponents.add(0, new ListMove(newP, m));
         }
         logList.refresh();
     }
@@ -117,20 +117,20 @@ public class TakenListViewImpl implements TakenListView {
         blackList.setOrientation(Orientation.HORIZONTAL);
         
         //SET UP THE LOG LIST
-        logList.setCellFactory(listview -> new ListCell<listMove>() {
+        logList.setCellFactory(listview -> new ListCell<ListMove>() {
             @Override
-            protected void updateItem(listMove move, boolean empty) {
+            protected void updateItem(final ListMove move, final boolean empty) {
                 super.updateItem(move, empty);
                 if (empty) {
                     setGraphic(null);
                     setText(null);
                 } else {
-                    ImageView img = ImageGenerator.generateImage(PieceImageGenerator.getTinyImage(move.getPiece()));
-                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * GameViewImpl.CHESSBOARD_PROPORTION / GameViewImpl.ROW_LENGTH;
+                    final ImageView img = ImageGenerator.generateImage(PieceImageGenerator.getTinyImage(move.getPiece()));
+                    final double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * GameViewImpl.CHESSBOARD_PROPORTION / GameViewImpl.ROW_LENGTH;
                     img.setFitHeight(dim);
                     img.setFitWidth(dim);
                     img.setPreserveRatio(true);
-                    String result = ":[" + Character.toString((char) (move.getStartPos().getX() + 65) ) + ";" + (move.getStartPos().getY() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getX() + 65) ) + ";" + (move.getFinalPos().getY() + 1) + "]";
+                    final String result = ":[" + Character.toString((char) (move.getStartPos().getX() + 65) ) + ";" + (move.getStartPos().getY() + 1) + "] ->" + "[" + Character.toString((char) (move.getFinalPos().getX() + 65) ) + ";" + (move.getFinalPos().getY() + 1) + "]";
                     setGraphic(img);
                     setText(result);
                 }
@@ -182,7 +182,7 @@ public class TakenListViewImpl implements TakenListView {
      * @param list is the list we want to set the background.
      */
     private static <T> void setListBackground(final ListView<T> list) {
-        Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
+        final Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
         list.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
     }
@@ -194,7 +194,7 @@ public class TakenListViewImpl implements TakenListView {
     private static void setListCell(final ListView<ChessPiece> list) {
         list.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
-            protected void updateItem(ChessPiece piece, boolean empty) {
+            protected void updateItem(final ChessPiece piece, final boolean empty) {
                 ImageView imageView = new ImageView();
                 super.updateItem(piece, empty);
                 if (empty) {
@@ -202,7 +202,7 @@ public class TakenListViewImpl implements TakenListView {
                     setText(null);
                 } else {
                     imageView = ImageGenerator.generateImage(piece.getImage() + TakenListViewImpl.FORMAT);
-                    double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * TakenListViewImpl.LIST_PIECE_PROP / GameViewImpl.ROW_LENGTH;
+                    final double dim = Math.min(Main.getStageHeight(), Main.getStageWidth()) * TakenListViewImpl.LIST_PIECE_PROP / GameViewImpl.ROW_LENGTH;
                     imageView.setFitHeight(dim);
                     imageView.setFitWidth(dim);
                     imageView.setPreserveRatio(true);
@@ -220,7 +220,7 @@ public class TakenListViewImpl implements TakenListView {
      */
     private int findInList(final Piece p) {
         int pos = 0;
-        for(ChessPiece look : blackPieces) {
+        for(final ChessPiece look : blackPieces) {
             if(look.getName().equals(p.getName())) {
                 return pos;
             }
@@ -233,7 +233,7 @@ public class TakenListViewImpl implements TakenListView {
 /**
  * This class is used inside the log list to represent each move in a easier way.
  */
-class listMove{
+class ListMove{
     private final Piece piece;
     private final Point startPos;
     private final Point finalPos;
@@ -243,7 +243,7 @@ class listMove{
      * @param p is the piece moved.
      * @param m is the move performed.
      */
-    public listMove(final Piece p, final MoveInfoImpl m) {
+    public ListMove(final Piece p, final MoveInfoImpl m) {
         piece = p;
         startPos = m.getFrom();
         finalPos = m.getTo();

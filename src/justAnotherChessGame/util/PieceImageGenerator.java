@@ -1,6 +1,6 @@
-package justAnotherChessGame.util;
+package justanotherchessgame.util;
 
-import justAnotherChessGame.model.Piece;
+import justanotherchessgame.model.Piece;
 
 /**
  * Class used to manage the path of the piece images.

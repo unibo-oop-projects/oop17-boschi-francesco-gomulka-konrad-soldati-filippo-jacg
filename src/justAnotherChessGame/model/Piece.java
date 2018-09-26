@@ -1,6 +1,6 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.util.Point;
 
 /**
  * Abstract class representing each chess Piece.

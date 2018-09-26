@@ -1,8 +1,8 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.view.ResizableGraphicComponent;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.view.ResizableGraphicComponent;
 
 /**
  * Class used to create the view of the chessboard.

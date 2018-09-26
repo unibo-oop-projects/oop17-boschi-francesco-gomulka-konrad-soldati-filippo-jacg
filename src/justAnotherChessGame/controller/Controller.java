@@ -1,10 +1,10 @@
-package justAnotherChessGame.controller;
+package justanotherchessgame.controller;
 
 import java.io.File;
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.util.GameResult;
-import justAnotherChessGame.view.game.BoxView;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.util.GameResult;
+import justanotherchessgame.view.game.BoxView;
 
 /**
  * Interface used to create the controller: the entity used to communicate between localPlayer and view.

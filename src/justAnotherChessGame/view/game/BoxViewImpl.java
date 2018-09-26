@@ -1,22 +1,22 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
-import justAnotherChessGame.model.Main;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.util.ImageGenerator;
-import justAnotherChessGame.util.PieceImageGenerator;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.model.Main;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.util.ImageGenerator;
+import justanotherchessgame.util.PieceImageGenerator;
+import justanotherchessgame.util.Point;
 /**
  * Class used to draw and manage every box of the chessboard.
  */
 public class BoxViewImpl extends Button implements BoxView {
     
     private Piece piece;
-    private int x;
-    private int y;
-    private ImageView img = null;
+    final private int x;
+    final private int y;
+    private ImageView img;
     private static double size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
 
     /**
@@ -85,7 +85,7 @@ public class BoxViewImpl extends Button implements BoxView {
             img.setFitWidth(size * 0.5 / 10);
             img.setFitHeight(size * 0.5 / 10);
         }
-        double siz = Math.min(Main.getStageWidth() * GameViewImpl.CHESSBOARD_PROPORTION , Main.getStageHeight()) / GameViewImpl.ROW_LENGTH;
+        final double siz = Math.min(Main.getStageWidth() * GameViewImpl.CHESSBOARD_PROPORTION , Main.getStageHeight()) / GameViewImpl.ROW_LENGTH;
         this.setPrefSize(siz, siz);
     }
 

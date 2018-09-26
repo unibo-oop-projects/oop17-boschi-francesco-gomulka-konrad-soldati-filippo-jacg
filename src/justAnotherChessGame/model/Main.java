@@ -1,15 +1,15 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 import java.io.IOException;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import justAnotherChessGame.controller.ControllerImpl;
-import justAnotherChessGame.controller.MainMenuController;
-import justAnotherChessGame.controller.MainMenuControllerImpl;
-import justAnotherChessGame.util.ImageGenerator;
-import justAnotherChessGame.view.ScreenController;
+import justanotherchessgame.controller.ControllerImpl;
+import justanotherchessgame.controller.MainMenuController;
+import justanotherchessgame.controller.MainMenuControllerImpl;
+import justanotherchessgame.util.ImageGenerator;
+import justanotherchessgame.view.ScreenController;
 
 /**
  * Class used to start the application.

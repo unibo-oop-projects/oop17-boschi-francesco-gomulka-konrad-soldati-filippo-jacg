@@ -1,4 +1,4 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 
 import java.util.Arrays;
@@ -25,9 +25,9 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.model.*;
-import justAnotherChessGame.util.ImageGenerator;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.model.*;
+import justanotherchessgame.util.ImageGenerator;
 
 /**
  * Class used to show the view when a piece needs to be promoted.
@@ -112,7 +112,7 @@ public class PiecePromotionView {
                 root.getScene().getWindow().hide();
             }
         });
-        Image img = ImageGenerator.generateImage("wood.jpg").getImage();
+        final Image img = ImageGenerator.generateImage("wood.jpg").getImage();
         listview.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.NO_REPEAT,
                 BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
         listview.setPrefSize(370, 150);
@@ -131,7 +131,7 @@ public class PiecePromotionView {
      * @return the graphic component used as title.
      */
     private static StackPane generateTitle(final String name) {
-        StackPane result = new StackPane();
+        final StackPane result = new StackPane();
         final Rectangle bg = new Rectangle(370, 60);
         bg.setStroke(Color.SADDLEBROWN);
         bg.setStrokeWidth(2);

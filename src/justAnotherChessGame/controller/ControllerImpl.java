@@ -1,23 +1,23 @@
-package justAnotherChessGame.controller;
+package justanotherchessgame.controller;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.model.MovesChecker;
-import justAnotherChessGame.util.FileManagement;
-import justAnotherChessGame.util.GameResult;
-import justAnotherChessGame.util.Point;
-import justAnotherChessGame.view.game.BoxView;
-import justAnotherChessGame.view.game.CheckMateView;
-import justAnotherChessGame.view.game.CheckMateViewImpl;
-import justAnotherChessGame.view.game.ChessboardViewImpl;
-import justAnotherChessGame.view.game.GameView;
-import justAnotherChessGame.view.game.GameViewImpl;
-import justAnotherChessGame.view.game.PiecePromotionView;
-import justAnotherChessGame.model.Player;
-import justAnotherChessGame.model.LocalPlayer;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.model.MovesChecker;
+import justanotherchessgame.util.FileManagement;
+import justanotherchessgame.util.GameResult;
+import justanotherchessgame.util.Point;
+import justanotherchessgame.view.game.BoxView;
+import justanotherchessgame.view.game.CheckMateView;
+import justanotherchessgame.view.game.CheckMateViewImpl;
+import justanotherchessgame.view.game.ChessboardViewImpl;
+import justanotherchessgame.view.game.GameView;
+import justanotherchessgame.view.game.GameViewImpl;
+import justanotherchessgame.view.game.PiecePromotionView;
+import justanotherchessgame.model.Player;
+import justanotherchessgame.model.LocalPlayer;
 
 /**
  * This class is interposed between local player and game view, and it's able to manage all the interactions between user and the game.

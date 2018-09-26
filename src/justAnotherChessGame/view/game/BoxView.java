@@ -1,7 +1,7 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.view.ResizableGraphicComponent;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.view.ResizableGraphicComponent;
 
 /**
  * Interface used to draw and manage every box of the chessboard.

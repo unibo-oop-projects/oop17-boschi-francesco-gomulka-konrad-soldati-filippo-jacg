@@ -1,6 +1,6 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.util.Point;
 import java.util.ArrayList;
 import java.util.List;
 

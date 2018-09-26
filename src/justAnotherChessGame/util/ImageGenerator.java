@@ -1,4 +1,4 @@
-package justAnotherChessGame.util;
+package justanotherchessgame.util;
 
 import java.io.IOException;
 import java.io.InputStream;

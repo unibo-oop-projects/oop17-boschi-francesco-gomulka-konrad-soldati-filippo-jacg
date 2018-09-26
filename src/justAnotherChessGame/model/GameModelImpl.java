@@ -1,12 +1,12 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
-import justAnotherChessGame.util.GameResult;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.util.GameResult;
+import justanotherchessgame.util.Point;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import justAnotherChessGame.model.ChessboardModelImpl;
+import justanotherchessgame.model.ChessboardModelImpl;
 
 /*
  * TODO: this should extend some interface,

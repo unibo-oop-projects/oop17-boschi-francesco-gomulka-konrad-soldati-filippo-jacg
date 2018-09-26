@@ -1,14 +1,14 @@
-package justAnotherChessGame.controller;
+package justanotherchessgame.controller;
 
 import java.io.File;
 import javafx.scene.layout.Pane;
-import justAnotherChessGame.model.MinMaxAIPlayer;
-import justAnotherChessGame.util.FileManagement;
-import justAnotherChessGame.view.main.MainMenuView;
-import justAnotherChessGame.view.main.MainMenuViewImpl;
-import justAnotherChessGame.model.LocalPlayer;
-import justAnotherChessGame.model.GameModel;
-import justAnotherChessGame.model.GameModelImpl;
+import justanotherchessgame.model.MinMaxAIPlayer;
+import justanotherchessgame.util.FileManagement;
+import justanotherchessgame.view.main.MainMenuView;
+import justanotherchessgame.view.main.MainMenuViewImpl;
+import justanotherchessgame.model.LocalPlayer;
+import justanotherchessgame.model.GameModel;
+import justanotherchessgame.model.GameModelImpl;
 
 /**
  * This class is interposed between user and main menu view, and it's able to manage all the interactions between user and view.

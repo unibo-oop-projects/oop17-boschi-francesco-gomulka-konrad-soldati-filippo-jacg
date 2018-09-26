@@ -1,4 +1,4 @@
-package justAnotherChessGame.view.game;
+package justanotherchessgame.view.game;
 
 import java.io.File;
 import java.util.Optional;
@@ -24,14 +24,14 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import javafx.util.Duration;
-import justAnotherChessGame.controller.Controller;
-import justAnotherChessGame.model.Main;
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.util.ImageGenerator;
-import justAnotherChessGame.view.MenuContainer;
-import justAnotherChessGame.view.MenuLine;
-import justAnotherChessGame.view.ScreenController;
+import justanotherchessgame.controller.Controller;
+import justanotherchessgame.model.Main;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.Piece;
+import justanotherchessgame.util.ImageGenerator;
+import justanotherchessgame.view.MenuContainer;
+import justanotherchessgame.view.MenuLine;
+import justanotherchessgame.view.ScreenController;
 
 /**
  * Class used to create the entire game view.
@@ -52,16 +52,15 @@ public class GameViewImpl implements GameView {
     private MenuLine back;
     private TakenListView lists;
     private EventHandler<WindowEvent> saveGameEvent;
-    private SplitPane leftPane = null;
-    private SplitPane right = null;
-    private BorderPane chess = null;
-    private ChessboardViewImpl chessboard = null;
-    private StackPane center = null;   
+    private SplitPane leftPane;
+    private SplitPane right;
+    final private ChessboardViewImpl chessboard;
+    private StackPane center;   
     private MediaPlayer player;
     private TimerView t1;
     private TimerView t2;
     //Controller
-    private Controller controller;
+    final private Controller controller;
 
     /**
      * Class constructor.
@@ -93,7 +92,7 @@ public class GameViewImpl implements GameView {
             }
         });      
         //creating the main container        
-        chess = new BorderPane();
+        final BorderPane chess = new BorderPane();
         chess.setStyle("-fx-background-color: blue;");
         chess.setPrefSize(stageWidth, stageHeight);       
         //CENTER OF THE VIEW      
@@ -131,14 +130,14 @@ public class GameViewImpl implements GameView {
         saveGameEvent = new EventHandler<WindowEvent>() {
             public void handle(final WindowEvent event) {           
                 event.consume();
-                Alert alert = new Alert(AlertType.CONFIRMATION);
+                final Alert alert = new Alert(AlertType.CONFIRMATION);
                 alert.setTitle("Program closing");
                 alert.setHeaderText("You are closing the program.");
                 alert.setContentText("Do you want to save the game state?");
-                ButtonType buttonSave = new ButtonType("Save");
-                ButtonType buttonNo = new ButtonType("Don't save");         
+                final ButtonType buttonSave = new ButtonType("Save");
+                final ButtonType buttonNo = new ButtonType("Don't save");         
                 alert.getButtonTypes().setAll(buttonSave, buttonNo);
-                Optional<ButtonType> result = alert.showAndWait();
+                final Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == buttonSave){
                     if(saveView() == 1) {
                         player.stop();
@@ -217,9 +216,9 @@ public class GameViewImpl implements GameView {
      */
     private int saveView() {
         player.pause();
-        FileChooser fileChooser = new FileChooser();                
+        final FileChooser fileChooser = new FileChooser();                
         //Set extension filter
-        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
+        final FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
         fileChooser.getExtensionFilters().add(extFilter);                                              
         //Show save file dialog
         File file = fileChooser.showSaveDialog(Main.getStage());                                                
@@ -300,11 +299,11 @@ public class GameViewImpl implements GameView {
 
     public final void changeTimerState() {
         //t1 is runnig, stop it and start t2
-        if(t1.getState()) {
+        if(t1.isActive()) {
             t1.stopTimer();
             t2.startTimer();
             //t2 is running: stop it and run t1
-        } else if (t2.getState()) {
+        } else if (t2.isActive()) {
             t2.stopTimer();
             t1.startTimer();
         } else {

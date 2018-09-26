@@ -1,4 +1,4 @@
-package justAnotherChessGame.controller;
+package justanotherchessgame.controller;
 
 import java.io.File;
 

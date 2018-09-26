@@ -1,10 +1,10 @@
-package justAnotherChessGame.model;
+package justanotherchessgame.model;
 
 
 import java.util.ArrayList;
 import java.util.List;
 
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.util.Point;
 
 /**
  * Class representing the Chessboard

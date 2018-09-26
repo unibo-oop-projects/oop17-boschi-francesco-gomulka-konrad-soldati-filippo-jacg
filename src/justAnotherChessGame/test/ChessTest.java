@@ -1,4 +1,4 @@
-package justAnotherChessGame.test;
+package justanotherchessgame.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -10,11 +10,11 @@ import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 
-import justAnotherChessGame.model.ChessboardModel;
-import justAnotherChessGame.model.ChessboardModelImpl;
-import justAnotherChessGame.model.MoveInfoImpl;
-import justAnotherChessGame.model.MovesChecker;
-import justAnotherChessGame.util.Point;
+import justanotherchessgame.model.ChessboardModel;
+import justanotherchessgame.model.ChessboardModelImpl;
+import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.MovesChecker;
+import justanotherchessgame.util.Point;
 
 /**
  * Class used to test the application.
