@@ -80,14 +80,14 @@ public class PiecePromotionView {
                 }
             }
         });
-        listview.setOnMouseEntered(event->{           
+        listview.setOnMouseEntered(event-> {           
             listview.getScene().setCursor(Cursor.HAND);
         });
-        listview.setOnMouseExited(event->{
+        listview.setOnMouseExited(event-> {
             listview.getScene().setCursor(Cursor.DEFAULT);           
         });
         returnValue = null;
-        listview.setOnMouseClicked(event->{
+        listview.setOnMouseClicked(event-> {
             if(listview.getSelectionModel().getSelectedItem() != null) {
                 switch(listview.getSelectionModel().getSelectedIndex()) {
                 case 0:{

@@ -59,6 +59,7 @@ public interface ChessboardModel {
      * Function that returns undo a given move on the chessboard.
      * @param move is the move which will be performed.
      * @param eaten is the piece which has been eaten (or null).
+     * @param previousMove is the move to undo
      */
     void undoMove(MoveInfoImpl move, Piece eaten, MoveInfoImpl previousMove);
 }

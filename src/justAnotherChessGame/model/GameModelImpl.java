@@ -37,9 +37,9 @@ public class GameModelImpl implements GameModel {
     private boolean running;
     
     /**
-     * Constructor of the Game Model
-     * @param white: The instance of the White player
-     * @param black: The instance of the Black player
+     * Constructor of the Game Model.
+     * @param white is the instance of the White player.
+     * @param black is the instance of the Black player.
      */
     public GameModelImpl (Player white, Player black) {
         history = new MovesHistoryImpl();

@@ -120,18 +120,18 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         blitzMode = new MainMenuLine("BLITZ", false);
         challengeMode = new MainMenuLine("CHALL", false);     
         duoLocal = new MainMenuLine("DUO LOCAL", false);
-        duoLocal.setOnMousePressed(e->{
+        duoLocal.setOnMousePressed(e-> {
             player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);              
             controller.createNewGame();
         });
         online = new MainMenuLine("ONLINE", false);
-        online.setOnMousePressed(e->{
+        online.setOnMousePressed(e-> {
             //TODO:CREATE ONLINE GAME
         });
         singlePlayer = new MainMenuLine("SOLO", false);
-        singlePlayer.setOnMousePressed(e->{
+        singlePlayer.setOnMousePressed(e-> {
             player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);              

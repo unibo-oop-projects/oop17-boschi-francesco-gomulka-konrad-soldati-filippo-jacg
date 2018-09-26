@@ -3,7 +3,7 @@ package justAnotherChessGame.model;
 import justAnotherChessGame.util.Point;
 
 /**
- * Abstract class representing each chess Piece
+ * Abstract class representing each chess Piece.
  */
 public abstract class Piece {
     protected int movedCount;
@@ -11,10 +11,10 @@ public abstract class Piece {
     protected Point point;
 
     /**
-     * Constructor of Piece
-     * @param color: Color of the Piece
-     * @param x: The x coordinate of the Piece
-     * @param y: The y coordinate of the Piece
+     * Constructor of Piece.
+     * @param color is the color of the Piece.
+     * @param x is the x coordinate of the Piece.
+     * @param y is the y coordinate of the Piece.
      */
     public Piece(final boolean color, final int x, final int y) {
         this.color = color;
@@ -23,52 +23,52 @@ public abstract class Piece {
     }
 
     /**
-     * Getter of the x coordinate
-     * @return: The x coordinate
+     * Getter of the x coordinate.
+     * @return is the x coordinate.
      */
     public int getX(){ 
         return point.getX();
     }
     /**
-     * Getter of the y coordinate
-     * @return: The y coordinate
+     * Getter of the y coordinate.
+     * @return the y coordinate.
      */
     public int getY(){ 
         return point.getY();
     }
 
     /**
-     * Setter of the Piece point
-     * @param p: The Point where the piece is located
+     * Setter of the Piece point.
+     * @param p is the Point where the piece is located.
      */
     public void setPoint(Point p) {
         point = new Point(p);
     }
 
     /**
-     * Getter of the Piece point
-     * @return: The Point where the piece is located
+     * Getter of the Piece point.
+     * @return is the Point where the piece is located.
      */
     public Point getPoint() {
         return new Point(point.getX(), point.getY());
     }
 
     /**
-     * Flag indicating if the Piece has Moved
-     * @return: A boolean indicating if the piece has moved
+     * Flag indicating if the Piece has Moved.
+     * @return a boolean indicating if the piece has moved.
      */
     public boolean hasMoved() {
         return movedCount > 0;
     }
 
     /**
-     * Method which increases the move counter of the piece by 1
+     * Method which increases the move counter of the piece by 1.
      */
     public void increaseMoved() {
         movedCount++;
     }
     /**
-     * Method which decreases the move counter of the piece by 1
+     * Method which decreases the move counter of the piece by 1.
      */
     public void decreaseMoved() {
         movedCount--;
@@ -76,8 +76,8 @@ public abstract class Piece {
 
     //TODO: Color's always been a boolean, so maybe refer to this with a different method name
     /**
-     * Method which returns the color of the piece as a string
-     * @return: The color of the piece as a string
+     * Method which returns the color of the piece as a string.
+     * @return the color of the piece as a string.
      */
     public String getColor() {
         if (color) {
@@ -89,29 +89,33 @@ public abstract class Piece {
     }
 
     /**
-     * Method which returns the color of the piece as a boolean
-     * @return: Piece color as a boolean
+     * Method which returns the color of the piece as a boolean.
+     * @return the Piece color as a boolean.
      */
     public boolean isWhite() {
         return color;
     }
 
     /**
-     * Method which returns a string representing the piece
-     * @return: A string representing the piece
+     * Method which returns a string representing the piece.
+     * @return a string representing the piece.
      */
     public String toString(){
         return (getName() + " " + getColor());
     }
 
+    /**
+     * Method which checks if the point is on board.
+     * @return a boolean True if the point is on the chessboard, False otherwise.
+     */
     protected boolean onBoard(){
         return point.onBoard();
     }
 
     /**
-     * Method that checks if a Pieces MoveList includes a certain point
-     * @param to: The destination point to check
-     * @return: A boolean indicating if the Piece can move to the given point
+     * Method that checks if a Pieces MoveList includes a certain point.
+     * @param to is the destination point to check.
+     * @return a boolean indicating if the Piece can move to the given point.
      */
     public boolean canEatTo(Point to) {
         // Copies current point
@@ -139,8 +143,8 @@ public abstract class Piece {
     }
 
     /**
-     * Method which hashCodes a piece
-     * @return: The hash of the piece as an int
+     * Method which hashCodes a piece.
+     * @return the hash of the piece as an int.
      */
     @Override
     public int hashCode() {
@@ -186,9 +190,9 @@ public abstract class Piece {
     }
 
     /**
-     * Override Method which confronts a given piece to another
-     * @param obj: The object to confront
-     * @return: A boolean which indicates if the Piece contains the same information as the given object
+     * Override Method which confronts a given piece to another.
+     * @param obj is the object to confront.
+     * @return a boolean which indicates if the Piece contains the same information as the given object.
      */
     @Override
     public boolean equals(Object obj) {
@@ -199,11 +203,19 @@ public abstract class Piece {
         }
     }
 
+    /**
+     * Method which returns the list possible moves of the piece.
+     * @return the list possible moves of the piece.
+     */
     protected abstract Moves[] getMoves();
+    /**
+     * Method which returns a boolean indicating if the piece can move by only one square.
+     * @return a boolean indicating if the piece can move by only one square.
+     */
     protected abstract boolean usesSingleMove();
     /**
      * Method which returns the name of the piece as a string
-     * @return: A string indicating the name of the piece
+     * @return a string indicating the name of the piece
      */
     public abstract String getName();
 

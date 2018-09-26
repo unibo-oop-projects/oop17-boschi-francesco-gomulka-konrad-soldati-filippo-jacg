@@ -145,11 +145,11 @@ public class TakenListViewImpl implements TakenListView {
             }
         });
         //making the elements of the listview easier to click with the cursor switch
-        logList.setOnMouseEntered(e->{
+        logList.setOnMouseEntered(e-> {
             logList.getScene().setCursor(Cursor.HAND);         
         });
 
-        logList.setOnMouseReleased(e->{
+        logList.setOnMouseReleased(e-> {
             logList.getScene().setCursor(Cursor.DEFAULT);         
         });
         logList.setOnMouseExited(event -> {         

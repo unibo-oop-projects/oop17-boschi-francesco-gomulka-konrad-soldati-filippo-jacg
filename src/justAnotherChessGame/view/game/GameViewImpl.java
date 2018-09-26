@@ -168,7 +168,7 @@ public class GameViewImpl implements GameView {
 
         //Save button event
         save = new GameMenuLine("Save");
-        save.setOnMouseClicked(e->{
+        save.setOnMouseClicked(e-> {
             //save the game only if it's not already saved
             if(!controller.getSaved()) {
                 saveView();
@@ -178,7 +178,7 @@ public class GameViewImpl implements GameView {
 
         //Back button event
         back = new GameMenuLine("Back");
-        back.setOnMouseClicked(e->{
+        back.setOnMouseClicked(e-> {
             player.stop();           
             Main.getStage().removeEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
             ScreenController.getIstance().activate("MainMenu");
@@ -186,7 +186,7 @@ public class GameViewImpl implements GameView {
 
         //Sound button event
         sound = new GameMenuLine("Sound");
-        sound.setOnMouseClicked(e->{
+        sound.setOnMouseClicked(e-> {
             if(player.getStatus() == Status.PLAYING) {
                 player.pause();
             } else {

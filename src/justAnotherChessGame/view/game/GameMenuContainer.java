@@ -29,7 +29,7 @@ public class GameMenuContainer extends MenuContainer {
 
     @Override
     public void resize() {
-        this.list.forEach(e->{
+        this.list.forEach(e-> {
             e.setEndX(Main.getStageWidth() * 0.25);
             this.setTranslateY(2);
         });

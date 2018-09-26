@@ -41,7 +41,7 @@ public class ChessboardModelImpl implements ChessboardModel {
     //TODO: are other constructors appropriate?
     /**
      * Standard Constructor of the Chessboard.
-     * @param standardBoard: A boolean which indicates if the board has to be empty.
+     * @param standardBoard is a boolean which indicates if the board has to be empty.
      */
     public ChessboardModelImpl(boolean standardBoard){
         board = new Piece[BOARD_SIZE][BOARD_SIZE];
@@ -76,7 +76,7 @@ public class ChessboardModelImpl implements ChessboardModel {
 
     /**
      * Class constructor which reconstructs a chessboard from a given list of moves.
-     * @param lm: The list of moves which will be performed.
+     * @param lm is the list of moves which will be performed.
      */
     public ChessboardModelImpl(List<MoveInfoImpl> lm) {
         this(true);
@@ -97,8 +97,8 @@ public class ChessboardModelImpl implements ChessboardModel {
 
     /**
      * Function used to add a piece to the chessboard.
-     * @param p: The piece added.
-     * @return: Return true on success, false otherwise.
+     * @param p is the added piece.
+     * @return true on success, false otherwise.
      */
     protected boolean addPiece(Piece p) {
         int x = p.getPoint().getX();

@@ -7,13 +7,13 @@ import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 
 /**
- * Class representing a Real Player
+ * Class representing a Real Player.
  */
 public class LocalPlayer extends Player {
 
     /**
-     * Constructor of the local player
-     * @param color: A boolean representing player pieces color
+     * Constructor of the local player.
+     * @param color is a boolean representing player pieces color.
      */
     public LocalPlayer(boolean color) {
         super(color);
@@ -25,8 +25,8 @@ public class LocalPlayer extends Player {
     private Controller controller;
     
     /**
-     * Setter of the Controller relative to current player
-     * @param c: The controller which will be applied to the current player
+     * Setter of the Controller relative to current player.
+     * @param c is the controller which will be applied to the current player
      */
     public void setController(Controller c) {
         System.out.println("set controller player");
@@ -34,8 +34,8 @@ public class LocalPlayer extends Player {
     }
 
     /**
-     * Method which notifies a given move to the controller
-     * @param m: The move which has to be notified to the controller
+     * Method which notifies a given move to the controller.
+     * @param m is the move which has to be notified to the controller.
      */
     @Override
     public void notifyMove(MoveInfoImpl m) {
@@ -48,8 +48,8 @@ public class LocalPlayer extends Player {
     }
 
     /**
-     * Method which request a certain move to the game
-     * @param m: The move which has to be notified to the game
+     * Method which request a certain move to the game.
+     * @param m is the move which has to be notified to the game.
      */
     @Override
     public void requestMove(MoveInfoImpl m) {
@@ -59,32 +59,23 @@ public class LocalPlayer extends Player {
 
     /**
      * Method which returns a list of possible moves given a certain point
-     * @param p: The point from which the moves have to start
+     * @param p is the point from which the moves have to start
      */
     @Override
     public List<MoveInfoImpl> possibleMoves(Point p) {
         return game.getValidMoves(p);
     }
 
-    /**
-     * TODO
-     * Same as GameModel saveGame
-     */
     @Override
     public List<MoveInfoImpl> getMoveHistory() {
         return game.getMoveHistory();
     }
 
-    /**
-     * Same as GameModel getList(int index)
-     */
+
     public List<MoveInfoImpl> getList(int index){
         return this.game.getHistoryTill(index);
     }
 
-    /**
-     * Same as GameModel getMovesCount
-     */
     public int getMoveCount(){
         return this.game.getMovesCount();
     }

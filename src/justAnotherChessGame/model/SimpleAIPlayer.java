@@ -7,22 +7,22 @@ import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 
 /**
- * Class representing an AI players which uses the simplest AI possible (random legal moves)
+ * Class representing an AI players which uses the simplest AI possible (random legal moves).
  */
 public class SimpleAIPlayer extends Player {
     private ChessboardModel cb;
 
     /**
-     * Constructor of the AI player
-     * @param color: The players color
+     * Constructor of the AI player.
+     * @param color is the players color.
      */
     public SimpleAIPlayer(boolean color) {
         super(color);
     }
 
     /**
-     * Method which notifies a given move to the controller
-     * @param m: The move which has to be notified to the controller
+     * Method which notifies a given move to the controller.
+     * @param m is the move which has to be notified to the controller.
      */
     public void notifyMove(MoveInfoImpl m) {
         cb = game.getCurrentBoard();
@@ -32,8 +32,8 @@ public class SimpleAIPlayer extends Player {
     }
 
     /**
-     * Setter of the players game
-     * @param gameModel: The current game
+     * Setter of the players game.
+     * @param gameModel is the current game.
      */
     @Override
     public void setGame(GameModel gm){

@@ -6,7 +6,7 @@ import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 
 /**
- * Abstract Class representing a player
+ * Abstract Class representing a player.
  */
 public abstract class Player {
     protected boolean color;
@@ -16,43 +16,43 @@ public abstract class Player {
     }
 
     /**
-     * Setter of the players game
-     * @param gameModel: The current game
+     * Setter of the players game.
+     * @param gameModel is the current game.
      */
     public void setGame(GameModel gameModel) {
         game = gameModel;
     }
     /**
-     * Getter of the players color
-     * @return: A boolean representing the players color
+     * Getter of the players color.
+     * @return a boolean representing the players color.
      */
     public boolean getColor() {
         return this.color;
     }
     /**
-     * Method which notifies a given move to the controller
-     * @param m: The move which has to be notified to the controller
+     * Method which notifies a given move to the controller.
+     * @param m is the move which has to be notified to the controller.
      */
     public abstract void notifyMove(MoveInfoImpl m);
     /**
-     * Method which request a certain move to the game
-     * @param m: The move which has to be notified to the game
+     * Method which request a certain move to the game.
+     * @param m is the move which has to be notified to the game.
      */
     public abstract void requestMove(MoveInfoImpl m);
     /**
-     * Method which returns a list of possible moves given a certain point
-     * @param p: The point from which the moves have to start
+     * Method which returns a list of possible moves given a certain point.
+     * @param p is the point from which the moves have to start.
      */
     public abstract List<MoveInfoImpl> possibleMoves(Point p);
     /**
-     * Method which returns a list of all performed moves during the current game
-     * @return: A list of all performed moves during the current game
+     * Method which returns a list of all performed moves during the current game.
+     * @return a list of all performed moves during the current game.
      */
     public abstract List<MoveInfoImpl> getMoveHistory();
 
     /**
-     * Method to notify a player about the ending result of the game
-     * @param result: the result of the game.
+     * Method to notify a player about the ending result of the game.
+     * @param result is the result of the game..
      */
     public abstract void notifyResult(GameResult result);
 }

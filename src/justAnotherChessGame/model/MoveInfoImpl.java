@@ -48,18 +48,18 @@ public class MoveInfoImpl implements MoveInfo {
         return (getCharLabel(from.getX()+1) + (from.getY()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 
     }
 
-    //CANNOT STAY IN INTERFACE BECAUSE OFF FINAL MODIFYER. IS IS NECESSARY?
+    //CANNOT STAY IN INTERFACE BECAUSE OFF FINAL MODIFIER. IS IS NECESSARY?
     /**
-     * Getter of the from point
-     * @return: The staring point of the move
+     * Getter of the from point.
+     * @return staring point of the move.
      */
     public final Point getFrom() {
         return from;
     }
 
     /**
-     * Getter of the to point
-     * @return: The finish point of the move
+     * Getter of the to point.
+     * @return end point of the move.
      */
     public final Point getTo(){
         return to;
@@ -67,8 +67,8 @@ public class MoveInfoImpl implements MoveInfo {
 
     /**
      * Function used to get the string corresponding to a number.
-     * @param i: The number to convert
-     * @return: The converted string.
+     * @param i is the number to convert.
+     * @return converted string.
      */
     private String getCharLabel(final int i) {
         return i > 0 && i < 27 ? String.valueOf((char)(i + 64)) : null;

@@ -12,7 +12,7 @@ import justAnotherChessGame.util.ImageGenerator;
 import justAnotherChessGame.view.ScreenController;
 
 /**
- * Class used to start the application
+ * Class used to start the application.
  */
 public class Main extends Application {
     private static Stage mainStage;    
@@ -56,7 +56,7 @@ public class Main extends Application {
     
     /**
      * Function used to set the stage. Can't be done directly because would be a static assignment via non static method.
-     * @param stage
+     * @param stage.
      */
     private static void setStage(Stage stage) {
         mainStage = stage;
@@ -64,7 +64,7 @@ public class Main extends Application {
 
     /**
      * Function used to get the width of the window.
-     * @return: The window width.
+     * @return window width.
      */
     public static double getStageWidth() {
         return mainStage.getWidth();
@@ -72,7 +72,7 @@ public class Main extends Application {
 
     /**
      * Function used to get the height of the window.
-     * @return: The window height.
+     * @return window height.
      */
     public static double getStageHeight() {
         return mainStage.getHeight();
@@ -80,7 +80,7 @@ public class Main extends Application {
 
     /**
      * Function used to get the stage.
-     * @return: Return the stage.
+     * @return the stage.
      */
     public static Stage getStage() {
         return mainStage;
