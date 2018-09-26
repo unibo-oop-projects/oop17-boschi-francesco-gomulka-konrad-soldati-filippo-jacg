@@ -22,7 +22,7 @@ public class FileManagement {
      * @param file is the output file.
      * @param moves is the list of moves which represent the game.
      */
-    public static void saveOnFile(File file, List<MoveInfoImpl> moves){
+    public static void saveOnFile(final File file, final List<MoveInfoImpl> moves){
         //TODO: uncomment and fix
         final Element root = new Element("Moves");
         final Document doc = new Document();
@@ -62,7 +62,7 @@ public class FileManagement {
      * @param xmlFile is the input file.
      * @return the list of moves which represent the game state.
      */
-    public static List<MoveInfoImpl> loadFromFile(File xmlFile) {
+    public static List<MoveInfoImpl> loadFromFile(final File xmlFile) {
         final SAXBuilder builder = new SAXBuilder();
         List<MoveInfoImpl> result = new ArrayList<MoveInfoImpl>();
         try {

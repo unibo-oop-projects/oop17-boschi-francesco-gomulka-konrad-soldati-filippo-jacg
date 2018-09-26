@@ -14,12 +14,12 @@ public class GameMenuLine extends MenuLine {
      * Class constructor.
      * @param name is the displayed name of the element.
      */
-    public GameMenuLine(String name) {
+    public GameMenuLine(final String name) {
         super(name);
     }
 
     @Override
-    public void resize() {
+    public final void resize() {
         this.bg.setWidth(Main.getStageWidth() * 0.25);
         this.bg.setHeight(Main.getStageHeight() * 0.04);
         this.text.setFont(Font.font("November", FontWeight.SEMI_BOLD, Main.getStageHeight() * 0.025));

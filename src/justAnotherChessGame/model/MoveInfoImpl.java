@@ -31,7 +31,7 @@ public class MoveInfoImpl implements MoveInfo {
         promotedPiece = promotion;
         }
 
-    public void setPromotion(final Class<? extends Piece> type) {
+    public final void setPromotion(final Class<? extends Piece> type) {
         // TODO: throw if setting a non null move?
         if(promotedPiece != null) {
             return;
@@ -39,12 +39,12 @@ public class MoveInfoImpl implements MoveInfo {
         promotedPiece = type;
     }
     
-    public Class<? extends Piece> getPromotion() {
+    public final Class<? extends Piece> getPromotion() {
         return promotedPiece;
     }
 
     @Override
-    public String toString() {
+    public final String toString() {
         return (getCharLabel(from.getX()+1) + (from.getY()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 
     }
 

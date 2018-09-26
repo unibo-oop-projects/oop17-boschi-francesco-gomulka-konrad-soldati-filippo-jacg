@@ -27,7 +27,7 @@ public class TimerViewImpl extends Label implements TimerView {
      * @param way boolean used to set if the timer will be ascending or descending.
      * @param limit the max or min, depending on the way, value the timer can have.
      */
-    public TimerViewImpl(boolean way, int limit) {
+    public TimerViewImpl(final boolean way, final int limit) {
         this.limit = limit;
         this.way = way;
         this.setTextFill(Color.RED);
@@ -48,7 +48,7 @@ public class TimerViewImpl extends Label implements TimerView {
         this.setText(Integer.toString(timeSeconds.get() / 3600) + ": " + Integer.toString(timeSeconds.get() / 60) + " : " + Integer.toString(timeSeconds.get() % 60) );
     }
 
-    public void initializeTimer() {
+    public final void initializeTimer() {
         //loading the font used for the timer
         Font.loadFont(getClass().getResourceAsStream("digital-7.ttf"), 10);
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), evt -> updateTime())); 
@@ -57,15 +57,15 @@ public class TimerViewImpl extends Label implements TimerView {
         timeSeconds.set(limit);
     }
 
-    public void startTimer() {
+    public final void startTimer() {
         timeline.play();
     }
 
-    public void stopTimer() {
+    public final void stopTimer() {
         timeline.stop();
     }
 
-    public boolean getState() {
+    public final boolean getState() {
         return this.timeline.getStatus() == Status.RUNNING;
     }
 

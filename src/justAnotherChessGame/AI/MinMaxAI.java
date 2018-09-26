@@ -42,7 +42,7 @@ public class MinMaxAI {
     }
 
     //Basic negamax with fixed depth implementation
-    private static MinMaxSol bestMoveNMab(ChessboardModel cb, boolean color, int depth, double alpha, double beta) {
+    private static MinMaxSol bestMoveNMab(final ChessboardModel cb, final boolean color, final int depth, double alpha, final double beta) {
         cont++;
         // System.out.printf("abd: %f / %f %d\n", alpha, beta, depth);
         // If depth 0, we simply return current board's score
@@ -112,7 +112,7 @@ public class MinMaxAI {
         return choices.get(new Random().nextInt(choices.size()));
     }
     // Basic evaluation, only piece values
-    private static double evaluate(ChessboardModel cb, boolean color) {
+    private static double evaluate(final ChessboardModel cb, final boolean color) {
         //TODO: valuate stalemate and checkmate separately
         double score = 0;
         for(Piece p : cb.getPieceOnBoard()){
@@ -192,7 +192,7 @@ public class MinMaxAI {
     };
 
     //TODO: make fancier?
-    private static double valueOf(Piece p) {
+    private static double valueOf(final Piece p) {
         int x = p.getX();
         int y = p.getY();
         // Flip y for black piece evaluation

@@ -17,7 +17,7 @@ import justAnotherChessGame.view.ScreenController;
 public class Main extends Application {
     private static Stage mainStage;    
     @Override
-    public void start(final Stage primaryStage) throws IOException {
+    public final void start(final Stage primaryStage) throws IOException {
 
         //keep track of the stage because will be used by other classes to get the size
         setStage(primaryStage);
@@ -58,7 +58,7 @@ public class Main extends Application {
      * Function used to set the stage. Can't be done directly because would be a static assignment via non static method.
      * @param stage.
      */
-    private static void setStage(Stage stage) {
+    private static void setStage(final Stage stage) {
         mainStage = stage;
     }
 

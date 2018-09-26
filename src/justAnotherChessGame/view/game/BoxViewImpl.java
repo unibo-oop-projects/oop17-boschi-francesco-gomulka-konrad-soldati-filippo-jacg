@@ -40,31 +40,31 @@ public class BoxViewImpl extends Button implements BoxView {
         }   
     }
 
-    public boolean hasPiece() {
+    public final boolean hasPiece() {
         return this.piece!=null;
     }
 
-    public Piece getPiece(){
+    public final Piece getPiece(){
         return this.piece;
     }
 
-    public void reachableBox() {
+    public final void reachableBox() {
         this.getStyleClass().add("reachableSpace");
     }
 
-    public void notReachableBox() {
+    public final void notReachableBox() {
         this.getStyleClass().remove("reachableSpace");
     }
 
-    public void selectBox() {
+    public final void selectBox() {
         this.getStyleClass().add("selectedSpace");
     }
 
-    public void deselectBox() {
+    public final void deselectBox() {
         this.getStyleClass().remove("selectedSpace");
     }
 
-    public void drawPiece(final Piece piece) {
+    public final void drawPiece(final Piece piece) {
         this.piece = piece;
         if (this.piece != null) {
             img = ImageGenerator.generateImage(PieceImageGenerator.getImage(piece));
@@ -79,7 +79,7 @@ public class BoxViewImpl extends Button implements BoxView {
         resize();
     }
 
-    public void resize() {
+    public final void resize() {
         size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
         if(img != null) {
             img.setFitWidth(size * 0.5 / 10);
@@ -89,11 +89,11 @@ public class BoxViewImpl extends Button implements BoxView {
         this.setPrefSize(siz, siz);
     }
 
-    public int getX() {
+    public final int getX() {
         return x;
     }
 
-    public int getY() {
+    public final int getY() {
         return y;
     }
 }

@@ -41,7 +41,7 @@ public abstract class Piece {
      * Setter of the Piece point.
      * @param p is the Point where the piece is located.
      */
-    public void setPoint(Point p) {
+    public void setPoint(final Point p) {
         point = new Point(p);
     }
 
@@ -117,7 +117,7 @@ public abstract class Piece {
      * @param to is the destination point to check.
      * @return a boolean indicating if the Piece can move to the given point.
      */
-    public boolean canEatTo(Point to) {
+    public boolean canEatTo(final Point to) {
         // Copies current point
         for(final Moves m : this.getMoves()){
             Point current = new Point(point);
@@ -150,36 +150,32 @@ public abstract class Piece {
     public int hashCode() {
         int result = 0;
         switch(this.getName()) {
-        case "King":{
-            //System.out.println("case1");
+        case "King":
+        //System.out.println("case1");
             result += 1;
             break;
-        }
-        case "Queen":{
-            //System.out.println("case2");
+        case "Queen":
+        //System.out.println("case2");
             result += 2;
             break;
-        }
-        case "Bishop":{
-            //System.out.println("case3");
+        case "Bishop":
+        //System.out.println("case3");
             result += 3;
             break;
-        }
-        case "Knight":{
-            //System.out.println("case4");
+        case "Knight":
+        //System.out.println("case4");
             result += 4;
             break;
-        }
-        case "Rook":{
-            //System.out.println("case5");
+        case "Rook":
+        //System.out.println("case5");
             result += 5;
             break;
-        }
-        case "Pawn":{
-            //System.out.println("case6");
+        case "Pawn":
+        //System.out.println("case6");
             result += 6;
             break;
-        }
+        default:
+            break;
         }
         if(this.isWhite()) {
             result += 20;
@@ -195,7 +191,7 @@ public abstract class Piece {
      * @return a boolean which indicates if the Piece contains the same information as the given object.
      */
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(final Object obj) {
         if(obj == null) {
             return false;
         } else {

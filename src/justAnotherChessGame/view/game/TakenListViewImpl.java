@@ -43,7 +43,7 @@ public class TakenListViewImpl implements TakenListView {
      * Class constructor.
      * @param controller is the controller of the list.
      */
-    public TakenListViewImpl(Controller controller) {
+    public TakenListViewImpl(final Controller controller) {
         System.out.println("creating lists");
         this.controller = controller;
         logList = new ListView<listMove>(); 
@@ -55,19 +55,19 @@ public class TakenListViewImpl implements TakenListView {
         initializeLists();
     }
     
-    public ListView<listMove> getLogList() {
+    public final ListView<listMove> getLogList() {
         return logList;
     }
 
-    public ListView<ChessPiece> getWhiteList() {
+    public final ListView<ChessPiece> getWhiteList() {
         return whiteList;
     }
 
-    public ListView<ChessPiece> getBlackList() {
+    public final ListView<ChessPiece> getBlackList() {
         return blackList;
     }
 
-    public void addPiece(Piece p) {
+    public final void addPiece(final Piece p) {
         ChessPiece piece;
         if(!p.getColor().equals("white")) {
             piece = blackPieces.get(findInList(p));
@@ -79,7 +79,7 @@ public class TakenListViewImpl implements TakenListView {
         blackList.refresh();
     }
     
-    public void addLog(Piece p, MoveInfoImpl m) {
+    public final void addLog(final Piece p, final MoveInfoImpl m) {
         logListComponents.add(0, new listMove(p, m));
         if(m.getPromotion() != null) {
             Piece newP = PieceUtility.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white")? true : false, m.getTo().x, m.getTo().getY());
@@ -181,7 +181,7 @@ public class TakenListViewImpl implements TakenListView {
      * Function used set the background of a given list.
      * @param list is the list we want to set the background.
      */
-    private static <T> void setListBackground(ListView<T> list) {
+    private static <T> void setListBackground(final ListView<T> list) {
         Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
         list.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,
                 BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
@@ -191,7 +191,7 @@ public class TakenListViewImpl implements TakenListView {
      * Function used to set the cell factory of the taken pieces lists.
      * @param list is the list we are setting the cell factory.
      */
-    private static void setListCell(ListView<ChessPiece> list) {
+    private static void setListCell(final ListView<ChessPiece> list) {
         list.setCellFactory(listview -> new ListCell<ChessPiece>() {
             @Override
             protected void updateItem(ChessPiece piece, boolean empty) {
@@ -218,7 +218,7 @@ public class TakenListViewImpl implements TakenListView {
      * @param p is the piece we are looking for.
      * @return the position of the element in list, -1 if is not contained.
      */
-    private int findInList(Piece p) {
+    private int findInList(final Piece p) {
         int pos = 0;
         for(ChessPiece look : blackPieces) {
             if(look.getName().equals(p.getName())) {
@@ -243,7 +243,7 @@ class listMove{
      * @param p is the piece moved.
      * @param m is the move performed.
      */
-    public listMove(Piece p, MoveInfoImpl m) {
+    public listMove(final Piece p, final MoveInfoImpl m) {
         piece = p;
         startPos = m.getFrom();
         finalPos = m.getTo();
@@ -277,7 +277,7 @@ class ChessPiece{
      * @param image is the name used to generate the image of the piece.
      * @param count is the counter incremented each type a piece of this type is eaten.
      */
-    public ChessPiece(String name, String image, int count) {
+    public ChessPiece(final String name, final String image, final int count) {
         this.name = name;
         this.image = image;
         this.count = count;
@@ -295,11 +295,11 @@ class ChessPiece{
         return count;
     }
 
-    public void setCount(int count) {
+    public void setCount(final int count) {
         this.count = count;
     }
     
-    public boolean equals(Object obj) {
+    public boolean equals(final Object obj) {
     	if(obj == null) {
     		return false;
     	}
@@ -308,24 +308,20 @@ class ChessPiece{
     
     public int hashCode() {
         switch(this.name) {
-        case "King": {
-            return 0;
-        }
-        case "Queen":{
-            return 1;
-        }
-        case "Bishop":{
-            return 2;
-        }
-        case "Knight":{
-            return 3;
-        }
-        case "Pawn":{
-            return 4;
-        }
-        case "Rook":{
-            return 5;
-        }
+        case "King": 
+        return 0;
+        case "Queen":
+        return 1;
+        case "Bishop":
+        return 2;
+        case "Knight":
+        return 3;
+        case "Pawn":
+        return 4;
+        case "Rook":
+        return 5;
+        default:
+            break;
         }
         return -1;
     }

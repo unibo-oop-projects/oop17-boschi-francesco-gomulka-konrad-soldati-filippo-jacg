@@ -32,7 +32,7 @@ import justAnotherChessGame.util.Point;
 
  */
 public class ChessboardModelImpl implements ChessboardModel {
-    private final static int BOARD_SIZE = 8;
+    private static final int BOARD_SIZE = 8;
     private Piece[][] board;
     private King wking;
     private King bking;
@@ -43,7 +43,7 @@ public class ChessboardModelImpl implements ChessboardModel {
      * Standard Constructor of the Chessboard.
      * @param standardBoard is a boolean which indicates if the board has to be empty.
      */
-    public ChessboardModelImpl(boolean standardBoard){
+    public ChessboardModelImpl(final boolean standardBoard){
         board = new Piece[BOARD_SIZE][BOARD_SIZE];
         if(standardBoard) {
             //TODO: either generalize everything or leave this as is
@@ -78,17 +78,17 @@ public class ChessboardModelImpl implements ChessboardModel {
      * Class constructor which reconstructs a chessboard from a given list of moves.
      * @param lm is the list of moves which will be performed.
      */
-    public ChessboardModelImpl(List<MoveInfoImpl> lm) {
+    public ChessboardModelImpl(final List<MoveInfoImpl> lm) {
         this(true);
         lm.stream().forEach(m -> move(m));
     }
 
 
-    public Piece[][] getBoard() {
+    public final Piece[][] getBoard() {
         return board;
     }
 
-    public King getKing(boolean color) {
+    public final King getKing(final boolean color) {
         if(color) {
             return wking;
         }
@@ -100,7 +100,7 @@ public class ChessboardModelImpl implements ChessboardModel {
      * @param p is the added piece.
      * @return true on success, false otherwise.
      */
-    protected boolean addPiece(Piece p) {
+    protected boolean addPiece(final Piece p) {
         int x = p.getPoint().getX();
         int y = p.getPoint().getY();
         // If the board is not empty, the piece cannot be added accordingly.
@@ -111,7 +111,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         return true;
     }
 
-    public List<Piece> getPieceOnBoard() {
+    public final List<Piece> getPieceOnBoard() {
         List<Piece> result = new ArrayList<Piece>();
         for(int i = 0; i < BOARD_SIZE; i++) {
             for(int j = 0; j < BOARD_SIZE; j++) {
@@ -123,7 +123,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         return result;
     }
 
-    public boolean move(MoveInfoImpl move) {
+    public final boolean move(final MoveInfoImpl move) {
         // If move is legal, perform it
         if(MovesChecker.isLegal(this, move)) {
             simulateMove(move);
@@ -134,15 +134,15 @@ public class ChessboardModelImpl implements ChessboardModel {
         }
     }
 
-    public MoveInfoImpl getLast() {
+    public final MoveInfoImpl getLast() {
         return lastMove;
     }
 
-    public Piece getSquare(Point p) {
+    public final Piece getSquare(final Point p) {
         return board[p.getX()][p.getY()];
     }
 
-    public Piece simulateMove(MoveInfoImpl move) {
+    public final Piece simulateMove(final MoveInfoImpl move) {
         Piece eaten = getSquare(move.getTo());
         Piece moving = getSquare(move.getFrom());
         Point from = move.getFrom();
@@ -191,7 +191,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         return eaten;
     }
 
-    public void undoMove(MoveInfoImpl move, Piece eaten, MoveInfoImpl previousMove) {
+    public final void undoMove(final MoveInfoImpl move, final Piece eaten, final MoveInfoImpl previousMove) {
         Piece moving = getSquare(move.getTo());
         Point from = move.getFrom();
         Point to = move.getTo();

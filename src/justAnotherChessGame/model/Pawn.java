@@ -16,7 +16,7 @@ public class Pawn extends Piece
         super(color,x,y);
     }
 
-    protected Moves[] getMoves(){
+    protected final Moves[] getMoves(){
         Moves[] pawnm = {};
 
         //pawn moves depend on the color
@@ -63,18 +63,18 @@ public class Pawn extends Piece
      * @param to is the end point to check
      */
     @Override
-    public boolean canEatTo(Point to){
+    public boolean canEatTo(final Point to){
     	int deltaY = color ? 1 : -1;
     	Point delta = Point.subtract(to, point);
     	//diff(Y) = deltaY, diff(X) = +-1
     	return delta.getY() == deltaY && (delta.getX() == 1 || delta.getX() == -1);
     }
 
-    protected boolean usesSingleMove(){
+    protected final boolean usesSingleMove(){
         return true;
     }
 
-    public String getName(){
+    public final String getName(){
         return "Pawn";
     }
 }

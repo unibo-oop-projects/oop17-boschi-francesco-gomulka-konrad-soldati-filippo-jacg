@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 //This AI just returns a random move out of the legal ones
 
 public class DumbAI {
-    public static MoveInfoImpl getMove(ChessboardModel cb, boolean color) {
+    public static MoveInfoImpl getMove(final ChessboardModel cb, final boolean color) {
         List<Piece> pieces = cb.getPieceOnBoard().stream().filter(x -> x.isWhite() == color).collect(Collectors.toList());
         Collections.shuffle(pieces);
         for(Piece p : pieces) {

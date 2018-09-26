@@ -17,13 +17,13 @@ public class MainMenuLine extends MenuLine {
      * @param name is the displayed name of the element.
      * @param flag is a flag used to set different resize values depending on what kind of element is created.
      */
-    public MainMenuLine(String name, boolean flag) {
+    public MainMenuLine(final String name, final boolean flag) {
         super(name);
         this.flag = flag;
     }
 
     @Override
-    public void resize() {
+    public final void resize() {
       //there are 2 types of lines, and for each type the resize values are different.
         if(this.flag) {
             this.bg.setWidth(Main.getStageWidth() * 0.2);

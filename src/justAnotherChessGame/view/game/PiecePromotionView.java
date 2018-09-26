@@ -40,7 +40,7 @@ public class PiecePromotionView {
      * @param color is the color of the piece that will be promoted.
      * @return the class of the promoted piece chosen by the user.
      */
-    public static Class<? extends Piece> showPromotionView(boolean color) {
+    public static Class<? extends Piece> showPromotionView(final boolean color) {
         final Stage stage = new Stage();
         final BorderPane root = new BorderPane();
         final Scene scene = new Scene(root);
@@ -56,10 +56,8 @@ public class PiecePromotionView {
         root.setCenter(listview);
         listview.setOrientation(Orientation.HORIZONTAL);
         if (color) {
-            color = true;
             list = Arrays.asList("white_tQueen", "white_tRook", "white_tKnight", "white_tBishop");
         } else {
-            color = false;
             list = Arrays.asList("black_tQueen", "black_tRook", "black_tKnight", "black_tBishop");
         }
         for (final String s : list) {
@@ -132,7 +130,7 @@ public class PiecePromotionView {
      * @param name is the text of the title.
      * @return the graphic component used as title.
      */
-    private static StackPane generateTitle(String name) {
+    private static StackPane generateTitle(final String name) {
         StackPane result = new StackPane();
         final Rectangle bg = new Rectangle(370, 60);
         bg.setStroke(Color.SADDLEBROWN);

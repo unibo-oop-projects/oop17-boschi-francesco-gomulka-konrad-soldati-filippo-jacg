@@ -27,7 +27,7 @@ public final class ScreenController {
         return istance;
     }
     
-    public void setScene(Scene scene) {
+    public void setScene(final Scene scene) {
     	main = scene;
     	this.main.getStylesheets().add("justAnotherChessGame/view/style.css");
     }

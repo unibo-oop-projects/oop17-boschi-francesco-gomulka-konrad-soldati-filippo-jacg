@@ -17,20 +17,20 @@ public class MovesHistoryImpl implements MovesHistory{
         moves = new ArrayList<MoveInfoImpl>();
     }
     
-    public boolean nextColor() {
+    public final boolean nextColor() {
         //After an even number of moves, white moves
         return moves.size() % 2 == 0;
     }
     
-    public void addMove(MoveInfoImpl m) {
+    public final void addMove(final MoveInfoImpl m) {
         moves.add(m);
     }
 
-    public List<MoveInfoImpl> getMoves() {
+    public final List<MoveInfoImpl> getMoves() {
         return moves;
     }
 
-    public List<MoveInfoImpl> getMovesTill(int index) {
+    public final List<MoveInfoImpl> getMovesTill(final int index) {
         return moves.subList(0, index);
     }
 }

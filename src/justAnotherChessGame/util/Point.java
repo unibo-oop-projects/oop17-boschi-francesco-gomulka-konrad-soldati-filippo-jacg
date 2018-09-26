@@ -10,46 +10,46 @@ public class Point {
     }
 
     //Creates a copy of a given point
-    public Point(Point point) {
+    public Point(final Point point) {
         x = point.getX();
         y = point.getY();
     }
 
-    public int getX(){ 
+    public final int getX(){ 
         return x; 
     }
 
-    public void setX(final int x){ 
+    public final void setX(final int x){ 
         this.x = x; 
     }
 
-    public int getY(){ 
+    public final int getY(){ 
         return y; 
     }
 
-    public void setY(final int y){ 
+    public final void setY(final int y){ 
         this.y = y; 
     }
 
-    public boolean onBoard(){
+    public final boolean onBoard(){
         if(x<8 && x>=0 && y<8 && y>=0) {
             return true;
         }
         return false;
     }
     //Basic math operators
-    public static Point sum(Point a, Point b) {
+    public static Point sum(final Point a, final Point b) {
         return new Point(a.getX() + b.getX(), a.getY() + b.getY());
     }
-    public static Point subtract(Point a, Point b) {
+    public static Point subtract(final Point a, final Point b) {
         return new Point(a.getX() - b.getX(), a.getY() - b.getY());
     }
-    public static Point mul(Point a, int k) {
+    public static Point mul(final Point a, final int k) {
         return new Point(a.getX() * k, a.getY() * k);
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public final boolean equals(final Object obj) {
     	if(obj instanceof Point) {
     		if(this.x == ((Point)obj).x && this.y == ((Point)obj).y) {
     			return true;
@@ -59,13 +59,13 @@ public class Point {
     }
     
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         return 0;
         
     }
 
     @Override
-    public String toString() {
+    public final String toString() {
         return "(" + x + ", " + y + ")";
     }
 }

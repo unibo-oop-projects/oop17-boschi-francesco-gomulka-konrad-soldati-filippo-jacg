@@ -20,11 +20,11 @@ public class CheckMateViewImpl implements CheckMateView {
     
     private GameResult result;
     
-    public CheckMateViewImpl(GameResult result) {
+    public CheckMateViewImpl(final GameResult result) {
         this.result = result;
     }
     
-    public void showCheckMateView() {
+    public final void showCheckMateView() {
         Stage stage = new Stage();
         BorderPane main = new BorderPane();
         main.setStyle("-fx-background-color:rgb(204, 255, 255)");
@@ -72,7 +72,7 @@ public class CheckMateViewImpl implements CheckMateView {
      * @param name is the text of the title.
      * @return the graphic component used as title.
      */
-    private static StackPane generateTitle(String name) {
+    private static StackPane generateTitle(final String name) {
         StackPane result = new StackPane();
         final Rectangle bg = new Rectangle(133, 80);
         bg.setFill(Color.rgb(230, 255, 255));

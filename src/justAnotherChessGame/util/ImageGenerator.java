@@ -18,7 +18,7 @@ public class ImageGenerator {
      * @param path is the image path.
      * @return is the image generated.
      */
-    public static ImageView generateImage(String path) {
+    public static ImageView generateImage(final String path) {
         Image img = null;
         ImageView imageView = new ImageView();
         try (InputStream is = Files.newInputStream(Paths.get("res/img/" + path))) {
@@ -35,7 +35,7 @@ public class ImageGenerator {
      * @param stage is the stage we want to set the icon.
      * @param path is the path of the icon.
      */
-    public static void iconGenerator(Stage stage ,String path) {
+    public static void iconGenerator(final Stage stage ,final String path) {
         try(InputStream is = Files.newInputStream(Paths.get("res/img/" + path))){
             final Image img = new Image(is);
             stage.getIcons().add(img);

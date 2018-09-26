@@ -15,7 +15,7 @@ public class LocalPlayer extends Player {
      * Constructor of the local player.
      * @param color is a boolean representing player pieces color.
      */
-    public LocalPlayer(boolean color) {
+    public LocalPlayer(final boolean color) {
         super(color);
     }
 
@@ -28,7 +28,7 @@ public class LocalPlayer extends Player {
      * Setter of the Controller relative to current player.
      * @param c is the controller which will be applied to the current player
      */
-    public void setController(Controller c) {
+    public void setController(final Controller c) {
         System.out.println("set controller player");
         controller = c;
     }
@@ -38,7 +38,7 @@ public class LocalPlayer extends Player {
      * @param m is the move which has to be notified to the controller.
      */
     @Override
-    public void notifyMove(MoveInfoImpl m) {
+    public void notifyMove(final MoveInfoImpl m) {
         //TODO: make async
         if(controlsBoard()) {
             //TODO: remove dbg print
@@ -52,7 +52,7 @@ public class LocalPlayer extends Player {
      * @param m is the move which has to be notified to the game.
      */
     @Override
-    public void requestMove(MoveInfoImpl m) {
+    public void requestMove(final MoveInfoImpl m) {
         //TODO: make async
         game.requestMove(m);
     }
@@ -62,26 +62,26 @@ public class LocalPlayer extends Player {
      * @param p is the point from which the moves have to start
      */
     @Override
-    public List<MoveInfoImpl> possibleMoves(Point p) {
+    public List<MoveInfoImpl> possibleMoves(final Point p) {
         return game.getValidMoves(p);
     }
 
     @Override
-    public List<MoveInfoImpl> getMoveHistory() {
+    public final List<MoveInfoImpl> getMoveHistory() {
         return game.getMoveHistory();
     }
 
 
-    public List<MoveInfoImpl> getList(int index){
+    public final List<MoveInfoImpl> getList(final int index){
         return this.game.getHistoryTill(index);
     }
 
-    public int getMoveCount(){
+    public final int getMoveCount(){
         return this.game.getMovesCount();
     }
 
     @Override
-    public void notifyResult(GameResult result) {
+    public final void notifyResult(final GameResult result) {
         if(controller != null) {
             controller.notifyGameEnd(result);                 
         }

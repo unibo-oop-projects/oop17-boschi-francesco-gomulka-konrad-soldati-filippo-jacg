@@ -65,16 +65,16 @@ public interface Controller {
      * Function used to notify the game end.
      * @param result indicated who is the winner.
      */
-    public void notifyGameEnd(GameResult result);
+    void notifyGameEnd(GameResult result);
 
     /**
      * Function used to know if the game has been saved  after the last move performed.
      * @return a boolean indicating if the game is already saved.
      */
-    public boolean getSaved();
+    boolean getSaved();
 
     /**
      * Function used to set the game as saved.
      */
-    public void setSaved();
+    void setSaved();
 }

@@ -12,7 +12,7 @@ public class Knight extends Piece
         super(color,x,y);
     }
 
-    protected Moves[] getMoves(){
+    protected final Moves[] getMoves(){
         final Moves[] m =
             {
                     Moves.KNIGHT_UPL,
@@ -27,11 +27,11 @@ public class Knight extends Piece
         return m;
     }
 
-    protected boolean usesSingleMove(){
+    protected final boolean usesSingleMove(){
         return true;
     }
 
-    public String getName(){
+    public final String getName(){
         return "Knight";
     }
 }

@@ -41,7 +41,7 @@ public class GameModelImpl implements GameModel {
      * @param white is the instance of the White player.
      * @param black is the instance of the Black player.
      */
-    public GameModelImpl (Player white, Player black) {
+    public GameModelImpl (final Player white, final Player black) {
         history = new MovesHistoryImpl();
         // Builds chessboard as default one
         board = new ChessboardModelImpl(true);
@@ -84,11 +84,11 @@ public class GameModelImpl implements GameModel {
         }
     }
     
-    public boolean nextColor() {
+    public final boolean nextColor() {
         return history.nextColor();
     }
     
-    public void requestMove(MoveInfoImpl m) {
+    public final void requestMove(final MoveInfoImpl m) {
         // If game is over, ignore request
         if(!running) {
             return;
@@ -116,7 +116,7 @@ public class GameModelImpl implements GameModel {
         }
     }
         
-    public List<MoveInfoImpl> getValidMoves(Point p) {
+    public final List<MoveInfoImpl> getValidMoves(final Point p) {
         //Only if proper turn
         Piece pi = board.getSquare(p);
         if(pi == null || pi.color != history.nextColor()) {
@@ -125,25 +125,25 @@ public class GameModelImpl implements GameModel {
         return MovesChecker.possibleMoves(board, p);
     }
 
-    public ChessboardModel getCurrentBoard() {
+    public final ChessboardModel getCurrentBoard() {
         return new ChessboardModelImpl(history.getMoves());
     }
 
-    public List<MoveInfoImpl> getMoveHistory() {
+    public final List<MoveInfoImpl> getMoveHistory() {
         return history.getMoves();
     }
  
-    public void loadGame(List<MoveInfoImpl> moves) {       
+    public final void loadGame(final List<MoveInfoImpl> moves) {       
         for(MoveInfoImpl m : moves) {
             requestMove(m);
         }
     }
 
-    public List<MoveInfoImpl> getHistoryTill(int index) {
+    public final List<MoveInfoImpl> getHistoryTill(final int index) {
         return history.getMovesTill(index);
     }
 
-    public int getMovesCount() {
+    public final int getMovesCount() {
         return this.history.getMoves().size();
     }
 }

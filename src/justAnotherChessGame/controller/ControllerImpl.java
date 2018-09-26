@@ -38,7 +38,7 @@ public final class ControllerImpl implements Controller {
      * @param white: White player of the game.
      * @param black: Black player of the game.
      */
-    public ControllerImpl(LocalPlayer white, LocalPlayer black) {
+    public ControllerImpl(final LocalPlayer white, final LocalPlayer black) {
         // Assigns board control to one of the players
         whitePlayer = white;
         blackPlayer = black;
@@ -50,7 +50,7 @@ public final class ControllerImpl implements Controller {
         setView(new GameViewImpl(this, chessboard));
     }
     
-    private static void setView(GameView view) {
+    private static void setView(final GameView view) {
         ControllerImpl.view = view;
     }
     
@@ -58,7 +58,7 @@ public final class ControllerImpl implements Controller {
      * Function used to set the last clicked space.
      * @param b: The new space.
      */
-    private void setClickedSpace(BoxView b) {
+    private void setClickedSpace(final BoxView b) {
         clickedSpace = b;
     }
     
@@ -78,7 +78,7 @@ public final class ControllerImpl implements Controller {
         }
     }
     
-    public void logClicked(int index) {
+    public void logClicked(final int index) {
         ChessboardViewImpl cb = null;
         List<MoveInfoImpl> list = new ArrayList<MoveInfoImpl>();
         if(whitePlayer != null) {
@@ -91,7 +91,7 @@ public final class ControllerImpl implements Controller {
         view.createLogView(cb);
     }
 
-    public void onSpaceClicked(int x, int y) {
+    public void onSpaceClicked(final int x, final int y) {
         final BoxView[][] boxes = chessboard.getTable();
         final BoxView newSpace = boxes[x][y];
         // if there is already a selected piece
@@ -106,8 +106,9 @@ public final class ControllerImpl implements Controller {
                 if(MovesChecker.willPromote(p, to)) {
                     promotion = askForPromotion(p);
                     //If nothing was chosen, we just ignore this request
-                    if(promotion == null)
+                    if(promotion == null) {
                         return;
+                    }
                 }
                 MoveInfoImpl move = new MoveInfoImpl(from, to, promotion);
                 Player owner = p.isWhite() ? whitePlayer : blackPlayer;
@@ -145,11 +146,11 @@ public final class ControllerImpl implements Controller {
         ClickedSpace(null);
     }
 
-    public Class<? extends Piece> askForPromotion(Piece p) {
+    public Class<? extends Piece> askForPromotion(final Piece p) {
         return PiecePromotionView.showPromotionView(p.isWhite());
     }
 
-    public void saveGame(File file) {
+    public void saveGame(final File file) {
         if(whitePlayer != null) {
             FileManagement.saveOnFile(file, whitePlayer.getMoveHistory());
         } else if(blackPlayer != null) {
@@ -157,7 +158,7 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    public void addTakenpiece(Piece p) {
+    public void addTakenpiece(final Piece p) {
         view.addTakenpiece(p);
     }
 
@@ -165,7 +166,7 @@ public final class ControllerImpl implements Controller {
         return clickedSpace;
     }
 
-    public void notifyMove(MoveInfoImpl m) {
+    public void notifyMove(final MoveInfoImpl m) {
         this.saved = false;
         Point from = m.getFrom();
         Point to = m.getTo();
@@ -187,13 +188,13 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void notifyGameEnd(GameResult result) {
+    public void notifyGameEnd(final GameResult result) {
         CheckMateView end = new CheckMateViewImpl(result);
         // We display a message and freeze the chessboard
         end.showCheckMateView();
         // Disable board
         deselect();
         view.stopTimers();
-        chessboard.disabelAllSpaces();      
+        chessboard.disabelAllSpaces();
     }
 }

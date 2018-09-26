@@ -11,7 +11,7 @@ import justAnotherChessGame.util.Point;
 public abstract class Player {
     protected boolean color;
     protected GameModel game;
-    protected Player(boolean color) {
+    protected Player(final boolean color) {
         this.color = color;
     }
 
@@ -19,7 +19,7 @@ public abstract class Player {
      * Setter of the players game.
      * @param gameModel is the current game.
      */
-    public void setGame(GameModel gameModel) {
+    public void setGame(final GameModel gameModel) {
         game = gameModel;
     }
     /**

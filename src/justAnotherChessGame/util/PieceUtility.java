@@ -25,33 +25,25 @@ public class PieceUtility {
     public static Piece generatePiece(final String name, final boolean color, final int x, final int y) {
         Piece result = null;
         switch(name) {
-        case "King":{
-            result = new King(color, x, y);
-            break;  
-        } 
-        case "Queen":{
-            result = new Queen(color, x, y);
-            break;  
-        } 
-        case "Bishop":{
-            result = new Bishop(color, x, y);
-            break;  
-        } 
-        case "Knight":{
-            result = new Knight(color, x, y);
-            break;  
-        } 
-        case "Rook":{
-            result = new Rook(color, x, y);
-            break;  
-        } 
-        case "Pawn":{
-            result = new Pawn(color, x, y);
-            break;  
-        }
-        default:{
-            Platform.exit();
-        }
+        case "King": 
+        result = new King(color, x, y);
+            break;
+        case "Queen": 
+        result = new Queen(color, x, y);
+            break;
+        case "Bishop": 
+        result = new Bishop(color, x, y);
+            break;
+        case "Knight": 
+        result = new Knight(color, x, y);
+            break;
+        case "Rook": 
+        result = new Rook(color, x, y);
+            break;
+        case "Pawn":
+        result = new Pawn(color, x, y);
+            break;
+        default:Platform.exit();
         }
         return result;    
     }
@@ -64,33 +56,25 @@ public class PieceUtility {
     public static Class<? extends Piece> generateClass(final String name) {
         Class<? extends Piece> result = null;
         switch(name) {
-        case "King":{
-            result = King.class;
-            break;  
-        } 
-        case "Queen":{
-            result = Queen.class;
-            break;  
-        } 
-        case "Bishop":{
-            result = Bishop.class;
-            break;  
-        } 
-        case "Knight":{
-            result = Knight.class;
-            break;  
-        } 
-        case "Rook":{
-            result = Rook.class;
-            break;  
-        } 
-        case "Pawn":{
-            result = Pawn.class;
-            break;  
-        }
-        default:{
-            Platform.exit();
-        }
+        case "King": 
+        result = King.class;
+            break;
+        case "Queen": 
+        result = Queen.class;
+            break;
+        case "Bishop": 
+        result = Bishop.class;
+            break;
+        case "Knight": 
+        result = Knight.class;
+            break;
+        case "Rook": 
+        result = Rook.class;
+            break;
+        case "Pawn":
+        result = Pawn.class;
+            break;
+        default:Platform.exit();
         }
         return result;    
     }

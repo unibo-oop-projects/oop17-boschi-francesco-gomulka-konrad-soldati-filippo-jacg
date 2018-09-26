@@ -68,7 +68,7 @@ public class GameViewImpl implements GameView {
      * @param controller is thhe controller of the view.
      * @param cb is the chessboard view, created externally.
      */
-    public GameViewImpl(Controller controller, ChessboardViewImpl cb) {
+    public GameViewImpl(final Controller controller, final ChessboardViewImpl cb) {
         chessboard = cb;
         this.controller = controller;
         creategameView();
@@ -129,7 +129,7 @@ public class GameViewImpl implements GameView {
         chess.setRight(right);
         //The event needs to be saved because the stage is the same in both Main and Game view but only the second one has this event, so it must be removed
         saveGameEvent = new EventHandler<WindowEvent>() {
-            public void handle(WindowEvent event) {           
+            public void handle(final WindowEvent event) {           
                 event.consume();
                 Alert alert = new Alert(AlertType.CONFIRMATION);
                 alert.setTitle("Program closing");
@@ -168,7 +168,7 @@ public class GameViewImpl implements GameView {
 
         //Save button event
         save = new GameMenuLine("Save");
-        save.setOnMouseClicked(e-> {
+        save.setOnMouseClicked(e -> {
             //save the game only if it's not already saved
             if(!controller.getSaved()) {
                 saveView();
@@ -178,7 +178,7 @@ public class GameViewImpl implements GameView {
 
         //Back button event
         back = new GameMenuLine("Back");
-        back.setOnMouseClicked(e-> {
+        back.setOnMouseClicked(e -> {
             player.stop();           
             Main.getStage().removeEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
             ScreenController.getIstance().activate("MainMenu");
@@ -186,7 +186,7 @@ public class GameViewImpl implements GameView {
 
         //Sound button event
         sound = new GameMenuLine("Sound");
-        sound.setOnMouseClicked(e-> {
+        sound.setOnMouseClicked(e -> {
             if(player.getStatus() == Status.PLAYING) {
                 player.pause();
             } else {
@@ -206,7 +206,7 @@ public class GameViewImpl implements GameView {
      * Function used to set height limits for left and right column of the view.
      * @param reg is the region we want to set the limits.
      */
-    private void setSideElemLimits(Region reg) {
+    private void setSideElemLimits(final Region reg) {
         reg.maxHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
         reg.minHeightProperty().bind(leftPane.widthProperty().multiply(0.53));
     }
@@ -239,7 +239,7 @@ public class GameViewImpl implements GameView {
      * @param cb is the chessboard of the log.
      * @return the entire content used in the scene, in this case a BorderPane.
      */
-    private BorderPane createLogChess(ChessboardViewImpl cb) {
+    private BorderPane createLogChess(final ChessboardViewImpl cb) {
         final BorderPane chess = new BorderPane();
         final StackPane center = new StackPane(cb);
         chess.setCenter(center);
@@ -257,15 +257,15 @@ public class GameViewImpl implements GameView {
         return chess;
     }
 
-    public void addTakenpiece(Piece p) {
+    public final void addTakenpiece(final Piece p) {
         lists.addPiece(p);
     }
 
-    public void addLog(Piece p, MoveInfoImpl m) {
+    public final void addLog(final Piece p, final MoveInfoImpl m) {
         lists.addLog(p, m);
     }
 
-    public void createLogView(ChessboardViewImpl cb) {
+    public final void createLogView(final ChessboardViewImpl cb) {
         final Scene scene = new Scene(createLogChess(cb));
         final Stage stage = new Stage();
         ImageGenerator.iconGenerator(stage, "Icon.png");
@@ -278,7 +278,7 @@ public class GameViewImpl implements GameView {
         stage.showAndWait();         
     }
 
-    public void resize() {
+    public final void resize() {
         stageWidth = Main.getStageWidth();
         stageHeight = Main.getStageHeight();
         if(right != null && leftPane != null && center != null && chessboard != null) {
@@ -298,7 +298,7 @@ public class GameViewImpl implements GameView {
         }
     }
 
-    public void changeTimerState() {
+    public final void changeTimerState() {
         //t1 is runnig, stop it and start t2
         if(t1.getState()) {
             t1.stopTimer();
@@ -314,7 +314,7 @@ public class GameViewImpl implements GameView {
     }
 
     @Override
-    public void stopTimers() {
+    public final void stopTimers() {
         t1.stopTimer();
         t2.stopTimer();
     }

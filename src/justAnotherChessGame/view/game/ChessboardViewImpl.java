@@ -29,7 +29,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      * @param color is the chessboard color.
      * @param controller is the chessboard controller.
      */
-    public ChessboardViewImpl(boolean color, Controller controller) {
+    public ChessboardViewImpl(final boolean color, final Controller controller) {
         super();
         initialize(color, controller);
     }
@@ -39,7 +39,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      * @param color is the chessboard color.
      * @param moves is the list of moves.
      */
-    public ChessboardViewImpl(boolean color, List<MoveInfoImpl> moves) {
+    public ChessboardViewImpl(final boolean color, final List<MoveInfoImpl> moves) {
         super();
         initialize(color, null);
         defineStartPositions();
@@ -53,7 +53,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      * @param color is a boolean indicating the color of the bottom left square. This informatin of course determines also the color of all the other cells.
      * @param controller is the controller of the chessboard.
      */
-    private void initialize(boolean color, Controller controller) {
+    private void initialize(final boolean color, final Controller controller) {
         //TODO: user proper length
         for (int x = 0; x < table[0].length; x++){
             for (int y = 0; y < table[1].length; y++) {
@@ -81,7 +81,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         }
     }
 
-    public void defineStartPositions() {
+    public final void defineStartPositions() {
         // white pieces
         this.addPiece( 0, 0, new Rook(true, 0, 0) );
         this.addPiece( 1, 0, new Knight(true, 1, 0) );
@@ -108,7 +108,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         }
     }
 
-    public void disabelAllSpaces() {
+    public final void disabelAllSpaces() {
         for (int x = 0; x < table[0].length; x++){
             for (int y = 0; y < table[1].length; y++) {
                 ((Node) table[x][y]).setDisable(true);
@@ -116,7 +116,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         }
     }
 
-    public void drawMove(MoveInfoImpl move) {
+    public final void drawMove(final MoveInfoImpl move) {
         Point from = move.getFrom();
         Point to = move.getTo();
         Piece moving = table[from.getX()][from.getY()].getPiece();
@@ -158,15 +158,15 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         }
     }
 
-    public void addPiece(int x, int y, Piece p) {
+    public final void addPiece(final int x, final int y, final Piece p) {
         this.table[x][y].drawPiece(p);
     }
 
-    public BoxView[][] getTable(){
+    public final BoxView[][] getTable(){
         return table;
     }
     
-    public void resize() {
+    public final void resize() {
         double size = Math.min(Main.getStageWidth(), Main.getStageHeight());
         this.setPrefSize(size * GameViewImpl.CHESSBOARD_PROPORTION, size * GameViewImpl.CHESSBOARD_PROPORTION );
         int limit = GameViewImpl.ROW_LENGTH;

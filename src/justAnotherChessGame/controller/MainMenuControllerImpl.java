@@ -24,11 +24,11 @@ public class MainMenuControllerImpl implements MainMenuController {
         view = new MainMenuViewImpl(this);
     }
 
-    public Pane createMainMenuView() {
+    public final Pane createMainMenuView() {
         return view.createContent();
     }
 
-    public void createNewGame() {
+    public final void createNewGame() {
         LocalPlayer white = new LocalPlayer(true);
         LocalPlayer black = new LocalPlayer(false);
         new GameModelImpl(white, black);
@@ -38,18 +38,18 @@ public class MainMenuControllerImpl implements MainMenuController {
         //not sure it's the right approach but other stuff was uglier otherwise...
     }
     
-    public void resize() {
+    public final void resize() {
         view.resize();
     }
 
-    public void createNewAIGame() {
+    public final void createNewAIGame() {
         LocalPlayer white = new LocalPlayer(true);
         MinMaxAIPlayer black = new MinMaxAIPlayer(false);
         new GameModelImpl(white, black);
         new ControllerImpl(white, null);
     }
 
-    public void loadGame(File file) {
+    public final void loadGame(final File file) {
         LocalPlayer white = new LocalPlayer(true);
         LocalPlayer black = new LocalPlayer(false);
         GameModel game = new GameModelImpl(white, black);

@@ -15,15 +15,15 @@ public class MainMenuContainer extends MenuContainer {
      * @param marker is a parameter used in the resize function because there are different type of menu inside the main view.
      * @param items is the list of menu elements.
      */
-    public MainMenuContainer(int marker, final MenuLine... items) {
+    public MainMenuContainer(final int marker, final MenuLine... items) {
         super(items);
         this.marker = marker;
     }
 
     @Override
-    public void resize() {
+    public final void resize() {
         //there are 3 types of container, and for each type the resize values are different.
-        this.list.forEach(e-> {
+        this.list.forEach(e -> {
             if(this.marker == 1) {
                 e.setEndX(Main.getStageWidth() * 0.2);
                 this.setTranslateX(Main.getStageWidth() * 0.15);

@@ -54,7 +54,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
      * Class controller.
      * @param ctrl is the controller used to interact with the class.
      */
-    public MainMenuViewImpl(MainMenuController ctrl) {
+    public MainMenuViewImpl(final MainMenuController ctrl) {
         controller = ctrl;
     }
 
@@ -63,7 +63,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
      * @param node is the node which containing the menu.
      * @param choice is a boolean used to determine which menu must be hidden.
      */
-    private void removeMenu(ObservableList<Node> node, boolean choice) {
+    private void removeMenu(final ObservableList<Node> node, final boolean choice) {
         if(choice == true) {
             node.remove(hiddenBox);
         } else {
@@ -75,7 +75,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
      * Function used to generate the file picker when LoadGame button is clicked.
      * @param stage is the stage where the new window will be shown.
      */
-    private void generateFileChooser(Stage stage) {
+    private void generateFileChooser(final Stage stage) {
         FileChooser fileChooser = new FileChooser();
 
         //Set extension filter
@@ -93,7 +93,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         }
     }
     
-    public Pane createContent() {
+    public final Pane createContent() {
         //creating audioPlayer
         final String musicFile = "res/audio/MenuAudio.wav";
         final Media sound = new Media(new File(musicFile).toURI().toString());        
@@ -120,14 +120,14 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         blitzMode = new MainMenuLine("BLITZ", false);
         challengeMode = new MainMenuLine("CHALL", false);     
         duoLocal = new MainMenuLine("DUO LOCAL", false);
-        duoLocal.setOnMousePressed(e-> {
+        duoLocal.setOnMousePressed(e -> {
             player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);              
             controller.createNewGame();
         });
         online = new MainMenuLine("ONLINE", false);
-        online.setOnMousePressed(e-> {
+        online.setOnMousePressed(e -> {
             //TODO:CREATE ONLINE GAME
         });
         singlePlayer = new MainMenuLine("SOLO", false);
@@ -166,7 +166,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         return root;
     }
 
-    public void resize() {
+    public final void resize() {
         //resizing and moving title
         title.resize();
         //resizing background
