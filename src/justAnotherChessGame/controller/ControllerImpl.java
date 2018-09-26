@@ -10,6 +10,7 @@ import justAnotherChessGame.util.FileManagement;
 import justAnotherChessGame.util.GameResult;
 import justAnotherChessGame.util.Point;
 import justAnotherChessGame.view.BoxView;
+import justAnotherChessGame.view.CheckMateView;
 import justAnotherChessGame.view.CheckMateViewImpl;
 import justAnotherChessGame.view.ChessboardViewImpl;
 import justAnotherChessGame.view.GameView;
@@ -187,8 +188,9 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void notifyGameEnd(GameResult result) {
+        CheckMateView end = new CheckMateViewImpl(result);
         // We display a message and freeze the chessboard
-        CheckMateViewImpl.showCheckMateView(result);
+        end.showCheckMateView();
         // Disable board
         deselect();
         view.stopTimers();

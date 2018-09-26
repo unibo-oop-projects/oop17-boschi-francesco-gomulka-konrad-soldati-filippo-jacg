@@ -18,18 +18,27 @@ import justAnotherChessGame.util.ImageGenerator;
 
 public class CheckMateViewImpl implements CheckMateView {
     
-    public static void showCheckMateView(GameResult result) {
+    private GameResult result;
+    
+    public CheckMateViewImpl(GameResult result) {
+        this.result = result;
+    }
+    
+    public void showCheckMateView() {
         Stage stage = new Stage();
         BorderPane main = new BorderPane();
         main.setStyle("-fx-background-color:rgb(204, 255, 255)");
         main.setPrefSize(333, 80);
-        String imgName;
+        String imgName, desc;
         if(result == GameResult.WHITE_WIN) {
             imgName = "blackCheckMate.png";
+            desc = "WHITE WIN";
         } else if(result == GameResult.BLACK_WIN){
             imgName = "whiteCheckMate.png";
+            desc = "BLACK WIN";
         } else {
             imgName = "staleMate.png";
+            desc = "STALE";
         }
         ImageView imageView = ImageGenerator.generateImage(imgName);
         ImageView imageView1 = ImageGenerator.generateImage(imgName);
@@ -41,7 +50,7 @@ public class CheckMateViewImpl implements CheckMateView {
         imageView1.setPreserveRatio(true);
         StackPane left = new StackPane(imageView);
         StackPane right = new StackPane(imageView1);
-        StackPane center = new StackPane(generateTitle("CHECKMATE"));
+        StackPane center = new StackPane(generateTitle(desc));
         //bot.setStyle("-fx-background-color: rgb(207,181,59)");
         center.setPrefSize(133, 80);
         left.setPrefSize(100, 80);
@@ -52,7 +61,7 @@ public class CheckMateViewImpl implements CheckMateView {
         Scene scene = new Scene(main);
         stage.setScene(scene);
         stage.setResizable(false);
-        stage.setTitle("CHECKMATE!");
+        stage.setTitle("CHECKMATE");
         ImageGenerator.iconGenerator(stage, "Icon.png");
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.show();
