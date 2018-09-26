@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.game;
 
 
 import java.util.Arrays;

@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.game;
 
 import javafx.animation.Animation;
 import javafx.animation.Animation.Status;

@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.game;
 
 /**
  * Interface used to create and manage a timer.

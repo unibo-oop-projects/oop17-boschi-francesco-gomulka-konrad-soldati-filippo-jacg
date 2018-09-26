@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.game;
 
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
@@ -8,6 +8,8 @@ import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.util.ImageGenerator;
+import justAnotherChessGame.view.MenuContainer;
+import justAnotherChessGame.view.MenuLine;
 
 /**
  * Class used to create the menu container in the game view.

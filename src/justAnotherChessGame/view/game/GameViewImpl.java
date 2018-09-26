@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.game;
 
 import java.io.File;
 import java.util.Optional;
@@ -29,6 +29,10 @@ import justAnotherChessGame.model.Main;
 import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
+import justAnotherChessGame.view.MenuContainer;
+import justAnotherChessGame.view.MenuLine;
+import justAnotherChessGame.view.ResizableGraphicComponent;
+import justAnotherChessGame.view.ScreenController;
 
 /**
  * Class used to create the entire game view.

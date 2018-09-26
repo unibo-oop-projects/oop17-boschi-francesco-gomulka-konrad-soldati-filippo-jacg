@@ -1,9 +1,13 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.main;
 
 
 import justAnotherChessGame.controller.MainMenuController;
 import justAnotherChessGame.model.Main;
 import justAnotherChessGame.util.ImageGenerator;
+import justAnotherChessGame.view.MenuContainer;
+import justAnotherChessGame.view.MenuLine;
+import justAnotherChessGame.view.ResizableGraphicComponent;
+
 import java.io.File;
 import javafx.collections.ObservableList;
 import javafx.geometry.*;
@@ -23,7 +27,7 @@ import javafx.util.Duration;
 /**
  * Class used to create the menu view.
  */
-public class MainMenuViewImpl implements MainMenuView {
+public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent {
 
     //Graphic components needed to resize
     private Pane root = null;
@@ -143,12 +147,14 @@ public class MainMenuViewImpl implements MainMenuView {
         newGame.setOnMouseClicked(e -> {
             if (!root.getChildren().contains(hiddenBox) && root.getScene() != null) {
                 root.getChildren().add(hiddenBox);
+                root.getChildren().remove(hiddenBox2);
             }
         });
         loadGame = new MainMenuLine("LOAD GAME", true);
         loadGame.setOnMouseClicked(e -> {
             if (root.getChildren().contains(hiddenBox) && root.getScene() != null) {
                 root.getChildren().remove(hiddenBox);
+                root.getChildren().remove(hiddenBox2);
             }
             player.pause();
             generateFileChooser(Main.getStage());

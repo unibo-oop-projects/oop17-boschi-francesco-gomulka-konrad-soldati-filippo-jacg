@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.main;
 
 import javafx.scene.layout.Pane;
 
@@ -13,8 +13,5 @@ public interface MainMenuView {
      */
     Pane createContent();
     
-    /**
-     * Function used to resize the main menu view when the stage is resized.
-     */
     void resize();
 }

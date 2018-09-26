@@ -1,6 +1,8 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.main;
 
 import justAnotherChessGame.model.Main;
+import justAnotherChessGame.view.MenuContainer;
+import justAnotherChessGame.view.MenuLine;
 
 /**
  * Class used to create the menu container in the main view.

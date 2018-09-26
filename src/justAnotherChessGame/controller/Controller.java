@@ -3,8 +3,8 @@ package justAnotherChessGame.controller;
 import java.io.File;
 import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.Piece;
-import justAnotherChessGame.view.BoxView;
 import justAnotherChessGame.util.GameResult;
+import justAnotherChessGame.view.game.BoxView;
 
 /**
  * Interface used to create the controller: the entity used to communicate between localPlayer and view.

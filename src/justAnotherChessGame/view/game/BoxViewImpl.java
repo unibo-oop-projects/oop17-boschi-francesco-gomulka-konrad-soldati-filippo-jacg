@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.game;
 
 
 import javafx.scene.control.Button;
@@ -8,6 +8,7 @@ import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 import justAnotherChessGame.util.PieceImageGenerator;
 import justAnotherChessGame.util.Point;
+import justAnotherChessGame.view.ResizableGraphicComponent;
 
 /**
  * Class used to draw and manage every box of the chessboard.

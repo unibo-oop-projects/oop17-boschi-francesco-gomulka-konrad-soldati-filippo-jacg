@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.game;
 
 import javafx.scene.control.ListView;
 import justAnotherChessGame.model.MoveInfoImpl;

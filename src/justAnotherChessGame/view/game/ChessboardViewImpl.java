@@ -1,4 +1,4 @@
-package justAnotherChessGame.view;
+package justAnotherChessGame.view.game;
 
 import java.util.List;
 
@@ -16,6 +16,7 @@ import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.util.Point;
+import justAnotherChessGame.view.ResizableGraphicComponent;
 
 /**
  * Class used to create and manage the chessboard view-side.
