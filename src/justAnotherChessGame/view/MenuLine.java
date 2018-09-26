@@ -63,9 +63,4 @@ public abstract class MenuLine extends StackPane implements ResizableGraphicComp
             bg.setFill(Color.rgb(66, 163, 24));
         });
     }
-    
-    /**
-     * Function used to resize the menu element.
-     */
-    public abstract void resize();
 }

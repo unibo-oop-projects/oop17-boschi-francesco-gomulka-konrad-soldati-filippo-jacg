@@ -44,9 +44,4 @@ public abstract class MenuContainer extends VBox implements ResizableGraphicComp
         sep.setStrokeWidth(2);
         return sep;
     }
-
-    /**
-     * Function used to resize the menu.
-     */
-    public abstract void resize();
 }

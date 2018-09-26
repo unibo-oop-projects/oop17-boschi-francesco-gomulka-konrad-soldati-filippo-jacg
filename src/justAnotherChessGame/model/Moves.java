@@ -45,7 +45,6 @@ public enum Moves {
         return y; 
     }
     
-    //TODO :CHECK IF ARE USED
     protected void setX(final int x){ 
         this.x = x; 
     }

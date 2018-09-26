@@ -2,21 +2,17 @@ package justAnotherChessGame.view.game;
 
 import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.view.ResizableGraphicComponent;
 
 /**
  * Interface used to create the game view.
  */
-public interface GameView {
+public interface GameView extends ResizableGraphicComponent {
         
     /**
      * Function used to start and stop timers.
      */
     void changeTimerState();
-    
-    /**
-     * Function used to resize all the graphic components of the game view.
-     */
-    void resize();
     
     /**
      * Function used to increment the counter of a piece when taken.

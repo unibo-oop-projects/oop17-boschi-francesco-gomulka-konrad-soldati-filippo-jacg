@@ -1,11 +1,12 @@
 package justAnotherChessGame.view.game;
 
 import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.view.ResizableGraphicComponent;
 
 /**
  * Interface used to draw and manage every box of the chessboard.
  */
-public interface BoxView {
+public interface BoxView extends ResizableGraphicComponent {
 
     /**
      * Function used to know if a box contains or not a piece.
@@ -44,11 +45,6 @@ public interface BoxView {
      * @param piece is the piece to draw.
      */
     void drawPiece(final Piece piece);
-    
-    /**
-     * Function used to resize the box when the view size changes.
-     */
-    void resize();
     
     /**
      * Function used to get the first coordinate of the box.

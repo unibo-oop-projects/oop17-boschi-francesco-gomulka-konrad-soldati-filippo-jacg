@@ -2,11 +2,12 @@ package justAnotherChessGame.view.game;
 
 import justAnotherChessGame.model.MoveInfoImpl;
 import justAnotherChessGame.model.Piece;
+import justAnotherChessGame.view.ResizableGraphicComponent;
 
 /**
  * Class used to create the view of the chessboard.
  */
-public interface ChessboardView {
+public interface ChessboardView extends ResizableGraphicComponent {
     
     /**
      * Function used to define the typical start position of all the pieces in a chessboard.

@@ -31,13 +31,12 @@ import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 import justAnotherChessGame.view.MenuContainer;
 import justAnotherChessGame.view.MenuLine;
-import justAnotherChessGame.view.ResizableGraphicComponent;
 import justAnotherChessGame.view.ScreenController;
 
 /**
  * Class used to create the entire game view.
  */
-public class GameViewImpl implements GameView, ResizableGraphicComponent{   
+public class GameViewImpl implements GameView {   
 
     //Constants
     public static final double CHESSBOARD_PROPORTION = 0.5;
@@ -81,7 +80,7 @@ public class GameViewImpl implements GameView, ResizableGraphicComponent{
      * @param controller is the controller used by the chessboard for interactions.
      */
     private void creategameView() {     
-        //TODO: ...
+        //create the lists on the left side
         lists = new TakenListViewImpl(controller);
         //creating audioplayer
         final String musicFile = "res/audio/GameAudio.wav";

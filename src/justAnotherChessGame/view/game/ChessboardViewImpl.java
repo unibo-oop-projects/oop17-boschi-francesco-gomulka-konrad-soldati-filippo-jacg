@@ -16,12 +16,11 @@ import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.model.Queen;
 import justAnotherChessGame.model.Rook;
 import justAnotherChessGame.util.Point;
-import justAnotherChessGame.view.ResizableGraphicComponent;
 
 /**
  * Class used to create and manage the chessboard view-side.
  */
-public class ChessboardViewImpl extends GridPane implements ChessboardView, ResizableGraphicComponent {
+public class ChessboardViewImpl extends GridPane implements ChessboardView {
 
     private BoxView[][] table = new BoxViewImpl[8][8];
 

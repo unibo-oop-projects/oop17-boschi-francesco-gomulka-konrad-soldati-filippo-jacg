@@ -8,12 +8,10 @@ import justAnotherChessGame.model.Piece;
 import justAnotherChessGame.util.ImageGenerator;
 import justAnotherChessGame.util.PieceImageGenerator;
 import justAnotherChessGame.util.Point;
-import justAnotherChessGame.view.ResizableGraphicComponent;
-
 /**
  * Class used to draw and manage every box of the chessboard.
  */
-public class BoxViewImpl extends Button implements BoxView, ResizableGraphicComponent {
+public class BoxViewImpl extends Button implements BoxView {
     
     private Piece piece;
     private int x;
