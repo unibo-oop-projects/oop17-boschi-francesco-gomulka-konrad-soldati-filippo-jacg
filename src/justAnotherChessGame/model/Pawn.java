@@ -7,22 +7,21 @@ import justanotherchessgame.util.Point;
 /**
  * Class relative to a Pawn Piece.
  */
-public class Pawn extends Piece
-{
+public class Pawn extends Piece {
     /**
      * Constructor of the pawn, same as piece.
      */
-    public Pawn(final boolean color, final int x, final int y){
-        super(color,x,y);
+    public Pawn(final boolean color, final int x, final int y) {
+        super(color, x, y);
     }
 
-    protected final Moves[] getMoves(){
+    protected final Moves[] getMoves() {
         Moves[] pawnm = {};
 
         //pawn moves depend on the color
         final ArrayList<Moves> temp = new ArrayList<Moves>();
 
-        if(this.color){
+        if (this.color) {
 
             //in order to capture other pieces
             temp.add(Moves.UP_RIGHT);
@@ -37,10 +36,10 @@ public class Pawn extends Piece
              */
             temp.add(Moves.UP);
             //first move
-            if(!hasMoved()) {
+            if (!hasMoved()) {
                 temp.add(Moves.UP2);
             }
-        } else{
+        } else {
             //in order to capture other pieces
             temp.add(Moves.DOWN_RIGHT);
             temp.add(Moves.DOWN_LEFT);
@@ -49,7 +48,7 @@ public class Pawn extends Piece
              */
             temp.add(Moves.DOWN);
             //first move
-            if(!hasMoved()) {
+            if (!hasMoved()) {
                 temp.add(Moves.DOWN2);
             }
         }
@@ -57,24 +56,24 @@ public class Pawn extends Piece
         pawnm = temp.toArray(pawnm);
         return pawnm;
     }
-    
+
     /**
      * Override of the canEatTo method from piece, since the logic behind a pawn is different from each other piece
      * @param to is the end point to check
      */
     @Override
-    public boolean canEatTo(final Point to){
-    	int deltaY = color ? 1 : -1;
-    	Point delta = Point.subtract(to, point);
-    	//diff(Y) = deltaY, diff(X) = +-1
-    	return delta.getY() == deltaY && (delta.getX() == 1 || delta.getX() == -1);
+    public boolean canEatTo(final Point to) {
+        int deltaY = color ? 1 : -1;
+        Point delta = Point.subtract(to, point);
+        //diff(Y) = deltaY, diff(X) = +-1
+        return delta.getY() == deltaY && (delta.getX() == 1 || delta.getX() == -1);
     }
 
-    protected final boolean usesSingleMove(){
+    protected final boolean usesSingleMove() {
         return true;
     }
 
-    public final String getName(){
+    public final String getName() {
         return "Pawn";
     }
 }

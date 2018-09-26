@@ -3,16 +3,15 @@ package justanotherchessgame.model;
 /**
  * Class relative to a Knight Piece.
  */
-public class Knight extends Piece
-{
+public class Knight extends Piece {
     /**
      * Constructor of the king, same as piece.
      */
-    public Knight(final boolean color, final int x, final int y){
-        super(color,x,y);
+    public Knight(final boolean color, final int x, final int y) {
+        super(color, x, y);
     }
 
-    protected final Moves[] getMoves(){
+    protected final Moves[] getMoves() {
         final Moves[] m =
             {
                     Moves.KNIGHT_UPL,
@@ -27,11 +26,11 @@ public class Knight extends Piece
         return m;
     }
 
-    protected final boolean usesSingleMove(){
+    protected final boolean usesSingleMove() {
         return true;
     }
 
-    public final String getName(){
+    public final String getName() {
         return "Knight";
     }
 }

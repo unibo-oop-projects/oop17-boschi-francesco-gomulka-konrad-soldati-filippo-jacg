@@ -45,7 +45,7 @@ public class TimerViewImpl extends Label implements TimerView {
         // increment seconds
         final int seconds = timeSeconds.get();
         timeSeconds.set(way ? seconds + 1 : seconds - 1);
-        this.setText(Integer.toString(timeSeconds.get() / 3600) + ": " + Integer.toString(timeSeconds.get() / 60) + " : " + Integer.toString(timeSeconds.get() % 60) );
+        this.setText(Integer.toString(timeSeconds.get() / 3600) + ": " + Integer.toString(timeSeconds.get() / 60) + " : " + Integer.toString(timeSeconds.get() % 60));
     }
 
     public final void initializeTimer() {

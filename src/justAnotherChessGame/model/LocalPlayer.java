@@ -72,11 +72,11 @@ public class LocalPlayer extends Player {
     }
 
 
-    public final List<MoveInfoImpl> getList(final int index){
+    public final List<MoveInfoImpl> getList(final int index) {
         return this.game.getHistoryTill(index);
     }
 
-    public final int getMoveCount(){
+    public final int getMoveCount() {
         return this.game.getMovesCount();
     }
 

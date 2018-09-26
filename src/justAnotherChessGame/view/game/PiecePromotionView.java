@@ -79,33 +79,33 @@ public class PiecePromotionView {
                 }
             }
         });
-        listview.setOnMouseEntered(event-> {           
+        listview.setOnMouseEntered(event -> {           
             listview.getScene().setCursor(Cursor.HAND);
         });
-        listview.setOnMouseExited(event-> {
+        listview.setOnMouseExited(event -> {
             listview.getScene().setCursor(Cursor.DEFAULT);           
         });
         returnValue = null;
-        listview.setOnMouseClicked(event-> {
+        listview.setOnMouseClicked(event -> {
             if(listview.getSelectionModel().getSelectedItem() != null) {
                 switch(listview.getSelectionModel().getSelectedIndex()) {
-                case 0:{
+                case 0: {
                     returnValue = Queen.class;
                     break;
                 }
-                case 1:{
+                case 1: {
                     returnValue = Rook.class;
                     break;
                 }
-                case 2:{
+                case 2: {
                     returnValue = Knight.class;
                     break;
                 }
-                case 3:{
+                case 3: {
                     returnValue = Bishop.class;
                     break;
                 }
-                default:{
+                default: {
                     returnValue = null;
                     break;
                 }
@@ -136,7 +136,7 @@ public class PiecePromotionView {
         final Rectangle bg = new Rectangle(370, 60);
         bg.setStroke(Color.SADDLEBROWN);
         bg.setStrokeWidth(2);
-        bg.setFill(Color.rgb(222,184,135));
+        bg.setFill(Color.rgb(222, 184, 135));
 
         final Text text = new Text(name);
         text.setFill(Color.BLACK);

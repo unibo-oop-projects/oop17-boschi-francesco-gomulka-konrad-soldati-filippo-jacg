@@ -49,11 +49,11 @@ public final class ControllerImpl implements Controller {
         //Creates the proper gameView
         setView(new GameViewImpl(this, chessboard));
     }
-    
+
     private static void setView(final GameView view) {
         ControllerImpl.view = view;
     }
-    
+
     /**
      * Function used to set the last clicked space.
      * @param b: The new space.
@@ -61,7 +61,7 @@ public final class ControllerImpl implements Controller {
     private void setClickedSpace(final BoxView b) {
         clickedSpace = b;
     }
-    
+
     /**
      * Function used after a chessboard box is clicked to keep track of the last space clicked and to add CSS.
      * @param s: The clicked cell.
@@ -77,14 +77,14 @@ public final class ControllerImpl implements Controller {
             getClickedSpace().selectBox();
         }
     }
-    
+
     public void logClicked(final int index) {
         ChessboardViewImpl cb = null;
         List<MoveInfoImpl> list = new ArrayList<MoveInfoImpl>();
-        if(whitePlayer != null) {
+        if (whitePlayer != null) {
             //since the move log is shown on the opposite direction, we need to start counting from the last
             list = whitePlayer.getList(whitePlayer.getMoveCount() - index);
-        } else if(blackPlayer != null) {
+        } else if (blackPlayer != null) {
             list = blackPlayer.getList(blackPlayer.getMoveCount() - index);
         }
         cb = new ChessboardViewImpl(true, list);
@@ -99,14 +99,14 @@ public final class ControllerImpl implements Controller {
         if (getClickedSpace() != null && getClickedSpace().getPiece() != null) {
             Piece p = clickedSpace.getPiece();
             //Click on "apparently legal" position
-            if(reachableSpaces.contains(newSpace)) {
+            if (reachableSpaces.contains(newSpace)) {
                 Point to = new Point(x, y);
                 Point from = new Point(clickedSpace.getX(), clickedSpace.getY());
                 Class<? extends Piece> promotion = null;
-                if(MovesChecker.willPromote(p, to)) {
+                if (MovesChecker.willPromote(p, to)) {
                     promotion = askForPromotion(p);
                     //If nothing was chosen, we just ignore this request
-                    if(promotion == null) {
+                    if (promotion == null) {
                         return;
                     }
                 }
@@ -116,11 +116,10 @@ public final class ControllerImpl implements Controller {
             }
             //Move's been requested / not valid
             deselect();
-        }
-        //no piece was selected
-        else{
+        } else {
+            //no piece was selected
             //if there's a piece on the selected square when no active square, you can move it!
-            if (boxes[x][y].hasPiece()){
+            if (boxes[x][y].hasPiece()) {
                 for(BoxView res : reachableSpaces) {
                     res.notReachableBox();
                 }
@@ -128,7 +127,7 @@ public final class ControllerImpl implements Controller {
                 Piece pi = boxes[x][y].getPiece();
                 // ask the owner of the piece about the possible moves
                 Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
-                for(MoveInfoImpl res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))){
+                for(MoveInfoImpl res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))) {
                     Point p = res.getTo();
                     boxes[p.getX()][p.getY()].reachableBox();
                     reachableSpaces.add(boxes[p.getX()][p.getY()]);
@@ -151,9 +150,9 @@ public final class ControllerImpl implements Controller {
     }
 
     public void saveGame(final File file) {
-        if(whitePlayer != null) {
+        if (whitePlayer != null) {
             FileManagement.saveOnFile(file, whitePlayer.getMoveHistory());
-        } else if(blackPlayer != null) {
+        } else if (blackPlayer != null) {
             FileManagement.saveOnFile(file, blackPlayer.getMoveHistory());
         }
     }
@@ -170,7 +169,7 @@ public final class ControllerImpl implements Controller {
         this.saved = false;
         Point from = m.getFrom();
         Point to = m.getTo();
-        if(chessboard.getTable()[to.getX()][to.getY()].hasPiece()) {
+        if (chessboard.getTable()[to.getX()][to.getY()].hasPiece()) {
             view.addTakenpiece(chessboard.getTable()[to.getX()][to.getY()].getPiece());
         }
         Piece p = chessboard.getTable()[from.getX()][from.getY()].getPiece();

@@ -22,9 +22,9 @@ public class DumbAI {
         Collections.shuffle(pieces);
         for(Piece p : pieces) {
             List<MoveInfoImpl> lm = MovesChecker.possibleMoves(cb, p.getPoint());
-            if(!lm.isEmpty()) {
+            if (!lm.isEmpty()) {
                 MoveInfoImpl chosen = lm.get(new Random().nextInt(lm.size()));
-                if(MovesChecker.willPromote(p, chosen.getTo())) {
+                if (MovesChecker.willPromote(p, chosen.getTo())) {
                     chosen.setPromotion(Queen.class);
                 }
                 return chosen;

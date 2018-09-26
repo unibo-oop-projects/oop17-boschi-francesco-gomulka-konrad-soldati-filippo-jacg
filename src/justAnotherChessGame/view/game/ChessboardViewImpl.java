@@ -43,7 +43,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         super();
         initialize(color, null);
         defineStartPositions();
-        for(final MoveInfoImpl m : moves) {
+        for (MoveInfoImpl m : moves) {
             this.drawMove(m);
         }
     }
@@ -55,9 +55,9 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      */
     private void initialize(final boolean color, final Controller controller) {
         //TODO: user proper length
-        for (int x = 0; x < table[0].length; x++){
+        for (int x = 0; x < table[0].length; x++) {
             for (int y = 0; y < table[1].length; y++) {
-                final boolean light = ((x + y) % 2 != 0 ); 
+                final boolean light = ((x + y) % 2 != 0); 
                 table[x][y] = new BoxViewImpl(light, x, y);
 
                 //if white, add Spaces so ensured bottom left is 0,0
@@ -73,8 +73,8 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
                 //just to try methods
                 //table[x][y].setOnMouseClicked(e->FileManagement.saveOnFile());
                 //runs things that happen when a space is clicked
-                if(controller != null){
-                    ((ButtonBase) table[x][y]).setOnAction( e -> controller.onSpaceClicked(xVal, yVal) );
+                if (controller != null) {
+                    ((ButtonBase) table[x][y]).setOnAction(e -> controller.onSpaceClicked(xVal, yVal));
                 }
                 //table[x][y].setOnAction(e->BoardController.askForPromotion(table[xVal][yVal]));
             }
@@ -83,33 +83,33 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
 
     public final void defineStartPositions() {
         // white pieces
-        this.addPiece( 0, 0, new Rook(true, 0, 0) );
-        this.addPiece( 1, 0, new Knight(true, 1, 0) );
-        this.addPiece( 2, 0, new Bishop(true, 2, 0) );
-        this.addPiece( 3, 0, new Queen(true, 3, 0) );
-        this.addPiece( 4, 0, new King(true, 4, 0) );
-        this.addPiece( 5, 0, new Bishop(true, 5, 0) );
-        this.addPiece( 6, 0, new Knight(true, 6, 0) );
-        this.addPiece( 7, 0, new Rook(true, 7, 0) );
+        this.addPiece(0, 0, new Rook(true, 0, 0));
+        this.addPiece(1, 0, new Knight(true, 1, 0));
+        this.addPiece(2, 0, new Bishop(true, 2, 0));
+        this.addPiece(3, 0, new Queen(true, 3, 0));
+        this.addPiece(4, 0, new King(true, 4, 0));
+        this.addPiece(5, 0, new Bishop(true, 5, 0));
+        this.addPiece(6, 0, new Knight(true, 6, 0));
+        this.addPiece(7, 0, new Rook(true, 7, 0));
         for (int i = 0; i < 8; i++) {
-            this.addPiece(i, 1, new Pawn(true, i, 1) );
+            this.addPiece(i, 1, new Pawn(true, i, 1));
         }
         // black pieces
-        this.addPiece( 0, 7, new Rook(false, 0, 7) );
-        this.addPiece( 1, 7, new Knight(false, 1, 7) );
-        this.addPiece( 2, 7, new Bishop(false, 2, 7) );
-        this.addPiece( 3, 7, new Queen(false, 3, 7) );
-        this.addPiece( 4, 7, new King(false, 4, 7) );
-        this.addPiece( 5, 7, new Bishop(false, 5, 7) );
-        this.addPiece( 6, 7, new Knight(false, 6, 7) );
-        this.addPiece( 7, 7, new Rook(false, 7, 7) );
+        this.addPiece(0, 7, new Rook(false, 0, 7));
+        this.addPiece(1, 7, new Knight(false, 1, 7));
+        this.addPiece(2, 7, new Bishop(false, 2, 7));
+        this.addPiece(3, 7, new Queen(false, 3, 7));
+        this.addPiece(4, 7, new King(false, 4, 7));
+        this.addPiece(5, 7, new Bishop(false, 5, 7));
+        this.addPiece(6, 7, new Knight(false, 6, 7));
+        this.addPiece(7, 7, new Rook(false, 7, 7));
         for (int i = 0; i < 8; i++) {
-            this.addPiece( i, 6, new Pawn(false, i, 6));
+            this.addPiece(i, 6, new Pawn(false, i, 6));
         }
     }
 
     public final void disabelAllSpaces() {
-        for (int x = 0; x < table[0].length; x++){
+        for (int x = 0; x < table[0].length; x++) {
             for (int y = 0; y < table[1].length; y++) {
                 ((Node) table[x][y]).setDisable(true);
             }
@@ -142,7 +142,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
             table[enemyPawn.getX()][enemyPawn.getY()].drawPiece(null);
         }
         // Castling: a king moving more than 1 square horizontally
-        if(moving instanceof King && Math.abs(to.getX() - from.getX()) == 2) {
+        if (moving instanceof King && Math.abs(to.getX() - from.getX()) == 2) {
             // Rook's coordinates
             final int y = from.getY();
             // If short, take right; else take left

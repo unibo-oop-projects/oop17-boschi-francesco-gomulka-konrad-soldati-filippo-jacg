@@ -195,7 +195,7 @@ public class GameViewImpl implements GameView {
         menu = new GameMenuContainer(save, sound, back);
         s5.getChildren().add(menu);            
         //adding the scene to the controller and switching to it
-        ScreenController.getIstance().addScreen("ChessBoard", chess );
+        ScreenController.getIstance().addScreen("ChessBoard", chess);
         ScreenController.getIstance().activate("ChessBoard");       
         resize();
         changeTimerState();
@@ -222,8 +222,8 @@ public class GameViewImpl implements GameView {
         fileChooser.getExtensionFilters().add(extFilter);                                              
         //Show save file dialog
         File file = fileChooser.showSaveDialog(Main.getStage());                                                
-        if(file != null){
-            if(!file.getName().contains(".")){
+        if(file != null) {
+            if(!file.getName().contains(".")) {
                 file = new File(file.getAbsolutePath() + ".xml");
             }
             controller.setSaved();

@@ -12,7 +12,7 @@ import justanotherchessgame.util.Point;
  * Class used to draw and manage every box of the chessboard.
  */
 public class BoxViewImpl extends Button implements BoxView {
-    
+
     private Piece piece;
     final private int x;
     final private int y;
@@ -25,7 +25,7 @@ public class BoxViewImpl extends Button implements BoxView {
      * @param x is the first coordinate of the box.
      * @param y is the second coordinate of the box.
      */
-    public BoxViewImpl(final boolean color, final int x, final int y){
+    public BoxViewImpl(final boolean color, final int x, final int y) {
         super();
         this.x = x;
         this.y = y;
@@ -34,17 +34,16 @@ public class BoxViewImpl extends Button implements BoxView {
         this.setPrefSize(size / 16, size / 16);
         if (color) {
             this.getStyleClass().add("whiteButton");
-        }
-        else {
+        } else {
             this.getStyleClass().add("blackButton");
-        }   
+        }
     }
 
     public final boolean hasPiece() {
-        return this.piece!=null;
+        return this.piece != null;
     }
 
-    public final Piece getPiece(){
+    public final Piece getPiece() {
         return this.piece;
     }
 
@@ -71,8 +70,7 @@ public class BoxViewImpl extends Button implements BoxView {
             img.setPreserveRatio(true);
             this.setGraphic(img);
             this.piece.setPoint(new Point(x, y));
-        }
-        else {
+        } else {
             img = new ImageView();
             this.setGraphic(img);
         }
@@ -81,7 +79,7 @@ public class BoxViewImpl extends Button implements BoxView {
 
     public final void resize() {
         size = Math.min(Main.getStageHeight(), Main.getStageWidth() * 0.5);
-        if(img != null) {
+        if (img != null) {
             img.setFitWidth(size * 0.5 / 10);
             img.setFitHeight(size * 0.5 / 10);
         }

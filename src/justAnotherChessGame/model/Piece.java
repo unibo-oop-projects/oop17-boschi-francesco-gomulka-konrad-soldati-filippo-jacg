@@ -26,14 +26,14 @@ public abstract class Piece {
      * Getter of the x coordinate.
      * @return is the x coordinate.
      */
-    public int getX(){ 
+    public int getX() {
         return point.getX();
     }
     /**
      * Getter of the y coordinate.
      * @return the y coordinate.
      */
-    public int getY(){ 
+    public int getY() {
         return point.getY();
     }
 
@@ -82,8 +82,7 @@ public abstract class Piece {
     public String getColor() {
         if (color) {
             return "white";
-        }
-        else {
+        } else {
             return "black";
         }
     }
@@ -100,7 +99,7 @@ public abstract class Piece {
      * Method which returns a string representing the piece.
      * @return a string representing the piece.
      */
-    public String toString(){
+    public String toString() {
         return (getName() + " " + getColor());
     }
 
@@ -108,7 +107,7 @@ public abstract class Piece {
      * Method which checks if the point is on board.
      * @return a boolean True if the point is on the chessboard, False otherwise.
      */
-    protected boolean onBoard(){
+    protected boolean onBoard() {
         return point.onBoard();
     }
 
@@ -119,7 +118,7 @@ public abstract class Piece {
      */
     public boolean canEatTo(final Point to) {
         // Copies current point
-        for(final Moves m : this.getMoves()){
+        for(final Moves m : this.getMoves()) {
             Point current = new Point(point);
             if(usesSingleMove()) {
                 current = Point.sum(current, new Point(m.getX(), m.getY()));
@@ -129,7 +128,7 @@ public abstract class Piece {
                     }
                 }
             } else { 			
-                while(current.onBoard()){
+                while(current.onBoard()) {
                     current = Point.sum(current, new Point(m.getX(), m.getY()));
                     if(current.onBoard()) {  
                         if(current.equals(to)) {

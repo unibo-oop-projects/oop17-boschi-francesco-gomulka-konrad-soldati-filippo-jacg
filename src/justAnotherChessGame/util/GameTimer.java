@@ -14,14 +14,14 @@ public final class GameTimer {
     /**
      * Method which sets the starting time.
      */
-    public static void start(){
+    public static void start() {
         begin = System.currentTimeMillis();
     }
 
     /**
      * Method which sets the ending time.
      */
-    public static void stop(){    	
+    public static void stop() {
         end = System.currentTimeMillis();
         total = 0;
         total += (end - begin);

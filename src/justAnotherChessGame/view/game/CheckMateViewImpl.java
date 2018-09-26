@@ -33,7 +33,7 @@ public class CheckMateViewImpl implements CheckMateView {
         if(result == GameResult.WHITE_WIN) {
             imgName = "blackCheckMate.png";
             desc = "WHITE WIN";
-        } else if(result == GameResult.BLACK_WIN){
+        } else if(result == GameResult.BLACK_WIN) {
             imgName = "whiteCheckMate.png";
             desc = "BLACK WIN";
         } else {

@@ -39,15 +39,15 @@ public final class ScreenController {
         main.getWindow().setHeight(height);
     }
 
-    public void addScreen(final String name, final Pane pane){
+    public void addScreen(final String name, final Pane pane) {
         screenMap.put(name, pane);
     }
 
-    public void removeScreen(final String name){
+    public void removeScreen(final String name) {
         screenMap.remove(name);
     }
 
-    public void activate(final String name){
-        main.setRoot( screenMap.get(name) );
+    public void activate(final String name) {
+        main.setRoot(screenMap.get(name));
     }
 }

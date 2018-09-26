@@ -25,7 +25,7 @@ public final class FileManagement {
      * @param file is the output file.
      * @param moves is the list of moves which represent the game.
      */
-    public static void saveOnFile(final File file, final List<MoveInfoImpl> moves){
+    public static void saveOnFile(final File file, final List<MoveInfoImpl> moves) {
         //TODO: uncomment and fix
         final Element root = new Element("Moves");
         final Document doc = new Document();
@@ -42,7 +42,7 @@ public final class FileManagement {
             final Element child3 = new Element("FinalY");
             child3.addContent(Integer.toString(to.getY()));
             final Element child4 = new Element("Promotion");
-            child4.addContent(x.getPromotion() == null? "": x.getPromotion().getSimpleName());
+            child4.addContent(x.getPromotion() == null ? "" : x.getPromotion().getSimpleName());
             parent.addContent(child);
             parent.addContent(child1);
             parent.addContent(child2);
@@ -82,7 +82,7 @@ public final class FileManagement {
                 newY = Integer.parseInt(node.getChildText("FinalY"));
                 promotion = node.getChildText("Promotion");
                 MoveInfoImpl move = null;
-                if(promotion.isEmpty()) {
+                if (promotion.isEmpty()) {
                     move = new MoveInfoImpl(new Point(oldX, oldY), new Point(newX, newY));
                 } else {
                     move = new MoveInfoImpl(new Point(oldX, oldY), new Point(newX, newY), PieceUtility.generateClass(promotion));

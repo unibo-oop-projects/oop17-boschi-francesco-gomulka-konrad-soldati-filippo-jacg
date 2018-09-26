@@ -85,7 +85,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         //Show save file dialog
         final File file = fileChooser.showOpenDialog(stage);
 
-        if(file != null){
+        if(file != null) {
             player.stop();
             controller.loadGame(file);
         } else {
@@ -131,7 +131,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             //TODO:CREATE ONLINE GAME
         });
         singlePlayer = new MainMenuLine("SOLO", false);
-        singlePlayer.setOnMousePressed(e-> {
+        singlePlayer.setOnMousePressed(e -> {
             player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);              

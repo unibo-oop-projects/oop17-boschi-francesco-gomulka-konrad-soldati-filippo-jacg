@@ -145,15 +145,15 @@ public class TakenListViewImpl implements TakenListView {
             }
         });
         //making the elements of the listview easier to click with the cursor switch
-        logList.setOnMouseEntered(e-> {
+        logList.setOnMouseEntered(e -> {
             logList.getScene().setCursor(Cursor.HAND);         
         });
 
-        logList.setOnMouseReleased(e-> {
+        logList.setOnMouseReleased(e -> {
             logList.getScene().setCursor(Cursor.DEFAULT);         
         });
         logList.setOnMouseExited(event -> {         
-            if(logList.getScene() != null){
+            if(logList.getScene() != null) {
                 logList.getScene().setCursor(Cursor.DEFAULT);
             }
         });      
@@ -266,7 +266,7 @@ class ListMove{
 /**
  * This class is used inside both taken piece lists to keep track of how many pieces of each type have been eaten.
  */
-class ChessPiece{
+class ChessPiece {
     private final String name;
     private final String image;
     private int count;

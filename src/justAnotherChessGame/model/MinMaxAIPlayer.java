@@ -22,7 +22,7 @@ public class MinMaxAIPlayer extends Player {
     }
 
     @Override
-    public final void setGame(final GameModel gm){
+    public final void setGame(final GameModel gm) {
         super.setGame(gm);
         cb = gm.getCurrentBoard();
     }

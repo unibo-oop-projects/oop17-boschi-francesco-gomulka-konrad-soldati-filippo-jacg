@@ -45,7 +45,7 @@ public class MoveInfoImpl implements MoveInfo {
 
     @Override
     public final String toString() {
-        return (getCharLabel(from.getX()+1) + (from.getY()+1) + " to " + getCharLabel(to.getX()+1) + (to.getY()+1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 
+        return (getCharLabel(from.getX() + 1) + (from.getY() + 1) + " to " + getCharLabel(to.getX() + 1) + (to.getY() + 1)) + (promotedPiece != null ? " promotes to " + promotedPiece.getName() : ""); 
     }
 
     //CANNOT STAY IN INTERFACE BECAUSE OFF FINAL MODIFIER. IS IS NECESSARY?
@@ -61,7 +61,7 @@ public class MoveInfoImpl implements MoveInfo {
      * Getter of the to point.
      * @return end point of the move.
      */
-    public final Point getTo(){
+    public final Point getTo() {
         return to;
     }
 

@@ -6,7 +6,7 @@ import java.util.List;
 /**
  * Class representing a log of all performed moves
  */
-public class MovesHistoryImpl implements MovesHistory{
+public class MovesHistoryImpl implements MovesHistory {
     
     private List<MoveInfoImpl> moves;
 

@@ -23,7 +23,7 @@ public class MinMaxAI {
         cont = 0;
         return best.getMove();
     }
-    private static class MinMaxSol{
+    private static class MinMaxSol {
         private double score;
         private MoveInfoImpl move;
         public MinMaxSol(final double score, final MoveInfoImpl move) {
@@ -46,7 +46,7 @@ public class MinMaxAI {
         cont++;
         // System.out.printf("abd: %f / %f %d\n", alpha, beta, depth);
         // If depth 0, we simply return current board's score
-        if(depth == 0) {
+        if (depth == 0) {
             //TODO: avoid returning null
             return new MinMaxSol(evaluate(cb, color), null);
         }
@@ -54,21 +54,21 @@ public class MinMaxAI {
         MinMaxSol best = new MinMaxSol(Double.NEGATIVE_INFINITY, null);
         List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
         List<MinMaxSol> choices = new ArrayList<MinMaxSol>();
-        for(Piece p : cb.getPieceOnBoard()){
+        for (Piece p : cb.getPieceOnBoard()) {
             // We skip unwanted pieces
-            if(p.isWhite() != color) {
+            if (p.isWhite() != color) {
                 continue;
             }
             List<MoveInfoImpl> tmp = MovesChecker.possibleMoves(cb, p.getPoint());
             moves.addAll(tmp);
         }
-        for(MoveInfoImpl m : moves){
+        for (MoveInfoImpl m : moves) {
             Point from = m.getFrom();
             Point to = m.getTo();
             Piece p = cb.getSquare(m.getFrom());
             Piece hold = cb.getSquare(m.getTo());
             // If move is a promotion
-            if(MovesChecker.willPromote(p, m.getTo())) {
+            if (MovesChecker.willPromote(p, m.getTo())) {
                 m.setPromotion(Queen.class);
             }
             // Store previous move
@@ -82,7 +82,7 @@ public class MinMaxAI {
             // Undo move
             cb.undoMove(m, eaten, previousMove);
             // If move is better 
-            if(best == null || tmp.getScore() > best.getScore()) {
+            if (best == null || tmp.getScore() > best.getScore()) {
                 best = tmp;
                 choices.clear();
             }
@@ -95,15 +95,15 @@ public class MinMaxAI {
             alpha = Math.max(alpha, tmp.getScore());
 
             // Alpha-beta check
-            if(alpha >= beta) {
+            if (alpha >= beta) {
                 // We found a move that's better than the best one in another
                 // break;
             }
         }
         // If no moves are available, current player has lost / draw
-        if(choices.isEmpty()) {
+        if (choices.isEmpty()) {
             //Check if current player is being checkmated
-            if(MovesChecker.kingCheck(cb, cb.getKing(color).getPoint(), color)){
+            if (MovesChecker.kingCheck(cb, cb.getKing(color).getPoint(), color)) {
                 return best;
             }
             best.setScore(0);
@@ -115,8 +115,8 @@ public class MinMaxAI {
     private static double evaluate(final ChessboardModel cb, final boolean color) {
         //TODO: valuate stalemate and checkmate separately
         double score = 0;
-        for(Piece p : cb.getPieceOnBoard()){
-            if(p.isWhite() == color) {
+        for (Piece p : cb.getPieceOnBoard()) {
+            if (p.isWhite() == color) {
                 score += valueOf(p);
             } else {
                 score -= valueOf(p);
@@ -201,15 +201,15 @@ public class MinMaxAI {
         }
         if(p instanceof Pawn) {
             return 10 +  pawnPositions[x][y];
-        } else if(p instanceof Bishop) {
+        } else if (p instanceof Bishop) {
             return 30 +  bishopPositions[x][y];
-        }else if(p instanceof Knight) {
+        } else if (p instanceof Knight) {
             return 30 +  knightPositions[x][y];
-        } else if(p instanceof Rook) {
+        } else if (p instanceof Rook) {
             return 50 +  rookPositions[x][y];
-        } else if(p instanceof Queen) {
+        } else if (p instanceof Queen) {
             return 100 +  queenPositions[x][y];
-        } else if(p instanceof King) {
+        } else if (p instanceof King) {
             return 1000 +  kingPositions[x][y];
         } else {
             return 0;

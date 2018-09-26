@@ -36,7 +36,7 @@ public class SimpleAIPlayer extends Player {
      * @param gameModel is the current game.
      */
     @Override
-    public void setGame(final GameModel gm){
+    public void setGame(final GameModel gm) {
         super.setGame(gm);
         cb = gm.getCurrentBoard();
     }

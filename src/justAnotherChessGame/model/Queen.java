@@ -3,13 +3,12 @@ package justanotherchessgame.model;
 /**
  * Class relative to a Queen Piece.
  */
-public class Queen extends Piece
-{
+public class Queen extends Piece {
     /**
      * Constructor of the Queen, same as piece.
      */
-    public Queen(final boolean color, final int x, final int y){
-        super(color,x,y);
+    public Queen(final boolean color, final int x, final int y) {
+        super(color, x, y);
     }
 
     protected final Moves[] getMoves() {
@@ -27,11 +26,11 @@ public class Queen extends Piece
         return m;
     }
 
-    protected final boolean usesSingleMove(){
+    protected final boolean usesSingleMove() {
         return false;
     }
 
-    public final String getName(){
+    public final String getName() {
         return "Queen";
     }
 }

@@ -4,9 +4,9 @@ public class Point {
     public int x;
     public int y;
 
-    public Point(final int x,final int y){
-        this.x=x;
-        this.y=y;
+    public Point(final int x, final int y) {
+        this.x = x;
+        this.y = y;
     }
 
     //Creates a copy of a given point
@@ -15,19 +15,19 @@ public class Point {
         y = point.getY();
     }
 
-    public final int getX(){ 
+    public final int getX() {
         return x; 
     }
 
-    public final void setX(final int x){ 
+    public final void setX(final int x) {
         this.x = x; 
     }
 
-    public final int getY(){ 
+    public final int getY() {
         return y; 
     }
 
-    public final void setY(final int y){ 
+    public final void setY(final int y) {
         this.y = y; 
     }
 
@@ -49,11 +49,11 @@ public class Point {
     public final boolean equals(final Object obj) {
     	return (obj instanceof Point && this.x == ((Point)obj).x && this.y == ((Point)obj).y);
     }
-    
+
     @Override
     public final int hashCode() {
         return 0;
-        
+
     }
 
     @Override

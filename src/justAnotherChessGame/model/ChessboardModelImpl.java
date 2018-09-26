@@ -43,15 +43,15 @@ public class ChessboardModelImpl implements ChessboardModel {
      * Standard Constructor of the Chessboard.
      * @param standardBoard is a boolean which indicates if the board has to be empty.
      */
-    public ChessboardModelImpl(final boolean standardBoard){
+    public ChessboardModelImpl(final boolean standardBoard) {
         board = new Piece[BOARD_SIZE][BOARD_SIZE];
         if(standardBoard) {
             //TODO: either generalize everything or leave this as is
             //For each color
-            for(int player = 0; player < 2; player++) {
+            for (int player = 0; player < 2; player++) {
                 boolean color = player == 0 ? true : false;
                 //Insert pawns
-                for(int c = 0; c < BOARD_SIZE; c++) {
+                for (int c = 0; c < BOARD_SIZE; c++) {
                     addPiece(new Pawn(color, c, color ? 1 : 6));
                 }
                 //Insert rooks
@@ -67,7 +67,7 @@ public class ChessboardModelImpl implements ChessboardModel {
                 addPiece(new Queen(color, 3, color ? 0 : 7));
                 if(color) {
                     addPiece(wking = new King(true, 4, 0));
-                } else{
+                } else {
                     addPiece(bking = new King(false, 4, 7));
                 }
             }
@@ -113,9 +113,9 @@ public class ChessboardModelImpl implements ChessboardModel {
 
     public final List<Piece> getPieceOnBoard() {
         List<Piece> result = new ArrayList<Piece>();
-        for(int i = 0; i < BOARD_SIZE; i++) {
-            for(int j = 0; j < BOARD_SIZE; j++) {
-                if(board[i][j] != null) {
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                if (board[i][j] != null) {
                     result.add(board[i][j]);
                 }
             }
@@ -125,7 +125,7 @@ public class ChessboardModelImpl implements ChessboardModel {
 
     public final boolean move(final MoveInfoImpl move) {
         // If move is legal, perform it
-        if(MovesChecker.isLegal(this, move)) {
+        if (MovesChecker.isLegal(this, move)) {
             simulateMove(move);
             return true;
         } else {
@@ -155,7 +155,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         moving.setPoint(to);
 
         // Promote piece if required
-        if(move.getPromotion() != null) {
+        if (move.getPromotion() != null) {
             try {
                 moving = move.getPromotion().getConstructor(boolean.class, int.class, int.class).newInstance(moving.isWhite(), moving.getX(), moving.getY());
             } catch (Exception ex) {
@@ -169,7 +169,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         board[from.getX()][from.getY()] = null;
 
         // Check EnPassant
-        if(moving instanceof Pawn && eaten == null && from.getX() != to.getX()) {
+        if (moving instanceof Pawn && eaten == null && from.getX() != to.getX()) {
             // Assigns the eaten piece
             eaten = board[to.getX()][from.getY()];
             // Clears the eaten piece
@@ -177,7 +177,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         }
 
         // Check Castling
-        if(moving instanceof King && Math.abs(from.getX() - to.getX()) == 2) {
+        if (moving instanceof King && Math.abs(from.getX() - to.getX()) == 2) {
             Point rookFrom = new Point(to.getX() == 6 ? 7 : 0, from.getY());
             Piece rook = getSquare(rookFrom);
             Point rookTo = new Point(rookFrom.getX() == 7 ? 5 : 3, rookFrom.getY());
@@ -196,7 +196,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         Point from = move.getFrom();
         Point to = move.getTo();
         // Check promotion
-        if(move.getPromotion() != null) {
+        if (move.getPromotion() != null) {
             moving = new Pawn(moving.isWhite(), to.getX(), to.getY());
             // We make sure it will still be marked as moved
             moving.increaseMoved();
@@ -212,7 +212,7 @@ public class ChessboardModelImpl implements ChessboardModel {
         Point prev = eaten == null ? to : eaten.getPoint();
         board[prev.getX()][prev.getY()] = eaten;
         // Check castling
-        if(moving instanceof King && Math.abs(from.getX() - to.getX()) == 2) {
+        if (moving instanceof King && Math.abs(from.getX() - to.getX()) == 2) {
             // Restore rook
             Point rookFrom = new Point(to.getX() == 6 ? 7 : 0, from.getY());
             Point rookTo = new Point(rookFrom.getX() == 7 ? 5 : 3, rookFrom.getY());

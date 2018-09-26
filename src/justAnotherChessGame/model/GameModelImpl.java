@@ -41,7 +41,7 @@ public class GameModelImpl implements GameModel {
      * @param white is the instance of the White player.
      * @param black is the instance of the Black player.
      */
-    public GameModelImpl (final Player white, final Player black) {
+    public GameModelImpl(final Player white, final Player black) {
         history = new MovesHistoryImpl();
         // Builds chessboard as default one
         board = new ChessboardModelImpl(true);
@@ -61,16 +61,16 @@ public class GameModelImpl implements GameModel {
         // Are there any moves available now?
         boolean hasMoves = false;
         for(Piece p : board.getPieceOnBoard()) {
-            if(p.isWhite() == nextColor()) {
-                if(MovesChecker.possibleMoves(board, p.getPoint()).size() > 0) {
+            if (p.isWhite() == nextColor()) {
+                if (MovesChecker.possibleMoves(board, p.getPoint()).size() > 0) {
                     hasMoves = true;
                     break;
                 }
             }
         }
         // Either checkmate or stalemate
-        if(hasMoves == false) {
-            if(MovesChecker.kingCheck(board, board.getKing(nextColor()).getPoint(), nextColor())) {
+        if (hasMoves == false) {
+            if (MovesChecker.kingCheck(board, board.getKing(nextColor()).getPoint(), nextColor())) {
                 // it's a checkmate
                 whitePlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
                 blackPlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
@@ -90,20 +90,20 @@ public class GameModelImpl implements GameModel {
     
     public final void requestMove(final MoveInfoImpl m) {
         // If game is over, ignore request
-        if(!running) {
+        if (!running) {
             return;
         }
         System.out.println("requested " + m);
         // If move is outside board
-        if(!m.getTo().onBoard() || !m.getFrom().onBoard()) {
+        if (!m.getTo().onBoard() || !m.getFrom().onBoard()) {
             return;
         }
         //Check turn validity
-        if(board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
+        if (board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
             return;
         }
         //TODO: add security checks
-        if(board.move(m)) {
+        if (board.move(m)) {
             history.addMove(m);
             //notifies white and black separately
             whitePlayer.notifyMove(m);
@@ -111,7 +111,7 @@ public class GameModelImpl implements GameModel {
             //TODO: add threefold repetition
             //Check for stalemate/checkmate
             checkGameEnd();
-        }else {
+        } else {
             //TODO: Shall we do anything when game gets a bad request?
         }
     }
