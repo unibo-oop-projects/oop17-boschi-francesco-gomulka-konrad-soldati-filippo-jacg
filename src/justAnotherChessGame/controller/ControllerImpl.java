@@ -24,14 +24,14 @@ import justanotherchessgame.model.LocalPlayer;
  */
 public final class ControllerImpl implements Controller {
 
-    private LocalPlayer whitePlayer;
-    private LocalPlayer blackPlayer;
+    final private LocalPlayer whitePlayer;
+    final private LocalPlayer blackPlayer;
     //TODO: make non static reference
-    private ChessboardViewImpl chessboard;
-    private boolean saved = false;
+    final private ChessboardViewImpl chessboard;
+    private boolean saved;
     private BoxView clickedSpace;
-    private List<BoxView> reachableSpaces = new ArrayList<BoxView>();
-    public static GameView view = null;
+    final private List<BoxView> reachableSpaces = new ArrayList<BoxView>();
+    public static GameView view;
 
     /**
      * Class constructor.
@@ -97,11 +97,10 @@ public final class ControllerImpl implements Controller {
         // if there is already a selected piece
         //TODO: calls to getters within the same class?
         if (getClickedSpace() != null && getClickedSpace().getPiece() != null) {
-            Piece p = clickedSpace.getPiece();
+            final Piece p = clickedSpace.getPiece();
             //Click on "apparently legal" position
             if (reachableSpaces.contains(newSpace)) {
-                Point to = new Point(x, y);
-                Point from = new Point(clickedSpace.getX(), clickedSpace.getY());
+                final Point to = new Point(x, y);
                 Class<? extends Piece> promotion = null;
                 if (MovesChecker.willPromote(p, to)) {
                     promotion = askForPromotion(p);
@@ -110,8 +109,9 @@ public final class ControllerImpl implements Controller {
                         return;
                     }
                 }
-                MoveInfoImpl move = new MoveInfoImpl(from, to, promotion);
-                Player owner = p.isWhite() ? whitePlayer : blackPlayer;
+                final Point from = new Point(clickedSpace.getX(), clickedSpace.getY());
+                final MoveInfoImpl move = new MoveInfoImpl(from, to, promotion);
+                final Player owner = p.isWhite() ? whitePlayer : blackPlayer;
                 owner.requestMove(move);
             }
             //Move's been requested / not valid
@@ -120,15 +120,15 @@ public final class ControllerImpl implements Controller {
             //no piece was selected
             //if there's a piece on the selected square when no active square, you can move it!
             if (boxes[x][y].hasPiece()) {
-                for (BoxView res : reachableSpaces) {
+                for (final BoxView res : reachableSpaces) {
                     res.notReachableBox();
                 }
                 reachableSpaces.clear();
-                Piece pi = boxes[x][y].getPiece();
+                final Piece pi = boxes[x][y].getPiece();
                 // ask the owner of the piece about the possible moves
-                Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
-                for (MoveInfoImpl res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))) {
-                    Point p = res.getTo();
+                final Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
+                for (final MoveInfoImpl res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))) {
+                    final Point p = res.getTo();
                     boxes[p.getX()][p.getY()].reachableBox();
                     reachableSpaces.add(boxes[p.getX()][p.getY()]);
                 }
@@ -139,7 +139,7 @@ public final class ControllerImpl implements Controller {
     }
 
     public void deselect() {
-        for (BoxView b : reachableSpaces) {
+        for (final BoxView b : reachableSpaces) {
             b.notReachableBox();
         }
         clickedspace(null);
@@ -167,12 +167,12 @@ public final class ControllerImpl implements Controller {
 
     public void notifyMove(final MoveInfoImpl m) {
         this.saved = false;
-        Point from = m.getFrom();
-        Point to = m.getTo();
+        final Point from = m.getFrom();
+        final Point to = m.getTo();
         if (chessboard.getTable()[to.getX()][to.getY()].hasPiece()) {
             view.addTakenpiece(chessboard.getTable()[to.getX()][to.getY()].getPiece());
         }
-        Piece p = chessboard.getTable()[from.getX()][from.getY()].getPiece();
+        final Piece p = chessboard.getTable()[from.getX()][from.getY()].getPiece();
         view.addLog(p, m);
         view.changeTimerState();
         chessboard.drawMove(m);
@@ -188,7 +188,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void notifyGameEnd(final GameResult result) {
-        CheckMateView end = new CheckMateViewImpl(result);
+        final CheckMateView end = new CheckMateViewImpl(result);
         // We display a message and freeze the chessboard
         end.showCheckMateView();
         // Disable board

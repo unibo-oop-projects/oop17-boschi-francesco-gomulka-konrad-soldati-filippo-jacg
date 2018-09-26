@@ -15,7 +15,7 @@ import justanotherchessgame.model.GameModelImpl;
  */
 public class MainMenuControllerImpl implements MainMenuController {
 
-    private MainMenuView view = null;
+    final private MainMenuView view;
 
     /**
      * Class constructor.
@@ -29,8 +29,8 @@ public class MainMenuControllerImpl implements MainMenuController {
     }
 
     public final void createNewGame() {
-        LocalPlayer white = new LocalPlayer(true);
-        LocalPlayer black = new LocalPlayer(false);
+        final LocalPlayer white = new LocalPlayer(true);
+        final LocalPlayer black = new LocalPlayer(false);
         new GameModelImpl(white, black);
         //setup view
         new ControllerImpl(white, black);
@@ -42,16 +42,16 @@ public class MainMenuControllerImpl implements MainMenuController {
     }
 
     public final void createNewAIGame() {
-        LocalPlayer white = new LocalPlayer(true);
-        MinMaxAIPlayer black = new MinMaxAIPlayer(false);
+        final LocalPlayer white = new LocalPlayer(true);
+        final MinMaxAIPlayer black = new MinMaxAIPlayer(false);
         new GameModelImpl(white, black);
         new ControllerImpl(white, null);
     }
 
     public final void loadGame(final File file) {
-        LocalPlayer white = new LocalPlayer(true);
-        LocalPlayer black = new LocalPlayer(false);
-        GameModel game = new GameModelImpl(white, black);
+        final LocalPlayer white = new LocalPlayer(true);
+        final LocalPlayer black = new LocalPlayer(false);
+        final GameModel game = new GameModelImpl(white, black);
         //setup view
         new ControllerImpl(white, black);
         game.loadGame(FileManagement.loadFromFile(file));
