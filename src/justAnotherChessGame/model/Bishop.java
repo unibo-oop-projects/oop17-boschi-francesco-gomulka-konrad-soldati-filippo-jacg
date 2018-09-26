@@ -12,14 +12,7 @@ public class Bishop extends Piece {
     }
 
     protected final Moves[] getMoves() {
-        final Moves[] m =
-            {
-                    Moves.UP_RIGHT,
-                    Moves.DOWN_RIGHT,
-                    Moves.UP_LEFT,
-                    Moves.DOWN_LEFT
-            };
-        return m;
+            return new Moves[] {Moves.UP_RIGHT,Moves.DOWN_RIGHT, Moves.UP_LEFT, Moves.DOWN_LEFT};       
     }
 
     protected final boolean usesSingleMove() {

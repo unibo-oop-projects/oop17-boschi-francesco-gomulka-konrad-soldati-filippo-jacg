@@ -63,8 +63,8 @@ public class Pawn extends Piece {
      */
     @Override
     public boolean canEatTo(final Point to) {
-        int deltaY = color ? 1 : -1;
-        Point delta = Point.subtract(to, point);
+        final int deltaY = color ? 1 : -1;
+        final Point delta = Point.subtract(to, point);
         //diff(Y) = deltaY, diff(X) = +-1
         return delta.getY() == deltaY && (delta.getX() == 1 || delta.getX() == -1);
     }

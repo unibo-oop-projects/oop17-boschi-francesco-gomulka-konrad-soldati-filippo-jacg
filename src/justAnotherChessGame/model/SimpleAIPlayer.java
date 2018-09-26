@@ -44,7 +44,6 @@ public class SimpleAIPlayer extends Player {
     @Override
     public final void requestMove(final MoveInfoImpl m) {
         //TODO: I think that the AI should be the player himself, so I don't like the current interface :(
-        return;
     }
 
     @Override

@@ -29,9 +29,9 @@ public class Main extends Application {
         primaryStage.setResizable(true);
         ImageGenerator.iconGenerator(primaryStage, "Icon.png");
         //create main view controller
-        MainMenuController controller = new MainMenuControllerImpl();
-        Pane pane = controller.createMainMenuView();
-        Scene scene = new Scene(pane);
+        final MainMenuController controller = new MainMenuControllerImpl();
+        final Pane pane = controller.createMainMenuView();
+        final Scene scene = new Scene(pane);
 
         primaryStage.setScene(scene);
         ScreenController.getIstance().setScene(scene);

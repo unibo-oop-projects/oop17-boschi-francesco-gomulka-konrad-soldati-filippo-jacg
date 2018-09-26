@@ -12,18 +12,7 @@ public class Knight extends Piece {
     }
 
     protected final Moves[] getMoves() {
-        final Moves[] m =
-            {
-                    Moves.KNIGHT_UPL,
-                    Moves.KNIGHT_UPR,
-                    Moves.KNIGHT_LEFTU,
-                    Moves.KNIGHT_LEFTD,
-                    Moves.KNIGHT_RIGHTU,
-                    Moves.KNIGHT_RIGHTD,
-                    Moves.KNIGHT_DOWNL,
-                    Moves.KNIGHT_DOWNR
-            };
-        return m;
+        return new Moves[]{ Moves.KNIGHT_UPL, Moves.KNIGHT_UPR, Moves.KNIGHT_LEFTU, Moves.KNIGHT_LEFTD, Moves.KNIGHT_RIGHTU, Moves.KNIGHT_RIGHTD, Moves.KNIGHT_DOWNL, Moves.KNIGHT_DOWNR};
     }
 
     protected final boolean usesSingleMove() {

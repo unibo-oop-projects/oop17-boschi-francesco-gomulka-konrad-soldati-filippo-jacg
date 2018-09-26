@@ -2,6 +2,7 @@ package justanotherchessgame.model;
 
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import justanotherchessgame.util.Point;
@@ -31,12 +32,12 @@ import justanotherchessgame.util.Point;
     }
 
  */
-public class ChessboardModelImpl implements ChessboardModel {
+public final class ChessboardModelImpl implements ChessboardModel {
     private static final int BOARD_SIZE = 8;
     private Piece[][] board;
     private King wking;
     private King bking;
-    private MoveInfoImpl lastMove = null;
+    private MoveInfoImpl lastMove;
 
     //TODO: are other constructors appropriate?
     /**
@@ -49,7 +50,7 @@ public class ChessboardModelImpl implements ChessboardModel {
             //TODO: either generalize everything or leave this as is
             //For each color
             for (int player = 0; player < 2; player++) {
-                boolean color = player == 0 ? true : false;
+                final boolean color = player == 0 ? true : false;
                 //Insert pawns
                 for (int c = 0; c < BOARD_SIZE; c++) {
                     addPiece(new Pawn(color, c, color ? 1 : 6));
@@ -84,8 +85,8 @@ public class ChessboardModelImpl implements ChessboardModel {
     }
 
 
-    public final Piece[][] getBoard() {
-        return board;
+    public Piece[][] getBoard() {
+        return Arrays.copyOf(board, board.length);
     }
 
     public final King getKing(final boolean color) {

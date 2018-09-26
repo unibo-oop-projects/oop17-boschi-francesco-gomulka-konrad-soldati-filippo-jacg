@@ -7,7 +7,7 @@ import justanotherchessgame.util.Point;
  */
 public class MoveInfoImpl implements MoveInfo {
     private Point from, to;
-    private Class<? extends Piece> promotedPiece = null;
+    private Class<? extends Piece> promotedPiece;
     //TODO: embed moved Pieces. This is import for both Moves reversing and move displaying...
 
     /**

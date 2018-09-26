@@ -7,7 +7,11 @@ import java.util.List;
 /**
  * Class responsible to manage all the moves related logic.
  */
-public class MovesChecker {      
+public final class MovesChecker {      
+    
+    private MovesChecker() {
+        
+    }
     /**
      * Method that given a chessboard and a point on it,
      * returns all possible moves that can be performed
@@ -20,7 +24,7 @@ public class MovesChecker {
      * TODO: check for code quality
      */
     public static List<MoveInfoImpl> possibleMoves(final ChessboardModel chessboard, final Point p) {
-        List<MoveInfoImpl> result = new ArrayList<>();
+        final List<MoveInfoImpl> result = new ArrayList<>();
         Piece piece;
         //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
         int multiMoveCount;

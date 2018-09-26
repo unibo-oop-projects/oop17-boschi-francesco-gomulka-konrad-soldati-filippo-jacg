@@ -12,18 +12,7 @@ public class King extends Piece {
     }
 
     protected final Moves[] getMoves() {
-        final Moves[] m =
-            {
-                    Moves.UP,
-                    Moves.DOWN,
-                    Moves.LEFT,
-                    Moves.RIGHT,
-                    Moves.UP_LEFT,
-                    Moves.UP_RIGHT,
-                    Moves.DOWN_LEFT,
-                    Moves.DOWN_RIGHT
-            };
-        return m;
+        return new Moves[] {Moves.UP, Moves.DOWN, Moves.LEFT, Moves.RIGHT, Moves.UP_LEFT, Moves.UP_RIGHT, Moves.DOWN_LEFT, Moves.DOWN_RIGHT};
     }
 
     protected final boolean usesSingleMove() {

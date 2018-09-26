@@ -2,11 +2,8 @@ package justanotherchessgame.model;
 
 import justanotherchessgame.util.GameResult;
 import justanotherchessgame.util.Point;
-
 import java.util.ArrayList;
 import java.util.List;
-
-import justanotherchessgame.model.ChessboardModelImpl;
 
 /*
  * TODO: this should extend some interface,
@@ -30,10 +27,10 @@ import justanotherchessgame.model.ChessboardModelImpl;
  */
 public class GameModelImpl implements GameModel {
     // Private variables
-    private Player whitePlayer;
-    private Player blackPlayer;
-    private ChessboardModel board;
-    private MovesHistory history;
+    final private Player whitePlayer;
+    final private Player blackPlayer;
+    final private ChessboardModel board;
+    final private MovesHistory history;
     private boolean running;
     
     /**
@@ -60,16 +57,14 @@ public class GameModelImpl implements GameModel {
     private void checkGameEnd() {
         // Are there any moves available now?
         boolean hasMoves = false;
-        for(Piece p : board.getPieceOnBoard()) {
-            if (p.isWhite() == nextColor()) {
-                if (MovesChecker.possibleMoves(board, p.getPoint()).size() > 0) {
+        for(final Piece p : board.getPieceOnBoard()) {
+            if (p.isWhite() == nextColor() && MovesChecker.possibleMoves(board, p.getPoint()).size() > 0) {
                     hasMoves = true;
                     break;
-                }
             }
         }
         // Either checkmate or stalemate
-        if (hasMoves == false) {
+        if (!hasMoves) {
             if (MovesChecker.kingCheck(board, board.getKing(nextColor()).getPoint(), nextColor())) {
                 // it's a checkmate
                 whitePlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
@@ -111,14 +106,12 @@ public class GameModelImpl implements GameModel {
             //TODO: add threefold repetition
             //Check for stalemate/checkmate
             checkGameEnd();
-        } else {
-            //TODO: Shall we do anything when game gets a bad request?
         }
     }
         
     public final List<MoveInfoImpl> getValidMoves(final Point p) {
         //Only if proper turn
-        Piece pi = board.getSquare(p);
+        final Piece pi = board.getSquare(p);
         if(pi == null || pi.color != history.nextColor()) {
             return new ArrayList<MoveInfoImpl>();
         }
@@ -134,7 +127,7 @@ public class GameModelImpl implements GameModel {
     }
  
     public final void loadGame(final List<MoveInfoImpl> moves) {       
-        for(MoveInfoImpl m : moves) {
+        for(final MoveInfoImpl m : moves) {
             requestMove(m);
         }
     }

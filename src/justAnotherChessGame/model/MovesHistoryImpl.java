@@ -8,7 +8,7 @@ import java.util.List;
  */
 public class MovesHistoryImpl implements MovesHistory {
     
-    private List<MoveInfoImpl> moves;
+    final private List<MoveInfoImpl> moves;
 
     /**
      * Constructor of the Move History

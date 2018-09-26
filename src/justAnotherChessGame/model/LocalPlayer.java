@@ -11,6 +11,8 @@ import justanotherchessgame.util.Point;
  */
 public class LocalPlayer extends Player {
 
+    private Controller controller;
+    
     /**
      * Constructor of the local player.
      * @param color is a boolean representing player pieces color.
@@ -22,7 +24,6 @@ public class LocalPlayer extends Player {
     private boolean controlsBoard() {
         return controller != null;
     }
-    private Controller controller;
     
     /**
      * Setter of the Controller relative to current player.

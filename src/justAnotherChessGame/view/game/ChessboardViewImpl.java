@@ -43,7 +43,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
         super();
         initialize(color, null);
         defineStartPositions();
-        for (MoveInfoImpl m : moves) {
+        for (final MoveInfoImpl m : moves) {
             this.drawMove(m);
         }
     }

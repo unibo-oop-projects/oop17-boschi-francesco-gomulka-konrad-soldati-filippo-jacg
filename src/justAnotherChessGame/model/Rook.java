@@ -12,14 +12,7 @@ public class Rook extends Piece {
     }
 
     protected final Moves[] getMoves() {
-        final Moves[] m =
-            {
-                    Moves.UP,
-                    Moves.DOWN,
-                    Moves.LEFT,
-                    Moves.RIGHT
-            };
-        return m;
+        return new Moves[]{ Moves.UP, Moves.DOWN, Moves.LEFT, Moves.RIGHT};
     }
 
     protected final boolean usesSingleMove() {
