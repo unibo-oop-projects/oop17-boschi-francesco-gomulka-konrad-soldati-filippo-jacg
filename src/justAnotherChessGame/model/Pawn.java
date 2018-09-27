@@ -8,13 +8,18 @@ import justanotherchessgame.util.Point;
  * Class relative to a Pawn Piece.
  */
 public class Pawn extends Piece {
+
     /**
-     * Constructor of the pawn, same as piece.
+     * Constructor of the Pawn, same as piece.
+     * @param color is the color of the piece.
+     * @param x is the first coordinate of the piece.
+     * @param y is the second coordinate of the piece
      */
     public Pawn(final boolean color, final int x, final int y) {
         super(color, x, y);
     }
 
+    @Override
     protected final Moves[] getMoves() {
         Moves[] pawnm = {};
 
@@ -69,10 +74,12 @@ public class Pawn extends Piece {
         return delta.getY() == deltaY && (delta.getX() == 1 || delta.getX() == -1);
     }
 
+    @Override
     protected final boolean usesSingleMove() {
         return true;
     }
 
+    @Override
     public final String getName() {
         return "Pawn";
     }

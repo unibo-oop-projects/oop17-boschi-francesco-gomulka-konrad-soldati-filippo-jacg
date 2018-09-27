@@ -9,7 +9,15 @@ import justanotherchessgame.util.Point;
  * Abstract Class representing a player.
  */
 public abstract class Player {
+
+    /**
+     * Is the color of the player.
+     */
     protected boolean color;
+
+    /**
+     * Is the game of the player.
+     */
     protected GameModel game;
     /**
      * Player constructor.

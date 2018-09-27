@@ -15,6 +15,7 @@ import justanotherchessgame.view.utils.ScreenController;
  * Class used to start the application.
  */
 public class Main extends Application {
+    private static final int MINSIZE = 490;
     private static Stage mainStage;
     @Override
     public final void start(final Stage primaryStage) throws IOException {
@@ -24,8 +25,8 @@ public class Main extends Application {
 
         //Stage set up
         primaryStage.setTitle("JUST ANOTHER CHESS GAME");
-        primaryStage.setMinHeight(490);
-        primaryStage.setMinWidth(490);
+        primaryStage.setMinHeight(MINSIZE);
+        primaryStage.setMinWidth(MINSIZE);
         primaryStage.setResizable(true);
         ImageGenerator.iconGenerator(primaryStage, "Icon.png");
         //create main view controller
@@ -85,7 +86,10 @@ public class Main extends Application {
         return mainStage;
     }
 
-
+    /**
+     * Function used to launch the program and start the application.
+     * @param args the application.
+     */
     public static void main(final String[] args) {
         launch(args);
     }

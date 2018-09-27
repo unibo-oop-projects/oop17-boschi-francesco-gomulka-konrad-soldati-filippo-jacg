@@ -22,39 +22,37 @@ public final class MovesChecker {
      */
     public static List<MoveInfoImpl> possibleMoves(final ChessboardModel chessboard, final Point p) {
         final List<MoveInfoImpl> result = new ArrayList<>();
-        Piece piece;
-        //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
-        int multiMoveCount;
-        Point stretchedMove;
-        Piece temp;
-        MoveInfoImpl move;
-
         // Check for empty arguments and invalid Point
         if (chessboard == null || p == null || !p.onBoard()) {
             System.out.println("unexpected return: " + chessboard + " " + p);
             return result;
         }
+        Piece piece;
         piece = chessboard.getSquare(p);
         // Check for empty square
         if (piece == null) {
             return result;
         }
+        //for Pieces that move more than 1 base move (Bishop, Rook, Queen)
+        int multiMoveCount;
         multiMoveCount = 1;
         if (!piece.usesSingleMove()) {
             multiMoveCount = 8;
         }
 
         //Current player's color
-        boolean color = piece.isWhite();
-
+        final boolean color = piece.isWhite();
         //runs all the possible moves of the piece
+        Point stretchedMove;
+        MoveInfoImpl move;
+        Piece temp;
         MoveLoop: //TODO: check if this is a proper coding style
             for (final Moves m : piece.getMoves()) {
                 for (int i = 1; i <= multiMoveCount; i++) {
                     // Calculate the move offset
                     stretchedMove = Point.mul(new Point(m.getX(), m.getY()), i);
                     // Apply move to current point
-                    Point reach = Point.sum(stretchedMove, p);
+                    final Point reach = Point.sum(stretchedMove, p);
                     // If reach is outside boundaries, no need to check this move further
                     if (!reach.onBoard()) {
                         break;
@@ -131,14 +129,7 @@ public final class MovesChecker {
             return false;
         }
         // Same y, delta x = +/- 1
-        if (last.getTo().getY() == p.getY() && Math.abs(last.getTo().getX() - p.getX()) == 1) {
-            // Last move is a pawn double step
-            if (chessboard.getSquare(last.getTo()) instanceof Pawn && Math.abs(last.getTo().getY() - last.getFrom().getY()) == 2) {
-                return true;
-            }
-        }
-        // If the conditions above don't hold
-        return false;
+        return (last.getTo().getY() == p.getY() && Math.abs(last.getTo().getX() - p.getX()) == 1 && chessboard.getSquare(last.getTo()) instanceof Pawn && Math.abs(last.getTo().getY() - last.getFrom().getY()) == 2);
     }
 
     /**
@@ -153,8 +144,8 @@ public final class MovesChecker {
             return false;
         }
         // We generate all possible moves and look for the requested one
-        List<MoveInfoImpl> list = possibleMoves(chessboard, move.getFrom());
-        for (MoveInfoImpl m : list) {
+        final List<MoveInfoImpl> list = possibleMoves(chessboard, move.getFrom());
+        for (final MoveInfoImpl m : list) {
             // If we find a move with the same Points
             if (m.getTo().equals(move.getTo()) && m.getFrom().equals(move.getFrom())) {
                 return true;
@@ -173,7 +164,7 @@ public final class MovesChecker {
      */
     public static boolean kingCheck(final ChessboardModel cb, final Point check, final boolean color) {
         //check the king
-        ArrayList<Moves> mosse = new ArrayList<Moves>();
+        final ArrayList<Moves> mosse = new ArrayList<Moves>();
         Point p;
         //normal pieces
         mosse.add(Moves.UP);
@@ -193,13 +184,8 @@ public final class MovesChecker {
             while (p.onBoard() && (cb.getSquare(p) == null || p.equals(cb.getKing(color).getPoint()))) {
                 p = Point.sum(p, new Point(m.getX(), m.getY()));
             }
-
-            if (p.onBoard()) {
-                //if the piece in next position can eat the king false
-                if (cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p).canEatTo(check)) {
-                    return true;
-                }
-            }
+            //if the piece in next position can eat the king false 
+            return (p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p).canEatTo(check));
         }
         //knight
         mosse.clear();
@@ -214,11 +200,7 @@ public final class MovesChecker {
 
         for (final Moves m : mosse) {
             p = Point.sum(check, new Point(m.getX(), m.getY()));
-            if (p.onBoard()) {
-                if (cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p) instanceof Knight) {
-                    return true;
-                }
-            }
+            return (p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p) instanceof Knight);
         }
         return false;
     }
@@ -231,7 +213,7 @@ public final class MovesChecker {
      */
     //TODO: fix the use of coordinates
     public static List<MoveInfoImpl> getCastlings(final ChessboardModel chessboard, final King king) {
-        List<MoveInfoImpl> castlings = new ArrayList<MoveInfoImpl>();
+        final List<MoveInfoImpl> castlings = new ArrayList<MoveInfoImpl>();
         if (canShortCastle(chessboard, king)) {
             castlings.add(new MoveInfoImpl(king.getPoint(), new Point(king.getX() + 2, king.getY())));
         }
@@ -252,21 +234,21 @@ public final class MovesChecker {
         if (king.hasMoved()) {
             return false;
         }
-        boolean color = king.isWhite();
         // Two empty squares on the left
-        Point e1 = new Point(king.getX() - 1, king.getY());
-        Point e2 = new Point(king.getX() - 2, king.getY());
+        final Point e1 = new Point(king.getX() - 1, king.getY());
+        final Point e2 = new Point(king.getX() - 2, king.getY());
         if (cb.getSquare(e1) != null || cb.getSquare(e2) != null) {
             return false;
         }
+        final boolean color = king.isWhite();
         // King, e1, e2 not in check
         if (kingCheck(cb, king.getPoint(), color) 
                 || kingCheck(cb, e1, color) 
                 || kingCheck(cb, e2, color)) {
             return false;
         }
-        Point e4 = new Point(king.getX() - 4, king.getY());
-        Piece p = cb.getSquare(e4);
+        final Point e4 = new Point(king.getX() - 4, king.getY());
+        final Piece p = cb.getSquare(e4);
         // p has to be a Rook and never moved
         return p != null && p instanceof Rook && !p.hasMoved();
     }
@@ -282,21 +264,21 @@ public final class MovesChecker {
         if (king.hasMoved()) {
             return false;
         }
-        boolean color = king.isWhite();
         // Two empty squares on the right
-        Point e1 = new Point(king.getX() + 1, king.getY());
-        Point e2 = new Point(king.getX() + 2, king.getY());
+        final Point e1 = new Point(king.getX() + 1, king.getY());
+        final Point e2 = new Point(king.getX() + 2, king.getY());
         if (cb.getSquare(e1) != null || cb.getSquare(e2) != null) {
             return false;
         }
+        final boolean color = king.isWhite();
         // King, e1, e2 not in check
         if (kingCheck(cb, king.getPoint(), color) 
                 || kingCheck(cb, e1, color) 
                 || kingCheck(cb, e2, color)) {
             return false;
         }
-        Point e3 = new Point(king.getX() + 3, king.getY());
-        Piece p = cb.getSquare(e3);
+        final Point e3 = new Point(king.getX() + 3, king.getY());
+        final Piece p = cb.getSquare(e3);
 
         // p has to be a Rook and never moved
         return p != null && p instanceof Rook && !p.hasMoved();

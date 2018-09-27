@@ -21,6 +21,10 @@ public class LocalPlayer extends Player {
         super(color);
     }
 
+    /**
+     * Function used to check is the controller is set.
+     * @return true if the controller is set, false otherwise.
+     */
     private boolean controlsBoard() {
         return controller != null;
     }
@@ -34,12 +38,9 @@ public class LocalPlayer extends Player {
         controller = c;
     }
 
-    /**
-     * Method which notifies a given move to the controller.
-     * @param m is the move which has to be notified to the controller.
-     */
+
     @Override
-    public void notifyMove(final MoveInfoImpl m) {
+    public final void notifyMove(final MoveInfoImpl m) {
         //TODO: make async
         if (controlsBoard()) {
             //TODO: remove dbg print
@@ -48,22 +49,16 @@ public class LocalPlayer extends Player {
         }
     }
 
-    /**
-     * Method which request a certain move to the game.
-     * @param m is the move which has to be notified to the game.
-     */
+
     @Override
-    public void requestMove(final MoveInfoImpl m) {
+    public final void requestMove(final MoveInfoImpl m) {
         //TODO: make async
         game.requestMove(m);
     }
 
-    /**
-     * Method which returns a list of possible moves given a certain point.
-     * @param p is the point from which the moves have to start.
-     */
+
     @Override
-    public List<MoveInfoImpl> possibleMoves(final Point p) {
+    public final List<MoveInfoImpl> possibleMoves(final Point p) {
         return game.getValidMoves(p);
     }
 
@@ -73,10 +68,19 @@ public class LocalPlayer extends Player {
     }
 
 
+    /**
+     * Function used to get the list of moves from the beginning until a given index.
+     * @param index the limit of the history.
+     * @return the list of moves.
+     */
     public final List<MoveInfoImpl> getList(final int index) {
         return this.game.getHistoryTill(index);
     }
 
+    /**
+     * Function used to get the number of moves made since the beginning of the game.
+     * @return the number of moves.
+     */
     public final int getMoveCount() {
         return this.game.getMovesCount();
     }
