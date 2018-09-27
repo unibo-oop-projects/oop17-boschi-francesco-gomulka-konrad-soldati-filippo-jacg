@@ -103,8 +103,8 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
     @Override
     public final Pane createContent() {
         //creating audioPlayer
-        final String musicFile = "res/audio/MenuAudio.wav";
-        final Media sound = new Media(new File(musicFile).toURI().toString());
+        final String musicFile = "/res/audio/MenuAudio.wav";
+        final Media sound = new Media(getClass().getResource(musicFile).toString());
         player = new MediaPlayer(sound);
         player.play();
         player.setOnEndOfMedia(new Runnable() {

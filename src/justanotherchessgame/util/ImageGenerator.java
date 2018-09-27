@@ -1,9 +1,5 @@
 package justanotherchessgame.util;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
@@ -13,7 +9,7 @@ import javafx.stage.Stage;
  */
 public final class ImageGenerator {
 
-    private static final String FOLDER = "res/img/";
+    private static final String FOLDER = "/res/img/";
 
     /**
      * Private constructor for the static utility class.
@@ -29,10 +25,10 @@ public final class ImageGenerator {
     public static ImageView generateImage(final String path) {
         Image img = null;
         final ImageView imageView = new ImageView();
-        try (InputStream is = Files.newInputStream(Paths.get(FOLDER + path))) {
-            img = new Image(is);
-        } catch (IOException e) {
-            System.out.println("Couldn't load " + Paths.get(FOLDER + path) + " image");
+        try {
+            img = new Image(ImageGenerator.class.getResource(FOLDER + path).toString());
+        } catch (Exception e) {
+            System.out.println("Couldn't load " + ImageGenerator.class.getResource(FOLDER + path).toString() + " image");
         }
         imageView.setImage(img);
         return imageView;
@@ -44,11 +40,11 @@ public final class ImageGenerator {
      * @param path is the path of the icon.
      */
     public static void iconGenerator(final Stage stage, final String path) {
-        try (InputStream is = Files.newInputStream(Paths.get(FOLDER + path))) {
-            final Image img = new Image(is);
+        try {
+            final Image img = new Image(ImageGenerator.class.getResource(FOLDER + path).toString());
             stage.getIcons().add(img);
-        } catch (IOException e) {
-            System.out.println("Couldn't load image" + Paths.get(FOLDER + path));
+        } catch (Exception e) {
+            System.out.println("Couldn't load image " + ImageGenerator.class.getResource(FOLDER + path).toString());
         }
     }
 }

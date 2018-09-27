@@ -92,8 +92,8 @@ public class GameViewImpl implements GameView {
         //create the lists on the left side
         lists = new TakenListViewImpl(controller);
         //creating audioplayer
-        final String musicFile = "res/audio/GameAudio.wav";
-        final Media song = new Media(new File(musicFile).toURI().toString());
+        final String musicFile = "/res/audio/GameAudio.wav";
+        final Media song = new Media(getClass().getResource(musicFile).toString());
         player = new MediaPlayer(song);
         player.play();
         player.setOnEndOfMedia(new Runnable() {
