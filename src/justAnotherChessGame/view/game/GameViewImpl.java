@@ -149,7 +149,7 @@ public class GameViewImpl implements GameView {
                 alert.getButtonTypes().setAll(buttonSave, buttonNo);
                 final Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == buttonSave) {
-                    if (saveView() == 1) {
+                    if (saveView()) {
                         player.stop();
                         Platform.exit();
                     } else {
@@ -224,7 +224,7 @@ public class GameViewImpl implements GameView {
      * Function used to show the saving view.
      * @return an integer indicating if the user actually saved the game or he closed the window before saving.
      */
-    private int saveView() {
+    private boolean saveView() {
         player.pause();
         final FileChooser fileChooser = new FileChooser();
         //Set extension filter
@@ -238,9 +238,9 @@ public class GameViewImpl implements GameView {
             }
             controller.setSaved();
             controller.saveGame(file);
-            return 1;
+            return true;
         }
-        return 0;
+        return false;
     }
 
     /**

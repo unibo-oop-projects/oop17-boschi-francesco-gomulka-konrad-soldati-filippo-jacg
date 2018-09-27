@@ -122,13 +122,13 @@ public abstract class Piece {
             Point current = new Point(point);
             if (usesSingleMove()) {
                 current = Point.sum(current, new Point(m.getX(), m.getY()));
-                if(current.onBoard() && current.equals(to)) {    			
+                if (current.onBoard() && current.equals(to)) {
                         return true;
                 }
             } else {
                 while (current.onBoard()) {
                     current = Point.sum(current, new Point(m.getX(), m.getY()));
-                    if(current.onBoard() && current.equals(to)) {  
+                    if (current.onBoard() && current.equals(to)) {
                             return true;
                     }
                 }

@@ -7,8 +7,8 @@ import java.util.List;
  * Class representing a log of all performed moves.
  */
 public class MovesHistoryImpl implements MovesHistory {
-    
-    final private List<MoveInfoImpl> moves;
+
+    private final List<MoveInfoImpl> moves;
 
     /**
      * Constructor of the Move History.

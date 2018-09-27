@@ -11,7 +11,6 @@ import justanotherchessgame.util.Point;
 public abstract class Player {
     protected boolean color;
     protected GameModel game;
-    
     /**
      * Player constructor.
      * @param color is the player color (white or black).

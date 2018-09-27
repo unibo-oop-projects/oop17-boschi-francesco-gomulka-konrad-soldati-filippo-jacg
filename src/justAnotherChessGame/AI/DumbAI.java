@@ -3,7 +3,6 @@ package justanotherchessgame.ai;
 import justanotherchessgame.model.MoveInfoImpl;
 import justanotherchessgame.model.MovesChecker;
 import justanotherchessgame.model.ChessboardModel;
-import justanotherchessgame.model.ChessboardModelImpl;
 import justanotherchessgame.model.Piece;
 import justanotherchessgame.model.Queen;
 

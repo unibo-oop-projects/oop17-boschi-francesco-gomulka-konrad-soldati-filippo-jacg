@@ -104,7 +104,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
      * @param p is the added piece.
      * @return true on success, false otherwise.
      */
-    protected boolean addPiece(final Piece p) {
+    private boolean addPiece(final Piece p) {
         final int x = p.getPoint().getX();
         final int y = p.getPoint().getY();
         // If the board is not empty, the piece cannot be added accordingly.

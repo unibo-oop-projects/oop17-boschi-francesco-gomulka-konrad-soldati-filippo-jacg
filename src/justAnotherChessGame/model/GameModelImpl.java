@@ -27,10 +27,10 @@ import java.util.List;
  */
 public class GameModelImpl implements GameModel {
     // Private variables
-    final private Player whitePlayer;
-    final private Player blackPlayer;
-    final private ChessboardModel board;
-    final private MovesHistory history;
+    private final Player whitePlayer;
+    private final Player blackPlayer;
+    private final ChessboardModel board;
+    private final MovesHistory history;
     private boolean running;
 
     /**
@@ -57,7 +57,7 @@ public class GameModelImpl implements GameModel {
     private void checkGameEnd() {
         // Are there any moves available now?
         boolean hasMoves = false;
-        for(final Piece p : board.getPieceOnBoard()) {
+        for (final Piece p : board.getPieceOnBoard()) {
             if (p.isWhite() == nextColor() && MovesChecker.possibleMoves(board, p.getPoint()).size() > 0) {
                     hasMoves = true;
                     break;
@@ -112,7 +112,7 @@ public class GameModelImpl implements GameModel {
     public final List<MoveInfoImpl> getValidMoves(final Point p) {
         //Only if proper turn
         final Piece pi = board.getSquare(p);
-        if(pi == null || pi.color != history.nextColor()) {
+        if (pi == null || pi.color != history.nextColor()) {
             return new ArrayList<MoveInfoImpl>();
         }
         return MovesChecker.possibleMoves(board, p);
@@ -126,8 +126,8 @@ public class GameModelImpl implements GameModel {
         return history.getMoves();
     }
  
-    public final void loadGame(final List<MoveInfoImpl> moves) {       
-        for(final MoveInfoImpl m : moves) {
+    public final void loadGame(final List<MoveInfoImpl> moves) {
+        for (final MoveInfoImpl m : moves) {
             requestMove(m);
         }
     }

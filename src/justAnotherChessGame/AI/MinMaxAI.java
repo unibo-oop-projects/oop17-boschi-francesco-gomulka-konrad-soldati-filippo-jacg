@@ -42,7 +42,7 @@ public class MinMaxAI {
     }
 
     //Basic negamax with fixed depth implementation
-    private static MinMaxSol bestMoveNMab(final ChessboardModel cb, final boolean color, final int depth, double alpha, final double beta) {
+    private static MinMaxSol bestMoveNMab(final ChessboardModel cb, final boolean color, final int depth, final double alpha, final double beta) {
         cont++;
         // System.out.printf("abd: %f / %f %d\n", alpha, beta, depth);
         // If depth 0, we simply return current board's score
@@ -92,10 +92,10 @@ public class MinMaxAI {
             }
 
             // Update alpha
-            alpha = Math.max(alpha, tmp.getScore());
+            final double val = Math.max(alpha, tmp.getScore());
 
             // Alpha-beta check
-            if (alpha >= beta) {
+            if (val >= beta) {
                 // We found a move that's better than the best one in another
                 // break;
             }

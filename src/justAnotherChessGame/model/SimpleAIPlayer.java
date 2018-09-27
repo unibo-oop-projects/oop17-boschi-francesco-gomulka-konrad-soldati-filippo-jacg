@@ -33,7 +33,7 @@ public class SimpleAIPlayer extends Player {
 
     /**
      * Setter of the players game.
-     * @param GameModel is the current game.
+     * @param gm is the current game.
      */
     @Override
     public void setGame(final GameModel gm) {

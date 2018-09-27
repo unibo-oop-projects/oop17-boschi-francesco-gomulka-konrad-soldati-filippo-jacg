@@ -7,11 +7,11 @@ import java.util.List;
 /**
  * Class responsible to manage all the moves related logic.
  */
-public final class MovesChecker {      
+public final class MovesChecker {
 
     private MovesChecker() {
     }
-    
+
     /**
      * Method that given a chessboard and a point on it,
      * returns all possible moves that can be performed
