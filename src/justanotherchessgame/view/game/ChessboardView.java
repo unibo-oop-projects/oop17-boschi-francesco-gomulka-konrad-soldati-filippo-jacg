@@ -1,6 +1,6 @@
 package justanotherchessgame.view.game;
 
-import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.MoveInfo;
 import justanotherchessgame.model.Piece;
 import justanotherchessgame.view.ResizableGraphicComponent;
 
@@ -20,7 +20,7 @@ public interface ChessboardView extends ResizableGraphicComponent {
      * Function used to perform a move on the chessboard.
      * @param move is the move that is performed.
      */
-    void drawMove(MoveInfoImpl move);
+    void drawMove(MoveInfo move);
     /**
      * Function used to add a piece to the chessboard.
      * @param x is the first coordinate of the piece.

@@ -10,6 +10,8 @@ import org.jdom2.Element;
 import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
+
+import justanotherchessgame.model.MoveInfo;
 import justanotherchessgame.model.MoveInfoImpl;
 
 /**
@@ -28,10 +30,10 @@ public final class FileManagement {
      * @param file is the output file.
      * @param moves is the list of moves which represent the game.
      */
-    public static void saveOnFile(final File file, final List<MoveInfoImpl> moves) {
+    public static void saveOnFile(final File file, final List<MoveInfo> moves) {
         final Element root = new Element("Moves");
         final Document doc = new Document();
-        for (final MoveInfoImpl x : moves) {
+        for (final MoveInfo x : moves) {
             final Point from = x.getFrom();
             final Point to = x.getTo();
             final Element parent = new Element("Move");
@@ -66,9 +68,9 @@ public final class FileManagement {
      * @param xmlFile is the input file.
      * @return the list of moves which represent the game state.
      */
-    public static List<MoveInfoImpl> loadFromFile(final File xmlFile) {
+    public static List<MoveInfo> loadFromFile(final File xmlFile) {
         final SAXBuilder builder = new SAXBuilder();
-        final List<MoveInfoImpl> result = new ArrayList<MoveInfoImpl>();
+        final List<MoveInfo> result = new ArrayList<MoveInfo>();
         try {
             final Document document = (Document) builder.build(xmlFile);
             final Element rootNode = document.getRootElement();
@@ -82,7 +84,7 @@ public final class FileManagement {
                 newX = Integer.parseInt(node.getChildText("FinalX"));
                 newY = Integer.parseInt(node.getChildText("FinalY"));
                 promotion = node.getChildText("Promotion");
-                MoveInfoImpl move = null;
+                MoveInfo move = null;
                 if (promotion.isEmpty()) {
                     move = new MoveInfoImpl(new Point(oldX, oldY), new Point(newX, newY));
                 } else {

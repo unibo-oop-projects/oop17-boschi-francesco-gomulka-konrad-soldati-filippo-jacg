@@ -40,7 +40,7 @@ public class LocalPlayer extends Player {
 
 
     @Override
-    public final void notifyMove(final MoveInfoImpl m) {
+    public final void notifyMove(final MoveInfo m) {
         //TODO: make async
         if (controlsBoard()) {
             //TODO: remove dbg print
@@ -51,19 +51,19 @@ public class LocalPlayer extends Player {
 
 
     @Override
-    public final void requestMove(final MoveInfoImpl m) {
+    public final void requestMove(final MoveInfo m) {
         //TODO: make async
         game.requestMove(m);
     }
 
 
     @Override
-    public final List<MoveInfoImpl> possibleMoves(final Point p) {
+    public final List<MoveInfo> possibleMoves(final Point p) {
         return game.getValidMoves(p);
     }
 
     @Override
-    public final List<MoveInfoImpl> getMoveHistory() {
+    public final List<MoveInfo> getMoveHistory() {
         return game.getMoveHistory();
     }
 
@@ -73,7 +73,7 @@ public class LocalPlayer extends Player {
      * @param index the limit of the history.
      * @return the list of moves.
      */
-    public final List<MoveInfoImpl> getList(final int index) {
+    public final List<MoveInfo> getList(final int index) {
         return this.game.getHistoryTill(index);
     }
 

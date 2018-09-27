@@ -10,7 +10,7 @@ import justanotherchessgame.model.Bishop;
 import justanotherchessgame.model.King;
 import justanotherchessgame.model.Knight;
 import justanotherchessgame.model.Main;
-import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.MoveInfo;
 import justanotherchessgame.model.Pawn;
 import justanotherchessgame.model.Piece;
 import justanotherchessgame.model.Queen;
@@ -39,11 +39,11 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      * @param color is the chessboard color.
      * @param moves is the list of moves.
      */
-    public ChessboardViewImpl(final boolean color, final List<MoveInfoImpl> moves) {
+    public ChessboardViewImpl(final boolean color, final List<MoveInfo> moves) {
         super();
         initialize(color, null);
         defineStartPositions();
-        for (final MoveInfoImpl m : moves) {
+        for (final MoveInfo m : moves) {
             this.drawMove(m);
         }
     }
@@ -119,7 +119,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
     }
 
     @Override
-    public final void drawMove(final MoveInfoImpl move) {
+    public final void drawMove(final MoveInfo move) {
         final Point from = move.getFrom();
         final Point to = move.getTo();
         final Piece moving = table[from.getX()][from.getY()].getPiece();

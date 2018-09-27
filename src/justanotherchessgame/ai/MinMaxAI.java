@@ -3,13 +3,13 @@ package justanotherchessgame.ai;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import justanotherchessgame.model.MoveInfoImpl;
 import justanotherchessgame.model.MovesChecker;
 import justanotherchessgame.model.Piece;
 import justanotherchessgame.model.Pawn;
 import justanotherchessgame.model.Bishop;
 import justanotherchessgame.model.ChessboardModel;
 import justanotherchessgame.model.Knight;
+import justanotherchessgame.model.MoveInfo;
 import justanotherchessgame.model.Rook;
 import justanotherchessgame.util.Point;
 import justanotherchessgame.model.Queen;
@@ -17,7 +17,7 @@ import justanotherchessgame.model.King;
 
 public class MinMaxAI {
     public static int cont = 0;
-    public static MoveInfoImpl getMove(final ChessboardModel cb, final boolean color) {
+    public static MoveInfo getMove(final ChessboardModel cb, final boolean color) {
         MinMaxSol best = bestMoveNMab(cb, color, 4, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         System.out.println(best.getScore() + " - " + best.getMove() + " cont: " + cont);
         cont = 0;
@@ -25,15 +25,15 @@ public class MinMaxAI {
     }
     private static class MinMaxSol {
         private double score;
-        private MoveInfoImpl move;
-        MinMaxSol(final double score, final MoveInfoImpl move) {
+        private MoveInfo move;
+        MinMaxSol(final double score, final MoveInfo move) {
             this.score = score;
             this.move = move;
         }
         public double getScore() {
             return score;
         }
-        public MoveInfoImpl getMove() {
+        public MoveInfo getMove() {
             return move;
         }
         public void setScore(final double d) {
@@ -51,18 +51,18 @@ public class MinMaxAI {
         }
         // We recur deeper
         MinMaxSol best = new MinMaxSol(Double.NEGATIVE_INFINITY, null);
-        List<MoveInfoImpl> moves = new ArrayList<MoveInfoImpl>();
+        List<MoveInfo> moves = new ArrayList<MoveInfo>();
         List<MinMaxSol> choices = new ArrayList<MinMaxSol>();
         for (Piece p : cb.getPieceOnBoard()) {
             // We skip unwanted pieces
             if (p.isWhite() != color) {
                 continue;
             }
-            List<MoveInfoImpl> tmp = MovesChecker.possibleMoves(cb, p.getPoint());
+            List<MoveInfo> tmp = MovesChecker.possibleMoves(cb, p.getPoint());
             moves.addAll(tmp);
         }
         
-        for (MoveInfoImpl m : moves) {
+        for (MoveInfo m : moves) {
             Point from = m.getFrom();
             Point to = m.getTo();
             Piece p = cb.getSquare(m.getFrom());
@@ -72,7 +72,7 @@ public class MinMaxAI {
                 m.setPromotion(Queen.class);
             }
             // Store previous move
-            MoveInfoImpl previousMove = cb.getLast();
+            MoveInfo previousMove = cb.getLast();
             // Move piece
             Piece eaten = cb.simulateMove(m);
             // NegaMax alpha-beta pruning recursion

@@ -24,7 +24,7 @@ public class SimpleAIPlayer extends Player {
      * Method which notifies a given move to the controller.
      * @param m is the move which has to be notified to the controller.
      */
-    public void notifyMove(final MoveInfoImpl m) {
+    public void notifyMove(final MoveInfo m) {
         cb = game.getCurrentBoard();
         if (game.nextColor() == color) {
             game.requestMove(DumbAI.getMove(cb, color));
@@ -42,12 +42,12 @@ public class SimpleAIPlayer extends Player {
     }
 
     @Override
-    public final void requestMove(final MoveInfoImpl m) {
+    public final void requestMove(final MoveInfo m) {
         //TODO: I think that the AI should be the player himself, so I don't like the current interface :(
     }
 
     @Override
-    public final List<MoveInfoImpl> possibleMoves(final Point p) {
+    public final List<MoveInfo> possibleMoves(final Point p) {
         //TODO: refer to requestMove. No AI should ask player about stuff
         return null;
     }
@@ -58,7 +58,7 @@ public class SimpleAIPlayer extends Player {
     }
 
     @Override
-    public final List<MoveInfoImpl> getMoveHistory() {
+    public final List<MoveInfo> getMoveHistory() {
         // TODO Auto-generated method stub
         return null;
     }

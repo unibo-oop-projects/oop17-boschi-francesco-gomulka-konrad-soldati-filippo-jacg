@@ -20,6 +20,7 @@ import justanotherchessgame.view.game.GameViewImpl;
 import justanotherchessgame.view.utils.PiecePromotionView;
 import justanotherchessgame.model.Player;
 import justanotherchessgame.model.LocalPlayer;
+import justanotherchessgame.model.MoveInfo;
 
 /**
  * This class is interposed between local player and game view, and it's able to manage all the interactions between user and the game.
@@ -90,7 +91,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void logClicked(final int index) {
         ChessboardViewImpl cb = null;
-        List<MoveInfoImpl> list = new ArrayList<MoveInfoImpl>();
+        List<MoveInfo> list = new ArrayList<MoveInfo>();
         if (whitePlayer != null) {
             //since the move log is shown on the opposite direction, we need to start counting from the last
             list = whitePlayer.getList(whitePlayer.getMoveCount() - index);
@@ -121,7 +122,7 @@ public final class ControllerImpl implements Controller {
                     }
                 }
                 final Point from = new Point(lastClickedSpace.getX(), lastClickedSpace.getY());
-                final MoveInfoImpl move = new MoveInfoImpl(from, to, promotion);
+                final MoveInfo move = new MoveInfoImpl(from, to, promotion);
                 final Player owner = p.isWhite() ? whitePlayer : blackPlayer;
                 owner.requestMove(move);
             }
@@ -138,7 +139,7 @@ public final class ControllerImpl implements Controller {
                 final Piece pi = boxes[x][y].getPiece();
                 // ask the owner of the piece about the possible moves
                 final Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
-                for (final MoveInfoImpl res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))) {
+                for (final MoveInfo res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))) {
                     final Point p = res.getTo();
                     boxes[p.getX()][p.getY()].reachableBox();
                     reachableSpaces.add(boxes[p.getX()][p.getY()]);
@@ -182,11 +183,11 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void notifyMove(final MoveInfoImpl m) {
+    public void notifyMove(final MoveInfo m) {
     	Platform.runLater(()->applyMove(m));
     }
     
-    private void applyMove(final MoveInfoImpl m) {
+    private void applyMove(final MoveInfo m) {
         this.saved = false;
         final Point from = m.getFrom();
         final Point to = m.getTo();
