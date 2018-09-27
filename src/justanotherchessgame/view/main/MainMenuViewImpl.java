@@ -132,8 +132,9 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);
-            createPopupStage(false, false);
-            //controller.createNewGame();
+            //createPopupStage(false, false);
+            //TODO : fix this crap
+            controller.createNewBlitzGame();
         });
         online = new MainMenuLine("ONLINE", false);
         online.setOnMousePressed(e -> {
@@ -289,7 +290,6 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         gridPane.setVgap(10);
         gridPane.setHgap(10);
         gridPane.setPadding(new Insets(10));
-
 
         gridPane.add(btn, 0, 3, 2, 1);
         GridPane.setHalignment(btn, HPos.CENTER);

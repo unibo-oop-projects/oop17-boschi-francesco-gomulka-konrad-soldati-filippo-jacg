@@ -18,7 +18,7 @@ import justanotherchessgame.model.King;
 public class MinMaxAI {
     private static final int MAX_DEPTH = 4;
     private static int statesCount = 0;
-    public static MoveInfoImpl getMove(final ChessboardModel cb, final boolean color) {
+    public static MoveInfo getMove(final ChessboardModel cb, final boolean color) {
         MinMaxSol best = bestMoveNMab(cb, color, MAX_DEPTH, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         System.out.println(best.getScore() + " - " + best.getMove() + " valuated: " + statesCount);
         statesCount = 0;
@@ -65,9 +65,7 @@ public class MinMaxAI {
 
         for (final MoveInfo m : moves) {
             final Point from = m.getFrom();
-            final Point to = m.getTo();
-            final Piece p = cb.getSquare(m.getFrom());
-            final Piece hold = cb.getSquare(m.getTo());
+            final Piece p = cb.getSquare(from);
             // If move is a promotion
             if (MovesChecker.willPromote(p, m.getTo())) {
                 m.setPromotion(Queen.class);

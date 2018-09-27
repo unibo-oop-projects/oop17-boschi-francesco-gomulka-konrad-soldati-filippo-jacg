@@ -5,7 +5,7 @@ import java.util.List;
 import justanotherchessgame.util.Point;
 
 /**
- * Interface used to represent the state of a game and all the usefull functions.
+ * Interface that represents the state of a chess game
  */
 public interface GameModel {
     /**

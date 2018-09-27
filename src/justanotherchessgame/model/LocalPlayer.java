@@ -52,7 +52,6 @@ public class LocalPlayer extends Player {
 
     @Override
     public final void requestMove(final MoveInfo m) {
-        //TODO: make async
         this.getGame().requestMove(m);
     }
 

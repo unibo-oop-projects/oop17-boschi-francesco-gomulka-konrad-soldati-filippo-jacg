@@ -25,20 +25,20 @@ import java.util.List;
  * contain reference to the players, so to notify them about the game
  * progress.
  */
-public class GameModelImpl implements GameModel {
+public class GameModelClassic implements GameModel {
     // Private variables
-    private final Player whitePlayer;
-    private final Player blackPlayer;
-    private final ChessboardModel board;
-    private final MovesHistory history;
-    private boolean running;
+    protected final Player whitePlayer;
+    protected final Player blackPlayer;
+    protected final ChessboardModel board;
+    protected final MovesHistory history;
+    protected boolean running;
 
     /**
      * Constructor of the Game Model.
      * @param white is the instance of the White player.
      * @param black is the instance of the Black player.
      */
-    public GameModelImpl(final Player white, final Player black) {
+    public GameModelClassic(final Player white, final Player black) {
         history = new MovesHistoryImpl();
         // Builds chessboard as default one
         board = new ChessboardModelImpl(true);
@@ -54,7 +54,7 @@ public class GameModelImpl implements GameModel {
     /**
      * Method that checks if the game should end now and eventually ends it.
      */
-    private void checkGameEnd() {
+    protected void checkGameEnd() {
         System.out.println("checking if game has ended...");
         // Are there any moves available now?
         boolean hasMoves = false;
@@ -68,18 +68,21 @@ public class GameModelImpl implements GameModel {
         if (!hasMoves) {
             System.out.println("gameover");
             if (MovesChecker.kingCheck(board, board.getKing(nextColor()).getPoint(), nextColor())) {
+                endGame(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
                 // it's a checkmate
-                whitePlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
-                blackPlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
             } else {
-                // It's a stalemate
-                whitePlayer.notifyResult(GameResult.STALEMATE);
-                blackPlayer.notifyResult(GameResult.STALEMATE);
+                endGame(GameResult.STALEMATE);
             }
-            // Updates game status
-            running = false;
         } else {
             System.out.println("game still going");
+        }
+    }
+    
+    protected void endGame(GameResult result) {
+        if(running) {
+            whitePlayer.notifyResult(result);
+            blackPlayer.notifyResult(result);
+            running = false;
         }
     }
 
@@ -89,7 +92,7 @@ public class GameModelImpl implements GameModel {
     }
 
     @Override
-    public final void requestMove(final MoveInfo m) {
+    public void requestMove(final MoveInfo m) {
         // If game is over, ignore request
         if (!running) {
             return;
@@ -149,6 +152,6 @@ public class GameModelImpl implements GameModel {
 
     @Override
     public final int getMovesCount() {
-        return this.history.getMoves().size();
+        return history.getMoves().size();
     }
 }

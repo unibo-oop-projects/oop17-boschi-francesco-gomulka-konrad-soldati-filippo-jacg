@@ -13,26 +13,31 @@ public interface MainMenuController {
      * This function is interposed between user and view, and its used to create the main menu view. 
      * @return the graphic content of the main menu.
      */
-     Pane createMainMenuView();
+    Pane createMainMenuView();
 
     /**
      * This function is used to create a new game with two local players.
      */
-     void createNewGame();
+    void createNewGame();
 
     /**
      * This function is used to create a new game with one local player and an artificial intelligence.
      */
-     void createNewAIGame();
+    void createNewAIGame();
 
     /**
      * This function is used to load a game.
      * @param file is the loading file.
      */
-     void loadGame(File file);
+    void loadGame(File file);
 
     /**
      * Function used to resize the main menu view.
      */
-     void resize();
+    void resize();
+    
+    /*
+     * Method to create and run a new Blitz Game
+     */
+    void createNewBlitzGame();
 }

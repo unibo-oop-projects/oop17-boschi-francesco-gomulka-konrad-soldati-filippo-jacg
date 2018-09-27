@@ -14,7 +14,11 @@ public class MinMaxAIPlayer extends Player {
 
     public final void notifyMove(final MoveInfo m) {
         cb.move(m);
-        if (getGame().nextColor() == this.getColor()) {
+        checkTurn();
+    }
+    
+    public final void checkTurn() {
+        if(getGame().nextColor() == this.getColor()) {
             CompletableFuture.supplyAsync(() -> MinMaxAI.getMove(cb, this.getColor())).thenAccept(move -> getGame().requestMove(move));
         }
     }
@@ -23,6 +27,7 @@ public class MinMaxAIPlayer extends Player {
     public final void setGame(final GameModel gm) {
         super.setGame(gm);
         cb = gm.getCurrentBoard();
+        checkTurn();
     }
 
     @Override
