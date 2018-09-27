@@ -2,8 +2,6 @@ package justanotherchessgame.model;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-
-import javafx.application.Platform;
 import justanotherchessgame.util.GameResult;
 import justanotherchessgame.util.Point;
 import justanotherchessgame.ai.MinMaxAI;

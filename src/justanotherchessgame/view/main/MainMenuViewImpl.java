@@ -277,10 +277,12 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         //confirm button
         final Button btn = new Button("Confirm");
         btn.setOnMouseClicked(e -> {
-            if(isLoading) {
+            if (isLoading) {
                 //TODO: LOAD GAME WITH THE PARAMETERS
+                System.out.println("loading");
             } else {
                 //TODO: CREATE NEW GAME WITH THE PARAMETERS
+                System.out.println("loading");
             }
         });
         //container proprietis
