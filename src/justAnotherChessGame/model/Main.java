@@ -1,6 +1,8 @@
 package justanotherchessgame.model;
 
 import java.io.IOException;
+
+import de.codecentric.centerdevice.javafxsvg.SvgImageLoaderFactory;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
@@ -19,7 +21,6 @@ public class Main extends Application {
     private static Stage mainStage;
     @Override
     public final void start(final Stage primaryStage) throws IOException {
-
         //keep track of the stage because will be used by other classes to get the size
         setStage(primaryStage);
 

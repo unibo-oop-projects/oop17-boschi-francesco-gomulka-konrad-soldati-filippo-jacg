@@ -1,23 +1,23 @@
 package justanotherchessgame.model;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
+import javafx.application.Platform;
 import justanotherchessgame.util.GameResult;
 import justanotherchessgame.util.Point;
 import justanotherchessgame.ai.MinMaxAI;
-
-//This players uses the simplest AI possible (random legal moves)
 
 public class MinMaxAIPlayer extends Player {
     private ChessboardModel cb;
     public MinMaxAIPlayer(final boolean color) {
         super(color);
     }
-
+    
     public final void notifyMove(final MoveInfoImpl m) {
-        cb = game.getCurrentBoard();
+        cb.move(m);
         if (game.nextColor() == color) {
-            game.requestMove(MinMaxAI.getMove(cb, color));
+        	CompletableFuture.supplyAsync(()->MinMaxAI.getMove(cb, color)).thenAccept(move -> game.requestMove(move));
         }
     }
 

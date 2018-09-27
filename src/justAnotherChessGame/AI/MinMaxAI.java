@@ -18,7 +18,7 @@ import justanotherchessgame.model.King;
 public class MinMaxAI {
     public static int cont = 0;
     public static MoveInfoImpl getMove(final ChessboardModel cb, final boolean color) {
-        MinMaxSol best = bestMoveNMab(cb, color, 4, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+        MinMaxSol best = bestMoveNMab(cb, color, 6, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         System.out.println(best.getScore() + " - " + best.getMove() + " cont: " + cont);
         cont = 0;
         return best.getMove();
@@ -44,7 +44,6 @@ public class MinMaxAI {
     //Basic negamax with fixed depth implementation
     private static MinMaxSol bestMoveNMab(final ChessboardModel cb, final boolean color, final int depth, final double alpha, final double beta) {
         cont++;
-        // System.out.printf("abd: %f / %f %d\n", alpha, beta, depth);
         // If depth 0, we simply return current board's score
         if (depth == 0) {
             //TODO: avoid returning null
@@ -62,6 +61,7 @@ public class MinMaxAI {
             List<MoveInfoImpl> tmp = MovesChecker.possibleMoves(cb, p.getPoint());
             moves.addAll(tmp);
         }
+        
         for (MoveInfoImpl m : moves) {
             Point from = m.getFrom();
             Point to = m.getTo();
@@ -97,7 +97,7 @@ public class MinMaxAI {
             // Alpha-beta check
             if (val >= beta) {
                 // We found a move that's better than the best one in another
-                // break;
+                break;
             }
         }
         // If no moves are available, current player has lost / draw
@@ -109,7 +109,8 @@ public class MinMaxAI {
             best.setScore(0);
             return best;
         }
-        return choices.get(new Random().nextInt(choices.size()));
+        return choices.get(0);
+        // return choices.get(new Random().nextInt(choices.size()));
     }
     // Basic evaluation, only piece values
     private static double evaluate(final ChessboardModel cb, final boolean color) {

@@ -3,6 +3,8 @@ package justanotherchessgame.controller;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+
+import javafx.application.Platform;
 import justanotherchessgame.model.MoveInfoImpl;
 import justanotherchessgame.model.Piece;
 import justanotherchessgame.model.MovesChecker;
@@ -181,6 +183,10 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void notifyMove(final MoveInfoImpl m) {
+    	Platform.runLater(()->applyMove(m));
+    }
+    
+    private void applyMove(final MoveInfoImpl m) {
         this.saved = false;
         final Point from = m.getFrom();
         final Point to = m.getTo();

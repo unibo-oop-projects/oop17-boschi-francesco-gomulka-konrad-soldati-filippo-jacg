@@ -59,8 +59,8 @@ public class GameModelImpl implements GameModel {
         boolean hasMoves = false;
         for (final Piece p : board.getPieceOnBoard()) {
             if (p.isWhite() == nextColor() && MovesChecker.possibleMoves(board, p.getPoint()).size() > 0) {
-                    hasMoves = true;
-                    break;
+                hasMoves = true;
+                break;
             }
         }
         // Either checkmate or stalemate
