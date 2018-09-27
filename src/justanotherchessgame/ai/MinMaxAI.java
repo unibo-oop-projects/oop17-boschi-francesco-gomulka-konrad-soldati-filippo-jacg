@@ -61,7 +61,7 @@ public class MinMaxAI {
             List<MoveInfo> tmp = MovesChecker.possibleMoves(cb, p.getPoint());
             moves.addAll(tmp);
         }
-        
+
         for (MoveInfo m : moves) {
             Point from = m.getFrom();
             Point to = m.getTo();

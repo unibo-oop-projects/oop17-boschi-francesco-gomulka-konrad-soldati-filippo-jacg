@@ -25,9 +25,9 @@ public class SimpleAIPlayer extends Player {
      * @param m is the move which has to be notified to the controller.
      */
     public void notifyMove(final MoveInfo m) {
-        cb = game.getCurrentBoard();
-        if (game.nextColor() == color) {
-            game.requestMove(DumbAI.getMove(cb, color));
+        cb = getGame().getCurrentBoard();
+        if (getGame().nextColor() == this.getColor()) {
+            getGame().requestMove(DumbAI.getMove(cb, this.getColor()));
         }
     }
 

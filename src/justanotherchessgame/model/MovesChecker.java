@@ -185,7 +185,7 @@ public final class MovesChecker {
                 p = Point.sum(p, new Point(m.getX(), m.getY()));
             }
             //if the piece in next position can eat the king false 
-            if(p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p).canEatTo(check)) {
+            if (p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).isWhite() != color && cb.getSquare(p).canEatTo(check)) {
                 return true;
             }
         }
@@ -202,7 +202,7 @@ public final class MovesChecker {
 
         for (final Moves m : mosse) {
             p = Point.sum(check, new Point(m.getX(), m.getY()));
-            if (p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p) instanceof Knight) {
+            if (p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).isWhite() != color && cb.getSquare(p) instanceof Knight) {
                 return true;
             }
         }

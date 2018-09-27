@@ -24,16 +24,16 @@ public interface MoveInfo {
      * @return is the move as a string.
      */
     String toString();
-    
+
     /**
      * Getter of the from point.
      * @return staring point of the move.
      */
-    public Point getFrom();
+    Point getFrom();
 
     /**
      * Getter of the to point.
      * @return end point of the move.
      */
-    public Point getTo();
+    Point getTo();
 }

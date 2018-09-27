@@ -87,7 +87,7 @@ public class TakenListViewImpl implements TakenListView {
     public final void addLog(final Piece p, final MoveInfo m) {
         logListComponents.add(0, new ListMove(p, m));
         if (m.getPromotion() != null) {
-            final Piece newP = PieceUtility.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white") ? true : false, m.getTo().x, m.getTo().getY());
+            final Piece newP = PieceUtility.generatePiece(m.getPromotion().getSimpleName(), p.getColor().equals("white") ? true : false, m.getTo().getX(), m.getTo().getY());
             logListComponents.add(0, new ListMove(newP, m));
         }
         logList.refresh();

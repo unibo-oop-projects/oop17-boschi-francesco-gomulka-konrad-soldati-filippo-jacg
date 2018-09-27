@@ -119,7 +119,7 @@ public class GameModelImpl implements GameModel {
     public final List<MoveInfo> getValidMoves(final Point p) {
         //Only if proper turn
         final Piece pi = board.getSquare(p);
-        if (pi == null || pi.color != history.nextColor()) {
+        if (pi == null || pi.isWhite() != history.nextColor()) {
             return new ArrayList<MoveInfo>();
         }
         return MovesChecker.possibleMoves(board, p);

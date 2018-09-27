@@ -53,18 +53,18 @@ public class LocalPlayer extends Player {
     @Override
     public final void requestMove(final MoveInfo m) {
         //TODO: make async
-        game.requestMove(m);
+        this.getGame().requestMove(m);
     }
 
 
     @Override
     public final List<MoveInfo> possibleMoves(final Point p) {
-        return game.getValidMoves(p);
+        return this.getGame().getValidMoves(p);
     }
 
     @Override
     public final List<MoveInfo> getMoveHistory() {
-        return game.getMoveHistory();
+        return this.getGame().getMoveHistory();
     }
 
 
@@ -74,7 +74,7 @@ public class LocalPlayer extends Player {
      * @return the list of moves.
      */
     public final List<MoveInfo> getList(final int index) {
-        return this.game.getHistoryTill(index);
+        return this.getGame().getHistoryTill(index);
     }
 
     /**
@@ -82,7 +82,7 @@ public class LocalPlayer extends Player {
      * @return the number of moves.
      */
     public final int getMoveCount() {
-        return this.game.getMovesCount();
+        return this.getGame().getMovesCount();
     }
 
     @Override

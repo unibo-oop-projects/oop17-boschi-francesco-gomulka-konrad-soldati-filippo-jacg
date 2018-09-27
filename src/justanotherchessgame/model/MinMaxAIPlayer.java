@@ -13,11 +13,11 @@ public class MinMaxAIPlayer extends Player {
     public MinMaxAIPlayer(final boolean color) {
         super(color);
     }
-    
+
     public final void notifyMove(final MoveInfo m) {
         cb.move(m);
-        if (game.nextColor() == color) {
-        	CompletableFuture.supplyAsync(()->MinMaxAI.getMove(cb, color)).thenAccept(move -> game.requestMove(move));
+        if (getGame().nextColor() == this.getColor()) {
+            CompletableFuture.supplyAsync(() -> MinMaxAI.getMove(cb, this.getColor())).thenAccept(move -> getGame().requestMove(move));
         }
     }
 

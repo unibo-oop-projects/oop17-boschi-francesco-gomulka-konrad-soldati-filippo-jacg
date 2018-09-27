@@ -184,9 +184,9 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void notifyMove(final MoveInfo m) {
-    	Platform.runLater(()->applyMove(m));
+        Platform.runLater(() -> applyMove(m));
     }
-    
+
     private void applyMove(final MoveInfo m) {
         this.saved = false;
         final Point from = m.getFrom();

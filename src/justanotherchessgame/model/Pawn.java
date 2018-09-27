@@ -26,7 +26,7 @@ public class Pawn extends Piece {
         //pawn moves depend on the color
         final ArrayList<Moves> temp = new ArrayList<Moves>();
 
-        if (this.color) {
+        if (this.isWhite()) {
 
             //in order to capture other pieces
             temp.add(Moves.UP_RIGHT);
@@ -68,8 +68,8 @@ public class Pawn extends Piece {
      */
     @Override
     public boolean canEatTo(final Point to) {
-        final int deltaY = color ? 1 : -1;
-        final Point delta = Point.subtract(to, point);
+        final int deltaY = this.isWhite() ? 1 : -1;
+        final Point delta = Point.subtract(to, this.getPoint());
         //diff(Y) = deltaY, diff(X) = +-1
         return delta.getY() == deltaY && (delta.getX() == 1 || delta.getX() == -1);
     }

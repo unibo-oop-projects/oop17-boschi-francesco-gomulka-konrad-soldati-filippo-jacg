@@ -39,7 +39,7 @@ public class MoveInfoImpl implements MoveInfo {
         }
         promotedPiece = type;
     }
-    
+
     @Override
     public final Class<? extends Piece> getPromotion() {
         return promotedPiece;
