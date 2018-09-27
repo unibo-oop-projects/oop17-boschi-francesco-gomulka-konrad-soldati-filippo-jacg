@@ -113,22 +113,7 @@ public enum Moves {
     public int getY() {
         return y; 
     }
-    /**
-     * Setter of the x of the move.
-     * @param x is an int representing the x of the move.
-     */
-    protected void setX(final int x) {
-        this.x = x; 
-    }
-
-    /**
-     * Setter of the y of the move.
-     * @param y is an int representing the y of the move.
-     */
-    protected void setY(final int y) {
-        this.y = y; 
-    }
-
+    
     /**
      * Constructor of the move.
      * @param x is the x of the move.
