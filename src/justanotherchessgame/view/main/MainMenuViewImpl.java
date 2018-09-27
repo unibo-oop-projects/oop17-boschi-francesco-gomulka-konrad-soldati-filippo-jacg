@@ -132,7 +132,8 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);
-            controller.createNewGame();
+            createPopupStage(false, false);
+            //controller.createNewGame();
         });
         online = new MainMenuLine("ONLINE", false);
         online.setOnMousePressed(e -> {
@@ -141,10 +142,10 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         });
         singlePlayer = new MainMenuLine("SOLO", false);
         singlePlayer.setOnMousePressed(e -> {
-            player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);
-            controller.createNewAIGame();
+            createPopupStage(true, false);
+            //controller.createNewAIGame();
         });
         ////END MENU LINES OF HIDDEN MENUS
 

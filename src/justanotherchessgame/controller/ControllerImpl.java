@@ -35,6 +35,7 @@ public final class ControllerImpl implements Controller {
     private final List<BoxView> reachableSpaces = new ArrayList<BoxView>();
     private static GameView view;
 
+    //TODO: ADD COLO TO CONTROLLER
     /**
      * Class constructor.
      * @param white is the White player of the game.
