@@ -79,10 +79,12 @@ public class GameModelImpl implements GameModel {
         }
     }
 
+    @Override
     public final boolean nextColor() {
         return history.nextColor();
     }
 
+    @Override
     public final void requestMove(final MoveInfoImpl m) {
         // If game is over, ignore request
         if (!running) {
@@ -109,6 +111,7 @@ public class GameModelImpl implements GameModel {
         }
     }
 
+    @Override
     public final List<MoveInfoImpl> getValidMoves(final Point p) {
         //Only if proper turn
         final Piece pi = board.getSquare(p);
@@ -118,24 +121,29 @@ public class GameModelImpl implements GameModel {
         return MovesChecker.possibleMoves(board, p);
     }
 
+    @Override
     public final ChessboardModel getCurrentBoard() {
         return new ChessboardModelImpl(history.getMoves());
     }
 
+    @Override
     public final List<MoveInfoImpl> getMoveHistory() {
         return history.getMoves();
     }
  
+    @Override
     public final void loadGame(final List<MoveInfoImpl> moves) {
         for (final MoveInfoImpl m : moves) {
             requestMove(m);
         }
     }
 
+    @Override
     public final List<MoveInfoImpl> getHistoryTill(final int index) {
         return history.getMovesTill(index);
     }
 
+    @Override
     public final int getMovesCount() {
         return this.history.getMoves().size();
     }

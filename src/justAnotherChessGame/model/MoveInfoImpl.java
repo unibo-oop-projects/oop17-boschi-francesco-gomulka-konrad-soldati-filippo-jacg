@@ -31,6 +31,7 @@ public class MoveInfoImpl implements MoveInfo {
         promotedPiece = promotion;
         }
 
+    @Override
     public final void setPromotion(final Class<? extends Piece> type) {
         // TODO: throw if setting a non null move?
         if (promotedPiece != null) {
@@ -38,6 +39,8 @@ public class MoveInfoImpl implements MoveInfo {
         }
         promotedPiece = type;
     }
+    
+    @Override
     public final Class<? extends Piece> getPromotion() {
         return promotedPiece;
     }
