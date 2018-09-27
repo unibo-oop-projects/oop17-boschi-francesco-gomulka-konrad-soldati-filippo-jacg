@@ -20,8 +20,8 @@ public final class MovesChecker {
      * @param p is the given point from which the moves will be calculated.
      * @return an array of all the possible moves.
      */
-    public static List<MoveInfoImpl> possibleMoves(final ChessboardModel chessboard, final Point p) {
-        final List<MoveInfoImpl> result = new ArrayList<>();
+    public static List<MoveInfo> possibleMoves(final ChessboardModel chessboard, final Point p) {
+        final List<MoveInfo> result = new ArrayList<>();
         // Check for empty arguments and invalid Point
         if (chessboard == null || p == null || !p.onBoard()) {
             System.out.println("unexpected return: " + chessboard + " " + p);
@@ -44,7 +44,7 @@ public final class MovesChecker {
         final boolean color = piece.isWhite();
         //runs all the possible moves of the piece
         Point stretchedMove;
-        MoveInfoImpl move;
+        MoveInfo move;
         Piece temp;
         MoveLoop: //TODO: check if this is a proper coding style
             for (final Moves m : piece.getMoves()) {
@@ -78,7 +78,7 @@ public final class MovesChecker {
                     }
 
                     // Store previous move
-                    final MoveInfoImpl previous = chessboard.getLast();
+                    final MoveInfo previous = chessboard.getLast();
                     // We need to track eaten
                     final Piece eaten = chessboard.simulateMove(move);
                     // We add the move only if legal
@@ -97,7 +97,7 @@ public final class MovesChecker {
 
         //Add castlings
         if (piece instanceof King) {
-            for (final MoveInfoImpl m : getCastlings(chessboard, (King) piece)) {
+            for (final MoveInfo m : getCastlings(chessboard, (King) piece)) {
                 result.add(m);
             }
         }
@@ -106,7 +106,7 @@ public final class MovesChecker {
         if (checkEnPassant(chessboard, piece)) {
             final Point enemyPawn = chessboard.getLast().getTo();
             // If we are white, we move forward, otherwise backwards
-            final MoveInfoImpl m = new MoveInfoImpl(p, new Point(enemyPawn.getX(), p.getY() + (color ? 1 : -1)));
+            final MoveInfo m = new MoveInfoImpl(p, new Point(enemyPawn.getX(), p.getY() + (color ? 1 : -1)));
             result.add(m);
         }
         return result;
@@ -123,7 +123,7 @@ public final class MovesChecker {
         if (!(p instanceof Pawn)) {
             return false;
         }
-        final MoveInfoImpl last = chessboard.getLast();
+        final MoveInfo last = chessboard.getLast();
         // Cannot be first move
         if (last == null) {
             return false;
@@ -138,14 +138,14 @@ public final class MovesChecker {
      * @param move is the Move whose legality is questioned.
      * @return a boolean indicating if the move is legal.
      */
-    public static boolean isLegal(final ChessboardModel chessboard, final MoveInfoImpl move) {
+    public static boolean isLegal(final ChessboardModel chessboard, final MoveInfo move) {
         // We avoid null parameters
         if (chessboard == null || move == null) {
             return false;
         }
         // We generate all possible moves and look for the requested one
-        final List<MoveInfoImpl> list = possibleMoves(chessboard, move.getFrom());
-        for (final MoveInfoImpl m : list) {
+        final List<MoveInfo> list = possibleMoves(chessboard, move.getFrom());
+        for (final MoveInfo m : list) {
             // If we find a move with the same Points
             if (m.getTo().equals(move.getTo()) && m.getFrom().equals(move.getFrom())) {
                 return true;
@@ -185,7 +185,7 @@ public final class MovesChecker {
                 p = Point.sum(p, new Point(m.getX(), m.getY()));
             }
             //if the piece in next position can eat the king false 
-            if(p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p).canEatTo(check)) {
+            if (p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).isWhite() != color && cb.getSquare(p).canEatTo(check)) {
                 return true;
             }
         }
@@ -202,7 +202,7 @@ public final class MovesChecker {
 
         for (final Moves m : mosse) {
             p = Point.sum(check, new Point(m.getX(), m.getY()));
-            if (p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).color != color && cb.getSquare(p) instanceof Knight) {
+            if (p.onBoard() && cb.getSquare(p) != null && cb.getSquare(p).isWhite() != color && cb.getSquare(p) instanceof Knight) {
                 return true;
             }
         }
@@ -216,8 +216,8 @@ public final class MovesChecker {
      * @return a list of the possible castlings (can be empty).
      */
     //TODO: fix the use of coordinates
-    public static List<MoveInfoImpl> getCastlings(final ChessboardModel chessboard, final King king) {
-        final List<MoveInfoImpl> castlings = new ArrayList<MoveInfoImpl>();
+    public static List<MoveInfo> getCastlings(final ChessboardModel chessboard, final King king) {
+        final List<MoveInfo> castlings = new ArrayList<MoveInfo>();
         if (canShortCastle(chessboard, king)) {
             castlings.add(new MoveInfoImpl(king.getPoint(), new Point(king.getX() + 2, king.getY())));
         }

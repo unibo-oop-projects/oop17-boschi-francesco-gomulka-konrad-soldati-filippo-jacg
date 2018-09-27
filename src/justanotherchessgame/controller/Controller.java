@@ -1,7 +1,8 @@
 package justanotherchessgame.controller;
 
 import java.io.File;
-import justanotherchessgame.model.MoveInfoImpl;
+
+import justanotherchessgame.model.MoveInfo;
 import justanotherchessgame.model.Piece;
 import justanotherchessgame.util.GameResult;
 import justanotherchessgame.view.game.BoxView;
@@ -58,7 +59,7 @@ public interface Controller {
      * Function that notifies about a move being done, in order to update the view accordingly.
      * @param m is the move performed.
      */
-    void notifyMove(MoveInfoImpl m);
+    void notifyMove(MoveInfo m);
 
     /**
      * Function used to notify the game end.

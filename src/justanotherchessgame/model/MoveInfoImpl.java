@@ -39,7 +39,7 @@ public class MoveInfoImpl implements MoveInfo {
         }
         promotedPiece = type;
     }
-    
+
     @Override
     public final Class<? extends Piece> getPromotion() {
         return promotedPiece;
@@ -55,7 +55,7 @@ public class MoveInfoImpl implements MoveInfo {
      * Getter of the from point.
      * @return staring point of the move.
      */
-    public final Point getFrom() {
+    public Point getFrom() {
         return from;
     }
 
@@ -63,7 +63,7 @@ public class MoveInfoImpl implements MoveInfo {
      * Getter of the to point.
      * @return end point of the move.
      */
-    public final Point getTo() {
+    public Point getTo() {
         return to;
     }
 

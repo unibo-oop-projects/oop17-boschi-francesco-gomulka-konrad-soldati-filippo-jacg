@@ -4,7 +4,6 @@ package justanotherchessgame.model;
  * Enum representing moves of each piece.
  */
 public enum Moves {
-
     UP(0, 1), 
     DOWN(0, -1), 
     LEFT(-1, 0), 

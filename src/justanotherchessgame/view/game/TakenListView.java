@@ -1,7 +1,7 @@
 package justanotherchessgame.view.game;
 
 import javafx.scene.control.ListView;
-import justanotherchessgame.model.MoveInfoImpl;
+import justanotherchessgame.model.MoveInfo;
 import justanotherchessgame.model.Piece;
 
 /**
@@ -38,5 +38,5 @@ public interface TakenListView {
      * @param p is the piece moved.
      * @param m is the move performed.
      */
-    void addLog(Piece p, MoveInfoImpl m);
+    void addLog(Piece p, MoveInfo m);
 }

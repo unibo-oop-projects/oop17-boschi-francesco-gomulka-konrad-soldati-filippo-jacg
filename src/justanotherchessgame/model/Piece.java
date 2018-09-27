@@ -6,9 +6,10 @@ import justanotherchessgame.util.Point;
  * Abstract class representing each chess Piece.
  */
 public abstract class Piece {
-    protected int movedCount;
-    protected boolean color;
-    protected Point point;
+
+    private int movedCount;
+    private boolean color;
+    private Point point;
 
     /**
      * Constructor of Piece.

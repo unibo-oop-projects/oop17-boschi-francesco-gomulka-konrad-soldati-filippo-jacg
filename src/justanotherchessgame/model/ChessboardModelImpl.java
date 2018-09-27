@@ -36,7 +36,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
     private Piece[][] board;
     private King wking;
     private King bking;
-    private MoveInfoImpl lastMove;
+    private MoveInfo lastMove;
 
     //TODO: are other constructors appropriate?
     /**
@@ -80,7 +80,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
      * Class constructor which reconstructs a chessboard from a given list of moves.
      * @param lm is the list of moves which will be performed.
      */
-    public ChessboardModelImpl(final List<MoveInfoImpl> lm) {
+    public ChessboardModelImpl(final List<MoveInfo> lm) {
         this(true);
         lm.stream().forEach(m -> move(m));
     }
@@ -129,7 +129,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
     }
 
     @Override
-    public boolean move(final MoveInfoImpl move) {
+    public boolean move(final MoveInfo move) {
         // If move is legal, perform it
         if (MovesChecker.isLegal(this, move)) {
             simulateMove(move);
@@ -141,7 +141,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
     }
 
     @Override
-    public MoveInfoImpl getLast() {
+    public MoveInfo getLast() {
         return lastMove;
     }
 
@@ -151,7 +151,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
     }
 
     @Override
-    public Piece simulateMove(final MoveInfoImpl move) {
+    public Piece simulateMove(final MoveInfo move) {
         Piece eaten = getSquare(move.getTo());
         Piece moving = getSquare(move.getFrom());
         final Point from = move.getFrom();
@@ -201,7 +201,7 @@ public final class ChessboardModelImpl implements ChessboardModel {
     }
 
     @Override
-    public void undoMove(final MoveInfoImpl move, final Piece eaten, final MoveInfoImpl previousMove) {
+    public void undoMove(final MoveInfo move, final Piece eaten, final MoveInfo previousMove) {
         Piece moving = getSquare(move.getTo());
         final Point from = move.getFrom();
         final Point to = move.getTo();

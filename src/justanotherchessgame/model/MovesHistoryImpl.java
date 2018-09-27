@@ -8,13 +8,13 @@ import java.util.List;
  */
 public class MovesHistoryImpl implements MovesHistory {
 
-    private final List<MoveInfoImpl> moves;
+    private final List<MoveInfo> moves;
 
     /**
      * Constructor of the Move History.
      */
     public MovesHistoryImpl() {
-        moves = new ArrayList<MoveInfoImpl>();
+        moves = new ArrayList<MoveInfo>();
     }
 
     @Override
@@ -24,17 +24,17 @@ public class MovesHistoryImpl implements MovesHistory {
     }
 
     @Override
-    public final void addMove(final MoveInfoImpl m) {
+    public final void addMove(final MoveInfo m) {
         moves.add(m);
     }
 
     @Override
-    public final List<MoveInfoImpl> getMoves() {
+    public final List<MoveInfo> getMoves() {
         return moves;
     }
 
     @Override
-    public final List<MoveInfoImpl> getMovesTill(final int index) {
+    public final List<MoveInfo> getMovesTill(final int index) {
         return moves.subList(0, index);
     }
 }

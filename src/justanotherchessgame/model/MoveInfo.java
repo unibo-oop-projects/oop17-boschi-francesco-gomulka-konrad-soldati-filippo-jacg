@@ -1,5 +1,7 @@
 package justanotherchessgame.model;
 
+import justanotherchessgame.util.Point;
+
 /**
  * Interfaces used to manage moves.
  */
@@ -22,4 +24,16 @@ public interface MoveInfo {
      * @return is the move as a string.
      */
     String toString();
+
+    /**
+     * Getter of the from point.
+     * @return staring point of the move.
+     */
+    Point getFrom();
+
+    /**
+     * Getter of the to point.
+     * @return end point of the move.
+     */
+    Point getTo();
 }

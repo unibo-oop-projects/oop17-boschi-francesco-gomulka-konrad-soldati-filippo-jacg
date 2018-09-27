@@ -13,11 +13,11 @@ public class MinMaxAIPlayer extends Player {
     public MinMaxAIPlayer(final boolean color) {
         super(color);
     }
-    
-    public final void notifyMove(final MoveInfoImpl m) {
+
+    public final void notifyMove(final MoveInfo m) {
         cb.move(m);
-        if (game.nextColor() == color) {
-        	CompletableFuture.supplyAsync(()->MinMaxAI.getMove(cb, color)).thenAccept(move -> game.requestMove(move));
+        if (getGame().nextColor() == this.getColor()) {
+            CompletableFuture.supplyAsync(() -> MinMaxAI.getMove(cb, this.getColor())).thenAccept(move -> getGame().requestMove(move));
         }
     }
 
@@ -28,18 +28,18 @@ public class MinMaxAIPlayer extends Player {
     }
 
     @Override
-    public final void requestMove(final MoveInfoImpl m) {
+    public final void requestMove(final MoveInfo m) {
         //TODO: I think that the AI should be the player himself, so I don't like the current interface :(
     }
 
     @Override
-    public final List<MoveInfoImpl> possibleMoves(final Point p) {
+    public final List<MoveInfo> possibleMoves(final Point p) {
         //TODO: refer to requestMove. No AI should ask player about stuff
         return null;
     }
 
     @Override
-    public final List<MoveInfoImpl> getMoveHistory() {
+    public final List<MoveInfo> getMoveHistory() {
         return null;
         //TODO: same as above, except that I think this should be done completely differently 
     }
