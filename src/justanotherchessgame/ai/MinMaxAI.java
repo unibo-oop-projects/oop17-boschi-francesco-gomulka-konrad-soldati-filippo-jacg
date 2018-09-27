@@ -16,11 +16,12 @@ import justanotherchessgame.model.Queen;
 import justanotherchessgame.model.King;
 
 public class MinMaxAI {
-    public static int cont = 0;
-    public static MoveInfo getMove(final ChessboardModel cb, final boolean color) {
-        final MinMaxSol best = bestMoveNMab(cb, color, 4, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
-        System.out.println(best.getScore() + " - " + best.getMove() + " cont: " + cont);
-        cont = 0;
+    private static final int MAX_DEPTH = 4;
+    private static int statesCount = 0;
+    public static MoveInfoImpl getMove(final ChessboardModel cb, final boolean color) {
+        MinMaxSol best = bestMoveNMab(cb, color, MAX_DEPTH, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+        System.out.println(best.getScore() + " - " + best.getMove() + " valuated: " + statesCount);
+        statesCount = 0;
         return best.getMove();
     }
     private static class MinMaxSol {
@@ -43,7 +44,7 @@ public class MinMaxAI {
 
     //Basic negamax with fixed depth implementation
     private static MinMaxSol bestMoveNMab(final ChessboardModel cb, final boolean color, final int depth, final double alpha, final double beta) {
-        cont++;
+        statesCount++;
         // If depth 0, we simply return current board's score
         if (depth == 0) {
             //TODO: avoid returning null
