@@ -13,7 +13,7 @@ public abstract class Player {
     /**
      * Is the color of the player.
      */
-    private boolean color;
+    private final boolean color;
 
     /**
      * Is the game of the player.

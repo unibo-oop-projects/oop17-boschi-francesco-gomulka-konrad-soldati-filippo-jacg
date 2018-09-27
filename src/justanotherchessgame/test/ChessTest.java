@@ -101,7 +101,7 @@ public class ChessTest {
      */
     @Test
     public void loadedChessboardStateCheck() { 
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        final List<MoveInfo> moves = new ArrayList<MoveInfo>();
         //generate a list of valid moves
         moves.add(new MoveInfoImpl(new Point(0,  1),  new Point(0, 3)));
         moves.add(new MoveInfoImpl(new Point(3,  6),  new Point(3, 4)));
@@ -165,7 +165,7 @@ public class ChessTest {
      */
     @Test
     public void shortcastlingCheck() {
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        final List<MoveInfo> moves = new ArrayList<MoveInfo>();
         //generate a list of valid moves
         moves.add(new MoveInfoImpl(new Point(6, 0),  new Point(7, 2)));
         moves.add(new MoveInfoImpl(new Point(6, 1),  new Point(6, 2)));
@@ -181,7 +181,7 @@ public class ChessTest {
      */
     @Test
     public void longcastlingCheck() { 
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        final List<MoveInfo> moves = new ArrayList<MoveInfo>();
         //generate a list of valid moves
         moves.add(new MoveInfoImpl(new Point(1, 0),  new Point(0, 2)));
         moves.add(new MoveInfoImpl(new Point(1, 1),  new Point(1, 2)));
@@ -199,7 +199,7 @@ public class ChessTest {
      */
     @Test
     public void enpassantCheck() { 
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        final List<MoveInfo> moves = new ArrayList<MoveInfo>();
         //generate a list of valid moves
         moves.add(new MoveInfoImpl(new Point(1, 1),  new Point(1, 3)));
         moves.add(new MoveInfoImpl(new Point(1, 3),  new Point(1, 4)));
@@ -215,7 +215,7 @@ public class ChessTest {
      */
     @Test
     public void castlingNotPossibleCheck() { 
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        final List<MoveInfo> moves = new ArrayList<MoveInfo>();
         //generate a list of valid moves
         moves.add(new MoveInfoImpl(new Point(6, 0),  new Point(7, 2)));
         moves.add(new MoveInfoImpl(new Point(6, 1),  new Point(6, 2)));
@@ -235,7 +235,7 @@ public class ChessTest {
      */
     @Test
     public void enpassantNotPossibleCheck() { 
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        final List<MoveInfo> moves = new ArrayList<MoveInfo>();
         //generate a list of valid moves
         moves.add(new MoveInfoImpl(new Point(1, 1),  new Point(1, 3)));
         moves.add(new MoveInfoImpl(new Point(1, 3),  new Point(1, 4)));
@@ -253,7 +253,7 @@ public class ChessTest {
      */
     @Test
     public void kingCheck() { 
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        final List<MoveInfo> moves = new ArrayList<MoveInfo>();
         //generate a list of valid moves
         moves.add(new MoveInfoImpl(new Point(5, 1),  new Point(5, 2)));
         moves.add(new MoveInfoImpl(new Point(6, 1),  new Point(6, 3)));

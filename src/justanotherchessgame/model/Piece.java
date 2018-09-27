@@ -8,7 +8,7 @@ import justanotherchessgame.util.Point;
 public abstract class Piece {
 
     private int movedCount;
-    private boolean color;
+    private final boolean color;
     private Point point;
 
     /**

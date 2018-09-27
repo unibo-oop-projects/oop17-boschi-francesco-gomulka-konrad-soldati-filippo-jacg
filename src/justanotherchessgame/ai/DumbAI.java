@@ -17,12 +17,12 @@ import java.util.stream.Collectors;
 
 public class DumbAI {
     public static MoveInfo getMove(final ChessboardModel cb, final boolean color) {
-        List<Piece> pieces = cb.getPieceOnBoard().stream().filter(x -> x.isWhite() == color).collect(Collectors.toList());
+        final List<Piece> pieces = cb.getPieceOnBoard().stream().filter(x -> x.isWhite() == color).collect(Collectors.toList());
         Collections.shuffle(pieces);
-        for (Piece p : pieces) {
-            List<MoveInfo> lm = MovesChecker.possibleMoves(cb, p.getPoint());
+        for (final Piece p : pieces) {
+            final List<MoveInfo> lm = MovesChecker.possibleMoves(cb, p.getPoint());
             if (!lm.isEmpty()) {
-                MoveInfo chosen = lm.get(new Random().nextInt(lm.size()));
+                final MoveInfo chosen = lm.get(new Random().nextInt(lm.size()));
                 if (MovesChecker.willPromote(p, chosen.getTo())) {
                     chosen.setPromotion(Queen.class);
                 }

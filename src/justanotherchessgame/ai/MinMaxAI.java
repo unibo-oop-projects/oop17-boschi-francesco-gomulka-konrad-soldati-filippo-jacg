@@ -18,14 +18,14 @@ import justanotherchessgame.model.King;
 public class MinMaxAI {
     public static int cont = 0;
     public static MoveInfo getMove(final ChessboardModel cb, final boolean color) {
-        MinMaxSol best = bestMoveNMab(cb, color, 4, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+        final MinMaxSol best = bestMoveNMab(cb, color, 4, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         System.out.println(best.getScore() + " - " + best.getMove() + " cont: " + cont);
         cont = 0;
         return best.getMove();
     }
     private static class MinMaxSol {
         private double score;
-        private MoveInfo move;
+        private final MoveInfo move;
         MinMaxSol(final double score, final MoveInfo move) {
             this.score = score;
             this.move = move;
@@ -51,33 +51,33 @@ public class MinMaxAI {
         }
         // We recur deeper
         MinMaxSol best = new MinMaxSol(Double.NEGATIVE_INFINITY, null);
-        List<MoveInfo> moves = new ArrayList<MoveInfo>();
-        List<MinMaxSol> choices = new ArrayList<MinMaxSol>();
-        for (Piece p : cb.getPieceOnBoard()) {
+        final List<MoveInfo> moves = new ArrayList<MoveInfo>();
+        final List<MinMaxSol> choices = new ArrayList<MinMaxSol>();
+        for (final Piece p : cb.getPieceOnBoard()) {
             // We skip unwanted pieces
             if (p.isWhite() != color) {
                 continue;
             }
-            List<MoveInfo> tmp = MovesChecker.possibleMoves(cb, p.getPoint());
+            final List<MoveInfo> tmp = MovesChecker.possibleMoves(cb, p.getPoint());
             moves.addAll(tmp);
         }
 
-        for (MoveInfo m : moves) {
-            Point from = m.getFrom();
-            Point to = m.getTo();
-            Piece p = cb.getSquare(m.getFrom());
-            Piece hold = cb.getSquare(m.getTo());
+        for (final MoveInfo m : moves) {
+            final Point from = m.getFrom();
+            final Point to = m.getTo();
+            final Piece p = cb.getSquare(m.getFrom());
+            final Piece hold = cb.getSquare(m.getTo());
             // If move is a promotion
             if (MovesChecker.willPromote(p, m.getTo())) {
                 m.setPromotion(Queen.class);
             }
             // Store previous move
-            MoveInfo previousMove = cb.getLast();
+            final MoveInfo previousMove = cb.getLast();
             // Move piece
-            Piece eaten = cb.simulateMove(m);
+            final Piece eaten = cb.simulateMove(m);
             // NegaMax alpha-beta pruning recursion
             // Upper bound is current lower bound and vice-versa
-            MinMaxSol tmp = bestMoveNMab(cb, !color, depth - 1, -beta, -alpha);
+            final MinMaxSol tmp = bestMoveNMab(cb, !color, depth - 1, -beta, -alpha);
             tmp.setScore(-tmp.getScore());
             // Undo move
             cb.undoMove(m, eaten, previousMove);
@@ -116,7 +116,7 @@ public class MinMaxAI {
     private static double evaluate(final ChessboardModel cb, final boolean color) {
         //TODO: valuate stalemate and checkmate separately
         double score = 0;
-        for (Piece p : cb.getPieceOnBoard()) {
+        for (final Piece p : cb.getPieceOnBoard()) {
             if (p.isWhite() == color) {
                 score += valueOf(p);
             } else {
@@ -194,7 +194,7 @@ public class MinMaxAI {
 
     //TODO: make fancier?
     private static double valueOf(final Piece p) {
-        int x = p.getX();
+        final int x = p.getX();
         int y = p.getY();
         // Flip y for black piece evaluation
         if (!p.isWhite()) {
