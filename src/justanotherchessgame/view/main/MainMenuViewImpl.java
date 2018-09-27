@@ -7,12 +7,18 @@ import justanotherchessgame.util.ImageGenerator;
 import justanotherchessgame.view.MenuContainer;
 import justanotherchessgame.view.MenuLine;
 import justanotherchessgame.view.ResizableGraphicComponent;
-
 import java.io.File;
 import javafx.collections.ObservableList;
+import javafx.geometry.HPos;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
@@ -24,6 +30,7 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 /**
@@ -130,6 +137,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         online = new MainMenuLine("ONLINE", false);
         online.setOnMousePressed(e -> {
             //TODO:CREATE ONLINE GAME
+            createLoadingPopup();
         });
         singlePlayer = new MainMenuLine("SOLO", false);
         singlePlayer.setOnMousePressed(e -> {
@@ -192,6 +200,104 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         duoLocal.resize();
         singlePlayer.resize();
         online.resize();
+    }
+
+    /**
+     * Functio used to show a popup when the user click on load game.
+     */
+    private void createLoadingPopup() {
+        final Stage dialog = new Stage();
+        final GridPane gridPane = new GridPane();
+        //game type option
+        final ComboBox<String> gameType = new ComboBox<String>();
+        final Label gameTypeLabel = new Label("Game Type");
+        gameType.getItems().add("Solo");
+        gameType.getItems().add("Duo local");
+        gridPane.add(gameTypeLabel, 0, 0);
+        gridPane.add(gameType, 1, 0);
+        final Button btn = new Button("Confirm");
+        //depending on the choice, after the click I will show a different popup
+        btn.setOnMouseClicked(e -> {
+            if (gameType.getSelectionModel().getSelectedItem() == null) {
+                System.out.println("Select one mode.");
+            } else if (gameType.getSelectionModel().getSelectedItem().equals("Solo")) {
+                createPopupStage(true, true);
+            } else {
+                createPopupStage(false, true);
+            }
+            dialog.hide();
+        });
+        //container propriety
+        gridPane.setVgap(10);
+        gridPane.setHgap(10);
+        gridPane.setPadding(new Insets(10));
+
+
+        gridPane.add(btn, 0, 3, 2, 1);
+        GridPane.setHalignment(btn, HPos.CENTER);
+        gridPane.setPrefSize(150, 150);
+
+        dialog.initStyle(StageStyle.UTILITY);
+        dialog.sizeToScene();
+        final Scene scene = new Scene(gridPane);
+        dialog.setScene(scene);
+        dialog.show();
+    }
+
+    /**
+     * Function used to show a popup when the user is creating a game, loaded or not.
+     * @param doubleOption is a boolean used to know if the popup must show two options (solo mode game) or only one (duo local game).
+     * @param isLoading is a parameter used to know if the user is creating a new game or loading one.
+     */
+    private void createPopupStage(final boolean doubleOption, final boolean isLoading) {
+        //container
+        final GridPane gridPane = new GridPane();
+        //color combobox
+        final ComboBox<String> color = new ComboBox<String>();
+        color.getItems().add("White");
+        color.getItems().add("Black");
+        final Label labelCOlor = new Label("Color");
+        //difficult combobox
+        final ComboBox<String> difficult = new ComboBox<String>();
+        difficult.getItems().add("Easy");
+        difficult.getItems().add("Hard");
+        final Label labelDifficult = new Label("Difficult");
+        //if index is 0, is loading the game
+        if (doubleOption) {
+            //add difficult and color
+            gridPane.add(labelCOlor, 0, 0);
+            gridPane.add(color, 1, 0);
+            gridPane.add(labelDifficult, 0, 1);
+            gridPane.add(difficult, 1, 1);
+        } else {
+            gridPane.add(labelCOlor, 0, 0);
+            gridPane.add(color, 1, 0);
+        }
+        //confirm button
+        final Button btn = new Button("Confirm");
+        btn.setOnMouseClicked(e -> {
+            if(isLoading) {
+                //TODO: LOAD GAME WITH THE PARAMETERS
+            } else {
+                //TODO: CREATE NEW GAME WITH THE PARAMETERS
+            }
+        });
+        //container proprietis
+        gridPane.setVgap(10);
+        gridPane.setHgap(10);
+        gridPane.setPadding(new Insets(10));
+
+
+        gridPane.add(btn, 0, 3, 2, 1);
+        GridPane.setHalignment(btn, HPos.CENTER);
+        gridPane.setPrefSize(300, 300);
+
+        final Stage dialog = new Stage();
+        dialog.initStyle(StageStyle.UTILITY);
+        dialog.sizeToScene();
+        final Scene scene = new Scene(gridPane);
+        dialog.setScene(scene);
+        dialog.show();
     }
     /**
      * Class used to create the title.
