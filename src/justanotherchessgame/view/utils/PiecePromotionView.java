@@ -56,7 +56,7 @@ public final class PiecePromotionView {
         stage.setResizable(false);
         ImageGenerator.iconGenerator(stage, "Icon.png");
         stage.setTitle("PAWN PROMOTION");
-        root.getStylesheets().add("justAnotherChessGame/view/style.css");
+        root.getStylesheets().add("justanotherchessgame/view/style.css");
         root.setTop(generateTitle("Promote your pawn"));
         List<String> list;
         final ListView<String> listview = new ListView<String>();

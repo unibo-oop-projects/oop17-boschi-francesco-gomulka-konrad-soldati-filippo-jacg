@@ -55,6 +55,7 @@ public class GameModelImpl implements GameModel {
      * Method that checks if the game should end now and eventually ends it.
      */
     private void checkGameEnd() {
+        System.out.println("checking if game has ended...");
         // Are there any moves available now?
         boolean hasMoves = false;
         for (final Piece p : board.getPieceOnBoard()) {
@@ -65,6 +66,7 @@ public class GameModelImpl implements GameModel {
         }
         // Either checkmate or stalemate
         if (!hasMoves) {
+            System.out.println("gameover");
             if (MovesChecker.kingCheck(board, board.getKing(nextColor()).getPoint(), nextColor())) {
                 // it's a checkmate
                 whitePlayer.notifyResult(nextColor() ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
@@ -76,6 +78,8 @@ public class GameModelImpl implements GameModel {
             }
             // Updates game status
             running = false;
+        } else {
+            System.out.println("game still going");
         }
     }
 

@@ -282,7 +282,7 @@ public class GameViewImpl implements GameView {
         final Stage stage = new Stage();
         ImageGenerator.iconGenerator(stage, "Icon.png");
         stage.setTitle("Review");
-        scene.getStylesheets().add("justAnotherChessGame/view/style.css");
+        scene.getStylesheets().add("justanotherchessgame/view/style.css");
         stage.setScene(scene);
         stage.sizeToScene();
         stage.setResizable(false);

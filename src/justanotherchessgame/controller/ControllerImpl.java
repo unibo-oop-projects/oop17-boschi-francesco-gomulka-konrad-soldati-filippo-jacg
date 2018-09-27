@@ -213,6 +213,7 @@ public final class ControllerImpl implements Controller {
     public void notifyGameEnd(final GameResult result) {
         final CheckMateView end = new CheckMateViewImpl(result);
         // We display a message and freeze the chessboard
+        System.out.println("notify " + result);
         end.showCheckMateView();
         // Disable board
         deselect();

@@ -18,7 +18,7 @@ import justanotherchessgame.model.King;
 public class MinMaxAI {
     public static int cont = 0;
     public static MoveInfoImpl getMove(final ChessboardModel cb, final boolean color) {
-        MinMaxSol best = bestMoveNMab(cb, color, 6, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+        MinMaxSol best = bestMoveNMab(cb, color, 4, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         System.out.println(best.getScore() + " - " + best.getMove() + " cont: " + cont);
         cont = 0;
         return best.getMove();
@@ -109,8 +109,8 @@ public class MinMaxAI {
             best.setScore(0);
             return best;
         }
-        return choices.get(0);
-        // return choices.get(new Random().nextInt(choices.size()));
+        //TODO: fix seeds
+        return choices.get(new Random().nextInt(choices.size()));
     }
     // Basic evaluation, only piece values
     private static double evaluate(final ChessboardModel cb, final boolean color) {
