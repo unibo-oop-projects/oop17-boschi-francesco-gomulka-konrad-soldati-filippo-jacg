@@ -53,5 +53,6 @@ public interface GameModel {
      * Method to know if the game is running
      * @return: The status of the game
      */
-    boolean isRunning();    
+    boolean isRunning();
+    void stopGame();    
 }

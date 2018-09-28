@@ -178,4 +178,11 @@ public class ClassicGame implements GameModel {
         blackPlayer.notifyStart();
         System.out.println("Game started");
     }
+
+    @Override
+    public void stopGame() {
+        // Change game status to ended
+        running = false;
+        System.out.println("Game was stopped.");
+    }
 }
