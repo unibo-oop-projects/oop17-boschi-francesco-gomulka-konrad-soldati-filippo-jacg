@@ -40,38 +40,19 @@ public class LocalPlayer extends Player {
 
     @Override
     public final void notifyMove(final MoveInfo m) {
-        //TODO: make async
         if (controlsBoard()) {
-            //TODO: remove dbg print
-            System.out.println("notifying move to bc");
+            System.out.println("notifying move to board controller");
             controller.notifyMove(m);
         }
     }
-
-    @Override
-    public final void requestMove(final MoveInfo m) {
-        System.out.println("requesting " + m);
-        this.getGame().requestMove(m);
-    }
-
-    @Override
-    public final List<MoveInfo> possibleMoves(final Point p) {
-        return this.getGame().getValidMoves(p);
-    }
-
-    @Override
-    public final List<MoveInfo> getMoveHistory() {
-        return this.getGame().getMoveHistory();
-    }
-
-
+    
     /**
      * Function used to get the list of moves from the beginning until a given index.
      * @param index the limit of the history.
      * @return the list of moves.
      */
     public final List<MoveInfo> getList(final int index) {
-        return game.getMoveHistory().subList(0, index);
+        return getMoveHistory().subList(0, index);
     }
 
     /**
@@ -94,5 +75,4 @@ public class LocalPlayer extends Player {
         List<MoveInfo> moves = game.getMoveHistory();
         moves.forEach(m -> notifyMove(m));
     }
-
 }

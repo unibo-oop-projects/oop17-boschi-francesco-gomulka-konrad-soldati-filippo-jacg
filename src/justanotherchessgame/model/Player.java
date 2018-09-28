@@ -11,12 +11,11 @@ import justanotherchessgame.util.Point;
 public abstract class Player {
 
     /**
-     * Is the color of the player.
+     * The color of the player.
      */
-    private final boolean color;
-
+    protected final boolean color;
     /**
-     * Is the game of the player.
+     * The game assigned to the player.
      */
     protected GameModel game;
     /**
@@ -51,35 +50,47 @@ public abstract class Player {
         return this.color;
     }
     /**
-     * Method which notifies a given move to the controller.
-     * @param m is the move which has to be notified to the controller.
+     * Method which notifies a given move to a player.
+     * @param m is the move that gets notified to the player.
      */
     public abstract void notifyMove(MoveInfo m);
     /**
      * Method which request a certain move to the game.
      * @param m is the move which has to be notified to the game.
      */
-    public abstract void requestMove(MoveInfo m);
+    public void requestMove(MoveInfo m) {
+        game.requestMove(m);
+    }
     /**
      * Method which returns a list of possible moves given a certain point.
      * @param p is the point from which the moves have to start.
      * @return the list of possible moves.
      */
-    public abstract List<MoveInfo> possibleMoves(Point p);
+    public List<MoveInfo> possibleMoves(Point p){
+        return game.getValidMoves(p);
+    }
     /**
-     * Method which returns a list of all performed moves during the current game.
-     * @return a list of all performed moves during the current game.
+     * Method that returns the list of all the moves being done so far
+     * @return the list of the moves that were done so far
      */
-    public abstract List<MoveInfo> getMoveHistory();
+    public List<MoveInfo> getMoveHistory(){
+        return game.getMoveHistory();
+    }
 
     /**
      * Method to notify a player about the ending result of the game.
      * @param result is the result of the game..
      */
     public abstract void notifyResult(GameResult result);
-    
+
     /**
      * Method used by the game to notify about the game start
      */
     public abstract void notifyStart();
+    /*
+     * Method used by the player to exit a game
+     */
+    public void exitGame() {
+        game.stopGame();
+    }
 }

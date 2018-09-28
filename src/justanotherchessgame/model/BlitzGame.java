@@ -70,4 +70,9 @@ public class BlitzGame extends ClassicGame {
         // Also starts timer
         startWait(nextColor());
     }
+    
+    public void stopGame() {
+        timeOver.interrupt();
+        super.stopGame();
+    }
 }
