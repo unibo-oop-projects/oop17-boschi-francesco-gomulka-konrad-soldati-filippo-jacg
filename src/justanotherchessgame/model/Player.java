@@ -13,11 +13,11 @@ public abstract class Player {
     /**
      * The color of the player.
      */
-    protected final boolean color;
+    private final boolean color;
     /**
      * The game assigned to the player.
      */
-    protected GameModel game;
+    private GameModel game;
     /**
      * Player constructor.
      * @param color is the player color (white or black).
@@ -25,7 +25,6 @@ public abstract class Player {
     protected Player(final boolean color) {
         this.color = color;
     }
-
     /**
      * Setter of the players game.
      * @param gameModel is the current game.
@@ -46,7 +45,7 @@ public abstract class Player {
      * Getter of the players color.
      * @return a boolean representing the players color.
      */
-    public boolean getColor() {
+    public boolean isWhite() {
         return this.color;
     }
     /**

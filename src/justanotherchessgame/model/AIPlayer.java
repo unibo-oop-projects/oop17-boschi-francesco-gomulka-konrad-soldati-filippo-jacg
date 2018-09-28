@@ -38,8 +38,8 @@ public class AIPlayer extends Player {
         if (!running) {
             return;
         }
-        if (getGame().nextColor() == this.getColor()) {
-            CompletableFuture.supplyAsync(() -> ai.getMove(chessboard, this.getColor())).thenAccept(move -> {
+        if (getGame().nextColor() == this.isWhite()) {
+            CompletableFuture.supplyAsync(() -> ai.getMove(chessboard, this.isWhite())).thenAccept(move -> {
                 if (move != null) {
                     getGame().requestMove(move);
                 } else {
@@ -66,7 +66,7 @@ public class AIPlayer extends Player {
 
     @Override
     public final List<MoveInfo> getMoveHistory() {
-        return game.getMoveHistory();
+        return this.getGame().getMoveHistory();
     }
 
     @Override
@@ -79,7 +79,7 @@ public class AIPlayer extends Player {
     public final void notifyStart() {
         // Gets current board and sets a flag to true
         running = true;
-        chessboard = game.getCurrentBoard();
+        chessboard = this.getGame().getCurrentBoard();
         checkTurn();
     }
 

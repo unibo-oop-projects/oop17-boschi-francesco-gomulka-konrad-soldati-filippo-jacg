@@ -97,7 +97,7 @@ public class GameViewImpl implements GameView {
         player.setCycleCount(AudioClip.INDEFINITE);
         //creating the main container
         final BorderPane chess = new BorderPane();
-        chess.setStyle("-fx-background-color: blue;");
+        chess.setStyle("-fx-background-color: rgb(191, 128, 64);");
         chess.setPrefSize(stageWidth, stageHeight);
         //CENTER OF THE VIEW
         center = new StackPane(this.chessboard);

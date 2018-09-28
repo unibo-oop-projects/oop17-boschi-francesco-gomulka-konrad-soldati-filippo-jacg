@@ -25,11 +25,11 @@ import java.util.List;
  */
 public class ClassicGame implements GameModel {
     // Private variables
-    protected final Player whitePlayer;
-    protected final Player blackPlayer;
-    protected ChessboardModel board;
-    protected MovesHistory history;
-    protected boolean running;
+    private final Player whitePlayer;
+    private final Player blackPlayer;
+    private ChessboardModel board;
+    private MovesHistory history;
+    private boolean running;
 
     @Override
     public final boolean isRunning() {

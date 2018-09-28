@@ -63,7 +63,7 @@ public class LocalPlayer extends Player {
 
     @Override
     public final void notifyStart() {
-        List<MoveInfo> moves = game.getMoveHistory();
+        final List<MoveInfo> moves = this.getGame().getMoveHistory();
         moves.forEach(m -> notifyMove(m));
     }
 }

@@ -210,6 +210,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         final Label gameTypeLabel = new Label("Game Type");
         gameType.getItems().add("Solo");
         gameType.getItems().add("Duo local");
+        gameType.getSelectionModel().select(0);
         gridPane.add(gameTypeLabel, 0, 0);
         gridPane.add(gameType, 1, 0);
         final Button btn = new Button("Confirm");
@@ -256,11 +257,13 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         final ComboBox<String> color = new ComboBox<String>();
         color.getItems().add("White");
         color.getItems().add("Black");
+        color.getSelectionModel().select(0);
         final Label labelCOlor = new Label("Color");
         //difficult combobox
         final ComboBox<String> difficult = new ComboBox<String>();
         difficult.getItems().add("Easy");
         difficult.getItems().add("Hard");
+        difficult.getSelectionModel().select(0);
         final Label labelDifficult = new Label("Difficult");
         //if index is 0, is loading the game
         if (doubleOption) {
