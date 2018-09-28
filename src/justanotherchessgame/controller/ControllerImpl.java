@@ -51,7 +51,8 @@ public final class ControllerImpl implements Controller {
             blackPlayer.setController(this);
         }
         //Creates and sets the initial chessboard
-        chessboard = new ChessboardViewImpl(true, this);
+        boolean orientation = whitePlayer != null;
+        chessboard = new ChessboardViewImpl(orientation, this);
         chessboard.defineStartPositions();
         //Creates the proper gameView
         setView(new GameViewImpl(this, chessboard));

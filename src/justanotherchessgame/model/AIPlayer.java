@@ -71,6 +71,7 @@ public class AIPlayer extends Player {
         // Gets current board and sets a flag to true
         running = true;
         chessboard = game.getCurrentBoard();
+        checkTurn();
     }
 
 }
