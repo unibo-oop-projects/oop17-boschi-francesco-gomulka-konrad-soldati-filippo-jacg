@@ -5,6 +5,9 @@ import java.util.Map;
 
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.util.Duration;
 
 /**
  * Singleton class used to manage the scene swap without changing the stage.
@@ -14,6 +17,7 @@ public final class ScreenController {
     private static final ScreenController INSTANCE = new ScreenController();
     private final Map<String, Pane> screenMap = new HashMap<>();;
     private Scene main;
+    private MediaPlayer player;
 
     private ScreenController() {
 
@@ -71,5 +75,35 @@ public final class ScreenController {
      */
     public void activate(final String name) {
         main.setRoot(screenMap.get(name));
+    }
+
+    /**
+     * Function used to stop the music.
+     */
+    public void startMusic() {
+        //creating audioPlayer
+        final String musicFile = "/res/audio/MenuAudio.wav";
+        final Media sound = new Media(getClass().getResource(musicFile).toString());
+        player = new MediaPlayer(sound);
+        player.play();
+        player.setOnEndOfMedia(new Runnable() {
+            public void run() {
+                player.seek(Duration.ZERO);
+            }
+        });
+    }
+
+    /**
+     * Function used to stop the music.
+     */
+    public void stopMusic() {
+        player.stop();
+    }
+    
+    /**
+     * Function used to pause the music.
+     */
+    public void pauseMusic() {
+        player.pause();
     }
 }
