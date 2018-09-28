@@ -171,7 +171,7 @@ public class GameViewImpl implements GameView {
         ((Region) t2).maxWidthProperty().bind(right.widthProperty());
         ((Region) t2).minWidthProperty().bind(right.widthProperty());
         ((Region) t2).setPrefWidth(right.getWidth());
-        if (chessboard.getSide()) {
+        if (chessboard.isWhite()) {
             s4.getChildren().add((Node) t1);
             s6.getChildren().add((Node) t2);
         } else {

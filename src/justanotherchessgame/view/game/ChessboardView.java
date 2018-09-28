@@ -33,6 +33,10 @@ public interface ChessboardView extends ResizableGraphicComponent {
      * @return the chessboard matrix.
      */
     BoxView[][] getTable();
-    
-    boolean getSide();
+
+    /**
+     * Function used to get the side of the board.
+     * @return true if is white, black otherwise.
+     */
+    boolean isWhite();
 }

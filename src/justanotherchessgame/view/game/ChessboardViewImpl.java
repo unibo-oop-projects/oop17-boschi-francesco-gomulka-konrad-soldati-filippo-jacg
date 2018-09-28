@@ -184,7 +184,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
     }
 
     @Override
-    public final boolean getSide() {
+    public final boolean isWhite() {
         return color;
     }
 }
