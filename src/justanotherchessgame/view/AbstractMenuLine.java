@@ -13,7 +13,7 @@ import javafx.scene.text.Text;
 /**
  * Class used to create an element of a menu.
  */
-public abstract class MenuLine extends StackPane implements ResizableGraphicComponent {
+public abstract class AbstractMenuLine extends StackPane implements ResizableGraphicComponent {
 
     private final Rectangle bg;
     private final Text text;
@@ -22,7 +22,7 @@ public abstract class MenuLine extends StackPane implements ResizableGraphicComp
      * Class constructor.
      * @param name is the text of the menu element.
      */
-    public MenuLine(final String name) {
+    public AbstractMenuLine(final String name) {
         final LinearGradient gradient = new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE,
                 new Stop[] { new Stop(0, Color.GHOSTWHITE), new Stop(0.1, Color.BLACK), new Stop(0.9, Color.BLACK),
                         new Stop(1, Color.GHOSTWHITE)

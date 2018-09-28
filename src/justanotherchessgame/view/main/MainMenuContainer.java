@@ -1,13 +1,13 @@
 package justanotherchessgame.view.main;
 
 import justanotherchessgame.model.Main;
-import justanotherchessgame.view.MenuContainer;
-import justanotherchessgame.view.MenuLine;
+import justanotherchessgame.view.AbstractMenuContainer;
+import justanotherchessgame.view.AbstractMenuLine;
 
 /**
  * Class used to create the menu container in the main view.
  */
-public class MainMenuContainer extends MenuContainer {
+public class MainMenuContainer extends AbstractMenuContainer {
     private final int marker;
 
     /**
@@ -15,7 +15,7 @@ public class MainMenuContainer extends MenuContainer {
      * @param marker is a parameter used in the resize function because there are different type of menu inside the main view.
      * @param items is the list of menu elements.
      */
-    public MainMenuContainer(final int marker, final MenuLine... items) {
+    public MainMenuContainer(final int marker, final AbstractMenuLine... items) {
         super(items);
         this.marker = marker;
     }

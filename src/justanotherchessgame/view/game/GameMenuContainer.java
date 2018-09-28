@@ -8,19 +8,19 @@ import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import justanotherchessgame.model.Main;
 import justanotherchessgame.util.ImageGenerator;
-import justanotherchessgame.view.MenuContainer;
-import justanotherchessgame.view.MenuLine;
+import justanotherchessgame.view.AbstractMenuContainer;
+import justanotherchessgame.view.AbstractMenuLine;
 
 /**
  * Class used to create the menu container in the game view.
  */
-public class GameMenuContainer extends MenuContainer {
+public class GameMenuContainer extends AbstractMenuContainer {
 
     /**
      * Class constructor.
      * @param items is th list of menu elements.
      */
-    public GameMenuContainer(final MenuLine... items) {
+    public GameMenuContainer(final AbstractMenuLine... items) {
         super(items);
         final Image img = ImageGenerator.generateImage("wood.jpg").getImage(); 
         this.setBackground(new Background(new BackgroundImage(img, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT,

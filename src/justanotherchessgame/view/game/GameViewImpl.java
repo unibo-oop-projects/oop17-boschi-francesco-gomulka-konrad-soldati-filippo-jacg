@@ -29,8 +29,8 @@ import justanotherchessgame.model.Main;
 import justanotherchessgame.model.MoveInfo;
 import justanotherchessgame.model.Piece;
 import justanotherchessgame.util.ImageGenerator;
-import justanotherchessgame.view.MenuContainer;
-import justanotherchessgame.view.MenuLine;
+import justanotherchessgame.view.AbstractMenuContainer;
+import justanotherchessgame.view.AbstractMenuLine;
 import justanotherchessgame.view.utils.ScreenController;
 
 /**
@@ -56,10 +56,10 @@ public class GameViewImpl implements GameView {
     private double stageHeight = Main.getStageHeight();
     private double stageWidth = Main.getStageWidth();
     //All graphichs component needed to resize the view
-    private MenuContainer menu;
-    private MenuLine save;
-    private MenuLine sound;
-    private MenuLine back;
+    private AbstractMenuContainer menu;
+    private AbstractMenuLine save;
+    private AbstractMenuLine sound;
+    private AbstractMenuLine back;
     private TakenListView lists;
     private EventHandler<WindowEvent> saveGameEvent;
     private SplitPane leftPane;

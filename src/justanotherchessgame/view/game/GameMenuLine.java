@@ -3,12 +3,12 @@ package justanotherchessgame.view.game;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import justanotherchessgame.model.Main;
-import justanotherchessgame.view.MenuLine;
+import justanotherchessgame.view.AbstractMenuLine;
 
 /**
  * Class used to create a menu element in the game view.
  */
-public class GameMenuLine extends MenuLine {
+public class GameMenuLine extends AbstractMenuLine {
 
     /**
      * Class constructor.

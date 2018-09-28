@@ -10,7 +10,7 @@ import javafx.scene.shape.Line;
 /**
  * Class used to create the container of a menu.
  */
-public abstract class MenuContainer extends VBox implements ResizableGraphicComponent {
+public abstract class AbstractMenuContainer extends VBox implements ResizableGraphicComponent {
 
     private final List<Line> list;
 
@@ -18,7 +18,7 @@ public abstract class MenuContainer extends VBox implements ResizableGraphicComp
      * Class constructor.
      * @param items is the list of menu elements that will be added the the menu.
      */
-    public MenuContainer(final MenuLine... items) {
+    public AbstractMenuContainer(final AbstractMenuLine... items) {
         final int number = items.length;
         list = new ArrayList<Line>();
         //add one separator for each menuitem
@@ -30,7 +30,7 @@ public abstract class MenuContainer extends VBox implements ResizableGraphicComp
         //now add all the separator to the view
         getChildren().add(list.get(list.size() - 1));
         int index = 0;
-        for (final MenuLine item : items) {
+        for (final AbstractMenuLine item : items) {
             getChildren().addAll(item, list.get(index++));
         }
     }
