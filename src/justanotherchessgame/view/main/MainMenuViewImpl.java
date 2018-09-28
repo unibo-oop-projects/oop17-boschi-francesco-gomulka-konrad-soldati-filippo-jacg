@@ -22,8 +22,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
@@ -32,7 +30,6 @@ import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import javafx.util.Duration;
 
 /**
  * Class used to create the menu view.
@@ -55,8 +52,6 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
     private AbstractMenuContainer hiddenBox2;
     private AbstractMenuContainer vbox;
     private ImageView img;
-    //Audio player and controller to interact with the view
-    private MediaPlayer player;
     private final MainMenuController controller;
     /**
      * Class controller.
@@ -94,27 +89,15 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         final File file = fileChooser.showOpenDialog(stage);
 
         if (file != null) {
-            player.stop();
             controller.setNew(file);
             createLoadingPopup();
         } else {
-            player.play();
             controller.setNew(null);
         }
     }
 
     @Override
     public final Pane createContent() {
-        //creating audioPlayer
-        final String musicFile = "/res/audio/MenuAudio.wav";
-        final Media sound = new Media(getClass().getResource(musicFile).toString());
-        player = new MediaPlayer(sound);
-        player.play();
-        player.setOnEndOfMedia(new Runnable() {
-            public void run() {
-                player.seek(Duration.ZERO);
-            }
-        });
         //create the root of the view
         root = new Pane();
         root.setId("rootPane");
@@ -142,7 +125,6 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         challengeMode = new MainMenuLine("CHALL", false);
         duoLocal = new MainMenuLine("DUO LOCAL", false);
         duoLocal.setOnMousePressed(e -> {
-            player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);
             //createPopupStage(false, false);
@@ -181,7 +163,6 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
                 root.getChildren().remove(hiddenBox);
                 root.getChildren().remove(hiddenBox2);
             }
-            player.pause();
             generateFileChooser(Main.getStage());
         });
         exit = new MainMenuLine("EXIT", true);
@@ -301,7 +282,6 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             }
             controller.createGame();
             dialog.hide();
-            player.stop();
         });
         //container properties
         gridPane.setVgap(10);
