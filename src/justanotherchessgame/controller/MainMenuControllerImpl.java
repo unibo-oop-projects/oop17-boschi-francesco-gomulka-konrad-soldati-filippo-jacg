@@ -18,6 +18,10 @@ import justanotherchessgame.model.GameModelClassic;
 public class MainMenuControllerImpl implements MainMenuController {
 
     private final MainMenuView view;
+    private boolean mode;
+    private File gameFile;
+    private boolean localColor;
+    private int IAtype;
 
     /**
      * Class constructor.
@@ -72,5 +76,29 @@ public class MainMenuControllerImpl implements MainMenuController {
         final LocalPlayer black = new LocalPlayer(false);
         new BlitzGame(white, black, 300, 0);
         new ControllerImpl(null, black);
+    }
+
+    @Override
+    public void setMode(boolean mode) {
+        System.out.println("Mode is now" + mode);
+        this.mode = mode;    
+    }
+
+    @Override
+    public void setNew(File gameFile) {
+        System.out.println("File is now" + gameFile);
+        this.gameFile = gameFile;
+    }
+
+    @Override
+    public void setColor(boolean color) {
+        System.out.println("Color is now" + color);
+        this.localColor = color;
+    }
+
+    @Override
+    public void setIA(int ia) {
+        System.out.println("IA is now" + ia);
+        this.IAtype = ia;
     }
 }

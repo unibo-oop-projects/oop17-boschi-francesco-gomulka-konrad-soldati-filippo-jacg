@@ -40,4 +40,12 @@ public interface MainMenuController {
      * Method to create and run a new Blitz Game
      */
     void createNewBlitzGame();
+    
+    void setMode(boolean mode);
+    
+    void setNew(File gameFile);
+    
+    void setColor(boolean color);
+    
+    void setIA(int ia);
 }

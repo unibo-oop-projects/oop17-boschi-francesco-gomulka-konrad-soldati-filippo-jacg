@@ -94,9 +94,10 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
 
         if (file != null) {
             player.stop();
-            controller.loadGame(file);
+            controller.setNew(file);
         } else {
             player.play();
+            controller.setNew(null);
         }
     }
 
@@ -124,8 +125,18 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             if (!root.getChildren().contains(hiddenBox2) && root.getScene() != null) {
                 root.getChildren().add(hiddenBox2);
             }
+            //set the gamse mode
+            controller.setMode(true);
         });
         blitzMode = new MainMenuLine("BLITZ", false);
+        blitzMode.setOnMousePressed(e -> {
+            removeMenu(root.getChildren(), true);
+            removeMenu(root.getChildren(), false);
+            //set the gamse mode
+            controller.setMode(false);
+            createLoadingPopup();
+        });
+
         challengeMode = new MainMenuLine("CHALL", false);
         duoLocal = new MainMenuLine("DUO LOCAL", false);
         duoLocal.setOnMousePressed(e -> {
@@ -134,18 +145,19 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             removeMenu(root.getChildren(), false);
             //createPopupStage(false, false);
             //TODO : fix this crap
-            controller.createNewBlitzGame();
+            //controller.createNewBlitzGame();
+            controller.setIA(0);
+            createPopupStage(false);
         });
         online = new MainMenuLine("ONLINE", false);
         online.setOnMousePressed(e -> {
             //TODO:CREATE ONLINE GAME
-            createLoadingPopup();
         });
         singlePlayer = new MainMenuLine("SOLO", false);
         singlePlayer.setOnMousePressed(e -> {
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);
-            createPopupStage(true, false);
+            createPopupStage(true);
             //controller.createNewAIGame();
         });
         ////END MENU LINES OF HIDDEN MENUS
@@ -160,6 +172,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
                 root.getChildren().add(hiddenBox);
                 root.getChildren().remove(hiddenBox2);
             }
+            controller.setNew(null);
         });
         loadGame = new MainMenuLine("LOAD GAME", true);
         loadGame.setOnMouseClicked(e -> {
@@ -169,6 +182,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             }
             player.pause();
             generateFileChooser(Main.getStage());
+            createLoadingPopup();
         });
         exit = new MainMenuLine("EXIT", true);
         exit.setOnMouseClicked(e -> System.exit(0));
@@ -205,7 +219,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
     }
 
     /**
-     * Functio used to show a popup when the user click on load game.
+     * Function used to show a popup when the user click on load game.
      */
     private void createLoadingPopup() {
         final Stage dialog = new Stage();
@@ -223,9 +237,11 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             if (gameType.getSelectionModel().getSelectedItem() == null) {
                 System.out.println("Select one mode.");
             } else if (gameType.getSelectionModel().getSelectedItem().equals("Solo")) {
-                createPopupStage(true, true);
+                createPopupStage(true);
             } else {
-                createPopupStage(false, true);
+                //set the ia null
+                controller.setIA(0);
+                createPopupStage(false);
             }
             dialog.hide();
         });
@@ -251,7 +267,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
      * @param doubleOption is a boolean used to know if the popup must show two options (solo mode game) or only one (duo local game).
      * @param isLoading is a parameter used to know if the user is creating a new game or loading one.
      */
-    private void createPopupStage(final boolean doubleOption, final boolean isLoading) {
+    private void createPopupStage(final boolean doubleOption) {
         //container
         final GridPane gridPane = new GridPane();
         //color combobox
@@ -278,12 +294,9 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         //confirm button
         final Button btn = new Button("Confirm");
         btn.setOnMouseClicked(e -> {
-            if (isLoading) {
-                //TODO: LOAD GAME WITH THE PARAMETERS
-                System.out.println("loading");
-            } else {
-                //TODO: CREATE NEW GAME WITH THE PARAMETERS
-                System.out.println("loading");
+                controller.setColor(color.getSelectionModel().getSelectedItem().equals("White"));
+            if (doubleOption) {
+                controller.setIA(difficult.getSelectionModel().getSelectedIndex() + 1 );
             }
         });
         //container proprietis
