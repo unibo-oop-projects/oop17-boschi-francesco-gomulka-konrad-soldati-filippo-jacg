@@ -100,9 +100,9 @@ public final class ControllerImpl implements Controller {
         List<MoveInfo> list = new ArrayList<MoveInfo>();
         if (whitePlayer != null) {
             //since the move log is shown on the opposite direction, we need to start counting from the last
-            list = whitePlayer.getList(whitePlayer.getMoveCount() - index);
+            list = whitePlayer.getList(whitePlayer.getMoveHistory().size() - index);
         } else if (blackPlayer != null) {
-            list = blackPlayer.getList(blackPlayer.getMoveCount() - index);
+            list = blackPlayer.getList(blackPlayer.getMoveHistory().size() - index);
         }
         cb = new ChessboardViewImpl(true, list);
         view.createLogView(cb);
@@ -232,5 +232,11 @@ public final class ControllerImpl implements Controller {
             view.stopTimers();
             chessboard.disabelAllSpaces();
         });
+    }
+
+    @Override
+    public void exit() {
+        // Notifies the player that we are exiting from the game
+        (whitePlayer != null ? whitePlayer : blackPlayer).exitGame();
     }
 }

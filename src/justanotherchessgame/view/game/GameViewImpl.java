@@ -196,6 +196,8 @@ public class GameViewImpl implements GameView {
             player.stop();
             Main.getStage().removeEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
             ScreenController.getIstance().startMusic();
+            ScreenController.getIstance().removeScreen("GameView");
+            controller.exit();
             ScreenController.getIstance().activate("MainMenu");
         });
 

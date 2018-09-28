@@ -55,14 +55,6 @@ public class LocalPlayer extends Player {
         return getMoveHistory().subList(0, index);
     }
 
-    /**
-     * Function used to get the number of moves made since the beginning of the game.
-     * @return the number of moves.
-     */
-    public final int getMoveCount() {
-        return this.getGame().getMovesCount();
-    }
-
     @Override
     public final void notifyResult(final GameResult result) {
         if (controller != null) {

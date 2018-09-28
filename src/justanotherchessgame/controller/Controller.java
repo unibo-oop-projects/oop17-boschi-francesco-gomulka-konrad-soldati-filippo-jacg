@@ -77,5 +77,10 @@ public interface Controller {
      * Function used to set the game as saved.
      */
     void setSaved();
+    
+    /**
+     * Method used to terminate the game
+     */
+    void exit();
 
 }
