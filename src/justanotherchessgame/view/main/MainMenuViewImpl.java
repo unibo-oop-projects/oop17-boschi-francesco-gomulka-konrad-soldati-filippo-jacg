@@ -95,6 +95,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         if (file != null) {
             player.stop();
             controller.setNew(file);
+            createLoadingPopup();
         } else {
             player.play();
             controller.setNew(null);
@@ -181,7 +182,6 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             }
             player.pause();
             generateFileChooser(Main.getStage());
-            createLoadingPopup();
         });
         exit = new MainMenuLine("EXIT", true);
         exit.setOnMouseClicked(e -> System.exit(0));
