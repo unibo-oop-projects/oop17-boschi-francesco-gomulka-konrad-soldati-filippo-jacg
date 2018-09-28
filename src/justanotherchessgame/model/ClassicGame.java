@@ -25,30 +25,34 @@ import java.util.List;
  * contain reference to the players, so to notify them about the game
  * progress.
  */
-public class GameModelClassic implements GameModel {
+public class ClassicGame implements GameModel {
     // Private variables
     protected final Player whitePlayer;
     protected final Player blackPlayer;
     protected final ChessboardModel board;
     protected final MovesHistory history;
     protected boolean running;
+    
+    @Override
+    public final boolean isRunning() {
+        return running;
+    }
 
     /**
      * Constructor of the Game Model.
      * @param white is the instance of the White player.
      * @param black is the instance of the Black player.
      */
-    public GameModelClassic(final Player white, final Player black) {
+    public ClassicGame(final Player white, final Player black) {
+        running = false;
         history = new MovesHistoryImpl();
         // Builds chessboard as default one
         board = new ChessboardModelImpl(true);
         whitePlayer = white;
         blackPlayer = black;
-        // Must be done last, in order to allow players to ask abour game informations
+        // Must be done last, in order to allow players to ask about game informations
         whitePlayer.setGame(this);
         blackPlayer.setGame(this);
-        // The game is currently running
-        running = true;
     }
 
     /**
@@ -56,6 +60,9 @@ public class GameModelClassic implements GameModel {
      */
     protected void checkGameEnd() {
         System.out.println("checking if game has ended...");
+        if(!running) {
+            return;
+        }
         // Are there any moves available now?
         boolean hasMoves = false;
         for (final Piece p : board.getPieceOnBoard()) {
@@ -108,14 +115,18 @@ public class GameModelClassic implements GameModel {
         }
         //TODO: add security checks
         if (board.move(m)) {
-            history.addMove(m);
-            //notifies white and black separately
-            whitePlayer.notifyMove(m);
-            blackPlayer.notifyMove(m);
-            //TODO: add threefold repetition
-            //Check for stalemate/checkmate
-            checkGameEnd();
+            applyMove(m);
         }
+    }
+    
+    protected void applyMove(MoveInfo m) {
+        history.addMove(m);
+        //notifies white and black separately
+        whitePlayer.notifyMove(m);
+        blackPlayer.notifyMove(m);
+        //TODO: add threefold repetition
+        //Check for stalemate/checkmate
+        checkGameEnd();
     }
 
     @Override
@@ -153,5 +164,9 @@ public class GameModelClassic implements GameModel {
     @Override
     public final int getMovesCount() {
         return history.getMoves().size();
+    }
+
+    @Override
+    public void start() {
     }
 }

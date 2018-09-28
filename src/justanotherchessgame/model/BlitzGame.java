@@ -1,10 +1,8 @@
 package justanotherchessgame.model;
 
-import java.util.concurrent.CompletableFuture;
-
 import justanotherchessgame.util.GameResult;
 
-public class BlitzGame extends GameModelClassic {
+public class BlitzGame extends ClassicGame {
     // Time left (in milliseconds)
     private int whiteTime;
     private int blackTime;
@@ -38,32 +36,10 @@ public class BlitzGame extends GameModelClassic {
         // Thread was not stopped
         endGame(color ? GameResult.BLACK_WIN : GameResult.WHITE_WIN);
     }
-
-    public final void requestMove(final MoveInfo m) {
-        // If game is over, ignore request
-        if (!running) {
-            return;
-        }
-        System.out.println("requested " + m);
-        // If move is outside board
-        if (!m.getTo().onBoard() || !m.getFrom().onBoard()) {
-            return;
-        }
-        //Check turn validity
-        if (board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
-            return;
-        }
-        //TODO: add security checks
-        if (board.move(m)) {
-            updateTimer(nextColor());
-            // Normal stuff
-            history.addMove(m);
-            //notifies white and black separately
-            whitePlayer.notifyMove(m);
-            blackPlayer.notifyMove(m);
-            //Check for stalemate/checkmate
-            checkGameEnd();
-        }
+    @Override
+    protected void applyMove(MoveInfo move) {
+        updateTimer(nextColor());
+        super.applyMove(move);
     }
     private void updateTimer(boolean color) {
         System.out.println("Update timer");

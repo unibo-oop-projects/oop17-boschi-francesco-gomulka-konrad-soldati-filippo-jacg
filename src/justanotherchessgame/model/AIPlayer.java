@@ -4,12 +4,15 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import justanotherchessgame.util.GameResult;
 import justanotherchessgame.util.Point;
+import justanotherchessgame.ai.AIEngine;
 import justanotherchessgame.ai.MinMaxAI;
 
-public class MinMaxAIPlayer extends Player {
+public class AIPlayer extends Player {
     private ChessboardModel cb;
-    public MinMaxAIPlayer(final boolean color) {
+    private AIEngine ai;
+    public AIPlayer(final boolean color, AIEngine ai) {
         super(color);
+        this.ai = ai;
     }
 
     public final void notifyMove(final MoveInfo m) {
@@ -19,7 +22,7 @@ public class MinMaxAIPlayer extends Player {
     
     public final void checkTurn() {
         if(getGame().nextColor() == this.getColor()) {
-            CompletableFuture.supplyAsync(() -> MinMaxAI.getMove(cb, this.getColor())).thenAccept(move -> getGame().requestMove(move));
+            CompletableFuture.supplyAsync(() -> ai.getMove(cb, this.getColor())).thenAccept(move -> getGame().requestMove(move));
         }
     }
 

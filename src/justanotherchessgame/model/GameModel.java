@@ -50,4 +50,14 @@ public interface GameModel {
      * @return an integer representing the number of performed moves during current game.
      */
     int getMovesCount();
+    
+    /*
+     * Starts the current game
+     */
+    void start();
+    /**
+     * Method to know if the game is running
+     * @return: The status of the game
+     */
+    boolean isRunning();    
 }

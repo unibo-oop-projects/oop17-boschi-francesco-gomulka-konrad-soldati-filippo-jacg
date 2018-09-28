@@ -2,15 +2,18 @@ package justanotherchessgame.controller;
 
 import java.io.File;
 import javafx.scene.layout.Pane;
-import justanotherchessgame.model.MinMaxAIPlayer;
+import justanotherchessgame.model.AIPlayer;
 import justanotherchessgame.model.Player;
 import justanotherchessgame.util.FileManagement;
 import justanotherchessgame.view.main.MainMenuView;
 import justanotherchessgame.view.main.MainMenuViewImpl;
 import justanotherchessgame.model.LocalPlayer;
+import justanotherchessgame.ai.AIEngine;
+import justanotherchessgame.ai.DumbAI;
+import justanotherchessgame.ai.MinMaxAI;
 import justanotherchessgame.model.BlitzGame;
 import justanotherchessgame.model.GameModel;
-import justanotherchessgame.model.GameModelClassic;
+import justanotherchessgame.model.ClassicGame;
 
 /**
  * This class is interposed between user and main menu view, and it's able to manage all the interactions between user and view.
@@ -18,10 +21,10 @@ import justanotherchessgame.model.GameModelClassic;
 public class MainMenuControllerImpl implements MainMenuController {
 
     private final MainMenuView view;
-    private boolean mode;
+    private boolean blitzMode;
     private File gameFile;
     private boolean localColor;
-    private int IAtype;
+    private int aiType;
 
     /**
      * Class constructor.
@@ -36,14 +39,41 @@ public class MainMenuControllerImpl implements MainMenuController {
     }
 
     @Override
-    public final void createNewGame() {
-        final LocalPlayer white = new LocalPlayer(true);
-        final LocalPlayer black = new LocalPlayer(false);
-        new GameModelClassic(white, black);
-        //setup view
-        new ControllerImpl(white, black);
-        //TODO: actually , the controller creates the gameView by himself.
-        //not sure it's the right approach but other stuff was uglier otherwise...
+    public final void createGame() {
+        GameModel game;
+        Player white;
+        Player black;
+        // Check for solo vs IA
+        if(aiType == 0) {
+            white = new LocalPlayer(true);
+            black = new LocalPlayer(false);
+            new ControllerImpl((LocalPlayer)white, (LocalPlayer)black);
+        } else {
+            LocalPlayer local = new LocalPlayer(localColor);
+            AIEngine ai = aiType == 1 ? new DumbAI() : new MinMaxAI(4);
+            AIPlayer opponent = new AIPlayer(!localColor, ai);
+            if(localColor) {
+                white = local;
+                black = opponent;
+                new ControllerImpl(local, null);
+            } else {
+                black = local;
+                white = opponent;
+                new ControllerImpl(null, local);
+            }
+        }
+        // Check for blitz mode
+        if(blitzMode) {
+            game = new BlitzGame(white, black, 180, 5);
+        } else {
+            game = new ClassicGame(white, black);
+        }
+        // Check for loading
+        if(gameFile != null) {
+            game.loadGame(FileManagement.loadFromFile(gameFile));
+        }
+        // Game is ready to start
+        game.start();
     }
 
     @Override
@@ -52,36 +82,9 @@ public class MainMenuControllerImpl implements MainMenuController {
     }
 
     @Override
-    public final void createNewAIGame() {
-        final LocalPlayer white = new LocalPlayer(true);
-        final MinMaxAIPlayer black = new MinMaxAIPlayer(false);
-        new GameModelClassic(white, black);
-        new ControllerImpl(white, null);
-    }
-
-    @Override
-    public final void loadGame(final File file) {
-        final LocalPlayer white = new LocalPlayer(true);
-        final LocalPlayer black = new LocalPlayer(false);
-        final GameModel game = new GameModelClassic(white, black);
-        //setup view
-        new ControllerImpl(white, black);
-        game.loadGame(FileManagement.loadFromFile(file));
-    }
-
-    @Override
-    public void createNewBlitzGame() {
-        System.out.println("Creating a blitz game");
-        final Player white = new MinMaxAIPlayer(true);
-        final LocalPlayer black = new LocalPlayer(false);
-        new BlitzGame(white, black, 300, 0);
-        new ControllerImpl(null, black);
-    }
-
-    @Override
-    public void setMode(boolean mode) {
+    public void setBlitzMode(boolean mode) {
         System.out.println("Mode is now" + mode);
-        this.mode = mode;    
+        this.blitzMode = mode;    
     }
 
     @Override
@@ -97,8 +100,8 @@ public class MainMenuControllerImpl implements MainMenuController {
     }
 
     @Override
-    public void setIA(int ia) {
-        System.out.println("IA is now" + ia);
-        this.IAtype = ia;
+    public void setIA(int ai) {
+        System.out.println("AI is now" + ai);
+        this.aiType = ai;
     }
 }

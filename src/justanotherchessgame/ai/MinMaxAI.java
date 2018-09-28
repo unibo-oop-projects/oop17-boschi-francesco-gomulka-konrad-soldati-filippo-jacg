@@ -14,16 +14,24 @@ import justanotherchessgame.model.Rook;
 import justanotherchessgame.util.Point;
 import justanotherchessgame.model.Queen;
 import justanotherchessgame.model.King;
-
-public class MinMaxAI {
-    private static final int MAX_DEPTH = 4;
-    private static int statesCount = 0;
-    public static MoveInfo getMove(final ChessboardModel cb, final boolean color) {
-        MinMaxSol best = bestMoveNMab(cb, color, MAX_DEPTH, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+/*
+ * AIEngine that uses a MinMax algorithm (in it's negamax variant) with alpha-beta pruning to deter
+ */
+public class MinMaxAI implements AIEngine {
+    private final int maxDepth;
+    private int statesCount = 0;
+    public MinMaxAI(final int depth) {
+        maxDepth = depth;
+    }
+    public MoveInfo getMove(ChessboardModel chessboard, final boolean color) {
+        MinMaxSol best = bestMoveNMab(chessboard, color, maxDepth, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
         System.out.println(best.getScore() + " - " + best.getMove() + " valuated: " + statesCount);
         statesCount = 0;
         return best.getMove();
     }
+    /**
+     * Nested class used to represent MinMax results
+     */
     private static class MinMaxSol {
         private double score;
         private final MoveInfo move;
@@ -43,7 +51,7 @@ public class MinMaxAI {
     }
 
     //Basic negamax with fixed depth implementation
-    private static MinMaxSol bestMoveNMab(final ChessboardModel cb, final boolean color, final int depth, final double alpha, final double beta) {
+    private MinMaxSol bestMoveNMab(final ChessboardModel cb, final boolean color, final int depth, final double alpha, final double beta) {
         statesCount++;
         // If depth 0, we simply return current board's score
         if (depth == 0) {

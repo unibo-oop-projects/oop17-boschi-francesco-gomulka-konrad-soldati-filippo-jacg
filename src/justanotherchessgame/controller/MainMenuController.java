@@ -16,32 +16,17 @@ public interface MainMenuController {
     Pane createMainMenuView();
 
     /**
-     * This function is used to create a new game with two local players.
+     * This function is used to create a game with the currently set parameters
      */
-    void createNewGame();
+    void createGame();
 
-    /**
-     * This function is used to create a new game with one local player and an artificial intelligence.
-     */
-    void createNewAIGame();
-
-    /**
-     * This function is used to load a game.
-     * @param file is the loading file.
-     */
-    void loadGame(File file);
-
+    
     /**
      * Function used to resize the main menu view.
      */
     void resize();
     
-    /*
-     * Method to create and run a new Blitz Game
-     */
-    void createNewBlitzGame();
-    
-    void setMode(boolean mode);
+    void setBlitzMode(boolean mode);
     
     void setNew(File gameFile);
     
