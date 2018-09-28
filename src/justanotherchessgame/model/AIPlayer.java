@@ -5,54 +5,72 @@ import java.util.concurrent.CompletableFuture;
 import justanotherchessgame.util.GameResult;
 import justanotherchessgame.util.Point;
 import justanotherchessgame.ai.AIEngine;
-import justanotherchessgame.ai.MinMaxAI;
 
 public class AIPlayer extends Player {
-    private ChessboardModel cb;
+    private ChessboardModel chessboard;
     private AIEngine ai;
+    private boolean running;
     public AIPlayer(final boolean color, AIEngine ai) {
         super(color);
         this.ai = ai;
     }
 
     public final void notifyMove(final MoveInfo m) {
-        cb.move(m);
+        chessboard.move(m);
         checkTurn();
     }
     
     public final void checkTurn() {
+        // Nothing to do if there is the game's already over
+        if(!running) {
+            return;
+        }
         if(getGame().nextColor() == this.getColor()) {
-            CompletableFuture.supplyAsync(() -> ai.getMove(cb, this.getColor())).thenAccept(move -> getGame().requestMove(move));
+            CompletableFuture.supplyAsync(() -> ai.getMove(chessboard, this.getColor())).thenAccept(move -> {
+                if(move != null) {
+                    getGame().requestMove(move);
+                } else {
+                    System.out.println("IA doesn't know what to do now");
+                }
+            });
         }
     }
 
     @Override
     public final void setGame(final GameModel gm) {
         super.setGame(gm);
-        cb = gm.getCurrentBoard();
-        checkTurn();
     }
 
     @Override
     public final void requestMove(final MoveInfo m) {
-        //TODO: I think that the AI should be the player himself, so I don't like the current interface :(
+        //TODO: pattern to reuse code
+        //AIs are not meant to request moves
+        return;
     }
 
     @Override
     public final List<MoveInfo> possibleMoves(final Point p) {
-        //TODO: refer to requestMove. No AI should ask player about stuff
-        return null;
+        //TODO: pattern to reuse code
+        return MovesChecker.possibleMoves(chessboard, p);
     }
 
     @Override
     public final List<MoveInfo> getMoveHistory() {
-        return null;
-        //TODO: same as above, except that I think this should be done completely differently 
+        //TODO: pattern to reuse code
+        return game.getMoveHistory();
     }
 
     @Override
     public void notifyResult(final GameResult result) {
+        // We don't care about the result, we just stop playing
+        running = false;
+    }
 
+    @Override
+    public void notifyStart() {
+        // Gets current board and sets a flag to true
+        running = true;
+        chessboard = game.getCurrentBoard();
     }
 
 }

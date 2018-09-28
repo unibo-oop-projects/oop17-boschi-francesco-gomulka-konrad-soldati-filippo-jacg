@@ -18,9 +18,6 @@ public class BlitzGame extends ClassicGame {
         whiteTime = startTime * 1000;
         blackTime = startTime * 1000;
         extraTime = moveTime * 1000;
-        // Set the completableFuture and starts it
-        timeOver = new Thread(() -> wait(nextColor()));
-        timeOver.start();
     }
     
     private void wait(boolean color) {
@@ -57,7 +54,20 @@ public class BlitzGame extends ClassicGame {
         // Set last
         last = System.currentTimeMillis();
         // Run thread
+        startWait(!color);
+    }
+    /**
+     * Starts a thread waiting for a given player's time to run out
+     * @param color: The player we are waiting for
+     */
+    private void startWait(final boolean color) {
         timeOver = new Thread(() -> wait(!color));
         timeOver.start();
+    }
+    
+    public void start() {
+        super.start();
+        // Also starts timer
+        startWait(nextColor());
     }
 }

@@ -24,11 +24,4 @@ public interface MovesHistory {
      * @return the list of all performed moves in the current log.
      */
     List<MoveInfo> getMoves();
-
-    /**
-     * Method which returns the list of all performed moves in the current log until a certain index.
-     * @param index is the limit of the history.
-     * @return the list of all performed moves in the current log until a certain index.
-     */
-    List<MoveInfo> getMovesTill(int index);
 }

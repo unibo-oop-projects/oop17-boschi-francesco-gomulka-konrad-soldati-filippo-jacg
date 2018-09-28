@@ -38,7 +38,6 @@ public class LocalPlayer extends Player {
         controller = c;
     }
 
-
     @Override
     public final void notifyMove(final MoveInfo m) {
         //TODO: make async
@@ -49,12 +48,10 @@ public class LocalPlayer extends Player {
         }
     }
 
-
     @Override
     public final void requestMove(final MoveInfo m) {
         this.getGame().requestMove(m);
     }
-
 
     @Override
     public final List<MoveInfo> possibleMoves(final Point p) {
@@ -73,7 +70,7 @@ public class LocalPlayer extends Player {
      * @return the list of moves.
      */
     public final List<MoveInfo> getList(final int index) {
-        return this.getGame().getHistoryTill(index);
+        return game.getMoveHistory().subList(0, index);
     }
 
     /**
@@ -89,6 +86,12 @@ public class LocalPlayer extends Player {
         if (controller != null) {
             controller.notifyGameEnd(result);
         }
+    }
+
+    @Override
+    public void notifyStart() {
+        List<MoveInfo> moves = game.getMoveHistory();
+        moves.forEach(m -> notifyMove(m));
     }
 
 }

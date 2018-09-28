@@ -32,9 +32,4 @@ public class MovesHistoryImpl implements MovesHistory {
     public final List<MoveInfo> getMoves() {
         return moves;
     }
-
-    @Override
-    public final List<MoveInfo> getMovesTill(final int index) {
-        return moves.subList(0, index);
-    }
 }

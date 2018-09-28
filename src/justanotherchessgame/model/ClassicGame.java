@@ -29,8 +29,8 @@ public class ClassicGame implements GameModel {
     // Private variables
     protected final Player whitePlayer;
     protected final Player blackPlayer;
-    protected final ChessboardModel board;
-    protected final MovesHistory history;
+    protected ChessboardModel board;
+    protected MovesHistory history;
     protected boolean running;
     
     @Override
@@ -152,13 +152,15 @@ public class ClassicGame implements GameModel {
     @Override
     public final void loadGame(final List<MoveInfo> moves) {
         for (final MoveInfo m : moves) {
-            requestMove(m);
+            if(board.move(m)){
+                history.addMove(m);
+            } else {
+                System.out.println("Invalid moves detected. Board will be set to default");
+                board = new ChessboardModelImpl(true);
+                history = new MovesHistoryImpl();
+                return;
+            }
         }
-    }
-
-    @Override
-    public final List<MoveInfo> getHistoryTill(final int index) {
-        return history.getMovesTill(index);
     }
 
     @Override
@@ -168,5 +170,10 @@ public class ClassicGame implements GameModel {
 
     @Override
     public void start() {
+        // Check if game is already over
+        checkGameEnd();
+        // Notifies the player about the gameStart, shall they do something about it
+        whitePlayer.notifyStart();
+        blackPlayer.notifyStart();
     }
 }

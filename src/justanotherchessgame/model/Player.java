@@ -18,7 +18,7 @@ public abstract class Player {
     /**
      * Is the game of the player.
      */
-    private GameModel game;
+    protected GameModel game;
     /**
      * Player constructor.
      * @param color is the player color (white or black).
@@ -77,4 +77,9 @@ public abstract class Player {
      * @param result is the result of the game..
      */
     public abstract void notifyResult(GameResult result);
+    
+    /**
+     * Method used by the game to notify about the game start
+     */
+    public abstract void notifyStart();
 }

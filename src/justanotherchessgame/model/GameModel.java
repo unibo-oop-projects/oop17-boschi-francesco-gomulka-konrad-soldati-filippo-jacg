@@ -40,12 +40,6 @@ public interface GameModel {
      */
     void loadGame(List<MoveInfo> moves);
     /**
-     * Function which returns all the performed moves during this game until a certain point.
-     * @param index is the index of the last move which has to be returned.
-     * @return a list of all the performed moves during this game until a certain point.
-     */
-    List<MoveInfo> getHistoryTill(int index);
-    /**
      * Function which returns the number of all performed moves during this game.
      * @return an integer representing the number of performed moves during current game.
      */
