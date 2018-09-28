@@ -16,21 +16,36 @@ public interface MainMenuController {
     Pane createMainMenuView();
 
     /**
-     * This function is used to create a game with the currently set parameters
+     * This function is used to create a game with the currently set parameters.
      */
     void createGame();
 
-    
     /**
      * Function used to resize the main menu view.
      */
     void resize();
-    
+
+    /**
+     * Class setter for blitz mode.
+     * @param mode is the game mode: classic or blitz.
+     */
     void setBlitzMode(boolean mode);
-    
+
+    /**
+     * Class setter for the game file.
+     * @param gameFile is the loading file.
+     */
     void setNew(File gameFile);
-    
+
+    /**
+     * Class setter for the local player color.
+     * @param color is the color of the local player.
+     */
     void setColor(boolean color);
-    
+
+    /**
+     * Class setter for the difficult of the AI.
+     * @param ia is the difficult of the AI.
+     */
     void setIA(int ia);
 }

@@ -151,7 +151,6 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         });
         online = new MainMenuLine("ONLINE", false);
         online.setOnMousePressed(e -> {
-            //TODO:CREATE ONLINE GAME
         });
         singlePlayer = new MainMenuLine("SOLO", false);
         singlePlayer.setOnMousePressed(e -> {
@@ -268,6 +267,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
      * @param isLoading is a parameter used to know if the user is creating a new game or loading one.
      */
     private void createPopupStage(final boolean doubleOption) {
+        final Stage dialog = new Stage();
         //container
         final GridPane gridPane = new GridPane();
         //color combobox
@@ -296,9 +296,10 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         btn.setOnMouseClicked(e -> {
                 controller.setColor(color.getSelectionModel().getSelectedItem().equals("White"));
             if (doubleOption) {
-                controller.setIA(difficult.getSelectionModel().getSelectedIndex() + 1 );
+                controller.setIA(difficult.getSelectionModel().getSelectedIndex() + 1);
             }
             controller.createGame();
+            dialog.hide();
             player.stop();
         });
         //container proprietis
@@ -310,7 +311,6 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         GridPane.setHalignment(btn, HPos.CENTER);
         gridPane.setPrefSize(300, 300);
 
-        final Stage dialog = new Stage();
         dialog.initStyle(StageStyle.UTILITY);
         dialog.sizeToScene();
         final Scene scene = new Scene(gridPane);

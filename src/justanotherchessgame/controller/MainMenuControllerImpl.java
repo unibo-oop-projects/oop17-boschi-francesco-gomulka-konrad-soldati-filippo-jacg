@@ -48,15 +48,15 @@ public class MainMenuControllerImpl implements MainMenuController {
         Player white;
         Player black;
         // Check for solo vs IA
-        if(aiType == 0) {
+        if (aiType == 0) {
             white = new LocalPlayer(true);
             black = new LocalPlayer(false);
-            new ControllerImpl((LocalPlayer)white, (LocalPlayer)black);
+            new ControllerImpl((LocalPlayer) white, (LocalPlayer) black);
         } else {
-            LocalPlayer local = new LocalPlayer(localColor);
-            AIEngine ai = aiType == 1 ? new DumbAI() : new MinMaxAI(4);
-            AIPlayer opponent = new AIPlayer(!localColor, ai);
-            if(localColor) {
+            final LocalPlayer local = new LocalPlayer(localColor);
+            final AIEngine ai = aiType == 1 ? new DumbAI() : new MinMaxAI(4);
+            final AIPlayer opponent = new AIPlayer(!localColor, ai);
+            if (localColor) {
                 white = local;
                 black = opponent;
                 new ControllerImpl(local, null);
@@ -67,13 +67,13 @@ public class MainMenuControllerImpl implements MainMenuController {
             }
         }
         // Check for blitz mode
-        if(blitzMode) {
+        if (blitzMode) {
             game = new BlitzGame(white, black, 180, 5);
         } else {
             game = new ClassicGame(white, black);
         }
         // Check for loading
-        if(gameFile != null) {
+        if (gameFile != null) {
             game.loadGame(FileManagement.loadFromFile(gameFile));
         }
         // Game is ready to start
@@ -86,25 +86,25 @@ public class MainMenuControllerImpl implements MainMenuController {
     }
 
     @Override
-    public void setBlitzMode(boolean mode) {
+    public final void setBlitzMode(final boolean mode) {
         System.out.println("Mode is now" + mode);
-        this.blitzMode = mode;    
+        this.blitzMode = mode;
     }
 
     @Override
-    public void setNew(File gameFile) {
+    public final void setNew(final File gameFile) {
         System.out.println("File is now" + gameFile);
         this.gameFile = gameFile;
     }
 
     @Override
-    public void setColor(boolean color) {
+    public final void setColor(final boolean color) {
         System.out.println("Color is now" + color);
         this.localColor = color;
     }
 
     @Override
-    public void setIA(int ai) {
+    public final void setIA(final int ai) {
         System.out.println("AI is now" + ai);
         this.aiType = ai;
     }

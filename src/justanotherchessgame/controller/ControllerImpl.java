@@ -45,13 +45,13 @@ public final class ControllerImpl implements Controller {
         // Assigns board control to one of the players
         whitePlayer = white;
         blackPlayer = black;
-        if(whitePlayer != null) {
+        if (whitePlayer != null) {
             whitePlayer.setController(this);
         } else {
             blackPlayer.setController(this);
         }
         //Creates and sets the initial chessboard
-        boolean orientation = whitePlayer != null;
+        final boolean orientation = whitePlayer != null;
         chessboard = new ChessboardViewImpl(orientation, this);
         chessboard.defineStartPositions();
         //Creates the proper gameView
@@ -130,8 +130,8 @@ public final class ControllerImpl implements Controller {
                 final Point from = new Point(lastClickedSpace.getX(), lastClickedSpace.getY());
                 final MoveInfo move = new MoveInfoImpl(from, to, promotion);
                 final Player owner = p.isWhite() ? whitePlayer : blackPlayer;
-                if(owner != null) {
-                    owner.requestMove(move);                    
+                if (owner != null) {
+                    owner.requestMove(move);
                 }
             }
             //Move's been requested / not valid
@@ -147,14 +147,14 @@ public final class ControllerImpl implements Controller {
                 final Piece pi = boxes[x][y].getPiece();
                 // ask the owner of the piece about the possible moves
                 final Player owner = (pi.isWhite()) ? whitePlayer : blackPlayer;
-                if(owner != null) {
+                if (owner != null) {
                     for (final MoveInfo res : owner.possibleMoves(new Point(newSpace.getX(), newSpace.getY()))) {
                         final Point p = res.getTo();
                         boxes[p.getX()][p.getY()].reachableBox();
                         reachableSpaces.add(boxes[p.getX()][p.getY()]);
                     }
                     //make active square clicked square
-                    clickedspace(boxes[x][y]);                    
+                    clickedspace(boxes[x][y]);
                 }
             }
         }
@@ -230,7 +230,7 @@ public final class ControllerImpl implements Controller {
             // Disable board
             deselect();
             view.stopTimers();
-            chessboard.disabelAllSpaces();            
+            chessboard.disabelAllSpaces();
         });
     }
 }

@@ -162,7 +162,6 @@ public class GameViewImpl implements GameView {
         };
         Main.getStage().addEventFilter(WindowEvent.WINDOW_CLOSE_REQUEST, saveGameEvent);
         //timers
-        //TODO: MAKE TIMERS WORKING WITH MODEL TIME
         t1 = new TimerViewImpl(true, 0);
         setSideElemLimits((Region) t1);
         ((Region) t1).maxWidthProperty().bind(right.widthProperty());
@@ -172,8 +171,14 @@ public class GameViewImpl implements GameView {
         ((Region) t2).maxWidthProperty().bind(right.widthProperty());
         ((Region) t2).minWidthProperty().bind(right.widthProperty());
         ((Region) t2).setPrefWidth(right.getWidth());
-        s4.getChildren().add((Node) t1);
-        s6.getChildren().add((Node) t2);
+        if (chessboard.getSide()) {
+            s4.getChildren().add((Node) t1);
+            s6.getChildren().add((Node) t2);
+        } else {
+            s6.getChildren().add((Node) t1);
+            s4.getChildren().add((Node) t2);
+        }
+
 
         //Save button event
         save = new GameMenuLine("Save");

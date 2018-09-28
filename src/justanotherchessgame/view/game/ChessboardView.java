@@ -33,4 +33,6 @@ public interface ChessboardView extends ResizableGraphicComponent {
      * @return the chessboard matrix.
      */
     BoxView[][] getTable();
+    
+    boolean getSide();
 }

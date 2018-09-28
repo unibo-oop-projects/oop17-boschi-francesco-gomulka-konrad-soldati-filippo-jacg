@@ -23,6 +23,7 @@ import justanotherchessgame.util.Point;
 public class ChessboardViewImpl extends GridPane implements ChessboardView {
 
     private BoxView[][] table = new BoxViewImpl[8][8];
+    private boolean color;
 
     /**
      * Class constructor used to create a chessboard in its initial state.
@@ -31,6 +32,7 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      */
     public ChessboardViewImpl(final boolean color, final Controller controller) {
         super();
+        this.color = color;
         initialize(color, controller);
     }
 
@@ -54,7 +56,6 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
      * @param controller is the controller of the chessboard.
      */
     private void initialize(final boolean color, final Controller controller) {
-        //TODO: user proper length
         for (int x = 0; x < table[0].length; x++) {
             for (int y = 0; y < table[1].length; y++) {
                 final boolean light = ((x + y) % 2 != 0); 
@@ -138,7 +139,6 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
                 System.out.println("exception: " + e.getMessage());
             }
         }
-        //TODO: moved into controller ?
         // En passant: when you are moving a pawn diagonally in an empty space
         if (moving instanceof Pawn && to.getX() - from.getX() != 0 && eaten == null) {
             final Point enemyPawn = new Point(to.getX(), from.getY());
@@ -181,5 +181,10 @@ public class ChessboardViewImpl extends GridPane implements ChessboardView {
                 this.table[i][j].resize();
             }
         }
+    }
+
+    @Override
+    public final boolean getSide() {
+        return color;
     }
 }
