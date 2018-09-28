@@ -298,6 +298,8 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             if (doubleOption) {
                 controller.setIA(difficult.getSelectionModel().getSelectedIndex() + 1 );
             }
+            controller.createGame();
+            player.stop();
         });
         //container proprietis
         gridPane.setVgap(10);
