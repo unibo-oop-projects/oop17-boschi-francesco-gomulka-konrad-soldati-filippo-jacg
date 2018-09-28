@@ -46,7 +46,7 @@ public final class MovesChecker {
         Point stretchedMove;
         MoveInfo move;
         Piece temp;
-        MoveLoop: //TODO: check if this is a proper coding style
+        MoveLoop:
             for (final Moves m : piece.getMoves()) {
                 for (int i = 1; i <= multiMoveCount; i++) {
                     // Calculate the move offset
@@ -215,7 +215,6 @@ public final class MovesChecker {
      * @param king is the King which may perform a castling.
      * @return a list of the possible castlings (can be empty).
      */
-    //TODO: fix the use of coordinates
     public static List<MoveInfo> getCastlings(final ChessboardModel chessboard, final King king) {
         final List<MoveInfo> castlings = new ArrayList<MoveInfo>();
         if (canShortCastle(chessboard, king)) {

@@ -11,9 +11,13 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
-//This AI just returns a random move out of the legal ones
+/**
+ * Class used to create a "dumb" AI.
+ */
 public class DumbAI implements AIEngine {
-    public MoveInfo getMove(final ChessboardModel cb, final boolean color) {
+
+    @Override
+    public final MoveInfo getMove(final ChessboardModel cb, final boolean color) {
         final List<Piece> pieces = cb.getPieceOnBoard().stream().filter(x -> x.isWhite() == color).collect(Collectors.toList());
         Collections.shuffle(pieces);
         for (final Piece p : pieces) {

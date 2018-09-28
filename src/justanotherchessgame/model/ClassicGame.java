@@ -5,9 +5,7 @@ import justanotherchessgame.util.Point;
 import java.util.ArrayList;
 import java.util.List;
 
-/*
- * TODO: this should extend some interface,
- * as we need a skeleton for the different game modes.
+/** as we need a skeleton for the different game modes.
  * The Game model represents the status of the game being played.
  * It contains the Chessboard and the moves history. It also must
  * contain reference to the players, so to notify them about the game
@@ -32,7 +30,7 @@ public class ClassicGame implements GameModel {
     protected ChessboardModel board;
     protected MovesHistory history;
     protected boolean running;
-    
+
     @Override
     public final boolean isRunning() {
         return running;
@@ -60,7 +58,7 @@ public class ClassicGame implements GameModel {
      * Method that checks if the game should end now and eventually ends it.
      */
     protected void checkGameEnd() {
-        if(!running) {
+        if (!running) {
             return;
         }
         // Are there any moves available now?
@@ -84,9 +82,13 @@ public class ClassicGame implements GameModel {
             System.out.println("game still going");
         }
     }
-    
-    protected void endGame(GameResult result) {
-        if(running) {
+
+    /**
+     * Function used to end the game.
+     * @param result is the game result.
+     */
+    protected void endGame(final GameResult result) {
+        if (running) {
             whitePlayer.notifyResult(result);
             blackPlayer.notifyResult(result);
             running = false;
@@ -99,7 +101,7 @@ public class ClassicGame implements GameModel {
     }
 
     @Override
-    public void requestMove(final MoveInfo m) {
+    public final void requestMove(final MoveInfo m) {
         // If game is over, ignore request
         if (!running) {
             return;
@@ -113,18 +115,20 @@ public class ClassicGame implements GameModel {
         if (board.getSquare(m.getFrom()).isWhite() != history.nextColor()) {
             return;
         }
-        //TODO: add security checks
         if (board.move(m)) {
             applyMove(m);
         }
     }
-    
-    protected void applyMove(MoveInfo m) {
+
+    /**
+     * Function used to apply a move on a chessboard.
+     * @param m is the moves applied.
+     */
+    protected void applyMove(final MoveInfo m) {
         history.addMove(m);
         //notifies white and black separately
         whitePlayer.notifyMove(m);
         blackPlayer.notifyMove(m);
-        //TODO: add threefold repetition
         //Check for stalemate/checkmate
         checkGameEnd();
     }
@@ -152,7 +156,7 @@ public class ClassicGame implements GameModel {
     @Override
     public final void loadGame(final List<MoveInfo> moves) {
         for (final MoveInfo m : moves) {
-            if(board.move(m)){
+            if (board.move(m)) {
                 history.addMove(m);
             } else {
                 System.out.println("Invalid moves detected. Board will be set to default");

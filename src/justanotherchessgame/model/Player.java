@@ -58,7 +58,7 @@ public abstract class Player {
      * Method which request a certain move to the game.
      * @param m is the move which has to be notified to the game.
      */
-    public void requestMove(MoveInfo m) {
+    public void requestMove(final MoveInfo m) {
         game.requestMove(m);
     }
     /**
@@ -66,14 +66,15 @@ public abstract class Player {
      * @param p is the point from which the moves have to start.
      * @return the list of possible moves.
      */
-    public List<MoveInfo> possibleMoves(Point p){
+    public List<MoveInfo> possibleMoves(final Point p) {
         return game.getValidMoves(p);
     }
+
     /**
-     * Method that returns the list of all the moves being done so far
-     * @return the list of the moves that were done so far
+     * Method that returns the list of all the moves being done so far.
+     * @return the list of the moves that were done so far.
      */
-    public List<MoveInfo> getMoveHistory(){
+    public List<MoveInfo> getMoveHistory() {
         return game.getMoveHistory();
     }
 
@@ -84,11 +85,12 @@ public abstract class Player {
     public abstract void notifyResult(GameResult result);
 
     /**
-     * Method used by the game to notify about the game start
+     * Method used by the game to notify about the game start.
      */
     public abstract void notifyStart();
-    /*
-     * Method used by the player to exit a game
+
+    /**
+     * Method used by the player to exit a game.
      */
     public void exitGame() {
         game.stopGame();

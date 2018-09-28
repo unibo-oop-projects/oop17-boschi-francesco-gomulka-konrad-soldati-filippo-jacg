@@ -32,7 +32,6 @@ public class Pawn extends Piece {
             temp.add(Moves.UP_RIGHT);
             temp.add(Moves.UP_LEFT);
             /*
-             * TODO: reasonable way to compute and stop "path-like" moves, 
              * such as Moves.UP2 or Moves.DOWN2
              * It's not behaving correctly because (for pawns) it currently stop looking
              * for any kind of moves after it finds an obstacle, but you can still move 

@@ -7,29 +7,7 @@ import java.util.List;
 import justanotherchessgame.util.Point;
 
 /**
- * Class representing the Chessboard
-
-    private void track(Piece p) {
-        // If piece is not interesting
-        if (toTrack(p) == false) {
-            return;
-        }
-        //TODO: implement
-    }
-    private void untrack(Piece p) {
-        // If piece is not interesting
-        if (toTrack(p) == false) {
-            return;
-        }
-        //TODO: positions[p.Type].remove(p.Point);
-    }
-
-    //Track non-null Kings only
-    //TODO: track knights?
-    private boolean toTrack(Piece p) {
-        return p != null && p instanceof King;
-    }
-
+ * Class representing the Chessboard.
  */
 public final class ChessboardModelImpl implements ChessboardModel {
     private static final int BOARD_SIZE = 8;
@@ -38,7 +16,6 @@ public final class ChessboardModelImpl implements ChessboardModel {
     private King bking;
     private MoveInfo lastMove;
 
-    //TODO: are other constructors appropriate?
     /**
      * Standard Constructor of the Chessboard.
      * @param standardBoard is a boolean which indicates if the board has to be empty.
@@ -46,7 +23,6 @@ public final class ChessboardModelImpl implements ChessboardModel {
     public ChessboardModelImpl(final boolean standardBoard) {
         board = new Piece[BOARD_SIZE][BOARD_SIZE];
         if (standardBoard) {
-            //TODO: either generalize everything or leave this as is
             //For each color
             for (int player = 0; player < 2; player++) {
                 final boolean color = player == 0 ? true : false;
@@ -84,7 +60,6 @@ public final class ChessboardModelImpl implements ChessboardModel {
         this(true);
         lm.stream().forEach(m -> move(m));
     }
-
 
     @Override
     public Piece[][] getBoard() {
@@ -135,7 +110,6 @@ public final class ChessboardModelImpl implements ChessboardModel {
             simulateMove(move);
             return true;
         } else {
-            //TODO: consider logging wrong moves somewhere
             return false;
         }
     }

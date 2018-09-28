@@ -8,7 +8,7 @@ import justanotherchessgame.util.Point;
 public class MoveInfoImpl implements MoveInfo {
     private Point from, to;
     private Class<? extends Piece> promotedPiece;
-    //TODO: embed moved Pieces. This is import for both Moves reversing and move displaying...
+
 
     /**
      * Contructor of the move.
@@ -33,7 +33,7 @@ public class MoveInfoImpl implements MoveInfo {
 
     @Override
     public final void setPromotion(final Class<? extends Piece> type) {
-        // TODO: throw if setting a non null move?
+
         if (promotedPiece != null) {
             return;
         }
@@ -75,6 +75,4 @@ public class MoveInfoImpl implements MoveInfo {
     private String getCharLabel(final int i) {
         return i > 0 && i < 27 ? String.valueOf((char) (i + 64)) : null;
     }
-
-    //TODO: convert to some standard formats
 }

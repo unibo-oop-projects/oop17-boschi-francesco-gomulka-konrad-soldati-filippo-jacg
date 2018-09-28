@@ -75,7 +75,6 @@ public abstract class Piece {
         movedCount--;
     }
 
-    //TODO: Color's always been a boolean, so maybe refer to this with a different method name
     /**
      * Method which returns the color of the piece as a string.
      * @return the color of the piece as a string.

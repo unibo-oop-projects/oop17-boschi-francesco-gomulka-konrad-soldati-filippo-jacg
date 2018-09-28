@@ -4,7 +4,6 @@ import java.util.List;
 
 import justanotherchessgame.controller.Controller;
 import justanotherchessgame.util.GameResult;
-import justanotherchessgame.util.Point;
 
 /**
  * Class representing a Real Player.
@@ -45,7 +44,7 @@ public class LocalPlayer extends Player {
             controller.notifyMove(m);
         }
     }
-    
+
     /**
      * Function used to get the list of moves from the beginning until a given index.
      * @param index the limit of the history.
@@ -63,7 +62,7 @@ public class LocalPlayer extends Player {
     }
 
     @Override
-    public void notifyStart() {
+    public final void notifyStart() {
         List<MoveInfo> moves = game.getMoveHistory();
         moves.forEach(m -> notifyMove(m));
     }

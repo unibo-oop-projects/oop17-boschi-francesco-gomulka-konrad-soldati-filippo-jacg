@@ -113,7 +113,7 @@ public enum Moves {
     public int getY() {
         return y; 
     }
-    
+
     /**
      * Constructor of the move.
      * @param x is the x of the move.

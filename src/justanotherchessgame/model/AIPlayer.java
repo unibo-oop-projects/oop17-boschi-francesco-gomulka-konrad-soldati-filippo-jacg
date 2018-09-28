@@ -6,28 +6,41 @@ import justanotherchessgame.util.GameResult;
 import justanotherchessgame.util.Point;
 import justanotherchessgame.ai.AIEngine;
 
+/**
+ * Class used to represent an AI player.
+ */
 public class AIPlayer extends Player {
     private ChessboardModel chessboard;
-    private AIEngine ai;
+    private final AIEngine ai;
     private boolean running;
-    public AIPlayer(final boolean color, AIEngine ai) {
+
+    /**
+     * Class constructor.
+     * @param color is the player color.
+     * @param ai is the type of AI.
+     */
+    public AIPlayer(final boolean color, final AIEngine ai) {
         super(color);
         this.ai = ai;
     }
 
+    @Override
     public final void notifyMove(final MoveInfo m) {
         chessboard.move(m);
         checkTurn();
     }
-    
+
+    /**
+     * Function used to check the turn.
+     */
     public final void checkTurn() {
         // Nothing to do if there is the game's already over
-        if(!running) {
+        if (!running) {
             return;
         }
-        if(getGame().nextColor() == this.getColor()) {
+        if (getGame().nextColor() == this.getColor()) {
             CompletableFuture.supplyAsync(() -> ai.getMove(chessboard, this.getColor())).thenAccept(move -> {
-                if(move != null) {
+                if (move != null) {
                     getGame().requestMove(move);
                 } else {
                     System.out.println("IA doesn't know what to do now");
@@ -43,31 +56,27 @@ public class AIPlayer extends Player {
 
     @Override
     public final void requestMove(final MoveInfo m) {
-        //TODO: pattern to reuse code
         //AIs are not meant to request moves
-        return;
     }
 
     @Override
     public final List<MoveInfo> possibleMoves(final Point p) {
-        //TODO: pattern to reuse code
         return MovesChecker.possibleMoves(chessboard, p);
     }
 
     @Override
     public final List<MoveInfo> getMoveHistory() {
-        //TODO: pattern to reuse code
         return game.getMoveHistory();
     }
 
     @Override
-    public void notifyResult(final GameResult result) {
+    public final void notifyResult(final GameResult result) {
         // We don't care about the result, we just stop playing
         running = false;
     }
 
     @Override
-    public void notifyStart() {
+    public final void notifyStart() {
         // Gets current board and sets a flag to true
         running = true;
         chessboard = game.getCurrentBoard();

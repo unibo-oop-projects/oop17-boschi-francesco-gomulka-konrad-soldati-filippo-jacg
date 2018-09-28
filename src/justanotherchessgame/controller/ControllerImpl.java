@@ -35,7 +35,6 @@ public final class ControllerImpl implements Controller {
     private final List<BoxView> reachableSpaces = new ArrayList<BoxView>();
     private static GameView view;
 
-    //TODO: ADD COLO TO CONTROLLER
     /**
      * Class constructor.
      * @param white is the White player of the game.
@@ -113,7 +112,6 @@ public final class ControllerImpl implements Controller {
         final BoxView[][] boxes = chessboard.getTable();
         final BoxView newSpace = boxes[x][y];
         // if there is already a selected piece
-        //TODO: calls to getters within the same class?
         if (getClickedSpace() != null && getClickedSpace().getPiece() != null) {
             final Piece p = lastClickedSpace.getPiece();
             //Click on "apparently legal" position

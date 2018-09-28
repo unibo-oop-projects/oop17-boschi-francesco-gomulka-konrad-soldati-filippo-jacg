@@ -5,7 +5,7 @@ import java.util.List;
 import justanotherchessgame.util.Point;
 
 /**
- * Interface that represents the state of a chess game
+ * Interface that represents the state of a chess game.
  */
 public interface GameModel {
     /**
@@ -44,15 +44,20 @@ public interface GameModel {
      * @return an integer representing the number of performed moves during current game.
      */
     int getMovesCount();
-    
-    /*
-     * Starts the current game
+
+    /**
+     * Starts the current game.
      */
     void start();
+
     /**
-     * Method to know if the game is running
-     * @return: The status of the game
+     * Method to know if the game is running.
+     * @return the status of the game.
      */
     boolean isRunning();
-    void stopGame();    
+
+    /**
+     * Stops the current game.
+     */
+    void stopGame();
 }
