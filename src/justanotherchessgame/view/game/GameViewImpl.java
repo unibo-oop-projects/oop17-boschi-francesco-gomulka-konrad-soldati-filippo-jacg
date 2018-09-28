@@ -17,8 +17,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
-import javafx.scene.media.MediaPlayer.Status;
+import javafx.scene.media.AudioClip;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -66,7 +65,7 @@ public class GameViewImpl implements GameView {
     private SplitPane right;
     private final ChessboardViewImpl chessboard;
     private StackPane center;
-    private MediaPlayer player;
+    private AudioClip player;
     private TimerView t1;
     private TimerView t2;
     //Controller
@@ -93,14 +92,9 @@ public class GameViewImpl implements GameView {
         lists = new TakenListViewImpl(controller);
         //creating audioplayer
         final String musicFile = "/res/audio/GameAudio.wav";
-        final Media song = new Media(getClass().getResource(musicFile).toString());
-        player = new MediaPlayer(song);
+        player = new AudioClip(getClass().getResource(musicFile).toString());
         player.play();
-        player.setOnEndOfMedia(new Runnable() {
-            public void run() {
-                player.seek(Duration.ZERO);
-            }
-        });
+        player.setCycleCount(AudioClip.INDEFINITE);
         //creating the main container
         final BorderPane chess = new BorderPane();
         chess.setStyle("-fx-background-color: blue;");
@@ -203,8 +197,8 @@ public class GameViewImpl implements GameView {
         //Sound button event
         sound = new GameMenuLine("Sound");
         sound.setOnMouseClicked(e -> {
-            if (player.getStatus() == Status.PLAYING) {
-                player.pause();
+            if (player.isPlaying()) {
+                player.stop();
             } else {
                 player.play();
             }
@@ -232,7 +226,7 @@ public class GameViewImpl implements GameView {
      * @return an integer indicating if the user actually saved the game or he closed the window before saving.
      */
     private boolean saveView() {
-        player.pause();
+        player.stop();
         final FileChooser fileChooser = new FileChooser();
         //Set extension filter
         final FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("xml files (*.xml)", "xml");
