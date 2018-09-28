@@ -31,6 +31,10 @@ public class MainMenuControllerImpl implements MainMenuController {
      */
     public MainMenuControllerImpl() {
         view = new MainMenuViewImpl(this);
+        blitzMode = false;
+        gameFile = null;
+        localColor = true;
+        aiType = 0;
     }
 
     @Override

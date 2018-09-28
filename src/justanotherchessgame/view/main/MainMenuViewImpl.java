@@ -125,15 +125,15 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
             if (!root.getChildren().contains(hiddenBox2) && root.getScene() != null) {
                 root.getChildren().add(hiddenBox2);
             }
-            //set the gamse mode
-            controller.setBlitzMode(true);
+            //set the game mode
+            controller.setBlitzMode(false);
         });
         blitzMode = new MainMenuLine("BLITZ", false);
         blitzMode.setOnMousePressed(e -> {
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);
             //set the gamse mode
-            controller.setBlitzMode(false);
+            controller.setBlitzMode(true);
             createLoadingPopup();
         });
 

@@ -44,6 +44,7 @@ public class ClassicGame implements GameModel {
      * @param black is the instance of the Black player.
      */
     public ClassicGame(final Player white, final Player black) {
+        System.out.println("New game created.");
         running = false;
         history = new MovesHistoryImpl();
         // Builds chessboard as default one
@@ -59,7 +60,6 @@ public class ClassicGame implements GameModel {
      * Method that checks if the game should end now and eventually ends it.
      */
     protected void checkGameEnd() {
-        System.out.println("checking if game has ended...");
         if(!running) {
             return;
         }
@@ -170,10 +170,12 @@ public class ClassicGame implements GameModel {
 
     @Override
     public void start() {
+        running = true;
         // Check if game is already over
         checkGameEnd();
         // Notifies the player about the gameStart, shall they do something about it
         whitePlayer.notifyStart();
         blackPlayer.notifyStart();
+        System.out.println("Game started");
     }
 }

@@ -50,6 +50,7 @@ public class LocalPlayer extends Player {
 
     @Override
     public final void requestMove(final MoveInfo m) {
+        System.out.println("requesting " + m);
         this.getGame().requestMove(m);
     }
 
