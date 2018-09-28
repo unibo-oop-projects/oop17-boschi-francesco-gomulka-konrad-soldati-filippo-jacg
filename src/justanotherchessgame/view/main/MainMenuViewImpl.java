@@ -7,7 +7,6 @@ import justanotherchessgame.util.ImageGenerator;
 import justanotherchessgame.view.AbstractMenuContainer;
 import justanotherchessgame.view.AbstractMenuLine;
 import justanotherchessgame.view.ResizableGraphicComponent;
-import justanotherchessgame.view.utils.ScreenController;
 
 import java.io.File;
 import javafx.collections.ObservableList;
@@ -56,7 +55,8 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
     private AbstractMenuContainer hiddenBox2;
     private AbstractMenuContainer vbox;
     private ImageView img;
-    //Controller to interact with the view
+    //Audio player and controller to interact with the view
+    private MediaPlayer player;
     private final MainMenuController controller;
     /**
      * Class controller.
@@ -94,18 +94,27 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         final File file = fileChooser.showOpenDialog(stage);
 
         if (file != null) {
-            ScreenController.getIstance().stopMusic();
+            player.stop();
             controller.setNew(file);
             createLoadingPopup();
         } else {
-            ScreenController.getIstance().startMusic();
+            player.play();
             controller.setNew(null);
         }
     }
 
     @Override
     public final Pane createContent() {
-        ScreenController.getIstance().startMusic();
+        //creating audioPlayer
+        final String musicFile = "/res/audio/MenuAudio.wav";
+        final Media sound = new Media(getClass().getResource(musicFile).toString());
+        player = new MediaPlayer(sound);
+        player.play();
+        player.setOnEndOfMedia(new Runnable() {
+            public void run() {
+                player.seek(Duration.ZERO);
+            }
+        });
         //create the root of the view
         root = new Pane();
         root.setId("rootPane");
@@ -133,7 +142,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         challengeMode = new MainMenuLine("CHALL", false);
         duoLocal = new MainMenuLine("DUO LOCAL", false);
         duoLocal.setOnMousePressed(e -> {
-            ScreenController.getIstance().stopMusic();
+            player.stop();
             removeMenu(root.getChildren(), true);
             removeMenu(root.getChildren(), false);
             //createPopupStage(false, false);
@@ -172,7 +181,7 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
                 root.getChildren().remove(hiddenBox);
                 root.getChildren().remove(hiddenBox2);
             }
-            ScreenController.getIstance().pauseMusic();
+            player.pause();
             generateFileChooser(Main.getStage());
         });
         exit = new MainMenuLine("EXIT", true);
@@ -286,15 +295,15 @@ public class MainMenuViewImpl implements MainMenuView, ResizableGraphicComponent
         //confirm button
         final Button btn = new Button("Confirm");
         btn.setOnMouseClicked(e -> {
-                controller.setColor(color.getSelectionModel().getSelectedItem().equals("White"));
+            controller.setColor(color.getSelectionModel().getSelectedItem().equals("White"));
             if (doubleOption) {
                 controller.setIA(difficult.getSelectionModel().getSelectedIndex() + 1);
             }
             controller.createGame();
             dialog.hide();
-            ScreenController.getIstance().stopMusic();
+            player.stop();
         });
-        //container proprietis
+        //container properties
         gridPane.setVgap(10);
         gridPane.setHgap(10);
         gridPane.setPadding(new Insets(10));
