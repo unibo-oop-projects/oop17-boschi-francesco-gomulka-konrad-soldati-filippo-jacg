@@ -1,0 +1,27 @@
+src/justanotherchessgame/test/ChessTest.java:40:	The String literal "Rook white" appears 7 times in this file; the first occurrence is on line 40
+src/justanotherchessgame/test/ChessTest.java:41:	The String literal "No moves are available for rook" appears 4 times in this file; the first occurrence is on line 41
+src/justanotherchessgame/test/ChessTest.java:41:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:44:	The String literal "Two moves are available for knight" appears 4 times in this file; the first occurrence is on line 44
+src/justanotherchessgame/test/ChessTest.java:44:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:46:	The String literal "Bishop white" appears 4 times in this file; the first occurrence is on line 46
+src/justanotherchessgame/test/ChessTest.java:47:	The String literal "No moves are available for bishop" appears 4 times in this file; the first occurrence is on line 47
+src/justanotherchessgame/test/ChessTest.java:47:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:50:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:52:	The String literal "King white" appears 6 times in this file; the first occurrence is on line 52
+src/justanotherchessgame/test/ChessTest.java:53:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:56:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:59:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:62:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:65:	The String literal "Pawn white" appears 10 times in this file; the first occurrence is on line 65
+src/justanotherchessgame/test/ChessTest.java:66:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:70:	The String literal "Rook black" appears 4 times in this file; the first occurrence is on line 70
+src/justanotherchessgame/test/ChessTest.java:71:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:74:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:77:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:80:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:83:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:86:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:89:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:92:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/justanotherchessgame/test/ChessTest.java:95:	The String literal "Pawn black" appears 9 times in this file; the first occurrence is on line 95
+src/justanotherchessgame/test/ChessTest.java:96:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
